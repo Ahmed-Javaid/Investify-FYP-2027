@@ -42,11 +42,11 @@ Once Phase 1 starts, code lives at repo root per the brief's layout: `src/invest
 
 From the concept doc's work division — relevant once the project moves past the Friday spike:
 
-- **Ahmed Javaid** — point-in-time harness, leakage tests, dual-timestamp schema, parity test, deployment.
+- **Soban Ahmad** (you) — **point-in-time harness, leakage tests, dual-timestamp schema, parity test**, decision engine, calibration, SHAP, verifier, QLoRA distillation.
+- **Ahmed Javaid** — deployment.
 - **Rafay Ul Haq** — risk profiling, sentiment pipeline, degraded operation, acceptance testing, frontend.
-- **Soban Ahmad** (you) — decision engine, calibration, SHAP, verifier, QLoRA distillation.
 
-**Note for future sessions:** the Friday POC spike is harness/leakage work — Ahmed's declared area, not Soban's. Soban is building it solo for the proposal defence because that's the highest-risk assumption the whole team needs proven regardless of who owns it long-term. Don't assume a mismatch between "who's coding this" and the ownership table above means the table is stale.
+**Ownership change (2026-09-10):** the harness and leakage work moved from Ahmed to Soban. It was originally Ahmed's declared area and Soban built the proposal-defence spike solo because it was the highest-risk assumption the team needed proven; the ownership now matches who actually built and understands it. Soban therefore owns both of the project's declared contributions — the leakage-audited harness and the deterministic verifier. Ahmed retains deployment. This supersedes the concept doc's original work division, and the concept doc should be updated to match at the next revision.
 
 ## Explicitly out of scope for the spike (do not build)
 

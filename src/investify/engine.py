@@ -321,26 +321,60 @@ def _git_commit() -> str:
         raise RuntimeError("could not read the git commit; decision records must be traceable") from exc
 
 
-def _corpus_manifest_hash(cfg: dict) -> str:
-    """The sha256 of the extracted news subset actually used, read back
-    out of artifacts/corpus_manifest.json rather than recomputed."""
+def _corpus_manifest_hash(cfg: dict, corpus: str | None = None) -> str:
+    """The sha256 of the news subset actually used, read back out of
+    artifacts/corpus_manifest.json rather than recomputed -- so a record's
+    hash names the corpus that produced it, not whichever one happens to be
+    the default."""
     manifest_path = Path(cfg["paths"]["artifacts"]) / "corpus_manifest.json"
     if not manifest_path.exists():
         raise FileNotFoundError(f"corpus manifest missing at {manifest_path}")
     manifest = json.loads(manifest_path.read_text())
-    target_path = cfg["news"]["extracted_path"]
-    for entry in manifest["extracted_subsets"]:
-        if entry["path"] == target_path:
-            return entry["sha256"]
-    raise ValueError(f"corpus_manifest.json has no extracted_subsets entry for {target_path!r}")
+
+    corpus = corpus or cfg.get("default_corpus", "fnspid")
+    spec = cfg["corpora"][corpus]
+    target_path = spec["path"] if spec["loader"] != "fnspid" else cfg["news"]["extracted_path"]
+
+    # Corpora record themselves in different places in the manifest: FNSPID's
+    # subsets sit in the top-level `extracted_subsets` list, the Alpaca pull
+    # under its own supplemental section. Rather than rewrite committed
+    # evidence to fit one shape, search the manifest for the entry that names
+    # this file.
+    found = _find_hash_for_path(manifest, target_path)
+    if found is None:
+        raise ValueError(
+            f"corpus_manifest.json records no sha256 for {target_path!r} "
+            f"(corpus {corpus!r}) -- every emitted record must name the corpus "
+            f"file it came from"
+        )
+    return found
 
 
-def model_version_and_data_hashes(cfg: dict) -> tuple[str, dict[str, str]]:
+def _find_hash_for_path(node, target_path: str) -> str | None:
+    """Depth-first search for a {path: target, sha256: ...} entry anywhere in
+    the manifest."""
+    if isinstance(node, dict):
+        if node.get("path") == target_path and "sha256" in node:
+            return node["sha256"]
+        for value in node.values():
+            found = _find_hash_for_path(value, target_path)
+            if found is not None:
+                return found
+    elif isinstance(node, list):
+        for item in node:
+            found = _find_hash_for_path(item, target_path)
+            if found is not None:
+                return found
+    return None
+
+
+def model_version_and_data_hashes(cfg: dict, corpus: str | None = None) -> tuple[str, dict[str, str]]:
     import xgboost
 
     git_commit = _git_commit()
     data_hashes = {
-        "corpus_manifest_sha256": _corpus_manifest_hash(cfg),
+        "corpus_manifest_sha256": _corpus_manifest_hash(cfg, corpus),
+        "corpus": corpus or cfg.get("default_corpus", "fnspid"),
         "git_commit": git_commit,
     }
     model_version = f"xgboost-{xgboost.__version__}-git{git_commit[:12]}"
@@ -356,6 +390,7 @@ def make_decision_records(
     expected_value: np.ndarray,
     cols: list[str],
     cfg: dict,
+    corpus: str | None = None,
 ) -> list[DecisionRecord]:
     """One DecisionRecord per row of `eval_rows`. `shap_values` and
     `margin` are for the FULL class set; the predicted class only is
@@ -380,7 +415,7 @@ def make_decision_records(
     ticker = cfg["tickers"][0]
     horizon = cfg["labels"]["primary_horizon_days"]
     seed = cfg["seed"]
-    model_version, data_hashes = model_version_and_data_hashes(cfg)
+    model_version, data_hashes = model_version_and_data_hashes(cfg, corpus)
 
     records = []
     for i in range(len(eval_rows)):
@@ -512,7 +547,11 @@ class EngineResult:
     data_hashes: dict[str, str] = field(default_factory=dict)
 
 
-def run_engine(cfg: dict, reliability_curve_path: Path | None = None) -> EngineResult:
+def run_engine(
+    cfg: dict,
+    reliability_curve_path: Path | None = None,
+    corpus: str | None = None,
+) -> EngineResult:
     """End-to-end: train, calibrate, attribute, emit decision records for
     every bar in the held-out evaluation fold. Network-free -- reads
     price/news/sentiment exclusively from data/store and .cache, via
@@ -521,7 +560,7 @@ def run_engine(cfg: dict, reliability_curve_path: Path | None = None) -> EngineR
     horizon = cfg["labels"]["primary_horizon_days"]
     label_col = f"label_{horizon}d"
 
-    matrices = build_all_matrices(cfg)
+    matrices = build_all_matrices(cfg, corpus=corpus)
     clean = matrices["A_CLEAN"]
     row_mask = clean_row_mask(clean, horizon, cfg)
     df = clean.loc[row_mask].reset_index(drop=True)
@@ -605,9 +644,10 @@ def run_engine(cfg: dict, reliability_curve_path: Path | None = None) -> EngineR
         expected_value=expected_value,
         cols=cols,
         cfg=cfg,
+        corpus=corpus,
     )
 
-    model_version, data_hashes = model_version_and_data_hashes(cfg)
+    model_version, data_hashes = model_version_and_data_hashes(cfg, corpus)
 
     return EngineResult(
         records=records,

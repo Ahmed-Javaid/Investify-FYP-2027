@@ -76,9 +76,17 @@ class NYSECalendar(SessionCalendar):
 
 
 class Continuous24hCalendar(SessionCalendar):
-    """Stub for the optional crypto stretch goal (brief section 2). Not
-    exercised by the NVDA-only spike. Session = UTC calendar date; cutoff
-    is midnight UTC per the concept doc's continuous-market design."""
+    """Continuous 24-hour market calendar (brief section 2's crypto path).
+
+    Implemented, but UNEXERCISED and UNTESTED: the NVDA-only spike never
+    instantiates it, and no test covers it. It exists to keep the
+    SessionCalendar interface honest -- if the NYSE rules had leaked into
+    the interface rather than the implementation, this class could not have
+    been written against it. Whether the abstraction actually holds is not
+    evidenced until something runs through it end to end.
+
+    Session = UTC calendar date; cutoff is midnight UTC per the concept
+    doc's continuous-market design."""
 
     def session_for(self, timestamp: pd.Timestamp) -> date:
         if timestamp.tzinfo is None:

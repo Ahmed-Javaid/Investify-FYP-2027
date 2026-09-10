@@ -28,7 +28,14 @@ from investify.explain.pipeline import emit  # noqa: E402
 from investify.explain.template import render as render_template  # noqa: E402
 
 ARTIFACTS = REPO_ROOT / "artifacts"
-RECORDS_PATH = ARTIFACTS / "decision_records.json"
+
+# Alpaca first: it is the corpus with genuine publication times, so it is the
+# one the decision path should demonstrate. FNSPID stays selectable because
+# both are reported -- neither replaces the other.
+CORPUS_RECORDS = {
+    "alpaca": ("Alpaca / Benzinga", ARTIFACTS / "decision_records_alpaca.json"),
+    "fnspid": ("FNSPID", ARTIFACTS / "decision_records.json"),
+}
 
 # The five the verifier rejects outright. vague_unverifiable is kept
 # selectable but is honestly a non-rejection -- see the note rendered below.
@@ -45,8 +52,12 @@ KIND_LABELS = {
 
 
 @st.cache_data
-def load_records() -> dict:
-    return json.loads(RECORDS_PATH.read_text())
+def load_records(path_str: str) -> dict:
+    return json.loads(Path(path_str).read_text())
+
+
+def _available_corpora() -> list[str]:
+    return [k for k, (_, path) in CORPUS_RECORDS.items() if path.exists()]
 
 
 def _metric_row(verification) -> None:
@@ -85,15 +96,28 @@ def _round_for_display(claims: pd.DataFrame) -> pd.DataFrame:
 def render() -> None:
     theme.inject()
 
-    if not RECORDS_PATH.exists():
+    available = _available_corpora()
+    if not available:
         st.error(
             "No decision records found. Run "
-            "`uv run python scripts/build_decision_records.py` to generate "
-            "`artifacts/decision_records.json`."
+            "`uv run python scripts/build_decision_records.py --corpus alpaca` "
+            "to generate `artifacts/decision_records_alpaca.json`."
         )
         return
 
-    payload = load_records()
+    if len(available) > 1:
+        corpus = st.radio(
+            "News corpus",
+            available,
+            format_func=lambda k: CORPUS_RECORDS[k][0],
+            horizontal=True,
+            help="The decision, its attribution and its explanation are all "
+                 "rebuilt from the selected corpus.",
+        )
+    else:
+        corpus = available[0]
+
+    payload = load_records(str(CORPUS_RECORDS[corpus][1]))
     records = [DecisionRecord.from_dict(r) for r in payload["decision_records"]]
     provenance = payload["provenance"]
     by_date = {r.session_date: r for r in records}
@@ -102,6 +126,11 @@ def render() -> None:
     decisions = pd.Series([r.decision for r in records]).value_counts().to_dict()
     only_class = len(decisions) == 1
 
+    # read from this corpus's own run rather than hardcoding one corpus's figures
+    metrics = provenance.get("metrics", {})
+    brier_before = f"{metrics['brier_before']:.3f}" if "brier_before" in metrics else "—"
+    brier_after = f"{metrics['brier_after']:.3f}" if "brier_after" in metrics else "—"
+
     if only_class:
         st.markdown(
             f"""
@@ -109,10 +138,11 @@ def render() -> None:
               <b>This model is degenerate, and the demo shows it on purpose.</b>
               All {len(records)} decisions in the evaluation fold are
               <b>{next(iter(decisions))}</b>. Isotonic calibration improved the Brier
-              score (0.819 → 0.612) while collapsing the classifier into a constant
-              predictor — uncalibrated it produced Hold 90 / Sell 54 / Buy 42.
-              The clean pipeline has no predictive signal at this horizon
-              (Leakage Lab tab: lift −0.068, below chance).
+              score ({brier_before} → {brier_after}) while collapsing the classifier
+              into a constant predictor. This happens on <b>both</b> news corpora, so
+              it is a property of the model and the calibration set size, not of the
+              text. The clean pipeline has no predictive signal at this horizon —
+              see the Leakage Lab tab.
               <br><br>
               What this tab demonstrates is the <b>decision plumbing</b> — attribution,
               deterministic explanation, and claim-level verification — not a

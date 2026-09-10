@@ -151,14 +151,20 @@ claim recall 1.000, unverifiable rate 0.000 — against pass conditions of ≥0.
 
 ### 3.3 The engine
 
-| Metric | Model | Linear baseline `C = R·S + (1−R)·T` |
-| --- | --- | --- |
-| CV macro-F1 (6 folds) | 0.2604 ± 0.0422 | **0.2962 ± 0.0919** |
-| Eval-fold macro-F1 (n=186) | **0.2238** | 0.1495 |
+| Metric | Corpus | Model | Linear baseline `C = R·S + (1−R)·T` |
+| --- | --- | --- | --- |
+| CV macro-F1 (6 folds) | FNSPID | 0.2604 ± 0.0422 | **0.2962 ± 0.0919** |
+| CV macro-F1 (6 folds) | Alpaca | 0.2792 ± 0.0432 | **0.2815 ± 0.0595** |
+| Eval-fold macro-F1 (n=186) | FNSPID | **0.2238** | 0.1495 |
+| Eval-fold macro-F1 (n=186) | Alpaca | **0.2238** | 0.1851 |
+| Brier before → after calibration | FNSPID | 0.8191 → 0.6119 | — |
+| Brier before → after calibration | Alpaca | 0.8124 → 0.6111 | — |
 
-Brier score on the eval fold: **0.8191 before calibration, 0.6119 after.**
 TreeSHAP additivity holds to a maximum residual of **1.9e-7** across all 186
 emitted decision records.
+
+The linear baseline beats the model on CV mean under **both** corpora, though
+the gap narrows sharply on Alpaca (0.0023 against FNSPID's 0.0358).
 
 ---
 
@@ -260,6 +266,11 @@ Sharper probabilities, useless decisions. **One headline metric improved while
 the system got worse** — the same argument the verifier makes with four
 metrics, arriving independently from the calibration side.
 
+**This reproduces on both corpora.** Re-running the engine on Alpaca gives
+Brier 0.8124 → 0.6111 and, again, all 186 decisions `Buy`. The collapse is a
+property of the model and the calibration set size, not of the text — which
+rules out the most obvious alternative explanation.
+
 ### 4.7 The verifier is the strongest evidence in the spike, and its limit is precise
 
 Five of six corruption classes are caught at 1.000 with **zero false
@@ -354,8 +365,9 @@ uv run python scripts/build_alpaca_feature_matrix.py
 uv run python -m investify.harness.run_spike                    # ~140s
 uv run python -m investify.harness.run_spike --corpus alpaca    # ~140s
 
-# Phase 3 — engine, attribution, decision records
+# Phase 3 — engine, attribution, decision records (both corpora)
 uv run python scripts/build_decision_records.py                 # ~7s
+uv run python scripts/build_decision_records.py --corpus alpaca # ~6s
 
 # Tests — 119, including the leak canary, which re-runs two arms for real
 uv run pytest -q                                                # ~46s
@@ -381,8 +393,11 @@ feature list alongside every number.
   than live generations. Whether it catches the error modes a *distilled model*
   actually makes is untested — the fixtures encode the errors we anticipated.
 - **The crypto / continuous-calendar path is unexercised.**
-  `Continuous24hCalendar` is a stub; the calendar abstraction has not been
-  demonstrated against a genuinely different market.
+  `Continuous24hCalendar` is fully implemented but has **no tests and is never
+  instantiated** by the spike. That it could be written against the
+  `SessionCalendar` interface is weak evidence the abstraction is real; that
+  nothing has run through it end to end means the abstraction is not
+  demonstrated.
 - **No predictive claim is supported.** The clean pipeline sits at or below
   chance at both horizons. Nothing here says the approach can forecast returns.
 - **The verifier's guarantee is bounded**, not absolute (§4.7): it bounds the

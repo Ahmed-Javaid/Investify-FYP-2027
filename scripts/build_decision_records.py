@@ -16,8 +16,14 @@ supplies the real value for display, not this script.
 Network-free: reads prices/news/sentiment from data/store and
 .cache/finbert_scores, exactly like harness/run_spike.py.
 
-Usage:  uv run python scripts/build_decision_records.py
+Usage:
+    uv run python scripts/build_decision_records.py                  # default corpus
+    uv run python scripts/build_decision_records.py --corpus alpaca
+
+Each corpus writes its own records and reliability curve, so the two can be
+compared rather than one silently overwriting the other.
 """
+import argparse
 import json
 import sys
 import time
@@ -29,24 +35,38 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from investify import engine  # noqa: E402
 
+parser = argparse.ArgumentParser(description="Emit decision records for one corpus.")
+parser.add_argument("--corpus", default=None, help="news corpus (config: corpora.*)")
+args = parser.parse_args()
+
 t0 = time.time()
 cfg = yaml.safe_load(open("config/spike.yaml"))
 artifacts = Path(cfg["paths"]["artifacts"])
 artifacts.mkdir(parents=True, exist_ok=True)
 
+corpus = args.corpus or cfg.get("default_corpus", "fnspid")
+if corpus not in cfg["corpora"]:
+    raise ValueError(f"unknown corpus {corpus!r}; known: {sorted(cfg['corpora'])}")
+suffix = "" if corpus == cfg.get("default_corpus", "fnspid") else f"_{corpus}"
+
 print(
-    f"=== Training engine on {cfg['tickers'][0]}, primary horizon "
+    f"=== Training engine on {cfg['tickers'][0]}, corpus {corpus!r}, primary horizon "
     f"{cfg['labels']['primary_horizon_days']}d, seed {cfg['seed']} ===",
     flush=True,
 )
 
-result = engine.run_engine(cfg, reliability_curve_path=artifacts / "reliability_curve.png")
+result = engine.run_engine(
+    cfg,
+    reliability_curve_path=artifacts / f"reliability_curve{suffix}.png",
+    corpus=corpus,
+)
 
 payload = {
     "provenance": {
         "model_version": result.model_version,
         "data_hashes": result.data_hashes,
         "seed": cfg["seed"],
+        "corpus": corpus,
         "ticker": cfg["tickers"][0],
         "horizon_days": cfg["labels"]["primary_horizon_days"],
         "calibration_fold_id": result.calibration_fold_id,
@@ -72,7 +92,7 @@ payload = {
     "decision_records": [r.to_dict() for r in result.records],
 }
 
-out_path = artifacts / "decision_records.json"
+out_path = artifacts / f"decision_records{suffix}.json"
 out_path.write_text(json.dumps(payload, indent=2, default=str))
 
 print(f"\n=== Engine report ===")
@@ -86,6 +106,6 @@ print(f"Brier score on eval fold: before={result.brier_before:.4f}  after={resul
 print(f"Calibration fitted on fold {result.calibration_fold_id} (n={result.n_calibration_rows}), "
       f"never on the eval fold above.")
 print(f"\n{len(result.records)} decision records written -> {out_path}")
-print(f"Reliability curve -> {artifacts / 'reliability_curve.png'}")
+print(f"Reliability curve -> {artifacts / f'reliability_curve{suffix}.png'}")
 print(f"model_version = {result.model_version}")
 print(f"=== DONE in {time.time() - t0:.1f}s ===")
