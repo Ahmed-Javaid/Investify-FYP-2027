@@ -91,3 +91,27 @@ features:
     - mom_7d
     - volume_z
     - dispersion
+
+# Two news corpora, reported side by side (change control, 2026-09-10).
+# FNSPID is the committed Phase 0-3 source. Alpaca/Benzinga was added because
+# FNSPID's timestamps are 99.78% midnight-defaulted, which makes E_SAMEBAR_TEXT
+# unmeasurable on it (1 of 26 real-timestamp rows maps differently). Alpaca is
+# 100% genuinely timestamped with 749 of 6,769 rows (11.1%) disagreeing between
+# the same-bar and next-session rules. Neither replaces the other: the
+# comparison between them is itself a finding about published datasets.
+corpora:
+  fnspid:
+    loader: "fnspid"
+    path: "data/raw/fnspid_nasdaq_external_aapl_nvda_tsla.csv"
+    feature_matrix: "data/store/feature_matrix.parquet"
+    results_prefix: "results"
+  alpaca:
+    loader: "alpaca"
+    path: "data/raw/alpaca_nvda_news.csv"
+    feature_matrix: "data/store/feature_matrix_alpaca.parquet"
+    results_prefix: "results_alpaca"
+
+# FinBERT's cache is keyed by SHA-256 of the headline text, so both corpora
+# share one cache safely -- identical headlines appearing in both are scored
+# once, and no key can collide across sources.
+default_corpus: "fnspid"

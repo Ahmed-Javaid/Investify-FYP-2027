@@ -33,6 +33,67 @@ def load_ticker_news(path: str, ticker: str) -> pd.DataFrame:
     return df.sort_values("event_ts").reset_index(drop=True)
 
 
+def load_alpaca_ticker_news(
+    path: str,
+    ticker: str,
+    start: str | None = None,
+    end: str | None = None,
+) -> pd.DataFrame:
+    """Adapter over the Alpaca/Benzinga pull (scripts/pull_alpaca_nvda_news.py).
+
+    Returns exactly the contract `load_ticker_news` returns -- columns
+    ticker/headline/event_ts/publisher, deduplicated, sorted by event_ts --
+    so every downstream stage is corpus-agnostic.
+
+    The reason this corpus exists alongside FNSPID: 100% of its rows carry a
+    genuine second-resolution publication time, against FNSPID's 0.22% (26 of
+    11,708). That is the difference between `E_SAMEBAR_TEXT` being measurable
+    and not -- 749 of these rows (11.1%) map to a different session under the
+    same-bar rule than under the correct next-session rule, against FNSPID's 1.
+
+    `publisher` is empty for every row (the whole feed is the Benzinga wire).
+    That is preserved as-is rather than filled in: nothing downstream reads it,
+    and inventing a value would misrepresent the source.
+    """
+    df = pd.read_csv(path)
+    df = df[df["ticker"] == ticker].copy()
+    if df.empty:
+        raise ValueError(f"no rows found for ticker={ticker!r} in {path}")
+
+    df["event_ts"] = pd.to_datetime(df["event_ts"], utc=True, format="ISO8601")
+
+    if start is not None or end is not None:
+        n_before = len(df)
+        lo = pd.Timestamp(start, tz="UTC") if start is not None else df["event_ts"].min()
+        # end is an inclusive calendar date, so admit the whole of that day
+        hi = (
+            pd.Timestamp(end, tz="UTC") + pd.Timedelta(days=1)
+            if end is not None
+            else df["event_ts"].max()
+        )
+        df = df[(df["event_ts"] >= lo) & (df["event_ts"] < hi)]
+        n_dropped = n_before - len(df)
+        if n_dropped:
+            # loud, not silent: the pull contains one 2017 row from an API
+            # quirk, and any other out-of-range row is worth knowing about
+            print(
+                f"load_alpaca_ticker_news: dropped {n_dropped} row(s) outside "
+                f"{start}..{end}",
+                flush=True,
+            )
+        if df.empty:
+            raise ValueError(f"no rows for ticker={ticker!r} within {start}..{end}")
+
+    if "publisher" not in df.columns:
+        df["publisher"] = pd.NA
+
+    df = df[["ticker", "headline", "event_ts", "publisher"]].dropna(
+        subset=["event_ts", "headline"]
+    )
+    df = df.drop_duplicates(subset=["ticker", "headline", "event_ts"])
+    return df.sort_values("event_ts").reset_index(drop=True)
+
+
 def map_to_sessions(news_df: pd.DataFrame, calendar: NYSECalendar) -> pd.DataFrame:
     """Assign each row its trading session per the fixed 16:00 ET cutoff."""
     out = news_df.copy()

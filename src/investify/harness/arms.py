@@ -50,7 +50,11 @@ from investify.harness.metrics import (
     verdict,
 )
 from investify.harness.splits import Fold, expanding_purged_walk_forward, shuffled_kfold
-from investify.ingest.news import map_to_sessions, map_to_sessions_samebar
+from investify.ingest.news import (
+    load_alpaca_ticker_news,
+    map_to_sessions,
+    map_to_sessions_samebar,
+)
 from investify.labels import compute_labels
 from investify.scaling import apply_scaler, fit_scaler
 
@@ -110,15 +114,36 @@ def load_prices(cfg: dict) -> pd.DataFrame:
     return df.drop(columns=["content_hash", "ingest_ts"], errors="ignore")
 
 
-def load_news(cfg: dict) -> pd.DataFrame:
+def load_news(cfg: dict, corpus: str | None = None) -> pd.DataFrame:
+    """Headlines for the chosen corpus, with `session` deliberately absent --
+    every arm re-derives it from `event_ts` under its own mapping rule.
+
+    Defaults to the corpus named by `default_corpus` (FNSPID), so the
+    committed Phase 2 results and every existing test are unaffected.
+    """
     ticker = cfg["tickers"][0]
-    path = Path(cfg["paths"]["store"]) / "news" / f"ticker={ticker}"
-    if not path.exists():
-        raise FileNotFoundError(f"news store missing at {path}; run scripts/build_phase1_feature_matrix.py first")
-    df = pd.read_parquet(path)
-    df["ticker"] = ticker
-    # session is re-derived per arm from event_ts, so drop the stored one
-    return df.drop(columns=["session", "content_hash", "ingest_ts"], errors="ignore")
+    corpus = corpus or cfg.get("default_corpus", "fnspid")
+    spec = cfg["corpora"][corpus]
+
+    if spec["loader"] == "fnspid":
+        path = Path(cfg["paths"]["store"]) / "news" / f"ticker={ticker}"
+        if not path.exists():
+            raise FileNotFoundError(
+                f"news store missing at {path}; run scripts/build_phase1_feature_matrix.py first"
+            )
+        df = pd.read_parquet(path)
+        df["ticker"] = ticker
+        return df.drop(columns=["session", "content_hash", "ingest_ts"], errors="ignore")
+
+    if spec["loader"] == "alpaca":
+        return load_alpaca_ticker_news(
+            spec["path"],
+            ticker,
+            start=cfg["date_range"]["start"],
+            end=cfg["date_range"]["end"],
+        )
+
+    raise ValueError(f"unknown loader {spec['loader']!r} for corpus {corpus!r}")
 
 
 def attach_cached_sentiment(news_df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
@@ -320,12 +345,12 @@ def run_arm(
     }
 
 
-def build_all_matrices(cfg: dict) -> dict[str, pd.DataFrame]:
+def build_all_matrices(cfg: dict, corpus: str | None = None) -> dict[str, pd.DataFrame]:
     """Build every arm's feature matrix once. Arms that differ only in
     splitting share one matrix object."""
     calendar = NYSECalendar()
     prices = load_prices(cfg)
-    scored_news = attach_cached_sentiment(load_news(cfg), cfg)
+    scored_news = attach_cached_sentiment(load_news(cfg, corpus=corpus), cfg)
 
     matrices: dict[str, pd.DataFrame] = {}
     by_variant: dict[tuple[bool, bool], pd.DataFrame] = {}
@@ -337,14 +362,16 @@ def build_all_matrices(cfg: dict) -> dict[str, pd.DataFrame]:
     return matrices
 
 
-def run_all_arms(cfg: dict) -> list[dict]:
-    """All five arms at both horizons, over one shared row set per horizon."""
-    matrices = build_all_matrices(cfg)
+def run_all_arms(cfg: dict, corpus: str | None = None) -> list[dict]:
+    """Every arm at both horizons, over one shared row set per horizon."""
+    matrices = build_all_matrices(cfg, corpus=corpus)
     clean = matrices["A_CLEAN"]
 
     results: list[dict] = []
     for horizon in cfg["labels"]["horizons_days"]:
         row_mask = clean_row_mask(clean, horizon, cfg)
         for name, spec in ARMS.items():
-            results.append(run_arm(spec, matrices[name], row_mask, horizon, cfg))
+            row = run_arm(spec, matrices[name], row_mask, horizon, cfg)
+            row["corpus"] = corpus or cfg.get("default_corpus", "fnspid")
+            results.append(row)
     return results

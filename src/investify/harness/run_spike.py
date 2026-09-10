@@ -4,8 +4,15 @@ artifacts/results.json + results.csv + the grouped bar chart with the
 hashes, corpus manifest hash, package versions, git commit) that the
 numbers can be traced back to the run that produced them.
 
-Usage:  uv run python -m investify.harness.run_spike
+Usage:
+    uv run python -m investify.harness.run_spike               # default corpus
+    uv run python -m investify.harness.run_spike --corpus alpaca
+
+Each corpus writes to its own artefact prefix (config: corpora.<name>.
+results_prefix), so a second corpus never overwrites the first's committed
+evidence.
 """
+import argparse
 import json
 import platform
 import subprocess
@@ -19,7 +26,7 @@ import yaml
 from investify.harness.arms import ARMS, run_all_arms
 
 RESULT_COLUMNS = [
-    "arm", "horizon_days", "changes", "n_rows", "n_folds",
+    "corpus", "arm", "horizon_days", "changes", "n_rows", "n_folds",
     "macro_f1", "macro_f1_sd", "chance", "lift", "ci_lo", "ci_hi",
     "threshold", "verdict",
 ]
@@ -48,7 +55,7 @@ def package_versions() -> dict[str, str]:
     }
 
 
-def provenance(cfg: dict) -> dict:
+def provenance(cfg: dict, corpus: str) -> dict:
     manifest_path = Path(cfg["paths"]["artifacts"]) / "corpus_manifest.json"
     if not manifest_path.exists():
         raise FileNotFoundError(f"corpus manifest missing at {manifest_path}")
@@ -56,6 +63,8 @@ def provenance(cfg: dict) -> dict:
 
     return {
         "seed": cfg["seed"],
+        "corpus": corpus,
+        "corpus_spec": cfg["corpora"][corpus],
         "tickers": cfg["tickers"],
         "date_range": cfg["date_range"],
         "git_commit": git_commit(),
@@ -118,28 +127,43 @@ def write_chart(results_df: pd.DataFrame, cfg: dict, out_path: Path) -> None:
     plt.close(fig)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run the leakage harness.")
+    parser.add_argument(
+        "--corpus",
+        default=None,
+        help="news corpus to run against (config: corpora.*); defaults to default_corpus",
+    )
+    args = parser.parse_args(argv)
+
     t0 = time.time()
     cfg = yaml.safe_load(open("config/spike.yaml"))
+    corpus = args.corpus or cfg.get("default_corpus", "fnspid")
+    if corpus not in cfg["corpora"]:
+        raise ValueError(f"unknown corpus {corpus!r}; known: {sorted(cfg['corpora'])}")
+    prefix = cfg["corpora"][corpus]["results_prefix"]
+
     artifacts = Path(cfg["paths"]["artifacts"])
     artifacts.mkdir(parents=True, exist_ok=True)
 
     print(f"=== Running {len(ARMS)} arms x {len(cfg['labels']['horizons_days'])} horizons "
-          f"(seed {cfg['seed']}, {cfg['splits']['n_folds']} folds) ===", flush=True)
+          f"on corpus {corpus!r} (seed {cfg['seed']}, {cfg['splits']['n_folds']} folds) ===",
+          flush=True)
 
-    results = run_all_arms(cfg)
+    results = run_all_arms(cfg, corpus=corpus)
 
     results_df = pd.DataFrame(results)[RESULT_COLUMNS]
-    results_df.to_csv(artifacts / "results.csv", index=False)
+    results_df.to_csv(artifacts / f"{prefix}.csv", index=False)
 
-    payload = {"provenance": provenance(cfg), "results": results}
-    (artifacts / "results.json").write_text(json.dumps(payload, indent=2, default=str))
+    payload = {"provenance": provenance(cfg, corpus), "results": results}
+    (artifacts / f"{prefix}.json").write_text(json.dumps(payload, indent=2, default=str))
 
-    write_chart(results_df, cfg, artifacts / "arms_lift.png")
+    chart_name = "arms_lift.png" if prefix == "results" else f"arms_lift_{corpus}.png"
+    write_chart(results_df, cfg, artifacts / chart_name)
 
     print(results_df.to_string(index=False, float_format=lambda v: f"{v: .4f}"), flush=True)
-    print(f"\n=== DONE in {time.time()-t0:.1f}s -> {artifacts}/results.json, results.csv, "
-          f"arms_lift.png ===", flush=True)
+    print(f"\n=== DONE in {time.time()-t0:.1f}s -> {artifacts}/{prefix}.json, {prefix}.csv, "
+          f"{chart_name} ===", flush=True)
     return 0
 
 

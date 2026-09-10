@@ -76,5 +76,75 @@
       "nasdaq_exteral_data.csv: crashed at 73% on a pandas-internal IndexError in _concatenate_chunks, triggered by combining usecols with chunked low_memory dtype-consistency checks. Fixed with dtype=str + low_memory=False. Recovered via a resumed run from an estimated byte offset (1GB safety margin) rather than a full 3hr restart; 642 duplicate rows near the resume boundary removed afterward."
     ],
     "alternatives_not_evaluated": "Non-FNSPID corpora (GDELT, live yfinance/RSS headlines) were not evaluated, per the brief's instructions for a source that proves unworkable. FNSPID is not unworkable in the sense of 'unobtainable' -- both files were fully retrieved and analyzed -- but the granularity finding above means the spike's core assumption (testable same-bar leakage) cannot be demonstrated against this corpus as originally scoped. This is the decision point for Phase 1."
+  },
+  "alpaca_news_supplemental_source": {
+    "_note": "ADDITIONAL source, appended without altering the FNSPID entry above. Acquired specifically because FNSPID's NVDA rows are 99.78% midnight-defaulted (26 genuine timestamps out of 11,708 -- see timestamp_granularity_finding above), too thin to measure the E_SAMEBAR_TEXT leak arm. Full detail in artifacts/alpaca_probe_report.md.",
+    "source": {
+      "name": "Alpaca Markets News API (Benzinga wire)",
+      "endpoint": "https://data.alpaca.markets/v1beta1/news",
+      "api_version": "v1beta1",
+      "ticker": "NVDA",
+      "auth": "APCA-API-KEY-ID / APCA-API-SECRET-KEY headers, credentials read from gitignored .env, never logged or written to any output",
+      "query_params": {"symbols": "NVDA", "start": "2018-01-01T00:00:00Z", "end": "2023-12-31T23:59:59Z", "limit": 50, "sort": "asc", "include_content": "false"},
+      "retrieval_timestamp": "2026-09-10T14:26:00-05:00"
+    },
+    "probe_step1_timestamp_granularity": {
+      "method": "limit=50 sample pulled for a ~3-month window in each of 2018, 2020, 2023",
+      "2018_window": {"range": ["2018-01-01", "2018-03-31"], "articles_returned": 50, "non_midnight_fraction": 1.0},
+      "2020_window": {"range": ["2020-01-01", "2020-03-31"], "articles_returned": 50, "non_midnight_fraction": 1.0},
+      "2023_window": {"range": ["2023-01-01", "2023-03-31"], "articles_returned": 50, "non_midnight_fraction": 1.0},
+      "verdict": "Not midnight-defaulted like FNSPID. Every sampled row across all three probe windows carries a genuine second-resolution created_at. Proceeded to full pull."
+    },
+    "probe_step2_earliest_available_date": {
+      "method": "per-year earliest-article probe (sort=asc, limit=1) from 2010 through 2018",
+      "results_by_year": {"2010": null, "2012": null, "2014": null, "2015": "2015-01-05T20:14:29Z", "2016": "2015-12-17T15:44:51Z", "2017": "2017-01-02T15:13:33Z", "2018": "2018-01-02T09:15:41Z"},
+      "true_earliest_found": "2015-01-05T20:14:29Z",
+      "verdict": "No free-tier history restriction encountered down to 2015 -- well before the 2018 start of the target window, so the full 2018-2023 pull is unconstrained by subscription tier."
+    },
+    "pull_result": {
+      "total_rows": 6769,
+      "duplicate_ids_removed": 0,
+      "true_date_range_utc": ["2017-07-31T21:10:51Z", "2023-12-30T09:16:38Z"],
+      "note_on_range": "One row (id 9851408, 2017-07-31) fell outside the requested start=2018-01-01 boundary and was NOT chronologically first in the asc-sorted pagination sequence (appeared mid-stream at row 2313 of 6769) -- a minor Alpaca API/pagination anomaly, not investigated further given negligible size (1 row / 0.015%). Retained in the output file rather than silently dropped. 6,768 of 6,769 rows fall within the committed 2018-01-01..2023-12-31 window.",
+      "rows_per_year_ny_local": {"2017": 1, "2018": 493, "2019": 375, "2020": 515, "2021": 1035, "2022": 1632, "2023": 2718},
+      "pull_duration_wall_clock_seconds": 49,
+      "pages_fetched": 136,
+      "checkpointed": true,
+      "checkpoint_path": "data/raw/.alpaca_pull_checkpoint.json (gitignored, transient)"
+    },
+    "timestamp_granularity_finding": {
+      "fraction_non_midnight_utc": 1.0,
+      "n_genuine_timestamps": 6769,
+      "n_total": 6769,
+      "contrast_with_fnspid": "FNSPID NVDA: 26 genuine timestamps out of 11,708 rows (0.22%). Alpaca NVDA: 6,769 genuine timestamps out of 6,769 rows (100%)."
+    },
+    "cutoff_and_session_mapping_analysis": {
+      "rows_ny_local_time_at_or_after_16_00": {"count": 810, "fraction": 0.1197, "note": "these are the rows the 16:00 ET cutoff rule actually acts on"},
+      "rows_on_weekend_ny_local": 210,
+      "rows_on_weekday_non_trading_session_ny_local": 22,
+      "rows_on_any_non_trading_day": 232,
+      "rows_where_samebar_session_differs_from_correct_next_session": {
+        "count_all_rows": 749,
+        "fraction_all_rows": 0.1107,
+        "count_within_2018_2023_window": 748,
+        "computed_via": "investify.calendars.NYSECalendar + investify.ingest.news.map_to_sessions / map_to_sessions_samebar, imported read-only, not modified"
+      },
+      "contrast_with_fnspid": "FNSPID: 1 of 26 genuinely-timestamped rows maps to a different session under same-bar vs. next-session rules, and that one case was diagnosed as a timestamp-default artifact rather than a genuine after-close item (phase2_report.md Sec.3). Alpaca: 748-749 of 6,769 rows (~11%) map differently, driven by real after-close and weekend/holiday publication times -- large enough for E_SAMEBAR_TEXT to be measured with statistical power, not just illustrated."
+    },
+    "shape_vs_load_ticker_news": {
+      "columns_written": ["id", "ticker", "headline", "event_ts", "publisher", "author", "url", "n_symbols_tagged"],
+      "matches_load_ticker_news_output_columns": ["ticker", "headline", "event_ts", "publisher"],
+      "note": "src/investify/ingest/news.py::load_ticker_news takes RAW FNSPID columns (Date/Article_title/Stock_symbol/Publisher) and returns ticker/headline/event_ts/publisher after filtering+renaming+parsing (format '%Y-%m-%d %H:%M:%S UTC'). This Alpaca CSV is already shaped like load_ticker_news's OUTPUT, not its input -- it is pre-filtered to NVDA and already named ticker/headline/event_ts/publisher. event_ts here is ISO8601 with 'Z' suffix (e.g. 2020-01-09T20:15:55Z), not FNSPID's 'YYYY-MM-DD HH:MM:SS UTC' format, so pd.to_datetime(..., utc=True) parses it directly with no format string needed. news.py was NOT modified -- a separate small loader (not built here, out of this script's scope) would be needed to consume this file; load_ticker_news as written cannot be pointed at it directly because its Date-parsing format string and Stock_symbol column name are FNSPID-specific.",
+      "publisher_column_caveat": "Alpaca's 'source' field (mapped to publisher) was empty string for every sampled row -- the entire feed is the Benzinga wire, so this column carries no discriminating information, same as FNSPID's own frequently-empty Publisher column. 'author' (the writing analyst/reporter) is populated and was kept as an extra column."
+    },
+    "extracted_subset": {
+      "path": "data/raw/alpaca_nvda_news.csv",
+      "gitignored": true,
+      "sha256": "7c72ad6d621bcb7a6680eed69fcd13db0d240afd3189eeb583734d3d52b2feb7",
+      "row_count": 6769,
+      "retrieval_timestamp": "2026-09-10T14:26:00-05:00",
+      "pull_script": "scripts/pull_alpaca_nvda_news.py"
+    },
+    "recommendation": "Alpaca makes E_SAMEBAR_TEXT genuinely measurable: 100% real timestamps (vs FNSPID's 0.22%) and ~11% of rows (748-749) map to a different session under the same-bar vs. correct rule (vs FNSPID's 1 of 26). See artifacts/alpaca_probe_report.md for the full writeup and caveats before adopting it as the primary source for that arm."
   }
 }
