@@ -88,6 +88,16 @@ Options worth considering (not a recommendation, just what the data supports):
 - `nasdaq_exteral_data.csv`'s first attempt crashed at 73% (~130 min in) on a *different* bug: a pandas-internal `IndexError` in `_concatenate_chunks`, triggered by combining `usecols` with chunked `low_memory` dtype-consistency checks. Fixed with `dtype=str` + `low_memory=False`. Recovered via a resumed run from an estimated byte offset (1GB safety margin) rather than a full ~3hr restart — resume took ~50 min instead.
 - Both crashes were survivable without losing completed work because matched rows were checkpointed to disk per-chunk from the start, not held in memory until a final write.
 
+## 7. Scope decision (recorded 2026-09-10)
+
+**Decision: proceed NVDA-only**, not AAPL/NVDA/TSLA, for the corpus-dependent work (sentiment features, session alignment, the `E_SAMEBAR_TEXT` arm).
+
+**Why:** of the coverage gaps in §4, only NVDA is continuous across 2018-2023 in `nasdaq_exteral_data.csv`. AAPL and TSLA both have a real hole — zero 2021 rows for either, AAPL additionally missing 2018-2019.
+
+**What this does and doesn't fix:** this is a coverage decision, not a granularity one. NVDA actually has the *worst* midnight-only fraction of the three tickers (99.78% vs AAPL's 99.66%), so the underlying granularity problem from §3 is unchanged — `E_SAMEBAR_TEXT` still runs on roughly 26 genuinely-timestamped NVDA rows across all six years. Explicitly confirmed with the user (2026-09-10) to proceed anyway, on the basis that the arm's result will be reported honestly as a small-N illustration rather than a corpus-wide claim.
+
+**What it changes going forward:** Phase 1's ticker universe narrows from the brief's stated AAPL/NVDA/TSLA to NVDA only. `config/spike.yaml` (Phase 1) should reflect this. The proposal's contribution claims (leakage-audited harness, deterministic verifier) are unaffected — only the demonstration universe shrinks.
+
 ## What Phase 0 did not do
 
 - Evaluate non-FNSPID alternatives (GDELT, live yfinance/RSS headlines), per the brief's instructions for an unworkable source. Not started — FNSPID isn't unworkable in the "can't obtain it" sense (both files were fully retrieved and analyzed), the problem is specifically that its timestamps don't carry what the same-bar arm needs. Worth doing if the scope decision above lands on "need a better-timestamped source" rather than "adapt the arm to what we have."

@@ -12,6 +12,12 @@ FAST NUCES FYP (F26-003-QuantamentalAI). A leakage-audited, point-in-time adviso
 
 Do not skip ahead to Phase 1+ code because it seems obvious what's next. The brief's sequencing exists because the team is time-boxed to Friday.
 
+**Phase 0 is done and confirmed (2026-09-10).** Scope decision recorded, see `artifacts/phase0_report.md` §5/§7:
+
+- **The spike is now NVDA-only**, not AAPL/NVDA/TSLA. Coverage check on both FNSPID files found AAPL and TSLA both have a real gap — zero 2021 rows for either, AAPL also missing 2018-2019 — while NVDA is the only ticker with continuous 2018-2023 coverage.
+- This fixes coverage, **not** granularity: NVDA actually has the worst midnight-only-timestamp fraction of the three (99.78%). The `E_SAMEBAR_TEXT` leak arm runs on roughly 26 genuinely-timestamped rows across all of 2018-2023 — user confirmed proceeding anyway, reported honestly as a small-N illustration, not a corpus-wide result. Don't quietly inflate confidence in that arm's result.
+- Corpus source: `Stock_news/nasdaq_exteral_data.csv` from `Zihan1004/FNSPID` (not `All_external.csv`, which stops mid-2020 for all three tickers). Extraction script: `scripts/phase0_pull_nasdaq_ticker_news.py` (fixed version — see its docstring for the pandas bug it works around). Extracted subset lives at `data/raw/fnspid_nasdaq_external_aapl_nvda_tsla.csv` (gitignored, reproducible via the script + the sha256 in `artifacts/corpus_manifest.json`).
+
 ## Hard constraints
 
 - macOS, Apple M1 Pro, 16GB, **no CUDA**. CPU, or `torch` MPS where it helps.
