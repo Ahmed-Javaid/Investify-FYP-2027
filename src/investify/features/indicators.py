@@ -32,9 +32,54 @@ def dist_from_sma200(close: pd.Series, period: int = 200) -> pd.Series:
     return (close - sma) / sma
 
 
+def dist_from_sma200_centred(close: pd.Series, period: int = 200) -> pd.Series:
+    """DELIBERATE LEAK -- D_CENTRED arm only. Never call this from the
+    clean pipeline.
+
+    Identical to dist_from_sma200 above (same period, same min_periods
+    warmup handling) except the rolling mean uses center=True instead of
+    the default trailing window. The value at index t is therefore
+    contaminated by prices from AFTER t (roughly t+1 .. t+period//2, as
+    well as t-period//2+1 .. t-1), a strictly non-causal, future-peeking
+    feature. This is the project's permanent leak canary: it must leak
+    loudly, and tests/test_leak_canary.py fails the build if it ever
+    stops leaking. See tests/test_leak_variants.py for the direct
+    perturbation evidence (perturb close at t, watch an earlier index
+    change).
+    """
+    sma = close.rolling(window=period, min_periods=period, center=True).mean()
+    return (close - sma) / sma
+
+
 def bollinger_position(close: pd.Series, period: int = 20, n_std: float = 2.0) -> pd.Series:
     sma = close.rolling(window=period, min_periods=period).mean()
     std = close.rolling(window=period, min_periods=period).std()
+    upper = sma + n_std * std
+    lower = sma - n_std * std
+    band_width = (upper - lower).replace(0, pd.NA)
+    return (close - lower) / band_width
+
+
+def bollinger_position_centred(close: pd.Series, period: int = 20, n_std: float = 2.0) -> pd.Series:
+    """DELIBERATE LEAK -- D_CENTRED arm only. Never call this from the
+    clean pipeline.
+
+    Identical to bollinger_position above except both rolling windows use
+    center=True, so the value at index t is contaminated by prices from
+    roughly t+1 .. t+period//2.
+
+    This is the leak canary's feature. The 20-day window is chosen
+    deliberately over the 200-day centred SMA variant: a centred window
+    only leaks information the LABEL can use if its forward half overlaps
+    the label horizon. A centred 200-day mean spreads its future content
+    over ~100 days ahead and is therefore near-silent at a 1- or 5-day
+    horizon (measured: lift -0.021 at 5d, i.e. no detectable leak),
+    whereas a centred 20-day band peeks ~10 days ahead and covers the
+    5-day label directly (measured: lift +0.183 at 5d). See
+    artifacts/phase2_report.md for the evidence behind this choice.
+    """
+    sma = close.rolling(window=period, min_periods=period, center=True).mean()
+    std = close.rolling(window=period, min_periods=period, center=True).std()
     upper = sma + n_std * std
     lower = sma - n_std * std
     band_width = (upper - lower).replace(0, pd.NA)

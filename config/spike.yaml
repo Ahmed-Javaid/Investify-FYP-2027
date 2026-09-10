@@ -60,3 +60,34 @@ leakage_control:
 paths:
   store: "data/store"
   artifacts: "artifacts"
+
+# Fixed XGBoost configuration -- brief section 7: ONE documented config used
+# everywhere, no Optuna, no hyperparameter search. Identical across all five
+# arms so the only thing that varies between arms is temporal discipline.
+xgboost:
+  objective: "multi:softprob"
+  tree_method: "hist"
+  n_estimators: 300
+  max_depth: 4
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+  min_child_weight: 1
+  random_state: 42
+  n_jobs: 4
+
+features:
+  technical:
+    - rsi_14
+    - macd_hist
+    - dist_sma200
+    - bollinger_pos
+    - obv_slope
+  sentiment:
+    - mean_polarity
+    - mention_volume
+    - mom_3d
+    - mom_7d
+    - volume_z
+    - dispersion
