@@ -20,6 +20,7 @@ __pycache__/
 .cache/
 huggingface_cache/
 data/raw/
+data/store/
 
 # Editors
 .vscode/
