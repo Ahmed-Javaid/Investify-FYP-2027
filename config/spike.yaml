@@ -1,0 +1,62 @@
+# Investify POC spike configuration
+# Scope decision 2026-09-10 (see artifacts/phase0_report.md §7): NVDA-only,
+# not AAPL/NVDA/TSLA -- AAPL and TSLA both have real coverage gaps in the
+# FNSPID corpus (missing 2021 entirely; AAPL also missing 2018-2019).
+
+tickers:
+  - NVDA
+
+date_range:
+  start: "2018-01-01"
+  end: "2023-12-31"
+
+seed: 42
+
+calendar:
+  exchange: "NYSE"
+  timezone: "America/New_York"
+  session_close: "16:00:00"
+
+news:
+  source: "FNSPID"
+  file: "Stock_news/nasdaq_exteral_data.csv"
+  hf_repo: "Zihan1004/FNSPID"
+  extracted_path: "data/raw/fnspid_nasdaq_external_aapl_nvda_tsla.csv"
+  headline_max_tokens: 128
+
+sentiment:
+  model: "ProsusAI/finbert"
+  cache_dir: ".cache/finbert_scores"
+
+technical_indicators:
+  rsi_period: 14
+  sma_period: 200
+  # MACD histogram, Bollinger position, OBV slope use their standard windows
+
+labels:
+  horizons_days: [1, 5]
+  primary_horizon_days: 5
+  volatility_window_days: 20
+  class_thresholds: [-0.5, 0.5]  # constants, not fitted -- see brief §5
+
+splits:
+  n_folds: 6
+  embargo_days: 5
+
+as_of_join:
+  max_lookback_days: 7
+
+arms:
+  - name: "A_CLEAN"
+  - name: "B_SHUFFLED"
+  - name: "C_NOPURGE"
+  - name: "D_CENTRED"
+  - name: "E_SAMEBAR_TEXT"
+
+leakage_control:
+  pass_threshold_abs_lift: 0.03
+  bootstrap_resamples: 10000
+
+paths:
+  store: "data/store"
+  artifacts: "artifacts"
