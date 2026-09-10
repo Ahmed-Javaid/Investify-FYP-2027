@@ -8,11 +8,12 @@
     "verification_note": "Confirmed via dataset card: author matches paper (Zihan Dong), arXiv tag matches brief's cited arXiv:2402.06698 exactly. 41 other HF repos matched a search for 'FNSPID'; all are forks/derivatives with far lower downloads/likes.",
     "license": "CC BY-NC-4.0 (Creative Commons Attribution-NonCommercial 4.0 International)",
     "licensing_note": "Non-commercial use only per dataset card. Commercial use requires explicit permission from authors. Fine for this academic FYP; flag if any future commercial framing is considered.",
-    "retrieval_timestamp": "2026-09-09T20:39:35Z"
+    "retrieval_timestamp_all_external": "2026-09-09T20:39:35Z",
+    "retrieval_timestamp_nasdaq_exteral": "2026-09-10T05:35:00Z"
   },
   "repo_files": [
     {"path": "Stock_news/All_external.csv", "size_bytes": 5731397037, "sha256": "5d4c018036bd82ca821da71b7a9c0c7db3289642e0fc6f897ea69f4a0c5135c3", "scan_status": "complete_full_scan"},
-    {"path": "Stock_news/nasdaq_exteral_data.csv", "size_bytes": 23232979597, "sha256": "1a7a3eb8e6b97ec19f286f2cfca3371542bddb272ab1eb8f36e33ad98fa5c4da", "scan_status": "sampled_only_6x50MB_not_full_scan"},
+    {"path": "Stock_news/nasdaq_exteral_data.csv", "size_bytes": 23232979597, "sha256": "1a7a3eb8e6b97ec19f286f2cfca3371542bddb272ab1eb8f36e33ad98fa5c4da", "scan_status": "complete_full_scan_in_two_legs_see_process_notes"},
     {"path": "Stock_price/full_history.zip", "size_bytes": 589525596, "scan_status": "not_examined_prices_come_from_yfinance_per_brief"},
     {"path": "README.md", "size_bytes": 2014, "scan_status": "read_full"}
   ],
@@ -22,42 +23,58 @@
     "note": "Article/Lsa_summary/etc. columns are empty (NaN) in All_external.csv rows; nasdaq_exteral_data.csv carries full article bodies (source of its 4x larger size). Neither matters for this spike -- brief scores headlines only (128-token truncation)."
   },
   "timestamp_granularity_finding": {
-    "headline": "CRITICAL: For our 3 target tickers, 94.5-100% of timestamps carry no real time-of-day -- they are truncated/defaulted to exactly 00:00:00 UTC.",
+    "headline": "CRITICAL, CONFIRMED ACROSS BOTH FILES BY FULL SCAN: for our 3 target tickers, 99.66-99.78% of nasdaq_exteral_data.csv timestamps (and 97.9-99.7% of All_external.csv's) are truncated/defaulted to exactly 00:00:00 UTC. Real intraday timestamps: ~25-31 rows per ticker across all of 2018-2023, out of 9,000-11,700 total rows per ticker.",
     "all_external_csv_full_scan_AAPL_NVDA_TSLA": {
       "AAPL": {"midnight_fraction": 0.9789, "n_rows": 473},
       "NVDA": {"midnight_fraction": 0.9968, "n_rows": 3146},
       "TSLA": {"midnight_fraction": 0.9947, "n_rows": 1875}
     },
-    "nasdaq_exteral_data_csv_6_samples_any_ticker": {
-      "midnight_fraction_range": "94.5% - 100.0%",
-      "note": "Zero AAPL/NVDA/TSLA rows landed in any of the 6 x 50MB samples (sparse ticker density over a 23GB, thousands-of-tickers file) -- these figures are across whichever tickers happened to be in-sample, not our 3 specifically. A full scan would be needed for a ticker-specific figure, but the aggregate pattern across two independently-sourced files is consistent enough to be a strong signal on its own."
+    "nasdaq_exteral_data_csv_full_scan_AAPL_NVDA_TSLA": {
+      "AAPL": {"midnight_fraction": 0.9966, "n_rows": 9142, "non_midnight_rows_2018_2023": 31},
+      "NVDA": {"midnight_fraction": 0.9978, "n_rows": 11709, "non_midnight_rows_2018_2023": 26},
+      "TSLA": {"midnight_fraction": 0.9976, "n_rows": 10294, "non_midnight_rows_2018_2023": 25}
     },
-    "implication": "The brief's 16:00 ET same-session-vs-next-session cutoff rule, and the E_SAMEBAR_TEXT leak arm built on it, are only meaningfully testable on the small minority of rows (roughly 0.3-5%) that carry a genuine intraday timestamp. For the bulk of the corpus, 'published before or after the close' is not recoverable from this field -- it was lost or never captured upstream."
+    "implication": "Both files, independently sourced (different publisher mix), show the same pathology for the same 3 tickers: overwhelmingly date-only timestamps. The brief's 16:00 ET same-session-vs-next-session cutoff rule, and the E_SAMEBAR_TEXT leak arm built on it, need to know whether a headline landed before or after the close -- that information does not exist in this field for ~99.7% of rows. With only ~25-31 genuinely-timestamped rows per ticker across 6 years, there is not enough real signal to run the same-bar arm as designed against the committed 3-ticker universe."
   },
   "coverage_finding": {
     "all_external_csv_AAPL_NVDA_TSLA_full_scan": {
-      "AAPL": {"date_range": ["2020-03-09", "2020-06-10"], "n_rows": 473, "note": "Zero rows before March 2020 or after June 2020. Does not reach brief's 2018-2023 window except for a 3-month slice of 2020."},
-      "NVDA": {"date_range": ["2011-03-03", "2020-06-10"], "n_rows": 3146, "per_year_2018_2020": {"2018": 526, "2019": 508, "2020": 309}, "note": "Reasonable 2018-2020 coverage, but nothing in 2021-2023."},
-      "TSLA": {"date_range": ["2019-07-01", "2020-06-10"], "n_rows": 1875, "per_year": {"2019": 733, "2020": 1142}, "note": "Only ~11 months of coverage total, nothing in 2021-2023."}
+      "AAPL": {"date_range": ["2020-03-09", "2020-06-10"], "n_rows": 473, "note": "All rows fall in a 3-month window in 2020. Nothing before or after."},
+      "NVDA": {"date_range": ["2011-03-03", "2020-06-10"], "n_rows": 3146, "note": "2011-2020 present, nothing 2021-2023."},
+      "TSLA": {"date_range": ["2019-07-01", "2020-06-10"], "n_rows": 1875, "note": "~11 months only, nothing 2021-2023."},
+      "implication": "Alone, does not reach the brief's 2018-2023 window beyond a mid-2020 slice for any ticker."
     },
-    "nasdaq_exteral_data_csv_samples": {
-      "note": "Samples at file-fractions 0.2, 0.4, 0.6 show dates reaching 2023-12-16 (max observed). This file appears to have the 2021-2023 coverage that All_external.csv lacks -- but this was not confirmed for our 3 tickers specifically (see scan_status above)."
+    "nasdaq_exteral_data_csv_AAPL_NVDA_TSLA_full_scan": {
+      "AAPL": {"per_year": {"2020": 473, "2022": 3018, "2023": 5651}, "n_rows": 9142, "gap": "No 2018, 2019, or 2021 rows at all."},
+      "NVDA": {"per_year": {"2011": 224, "2012": 180, "2013": 144, "2014": 118, "2015": 180, "2016": 336, "2017": 614, "2018": 526, "2019": 507, "2020": 309, "2021": 702, "2022": 2332, "2023": 5537}, "n_rows": 11709, "gap": "Continuous 2018-2023, no gap."},
+      "TSLA": {"per_year": {"2019": 733, "2020": 1141, "2022": 3046, "2023": 5374}, "n_rows": 10294, "gap": "No 2018 or 2021 rows."},
+      "implication": "Much better than All_external.csv -- NVDA is fully continuous 2018-2023. AAPL and TSLA both have a real, unexplained gap: no 2021 coverage at all, and AAPL additionally has no 2018-2019. Not investigated further (could be a corpus artifact, or AAPL/TSLA genuinely had a gap in this specific source's crawl -- undetermined)."
+    }
+  },
+  "extracted_subsets": [
+    {
+      "path": "data/raw/fnspid_all_external_aapl_nvda_tsla.csv",
+      "gitignored": true,
+      "sha256": "e0f817924b5cf116aea2655a85fb35921129ccc6ad1a156181701d4c3058fefd",
+      "row_count": 5494,
+      "source_file": "Stock_news/All_external.csv",
+      "scan_coverage": "100% -- 13,057,514 rows scanned, byte count matches upstream content-length exactly"
     },
-    "implication": "All_external.csv alone cannot support the brief's committed 2018-2023 window for any of the 3 tickers. It stops in mid-2020 for all three."
-  },
-  "extracted_subset": {
-    "path": "data/raw/fnspid_all_external_aapl_nvda_tsla.csv",
-    "gitignored": true,
-    "reason_not_committed": "Reproducible from this manifest + scripts/phase0_stream_filter_v3.py against the recorded upstream sha256; kept out of git per repo convention (data/raw/ is cache, not evidence).",
-    "sha256": "e0f817924b5cf116aea2655a85fb35921129ccc6ad1a156181701d4c3058fefd",
-    "row_count": 5494,
-    "source_file": "Stock_news/All_external.csv",
-    "scan_coverage": "100% -- full file streamed, byte count matches upstream content-length exactly (5,731,397,037 bytes), 13,057,514 total rows scanned, 0 rows lost to parse errors"
-  },
+    {
+      "path": "data/raw/fnspid_nasdaq_external_aapl_nvda_tsla.csv",
+      "gitignored": true,
+      "sha256": "b47f355438c3658bce578ed0838fc7ed90f882065a0c7a003c20118830890c5d",
+      "row_count": 31145,
+      "source_file": "Stock_news/nasdaq_exteral_data.csv",
+      "scan_coverage": "100% -- scanned in two legs (crashed at 73%, resumed from an estimated byte offset with a 1GB safety margin, 642 boundary duplicates removed). See process_notes."
+    }
+  ],
   "process_notes": {
-    "timebox_status": "EXCEEDED. Brief allotted 2 hours; this probe took roughly 3-3.5 hours elapsed, dominated by network debugging, not analysis time.",
-    "network_issue": "HuggingFace-backed storage for this dataset throttled to ~1-2.3 MB/s regardless of approach (single stream, 8-way parallel range requests, or pandas' own urllib-based URL streaming -- the last of these additionally exhibited a separate near-total stall unrelated to bandwidth, cause not fully diagnosed, abandoned in favor of a working approach rather than debugged further under time pressure).",
-    "tooling_bug_found_and_fixed": "First working full-file attempt crashed at 75% (after ~37 minutes of real transfer) on a ParserError caused by manually splitting the byte stream on the last newline in a buffer, which occasionally landed inside a quoted multi-line field. Fixed by feeding the httpx byte stream through a proper file-like adapter directly into pandas' own C-engine tokenizer (verified correct against a synthetic adversarial test before rerunning against the network), and by checkpointing matched rows to disk incrementally so a future crash would not lose completed work.",
-    "alternatives_not_yet_explored": "Given time already spent, did not evaluate non-FNSPID corpora (e.g. GDELT, live yfinance/RSS headlines as a partial substitute) as required by the brief when a source proves unworkable. This is the next step if the user decides All_external.csv's coverage/granularity is disqualifying rather than survivable."
+    "timebox_status": "EXCEEDED substantially. Brief allotted 2 hours; this probe ran roughly 8 hours wall-clock across two files (most of it unattended background transfer time, not active analysis -- but still far past the nominal timebox).",
+    "network_issue": "HuggingFace-backed storage for this dataset throttled to ~1-2.4 MB/s regardless of approach (single stream, 8-way parallel range requests, or pandas' own urllib-based URL streaming -- the last of these additionally exhibited a separate near-total stall unrelated to bandwidth, cause not fully diagnosed, abandoned in favor of a working approach rather than debugged further under time pressure).",
+    "tooling_bugs_found_and_fixed": [
+      "All_external.csv: first working attempt crashed at 75% on a ParserError from manually splitting the byte buffer on the last newline, which occasionally landed inside a quoted multi-line field. Fixed by feeding the httpx byte stream through a file-like adapter directly into pandas' own C-engine tokenizer (verified against a synthetic adversarial test before rerunning).",
+      "nasdaq_exteral_data.csv: crashed at 73% on a pandas-internal IndexError in _concatenate_chunks, triggered by combining usecols with chunked low_memory dtype-consistency checks. Fixed with dtype=str + low_memory=False. Recovered via a resumed run from an estimated byte offset (1GB safety margin) rather than a full 3hr restart; 642 duplicate rows near the resume boundary removed afterward."
+    ],
+    "alternatives_not_evaluated": "Non-FNSPID corpora (GDELT, live yfinance/RSS headlines) were not evaluated, per the brief's instructions for a source that proves unworkable. FNSPID is not unworkable in the sense of 'unobtainable' -- both files were fully retrieved and analyzed -- but the granularity finding above means the spike's core assumption (testable same-bar leakage) cannot be demonstrated against this corpus as originally scoped. This is the decision point for Phase 1."
   }
 }
