@@ -3,13 +3,17 @@
 \section{Research Method / Approach}
 We reviewed the approved proposal slides, panel action register, official mid-report template and rubric. We then read primary papers, original model cards and official product descriptions, and checked the saved scientific results and implementation. Product descriptions establish advertised features; they do not establish an independently audited evaluation protocol. The unsubmitted concept document is used as design reference rather than as an approved scope change.
 \section{Existing Solutions / Products}
-Wealthfront uses a questionnaire to recommend an allocation\cite{wealthfront_product}. PortfolioPilot offers portfolio analysis and personalized recommendations\cite{portfoliopilot_product}. Danelfin exposes technical, fundamental and sentiment subscores\cite{danelfin_product}. Magnifi offers conversational investment research\cite{magnifi_product}. Bloomberg and LSEG Workspace combine professional market data and news\cite{bloomberg_product,lseg_product}. StockTwits and TradingView provide social discussion or market-charting tools\cite{stocktwits_product,tradingview_product}. These products address different user tasks; Investify evaluates an inspectable historical research path rather than trying to replace a terminal or a licensed adviser.
+Wealthfront uses a questionnaire to recommend an allocation\cite{wealthfront_product}. PortfolioPilot offers portfolio analysis and personalized recommendations\cite{portfoliopilot_product}. Danelfin exposes technical, fundamental and sentiment subscores\cite{danelfin_product}. Magnifi offers conversational investment research\cite{magnifi_product}. Bloomberg and the London Stock Exchange Group (LSEG) Workspace combine professional market data and news\cite{bloomberg_product,lseg_product}. StockTwits and TradingView provide social discussion or market-charting tools\cite{stocktwits_product,tradingview_product}. These products address different user tasks; Investify evaluates an inspectable historical research path rather than trying to replace a terminal or a licensed adviser.
 
-Ruan and Jiang combine FinBERT-enhanced sentiment, XGBoost and SHAP in a published prediction pipeline\cite{ruan_jiang_2025}. This is close technical prior work, so combining these libraries is not itself our contribution. Li et al. identify training-window information leakage in LLM financial agents\cite{profit_mirage_2025}. Zhang et al.'s 2026 preprint changes one decision-time convention at a time and finds that inflation depends on the fault\cite{alpha_disappears_2026}; it is not peer reviewed. These studies motivate controlled timing comparisons and a declared null-result path.
+Ruan and Jiang combine sentiment from FinBERT (a BERT language model trained on financial text, where BERT stands for Bidirectional Encoder Representations from Transformers), XGBoost and SHAP in a published prediction pipeline\cite{ruan_jiang_2025}. This is close technical prior work, so combining these libraries is not itself our contribution. Li et al. identify training-window information leakage in LLM financial agents\cite{profit_mirage_2025}. Zhang et al.'s 2026 preprint changes one decision-time convention at a time and finds that inflation depends on the fault\cite{alpha_disappears_2026}; it is not peer reviewed. These studies motivate controlled timing comparisons and a declared null-result path.
+\keepspace{.3\textheight}
 \section{Comparison of Existing Solutions}
 \begingroup\small
-\begin{longtable}{p{.23\textwidth}p{.12\textwidth}p{.16\textwidth}p{.13\textwidth}p{.12\textwidth}p{.13\textwidth}}
+\begin{longtable}{L{.23\textwidth}L{.12\textwidth}L{.16\textwidth}L{.13\textwidth}L{.12\textwidth}L{.13\textwidth}}
 \caption{Comparison on the five proposal criteria.}\label{tab:existing-solutions}\\\toprule Solution & Risk profile & Formal + informal sentiment & Explainable predictions & Leakage-safe evaluation & Verified natural language\\\midrule
+\endfirsthead
+\toprule Solution & Risk profile & Formal + informal sentiment & Explainable predictions & Leakage-safe evaluation & Verified natural language\\\midrule
+\endhead
 Wealthfront & Risk quiz & Not specified & Allocation explanation & Not assessed & Not specified\\
 PortfolioPilot & Risk preferences & Not specified as paired features & Portfolio recommendations & Not assessed & Not specified\\
 Danelfin & Low-risk score; personal profile not established & Sentiment subscore; register separation unclear & Feature subscores & Not assessed & Not specified\\
@@ -29,15 +33,18 @@ The relevant gap is the combination of time-aware evaluation and a checkable exp
 The learner receives the model's probabilities, full evidence and a separate risk-policy outcome. A deterministic verifier checks known claims and retains the reason for rejection before emitting a checked replacement. The planned LLM translates the same record into accessible prose. Its design and evaluation are in Section~\ref{sec:llm-design}.
 \subsection{Contribution and Evaluation}
 \begin{enumerate}
-\item \textbf{C1: Leakage-audited point-in-time harness with a permanent canary.} Implemented timing, scaling and label-end checks; evaluated by unit tests and fixed leakage arms. The centred Bollinger fault fires. Broader historical availability and the full proposal Gate A remain partial.
-\item \textbf{C2: Deterministic claim verifier with retained rejection and checked fallback.} Implemented for the template grammar; evaluated using independent prose/JSON corruptions, omission tests and the live recovery path. Free-prose extraction is a Mid-2 deliverable.
+\item \textbf{C1: Leakage-audited point-in-time harness with a permanent canary.} Implemented timing, scaling and label-end checks; evaluated by unit tests and fixed leakage arms. The walk-forward split with its purge and embargo is drawn in Figure~\ref{fig:walkforward}. The centred Bollinger fault fires. Broader historical availability and the full proposal Gate A remain partial.
+\item \textbf{C2: Deterministic claim verifier with retained rejection and checked fallback.} Implemented for the template grammar; evaluated using independent corruptions of the prose and of its JavaScript Object Notation (JSON) payload, omission tests and the live recovery path. Free-prose extraction is a Mid-2 deliverable.
 \item \textbf{C3: Cross-register divergence features with a pre-registered ablation.} Planned. Evaluate a news-only model against news/social and divergence variants using shared chronological folds and settings, with the protocol fixed before running the comparison.
 \end{enumerate}
 As stated on proposal slide 8, no novelty is claimed in sentiment scoring, gradient boosting, SHAP-to-text or QLoRA, and no profit claim is made. The contributions concern controls and their evaluation, not the mere use of these components.
 \section{Complex Computing Problem}
 The requirement is to justify a stock-research outcome using observations that arrive on different clocks, preserve the information available at decision time, reconcile capacity with tolerance and keep every displayed claim consistent with the underlying computation. These requirements conflict when a fluent explanation or a personalized response would otherwise hide weak evidence.
-\begin{longtable}{p{.26\textwidth}p{.63\textwidth}}
+\begin{longtable}{L{.26\textwidth}L{.63\textwidth}}
 \caption{Seoul Accord characteristics applied to the project.}\label{tab:ccp}\\\toprule Characteristic & Project evidence and boundary\\\midrule
+\endfirsthead
+\toprule Characteristic & Project evidence and boundary\\\midrule
+\endhead
 Conflicting requirements & Readability versus checkability; capacity versus tolerance; personalization versus privacy\\
 No obvious solution & Timing and vendor revisions require an explicit information-availability model, not just a random train/test split\\
 Depth of knowledge & Label overlap, calibration, attribution and claim verification require different mathematical models\\
@@ -52,6 +59,6 @@ This is a requirement-level argument adapted from concept Section 5. It does not
 \section{Technical Challenges}
 The main challenges are timestamp precision, available-label boundaries, calibration collapse, social-domain transfer and consistent text/JSON claims. XGBoost\cite{xgboost_2016} and SHAP\cite{shap_2017,treeshap_paper} supply algorithms; the project must control how their inputs, outputs and claims are evaluated. Purged evaluation is motivated by overlapping financial labels\cite{deprado_2018}.
 \section{Research Findings and Design Decisions}
-The FNSPID precision audit led to a separate timestamped Alpaca/Benzinga experiment. Isotonic calibration collapsed the final classes; the subsequent bounded temperature fit produced near-uniform probabilities and motivated abstention. The full profile is used as a confidence gate rather than changing model direction. The social study motivates evaluating equity transfer before adding divergence. The current template verifier precedes any prompted LLM or QLoRA work\cite{qlora_2023,phi3_2024}.
+The timestamp audit of the Financial News and Stock Price Integration Dataset (FNSPID) led to a separate timestamped Alpaca/Benzinga experiment. Isotonic calibration collapsed the final classes; the subsequent bounded temperature fit produced near-uniform probabilities and motivated abstention. The full profile is used as a confidence gate rather than changing model direction. The social study motivates evaluating equity transfer before adding divergence. The current template verifier precedes any prompted LLM or QLoRA work\cite{qlora_2023,phi3_2024}.
 \input{chapters/market_background}
 \input{chapters/model_inventory}

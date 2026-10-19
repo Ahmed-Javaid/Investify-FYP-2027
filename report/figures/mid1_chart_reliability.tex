@@ -1,0 +1,33 @@
+% Reliability (calibration) curve on the 186 final evaluation sessions, frozen classifier.
+% Each session contributes three one-vs-rest points (558 in all), grouped into eight
+% equal-width probability bins as in code/src/investify/engine.py. Values:
+% evidence/report_chart_data_20261020.json (reliability_8_bins_one_vs_rest.frozen);
+% the raw and isotonic points match the retained engine_frozen_alpaca/reliability_curve.png.
+% Positions are probability x 80 mm.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize]
+\newcommand{\dmd}[3]{\fill[#3] (#1,#2+2) -- (#1+2,#2) -- (#1,#2-2) -- (#1-2,#2) -- cycle;}
+\newcommand{\sq}[3]{\fill[#3] (#1-1.1,#2-1.1) rectangle (#1+1.1,#2+1.1);}
+\foreach \p/\t in {0/0,16/0.2,32/0.4,48/0.6,64/0.8,80/1.0} {
+  \draw[black!12] (\p,0) -- (\p,80); \draw[black!12] (0,\p) -- (80,\p);
+  \node[anchor=north] at (\p,-1) {\t}; \node[anchor=east] at (-1,\p) {\t};}
+\draw (0,0) rectangle (80,80);
+\draw[dashed,black!55] (0,0) -- (80,80);
+\node[anchor=north] at (40,-6) {mean predicted probability in the bin};
+\node[rotate=90] at (-11,40) {share of points where that class happened};
+% raw model probabilities
+\draw[invbrick,thick] (5.76,32.16) -- (15.12,26.64) -- (25.2,20.32) -- (34.64,25.44) -- (44.56,30.16) -- (55.2,29.36) -- (64.08,26.64) -- (72.4,40.0);
+\foreach \x/\y in {5.76/32.16,15.12/26.64,25.2/20.32,34.64/25.44,44.56/30.16,55.2/29.36,64.08/26.64,72.4/40.0} \fill[invbrick] (\x,\y) circle (1.2);
+% isotonic calibration
+\draw[black!55,thick] (5.04,13.36) -- (12.96,12.88) -- (24.88,26.64) -- (38.96,34.32) -- (42.96,41.52) -- (50.4,40.0);
+\foreach \x/\y in {5.04/13.36,12.96/12.88,24.88/26.64,38.96/34.32,42.96/41.52,50.4/40.0} \sq{\x}{\y}{black!55}
+% temperature calibration: all 558 points fall in one bin
+\dmd{26.64}{26.64}{invteal}
+\draw[invteal] (26.64,24.6) -- (36,12) node[anchor=north,align=center,text=invteal] {temperature: all 558 points\\in one bin at 0.333};
+% legend
+\begin{scope}[shift={(87,76)}]
+\draw[dashed,black!55] (0,0) -- (6,0); \node[anchor=west] at (7,0) {perfect calibration};
+\draw[invbrick,thick] (0,-6) -- (6,-6); \fill[invbrick] (3,-6) circle (1.2); \node[anchor=west] at (7,-6) {raw model (Brier 0.793)};
+\draw[black!55,thick] (0,-12) -- (6,-12); \sq{3}{-12}{black!55} \node[anchor=west] at (7,-12) {isotonic (Brier 0.610; all Buy)};
+\dmd{3}{-18}{invteal} \node[anchor=west] at (7,-18) {temperature (Brier 0.667)};
+\end{scope}
+\end{tikzpicture}}

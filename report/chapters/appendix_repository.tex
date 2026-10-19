@@ -21,21 +21,25 @@ python -B scripts/run_mid1_ci.py --job evidence
 python -B scripts/run_mid1_ci.py --job streamlit-ui
  --output ../evidence/NEW_ui
 \end{verbatim}\end{quote}
-Each command is one line. Run shared local jobs sequentially because they temporarily declare source identity and restore the prior tracked bytes. Hosted Windows/Ubuntu jobs run in independent checkouts. Four passing same-commit checks gate the fifth delivery job.
+Each command is one line. Run the two local jobs one after the other, because each temporarily rewrites a shared source-metadata file and then restores it. Hosted Windows/Ubuntu jobs run in independent checkouts. Four passing same-commit checks gate the fifth delivery job.
 \clearpage
+\keepspace{.3\textheight}
 \section{Document Control and Disclosures}
 \label{app:handbook}
-\begin{longtable}{p{.28\textwidth}p{.61\textwidth}}
+\begin{longtable}{L{.28\textwidth}L{.61\textwidth}}
 \caption{Document control for the revised submission.}\label{tab:document-control}\\\toprule Field & Value\\\midrule
+\endfirsthead
+\toprule Field & Value\\\midrule
+\endhead
 Project & Investify, F26-003\\
 Assessment & FYP-1 Mid-Evaluation, Fall 2026\\
 Submission date & \submissiondate\\
 Batch/session & \batchsession\\
-Version & 1.1\\
+Version & 1.2\\
 Authors & Ahmed Javaid, Rafay Ul Haq, Soban Ahmad\\
 Supervisor & Mr. Irfan Ullah; no co-supervisor\\
 Source authority & Official F26 template/rubric and approved proposal slides; concept is reference\\
 \bottomrule\end{longtable}
-The supplied official template PDF was available; the named template ZIP is not present in the current workspace. The unchanged institutional class/logo and headings were checked against that PDF. Coding assistants and the teacher/reference construction are disclosed in Chapters 7--8. Blank date/session/signature fields and the empty meeting form are intentionally unfilled.
+The report follows the official template PDF; the institutional class, logo and headings are unchanged from it. Coding assistants and the teacher/reference construction are disclosed in Chapters 7--8. Blank date/session/signature fields and the empty meeting form are intentionally unfilled.
 \section{Build and Delivery}
-Compile report and Beamer sources in fresh E: scratch directories, process citations, render every page and inspect the output before selecting new deliverables. New source/PDF receipts identify the reviewed outputs. CI source delivery checks those identities and performs isolated extraction. Earlier receipt JSON and scientific outputs remain unchanged.
+The report and slides are compiled with \nolinkurl{tools/build_mid1_pdfs.py}, every page is rendered to an image and inspected, and only then is the new PDF copied into \nolinkurl{deliverables/} together with a record of the source files it was built from. The continuous-integration delivery job checks that record and unpacks the source bundle in a clean folder to confirm it is complete.

@@ -1,6 +1,6 @@
 # Investify Mid-1 team guide
 
-The revised talk is fourteen slides, 660 seconds (eleven minutes), plus Q&A.
+The revised talk is fifteen slides, 660 seconds (eleven minutes), plus Q&A.
 Ahmed Javaid 22I-2530, Rafay Ul Haq 22I-2520 and Soban Ahmad 22I-2460 each have
 220 planned seconds, including the shared demonstration. Supervisor: Mr. Irfan
 Ullah; no co-supervisor. The actual submission date and batch range remain blank.

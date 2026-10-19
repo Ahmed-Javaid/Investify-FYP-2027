@@ -1,10 +1,14 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rounded corners,text width=60mm,minimum height=45mm,align=left,font=\sffamily\footnotesize,inner sep=2mm},>=Stealth]
-\node[b] (onboard) at (34,156){\textbf{1. Onboarding}\\Educational purpose / limits\\Data and privacy controls\\Start analysis};
-\node[b] (profile) at (116,156){\textbf{2. Profile}\\Capacity + 13 tolerance items\\Binding tier / risk allowance\\Required confidence};
-\node[b] (company) at (116,88){\textbf{3. Company selection}\\Audited company universe\\Data-age/coverage status\\Choose horizon};
-\node[b] (decision) at (34,88){\textbf{4. Decision and evidence}\\Qualified signal or abstention\\Probability / SHAP / inputs\\Open feature detail};
-\node[b] (check) at (34,20){\textbf{5. Explanation/checking}\\User-facing explanation\\Claim report and recovery\\Explicit confidence limitations};
-\node[b,dashed] (chat) at (116,20){\textbf{6. Follow-up (planned)}\\Question about current evidence\\Rolling context / citations\\Source-bound verified response};
-\draw[->](onboard)--(profile);\draw[->](profile)--(company);\draw[->](company)--(decision);\draw[->](decision)--(check);\draw[->,dashed](check)--(chat);
-\node[align=center,font=\scriptsize,text width=143mm] at (75,-23){Wireframes describe the product journey. Dashed follow-up and multi-company/service integrations are future scope; actual screenshots are shown separately.};
+% Planned screen flow (storyboard) for the full product. Future scope, not built.
+% Each card names one planned screen; the dashed card has no design or code yet.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  card/.style={draw,rounded corners=2mm,align=left,text width=40mm,minimum height=27mm,inner sep=2mm,font=\sffamily\scriptsize,anchor=north},
+  flow/.style={-{Stealth[length=2mm]}}]
+\node[card] (s1) at (23,0) {{\footnotesize\bfseries 1. Onboarding}\\[.8mm]purpose and limits; data and privacy notice; start};
+\node[card] (s2) at (75,0) {{\footnotesize\bfseries 2. Risk profile}\\[.8mm]5 capacity and 13 tolerance answers; tier, allowance and required confidence};
+\node[card] (s3) at (127,0) {{\footnotesize\bfseries 3. Company and horizon}\\[.8mm]audited company list; data age and coverage; horizon choice};
+\node[card] (s4) at (127,-36) {{\footnotesize\bfseries 4. Decision and evidence}\\[.8mm]qualified signal or Observe; probabilities, inputs and SHAP effects};
+\node[card] (s5) at (75,-36) {{\footnotesize\bfseries 5. Explanation and check}\\[.8mm]plain-language explanation, claim report and checked recovery};
+\node[card,dashed] (s6) at (23,-36) {{\footnotesize\bfseries 6. Follow-up questions}\\[.8mm]questions about the current evidence, answered with checked claims};
+\draw[flow] (s1) -- (s2); \draw[flow] (s2) -- (s3); \draw[flow] (s3) -- (s4);
+\draw[flow] (s4) -- (s5); \draw[flow,dashed] (s5) -- (s6);
 \end{tikzpicture}}

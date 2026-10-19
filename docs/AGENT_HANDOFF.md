@@ -10,12 +10,12 @@ the root README short and update the existing guides.
 ## Current state
 
 <!-- MID1_BROWSER_CHECKPOINT_START -->
-The **v1.1 audit revision** follows the official ten-chapter template and addresses PF-01--PF-09 with explicit implementation/evaluation status. Current report: 95 pages; deck: 14 slides, 660 planned seconds. Both local CI jobs pass: 183 portable tests, 7 guards, and UI scopes 24/19/4. The 23 requirements have 29 passing selected anchors; 9 delivery guards pass. Implementation commit 8bd6e09 was pushed in PR 1; Actions run 38487127348 passed all five jobs. The final delivery update and mid1-v1.1 tag resolve the revised release source. Older hosted runs certify their own earlier snapshots.
+The **v1.2 revision** answers the supervisor's Mid-1 meeting items (see [below](#supervisor-mid-1-items-revision-v12)) on top of the v1.1 audit revision, which follows the official ten-chapter template and addresses PF-01--PF-09 with explicit implementation/evaluation status. Current report: 118 pages; deck: 15 slides, 660 planned seconds. v1.2 changed the documents and added two evidence tools but no application code, so the v1.1 code evidence still applies: both local CI jobs pass with 183 portable tests, 7 guards and UI scopes 24/19/4; the 23 requirements have 29 passing selected anchors; 9 delivery guards pass. Implementation commit 8bd6e09 was pushed in PR 1; Actions run 38487127348 passed all five jobs, and the mid1-v1.1 tag resolves the v1.1 release source. v1.2 is committed on branch `mid1-supervisor-items`, not pushed, and has no hosted run yet. Older hosted runs certify their own earlier snapshots.
 [Selected delivery](../deliverables/current_delivery.json) · [Local evidence receipt](../evidence/mid1_v11_20261014_final_evidence_run01/job_receipt.json) · [UI receipt](../evidence/mid1_v11_20261014_final_ui_run01/job_receipt.json).
 <!-- MID1_BROWSER_CHECKPOINT_END -->
 
 - Repository: `E:\Uni_Stuff\FYP\Investify`; remote: https://github.com/Ahmed-Javaid/Investify-FYP-2027. Code commands run from `code`.
-- Current reviewed report: 95 pages; presentation: 14 slides. [Delivery configuration](../deliverables/current_delivery.json) selects current review/custody receipts.
+- Current reviewed report: 118 pages; presentation: 15 slides. [Delivery configuration](../deliverables/current_delivery.json) selects current review/custody receipts.
 - Editable entries: [report/main.tex](../report/main.tex), [presentation/main.tex](../presentation/main.tex). Removing unused assets did not alter PDF bytes or actual compiler inputs.
 - Demo URL: http://127.0.0.1:8507 while the server runs. Check health before claiming it is running; launch with [start_guided_demo.ps1](../tools/start_guided_demo.ps1).
 - The compact groupmate ZIP contains report, slides, rubric, demonstration handout and preparation/technical guides. Members obtain source from GitHub.
@@ -137,3 +137,64 @@ with no exact serving revision. Official template PDF was used; the ZIP named
 in the audit was unavailable. Signatures, submission date/batch and meetings
 remain blank. The institutional class/logo and 256 pre-revision scientific,
 evidence and metadata identities were verified unchanged.
+
+## Supervisor Mid-1 items revision (v1.2)
+
+On 20 October 2026 the report and deck were revised against the supervisor's
+Mid-1 meeting items, starting from `cc6d0fc` on branch `mid1-supervisor-items`
+(committed, not pushed). What changed:
+
+- Diagrams: the use-case, class, sequence, deployment, risk-policy activity,
+  data-flow, explanation activity and state diagrams were redrawn from the code
+  (for example `DecisionRecord`'s real fields, `VerificationResult`, `Claim`,
+  `EmittedExplanation`, the `_assert_template_verifies` error path), the
+  duplicate pipeline and schema figures were removed (replaced by the merged
+  architecture and Table 5.3), and every figure now has a reference and an
+  explanation, one sans-serif font and text of at least 7 pt.
+- Table 7.1 is now the evaluation matrix (Metric, Target, Achieved, Met?) with
+  the Gate A leakage rule; slide 8 shows the same matrix.
+- Section 1.6.1 / Table 1.1 and new slide 14 state what a user can and cannot do.
+- Tables 1.3 and 8.4 read constraint, evidence, why it matters. tau(R),
+  T <= 1000 and the capacity weights are labelled design choices; the weights
+  cite the September spike, and a new sensitivity check covers the other two.
+- New charts: Gantt timeline, walk-forward/purge/embargo, label timing, leakage
+  lift, fold macro-F1, class counts, reliability, social comparison, risk matrix;
+  slides 10 and 11 are charts.
+- A glossary, a complete abbreviation list (unused SRS/API removed), spell-out
+  at first use, a plain abstract and executive summary, and a "Definitions:"
+  line in every slide note. Meta sentences about the user, the workstation or
+  scratch folders were removed.
+- Long tables use ragged columns and repeat their header; `\keepspace` in
+  `report/main.tex` keeps a heading with the long table that follows it.
+
+New evidence, each from a new tool that trains nothing:
+[report chart data](../evidence/report_chart_data_20261020.json) from
+`tools/extract_report_chart_data.py` (re-reads recorded results) and the
+[policy/temperature sensitivity check](../evidence/policy_temperature_sensitivity_20261020.json)
+from `tools/audit_policy_temperature_sensitivity.py` (refits the temperature
+under upper limits from 10 to 1,000,000, reproducing the recorded fit at 1,000,
+and replays the 372 recorded decisions under 20 threshold lines). Both receipts
+record their tool's SHA-256; regenerate under a new name if a tool changes.
+
+Build `--run-id 20261020v12`: 118 pages and 15 slides, zero overfull boxes and
+zero unresolved references; every page was rendered and inspected. The
+`*_v1_2_20261020` pair and its `20261020v12` receipts are selected by
+`deliverables/current_delivery.json` (revision `mid1-v1.2`). The superseded
+`*_v1_1_20261015` pair and its `20261015allocation` receipts were indexed in
+the [artifact index](../evidence/receipt_index.json) and remain recoverable
+from commit `cc6d0fc`. The deck now has 15 slides, so the slide assertion in
+`update_mid1_technical_status.py` and the reviewer's default
+`--expected-slides` are 15. The documentation check is
+`evidence/documentation_layout_20261020_v12.json` (named, not linked). It ran
+without `--check-preservation`, because 223 of the 347 protected files are
+Git-ignored and exist only in the main checkout; the other 124 match their
+recorded hashes.
+
+Left for the team, as instructed: Appendix F (meeting form), the work-division
+tables and anything about commit history. Table 8.2 and the sentence above it
+still describe the fourteen-slide split, as does the speaking schedule in
+[TEAM_GUIDE.md](TEAM_GUIDE.md#speaking-schedule). The deck notes now plan Rafay
+on slides 2, 5, 6, 14 and 15 (40, 40, 35, 25 and 30 seconds) plus 50 seconds of
+the demonstration; Ahmed's and Soban's slides and times are unchanged, and each
+member still has 220 seconds. The Gantt's "this report (about week 10)" marker
+is inferred from the 11 September proposal defence falling in handbook week 4.

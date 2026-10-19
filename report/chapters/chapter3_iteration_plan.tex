@@ -1,19 +1,23 @@
 \chapter{Proposal Feedback and Iteration Plan}
 \section{Proposal Feedback Summary}
-The panel approved the project with minor modifications. PF-01--PF-09 organize the supplied comments into contribution, LLM role, evidence explanation, problem statement, models, metrics, PoC, transparency and market background. The approved slides provide the proposal claims; the unsubmitted concept supplies additional reference design. Status below describes the technical response, not a supervisor closure decision.
+The panel approved the project with minor modifications. The nine proposal-feedback items, PF-01 to PF-09, organize the supplied comments into contribution, LLM role, evidence explanation, problem statement, models, metrics, the proof of concept (PoC), transparency and market background. The approved slides provide the proposal claims; the unsubmitted concept supplies additional reference design. Status below describes the technical response, not a supervisor closure decision.
+\keepspace{.3\textheight}
 \section{Proposal Action Register}
 \label{sec:actions}\label{app:actions}
 \begingroup\small
-\begin{longtable}{p{.07\textwidth}p{.16\textwidth}p{.35\textwidth}p{.10\textwidth}p{.18\textwidth}}
+\begin{longtable}{L{.07\textwidth}L{.16\textwidth}L{.35\textwidth}L{.10\textwidth}L{.18\textwidth}}
 \caption{Panel feedback, action, status and evidence.}\label{tab:panel-actions}\\\toprule No. & Feedback & Action Taken & Status & Evidence\\\midrule
+\endfirsthead
+\toprule No. & Feedback & Action Taken & Status & Evidence\\\midrule
+\endhead
 PF-01 & Clear contribution & C1 harness, C2 verifier and planned C3 divergence separated from library inputs & Partial & Section 2.5; leakage results in 6.7\\
 PF-02 & Explain LLM benefit & Inputs/outputs, permitted claims, worked example and comparison plan specified & Partial & Section~\ref{sec:llm-design}; prompted evaluation Mid-2\\
 PF-03 & Explain technical and sentiment signals & All eleven values/definitions and contributions; conflicts and missing social data explained & Partial & Section~\ref{sec:market-background}; \nolinkurl{test_mideval_context.py}\\
 PF-04 & Refine problem & Retail workflow, confidence, records, leakage and unchecked fluent text described & Closed & Section 1.2\\
-PF-05 & Model clarity & Executed revisions, tasks, domains, adaptation and licenses listed & Closed & Table~\ref{tab:model-inventory}; frozen study receipts\\
+PF-05 & Model clarity & Executed revisions, tasks, domains, adaptation and licenses listed & Closed & Table~\ref{tab:model-inventory}; recorded study files\\
 PF-06 & Metrics & Definitions, thresholds and measured/planned populations separated & Partial & Table~\ref{tab:metrics-matrix}; broader evaluation pending\\
 PF-07 & Improve PoC & Full profile, independent checks, supported corruptions and checked recovery demonstrated & Closed & Section 6.9; \nolinkurl{test_mideval_policy_explanation.py}\\
-PF-08 & Transparency & Onboarding, per-step status/date/confidence/limits and Observe headline requirements added & Partial & MID-FR-21--23; presenter tests; user comprehension pending\\
+PF-08 & Transparency & Onboarding, per-step status/date/confidence/limits and Observe headline requirements added & Partial & Mid-1 functional requirements MID-FR-21 to 23; presenter tests; user comprehension pending\\
 PF-09 & Market understanding & Price formation, drivers, eleven formulas, absorption, regimes and actions connected to design & Closed & Section~\ref{sec:market-background}\\
 \bottomrule\end{longtable}\endgroup
 ``Closed'' indicates that the requested document/software response is present. PF-01--03 remain partial because divergence, prompted free prose and user benefit are still planned. Appendix A identifies the preserved original feedback.
@@ -25,18 +29,22 @@ The reference plan calls for hardened ingestion, two-calendar mapping, technical
 Extend multi-company data, evaluate XGBoost/calibration/SHAP against the baseline, preregister the divergence ablation, integrate the service and attempt deployment. The engine and deterministic verifier were built early, while usable prediction, integrated divergence and hosting remain open.
 \section{Work Breakdown and Responsibilities}
 \label{sec:planned-work-division}
-Ahmed owns temporal data, the leakage harness and CI/delivery; Rafay owns the interface, profile and sentiment path; Soban owns the decision engine, calibration, attribution and verifier/student work. The user confirmed equal delivered contributions. Chapter 8 records delivery and continuing responsibility.
+Ahmed owns temporal data, the leakage harness and CI/delivery; Rafay owns the interface, profile and sentiment path; Soban owns the decision engine, calibration, attribution and verifier/student work. All three members contributed equally to the delivered work. Chapter 8 records delivery and continuing responsibility.
 \input{chapters/proposal_work_division}
+\keepspace{.3\textheight}
 \section{Progress Against Plan}
 \begingroup\small
-\begin{longtable}{p{.25\textwidth}p{.30\textwidth}p{.34\textwidth}}
+\begin{longtable}{L{.25\textwidth}L{.30\textwidth}L{.34\textwidth}}
 \caption{Proposal versus delivered Iteration 1 and recorded deviations.}\label{tab:proposal-delivered}\\\toprule Reference item & Delivered status & Deviation / reason\\\midrule
+\endfirsthead
+\toprule Reference item & Delivered status & Deviation / reason\\\midrule
+\endhead
 Hardened ingestion & Timestamp/dedup/store code and versioned inputs & Current-vintage vendor availability is not historically proven\\
 Two-calendar mapping & Equity/continuous calendar code and tests & Scientific execution is NVDA only; no crypto generalization study\\
 Technical indicators & Five causal indicators & Centred variants exist only as labelled faults\\
 News sentiment features & Six FinBERT headline aggregates & FNSPID/yfinance path replaced for new study by Alpaca/Benzinga/SIP because of timestamp gaps and acquisition recovery\\
-Social selection study & Two original classifiers executed on 24 held-out MSFT posts & AI reference labels replace the proposed hand-labelled sample; independent human agreement absent\\
-Linear baseline end to end & Recorded training/CV/final linear results & UI focuses on saved XGBoost cases; linear result is documented comparison\\
+Social selection study & Two original classifiers executed on 24 held-out MSFT posts & Artificial-intelligence (AI) reference labels replace the proposed hand-labelled sample; independent human agreement absent\\
+Linear baseline end to end & Recorded training, cross-validation (CV) and final linear results & UI focuses on saved XGBoost cases; linear result is documented comparison\\
 Leakage suite and mutation & Timing tests and centred Bollinger canary & Gate A partial: five-session clean result is below chance, not literal chance-level closure\\
 Thin Streamlit slice & Five-step historical evidence/profile/checking flow & Expanded beyond original baseline verdict/status slice\\
 Requirements/design baseline & Numbered acceptance and design documents & Formal supervisor approval is not recorded\\
@@ -54,4 +62,4 @@ Final-1, week 12 & Engine/service and divergence evaluation & Ahmed, Rafay, Soba
 Mid-2, week 18 & Prompted explainer, constrained claims, NFRs/parity and acceptance preparation & Soban, Rafay\\
 Final-2, week 24 & QLoRA comparison, external installation and participant evaluation & All three\\
 \bottomrule\end{longtable}
-These are proposal-relative milestones, not invented calendar appointments.
+These are the proposal's own relative milestones. Figure~\ref{fig:timeline} places the same iterations on the handbook's FYP-1 and FYP-2 week numbers.

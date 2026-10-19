@@ -6,7 +6,7 @@
   "recovery_command": "git show <commit>:evidence/<name>",
   "retained_receipts_note": "Receipts still cited by code, documents, tools or the delivery configuration stay as files under evidence/.",
   "removed_count": 312,
-  "removed_bytes": 12282586,
+  "removed_bytes": 12981892,
   "receipts": [
     {
       "name": "Investify_Mid1_Groupmates_20261014_v3_receipt.json",
@@ -2334,7 +2334,7 @@
     "evidence/recovery_social_declaration_20261012"
   ],
   "superseded_deliverables": {
-    "note": "Dead intermediate and superseded delivery artifacts. The protected *_Revised_20261014 pair stays as history; deliverables/current_delivery.json selects the *_v1_1_20261015 pair published after the member-allocation table was added. All are recoverable from Git history at the commits noted here.",
+    "note": "Dead intermediate and superseded delivery artifacts. The protected *_Revised_20261014 pair stays as history; deliverables/current_delivery.json selects the *_v1_2_20261020 pair published after the supervisor's Mid-1 meeting items were addressed. Entries without their own recoverable_from_commit are recoverable at the commit named at the top of this index; the others at the commit they name.",
     "files": [
       {
         "name": "deliverables/Investify_FYP1_Mid_Report_v1_1_20261014.pdf",
@@ -2369,6 +2369,34 @@
         "bytes": 3527,
         "sha256": "569bdfc5bbe108ee1e5a88d946e836cc9d150a58a72fb33d2c7d60410b9de5ee",
         "superseded_by": "the 20261015allocation delivery"
+      },
+      {
+        "name": "deliverables/Investify_FYP1_Mid_Report_v1_1_20261015.pdf",
+        "bytes": 600545,
+        "sha256": "480e2beda13822d84ef42238d10a1116e853de9a82ee91694c15a37f773decca",
+        "superseded_by": "the 20261020v12 delivery",
+        "recoverable_from_commit": "cc6d0fc8d630cbefb59da57da86d96fe8d2c031a"
+      },
+      {
+        "name": "deliverables/Investify_FYP1_Mid_Presentation_v1_1_20261015.pdf",
+        "bytes": 75335,
+        "sha256": "f7ed6cbeb95247add6637f2e98426bf14a4be9035571a08bb9447e0d7d41fa3b",
+        "superseded_by": "the 20261020v12 delivery",
+        "recoverable_from_commit": "cc6d0fc8d630cbefb59da57da86d96fe8d2c031a"
+      },
+      {
+        "name": "evidence/handbook_report_delivery_20261015allocation.json",
+        "bytes": 20181,
+        "sha256": "2a9752cbb51634b9d35953ce418ab1c6df3e28307dc76bbde9dd912704269662",
+        "superseded_by": "the 20261020v12 delivery",
+        "recoverable_from_commit": "cc6d0fc8d630cbefb59da57da86d96fe8d2c031a"
+      },
+      {
+        "name": "evidence/handbook_presentation_delivery_20261015allocation.json",
+        "bytes": 3245,
+        "sha256": "d91e2b2efdb12e4f0b48c7ee746e8f5b47c33d7a38e0e3d304c14b442fbc6ddd",
+        "superseded_by": "the 20261020v12 delivery",
+        "recoverable_from_commit": "cc6d0fc8d630cbefb59da57da86d96fe8d2c031a"
       }
     ]
   },

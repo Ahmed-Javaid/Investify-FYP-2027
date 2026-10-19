@@ -1,17 +1,36 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,text width=39mm,minimum height=18mm,align=center,font=\sffamily\small},planned/.style={b,dashed,fill=gray!7},>=Stealth]
-\node[b] (data) at (23,91){Data / sentiment\\Prices + news; social study};
-\node[b] (engine) at (78,91){Predictive model\\XGBoost / calibration};
-\node[b] (context) at (133,91){SHAP / context\\All values and definitions};
-\node[b] (template) at (78,53){Current explanation\\Deterministic template};
-\node[planned] (llm) at (133,53){Explanation layer (LLM)\\Planned: Mid-2};
-\node[b] (profile) at (23,53){Investor profiling\\Trusted policy outcome};
-\node[b] (guard) at (78,15){Explanation verifier\\Retain rejection / fallback};
-\node[b] (ui) at (23,15){Interface / service\\Streamlit; service later};
-\draw[->](data)--(engine);\draw[->](engine)--(context);
-\draw[->](context.south west)--(template.north east);
-\draw[->,dashed](context)--(llm);
-\draw[->](template)--(guard);\draw[->,dashed](llm.south)--(133,15)--(guard.east);
-\draw[->](profile)--(template);\draw[->,dashed](profile.north)--(23,68)--(133,68)--(llm.north);
-\draw[->](profile.south)--(23,34)--(56,34)--(guard.north west);
-\draw[->](guard)--(ui);
+% Architecture in two lanes: what ran offline before the demonstration and what runs
+% live in the viewer. The dashed box is the planned LLM explanation layer (Mid-2).
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  box/.style={draw,fill=white,align=center,text width=24mm,minimum height=12mm,inner sep=1mm,font=\sffamily\scriptsize},
+  plan/.style={box,dashed},
+  lane/.style={font=\sffamily\scriptsize\bfseries,anchor=north west,inner sep=1mm},
+  lbl/.style={font=\sffamily\scriptsize,inner sep=.6mm,align=center},
+  flow/.style={-{Stealth[length=2mm]}},
+  pflow/.style={flow,dashed}]
+% lanes
+\draw[fill=black!4,draw=black!50] (0,0) rectangle (150,-31);
+\node[lane] at (0,0) {Offline scientific environment (ran before the demonstration)};
+\draw[draw=black!50] (0,-35) rectangle (150,-103);
+\node[lane] at (0,-35) {Live Streamlit viewer (runs during the demonstration)};
+% offline lane
+\node[box] (b1) at (14,-18) {Prices and news, 2018 to 2023};
+\node[box] (b2) at (44,-18) {Timing rules and the 11 input features};
+\node[box] (b3) at (74,-18) {XGBoost classifier and calibration};
+\node[box] (b4) at (104,-18) {TreeSHAP effects for the chosen class};
+\node[box] (b5) at (136,-18) {Saved decision records (JSON)};
+\foreach \a/\b in {b1/b2,b2/b3,b3/b4,b4/b5} \draw[flow] (\a) -- (\b);
+% live lane
+\node[plan] (llm) at (72,-48) {Explanation layer (LLM)\\planned for Mid-2};
+\node[box] (load) at (136,-68) {Case loader and record checks};
+\node[box] (ctx) at (104,-68) {Evidence context: values, meanings, SHAP};
+\node[box] (tpl) at (72,-68) {Current explanation: deterministic template};
+\node[box] (ver) at (40,-68) {Verifier and checked fallback};
+\node[box,text width=17mm] (ui) at (10,-68) {Streamlit interface};
+\node[box] (pol) at (72,-91) {Risk profile and confidence policy};
+\draw[flow] (b5) -- node[lbl,right] {read-only} (load);
+\draw[flow] (load) -- (ctx); \draw[flow] (ctx) -- (tpl); \draw[flow] (tpl) -- (ver); \draw[flow] (ver) -- (ui);
+\draw[pflow] (ctx.north) |- (llm.east);
+\draw[pflow] (llm.west) -| (ver.north);
+\draw[flow] (pol) -- node[lbl,right] {trusted policy outcome} (tpl);
+\draw[flow] (pol.west) -| (ver.south);
 \end{tikzpicture}}

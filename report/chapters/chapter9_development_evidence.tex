@@ -4,7 +4,7 @@ Delivered work includes the historical data/harness, recorded engine/attribution
 \section{Work Remaining}
 Integrated divergence, multi-company coverage, useful prediction/calibration, the prompted explainer, constrained free-prose claims, measured NFRs, parity/degraded service, QLoRA and user acceptance remain. These items are scheduled rather than counted as implemented.
 \section{Individual Responsibilities}
-Ahmed Javaid owns data/timing and harness/CI; Rafay Ul Haq owns UI/profile and sentiment integration; Soban Ahmad owns prediction/calibration/SHAP and verification/student work. These follow the proposal allocation and the user's confirmed delivery account.
+Ahmed Javaid owns data/timing and harness/CI; Rafay Ul Haq owns UI/profile and sentiment integration; Soban Ahmad owns prediction/calibration/SHAP and verification/student work. These follow the proposal allocation.
 \section{Contribution of Each Team Member}
 \begin{longtable}{p{.22\textwidth}p{.36\textwidth}p{.31\textwidth}}
 \caption{Delivered work and continuation responsibility.}\label{tab:member-delivery}\\\toprule Member & Delivered part & Continuing work\\\midrule
@@ -12,7 +12,7 @@ Ahmed Javaid & Calendar/joins, label/purge, leakage evidence and CI/delivery & M
 Rafay Ul Haq & Interface, risk questionnaire, sentiment study and demo preparation & Divergence, degraded operation and acceptance\\
 Soban Ahmad & Engine/calibration/SHAP, verifier/fallback and teacher data preparation & Baseline/calibration review, prompted student and QLoRA\\
 \bottomrule\end{longtable}
-The user confirmed equal one-third delivered contributions. The revised fourteen-slide talk allocates 220 seconds per member, including the shared live demonstration, for 660 seconds total. Table~\ref{tab:equal-speaking} records the slide and demonstration allocation; code preparation for each owned module is in the team guide.
+The three members delivered equal one-third shares of the work. The revised fourteen-slide talk allocates 220 seconds per member, including the shared live demonstration, for 660 seconds total. Table~\ref{tab:equal-speaking} records the slide and demonstration allocation; code preparation for each owned module is in the team guide.
 \input{chapters/equal_member_allocation}
 \section{Repository and Version Control Evidence}
 Repository: \url{https://github.com/Ahmed-Javaid/Investify-FYP-2027}. The existing feature branch is preserved. Appendix D identifies the published code snapshot, successful Actions run and revision tag. A document cannot contain its own eventual commit hash without a later document commit; the cited implementation snapshot and subsequent delivery commits are distinguished explicitly.
@@ -21,11 +21,15 @@ The retained scientific run records its execution date and source identities. Lo
 \section{Tools and Tool-Assisted Development}
 Codex and Claude Code were used for coding assistance, test construction and document revision. The recorded explanation teacher is the OpenAI GPT-6 assistant; exact serving revision, token usage and example latency are not recorded. Social reference construction separately declares GPT-6.1 Sol session configuration. The team remains responsible for reviewing and explaining the submitted work.
 \section{External Components and Dependencies}
-FinBERT, CryptoBERT/Cardiff, XGBoost, TreeSHAP, the Grable--Lytton scoring instrument, market calendars, Streamlit, Python/LaTeX and GitHub Actions are external inputs. Project work concerns their timing, integration, evaluation, error handling and reporting. Model/domain/license status is in Table~\ref{tab:model-inventory}; original data/models are identified in the saved receipts.
+FinBERT, CryptoBERT/Cardiff, XGBoost, TreeSHAP, the Grable--Lytton scoring instrument, market calendars, Streamlit, Python/LaTeX and GitHub Actions are external inputs. Project work concerns their timing, integration, evaluation, error handling and reporting. Model, domain and licence status is in Table~\ref{tab:model-inventory}, and every recorded run lists the data and model versions it used.
+\keepspace{.3\textheight}
 \section{Risks and Mitigation}
 \begingroup\small
-\begin{longtable}{p{.24\textwidth}p{.15\textwidth}p{.12\textwidth}p{.30\textwidth}p{.10\textwidth}}
+\begin{longtable}{L{.24\textwidth}L{.15\textwidth}L{.12\textwidth}L{.30\textwidth}L{.10\textwidth}}
 \caption{Prospective project risk register adapted from concept Section 17.}\label{tab:risk-register}\\\toprule Risk & Likelihood & Impact & Mitigation & Owner\\\midrule
+\endfirsthead
+\toprule Risk & Likelihood & Impact & Mitigation & Owner\\\midrule
+\endhead
 Silent temporal leakage & Medium & High & Prior joins, label endpoints, fold-local fits and permanent canary & Ahmed\\
 Engine fails baselines & High & High & Report null result; preserve controls; development-only analysis & Soban\\
 Control shows apparent signal & Medium & High & Halt, audit and distinguish fault geometry from skill & Ahmed\\
@@ -36,19 +40,26 @@ Deployment delayed & Medium & High & Early container/parity work before final mi
 Cross-owner integration failure & Medium & High & Shared interfaces, end-to-end checks and same-source CI & All\\
 Local GPU below proposed training budget & High & Medium & Measure actual device; select a verified compatible run or revised budget & Soban\\
 \bottomrule\end{longtable}\endgroup
-Likelihood and impact are planning judgements, not measured frequencies.
+Likelihood and impact are planning judgements, not measured frequencies. Figure~\ref{fig:risk-matrix} places the nine risks of Table~\ref{tab:risk-register} on a likelihood and impact grid. The engine failing its baselines is the only risk judged both likely and serious, and it has already happened; the null-result path in Section~\ref{sec:gates} is its planned response. Four risks share the medium-likelihood, high-impact cell, which is why timing controls, early deployment work and shared end-to-end checks come first in the remaining plan.
+\begin{figure}[htbp]\centering\input{figures/mid1_risk_matrix}\caption{Likelihood and impact of the nine project risks; numbers follow the rows of Table~\ref{tab:risk-register}.}\label{fig:risk-matrix}\end{figure}
 \section{Security and Privacy Considerations}
 The demo binds to loopback, stores profile answers in session memory and connects to no brokerage. Private \nolinkurl{code/.env} credentials and external weight/cache files are excluded from delivery. Production authentication, abuse cases, retention rules and consent require future service/participant work. Software dependency licenses do not automatically authorize source-data redistribution.
 \clearpage
 \section{Current Limitations}
 \label{sec:limitations}
-\begin{enumerate}
-\item The prediction study covers NVDA and one historical interval. Broader companies, regimes and continuous-market generalization are unmeasured.
-\item Source timing rules are implemented, but historical vendor availability and a byte-identical original acquisition are unproven. The fixed 16:00 cutoff still needs early-close reconciliation; cash dividends are not adjusted.
-\item Clean prediction is below stratified random. Isotonic collapses classes; temperature reaches 1000 and approximately uniform confidence. No useful forecasting or return claim follows.
-\item Risk is a post-hoc confidence gate, not a fitted personalization feature. All real temperature cases remain Observe. Local questionnaire wording and suitability have not been population-validated.
-\item Social signals are not integrated into NVDA features. The frozen 24-post MSFT comparison uses a single AI reference pass; human validity and kappa are unavailable.
-\item The implemented explainer is deterministic. The verifier recognizes template grammar, not unrestricted semantic/causal claims. Six teacher examples do not establish a trained or useful student.
-\item Runtime NFRs, production hosting, live/backtest parity, independent installation and participant comprehension are not yet measured in the proposed environments.
-\item Submission date/session, signatures and formal meeting records have not been supplied. The corresponding fields remain blank; no institutional approval is inferred.
-\end{enumerate}
+Table~\ref{tab:limitations} gathers every current limitation in one place: what the limit is, the evidence that shows it, and why it matters for reading the results. Section~\ref{sec:constraints} gives the matching design constraints and assumptions.
+\begingroup\small
+\begin{longtable}{L{.25\textwidth}L{.37\textwidth}L{.30\textwidth}}
+\caption{Current limitations, the evidence for each and why it matters.}\label{tab:limitations}\\\toprule Limitation & Evidence & Why it matters\\\midrule
+\endfirsthead
+\toprule Limitation & Evidence & Why it matters\\\midrule
+\endhead
+One stock and one period & Table~\ref{tab:data-interval}: NVDA only, 2018--2023; 186 final evaluation sessions in 2023 & Other companies, other market regimes and continuously traded markets are untested.\\
+Historical source timing is not fully proven & Section~\ref{sec:temporal-controls}: timing rules are implemented and tested, but the vendor's original publication times cannot be re-proven; the fixed 16:00 cutoff ignores early closes; cash dividends are not adjusted & A small amount of timing error could remain in the inputs.\\
+No useful prediction & Table~\ref{tab:leakage-results} and Figure~\ref{fig:folds}: clean macro-F1 0.2843 is below random (0.3287); Figures~\ref{fig:classes-chart} and~\ref{fig:reliability}: isotonic picks Buy for all cases and temperature gives one-third everywhere & No forecasting or return claim can be made, and every real case shows Observe.\\
+The profile is a gate, not personalization & Figure~\ref{fig:risk-flow}, TC-15 and Table~\ref{tab:sensitivity}: the profile only changes whether a direction is shown; all real temperature cases stay Observe & The questionnaire wording and its suitability for real investors have not been validated.\\
+Social signals are not in the model & Chapter~\ref{chap:testing} and Figure~\ref{fig:social}: a separate 24-post MSFT comparison against one AI labelling pass & Social tone cannot yet inform a decision, and the comparison is not checked by people (no kappa).\\
+The explainer is a template & Section~\ref{sec:llm-design}: the checker parses the template grammar only; six teacher examples exist and no student is trained & No claim about language-model explanation quality is possible yet (Gate C).\\
+Speed, hosting and users unmeasured & Table~\ref{tab:nfr-targets} and Table~\ref{tab:metrics-matrix}: the performance, parity, external-installation and participant targets are not yet measured & Usability and performance in the target environments are unknown.\\
+Team-supplied fields are blank & Appendix~\ref{app:handbook}: the submission date, batch and session, signatures and meeting records have not been supplied & No institutional approval or meeting history is implied by this report.\\
+\bottomrule\end{longtable}\endgroup

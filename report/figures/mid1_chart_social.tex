@@ -1,0 +1,17 @@
+% Original social classifiers on the 24 held-out MSFT posts (AI reference labels).
+% Values: evidence/report_chart_data_20261020.json (social_heldout_24_posts),
+% read from evidence/social_study_review_20261013.json. 1.0 = 100 mm.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize]
+\newcommand{\pairrow}[4]{% y, label, cryptobert, cardiff
+  \node[anchor=east,align=right] at (40,#1) {#2};
+  \fill[invgrey] (42,#1+0.4) rectangle ++(#3*100,4.4); \node[anchor=west] at (42.5+#3*100,#1+2.6) {#3};
+  \fill[invteal] (42,#1-0.4) rectangle ++(#4*100,-4.4); \node[anchor=west] at (42.5+#4*100,#1-2.6) {#4};}
+\foreach \v/\t in {0/0,0.25/0.25,0.5/0.5,0.75/0.75,1/1.0} {\draw[black!12] (42+\v*100,-46) -- (42+\v*100,7); \node[anchor=north,text=black!70] at (42+\v*100,-46) {\t};}
+\draw (42,-46) -- (42,7);
+\pairrow{0}{macro-F1}{0.256}{0.602}
+\pairrow{-14}{positive recall\\(7 posts)}{0.000}{0.571}
+\pairrow{-28}{neutral recall\\(15 posts)}{1.000}{0.733}
+\pairrow{-42}{negative recall\\(2 posts)}{0.000}{0.500}
+\fill[invgrey] (44,12) rectangle ++(4,3); \node[anchor=west] at (49,13.5) {CryptoBERT (crypto posts)};
+\fill[invteal] (92,12) rectangle ++(4,3); \node[anchor=west] at (97,13.5) {Cardiff Twitter RoBERTa};
+\end{tikzpicture}}

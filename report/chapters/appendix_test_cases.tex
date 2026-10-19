@@ -1,8 +1,8 @@
 \chapter{Detailed Test Cases}
 \label{app:tests}
-Inputs and observations below distinguish real retained cases from explicit diagnostic fixtures. Final execution receipts identify the current source snapshot and test scopes.
+The table separates real recorded cases from controlled test fixtures; each case names its input, expected result and observed result.
 \begingroup\small
-\begin{longtable}{p{0.10\textwidth}p{0.21\textwidth}p{0.23\textwidth}p{0.22\textwidth}p{0.15\textwidth}}
+\begin{longtable}{L{0.10\textwidth}L{0.21\textwidth}L{0.23\textwidth}L{0.22\textwidth}L{0.15\textwidth}}
 \caption{Individual input, expected-result and actual-result test cases.}\label{tab:individual-tests}\\
 \toprule ID / case & Purpose & Input & Expected & Actual\\\midrule
 \endfirsthead
@@ -27,11 +27,11 @@ TC-16 & Real uncertainty & Near-uniform corrected records & No unsupported direc
 TC-17 & Calibration availability & Outcome ends at evaluation start & Refuse fit & ValueError before fit\\
 TC-18 & Multiclass replay & 186 margin vectors per mode & Same raw argmax; sum 1 & All rows preserve order\\
 TC-19 & Extreme margins & 10000, 9999, -10000 & Stable finite normalized output & Passed; first class remains largest\\
-TC-20 & Invalid temperature & Zero, negative, boolean, NaN & Refuse calibration parameter & All invalid values refused\\
+TC-20 & Invalid temperature & Zero, negative, boolean, not-a-number (NaN) & Refuse calibration parameter & All invalid values refused\\
 TC-21 & Study partial output & Failed/missing candidate rows & No paired score substitution & Coverage refusal passed\\
 TC-22 & Original CryptoBERT probes & Five authored crypto sentences & Outputs vary; retain raw results & Both directions; neutral probe failed\\
 TC-23 & Delivery admission & Failed, stale or wrong-commit receipt & Do not deliver & Nine guard cases passed\\
 TC-24 & Checkout content drift & Changed bytes beyond newline translation & Refuse restoration & Content and path refusal passed\\
 \bottomrule\end{longtable}
 \endgroup
-TC-15 and TC-19--20 are controlled fixtures; TC-22 is a model diagnostic. Suite receipts remain separate.
+TC-15 and TC-19--20 are controlled fixtures; TC-22 is a model diagnostic.

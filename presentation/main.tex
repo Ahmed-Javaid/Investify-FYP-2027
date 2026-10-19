@@ -3,6 +3,7 @@
 \setsansfont{Arial}
 \usepackage{tikz}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xurl}
 \usetikzlibrary{arrows.meta,positioning}
 \definecolor{ink}{HTML}{18303F}
@@ -10,6 +11,7 @@
 \definecolor{muted}{HTML}{526371}
 \definecolor{pale}{HTML}{EEF5F5}
 \definecolor{warning}{HTML}{B04C35}
+\definecolor{grey}{HTML}{9AA5AD}
 \setbeamercolor{normal text}{fg=ink,bg=white}
 \setbeamercolor{frametitle}{fg=ink}
 \setbeamercolor{structure}{fg=teal}
@@ -26,6 +28,18 @@
 \newcommand{\lead}[1]{{\color{teal}\bfseries #1}\par\vspace{2mm}}
 \tikzset{nodebox/.style={draw=teal,fill=pale,align=center,inner sep=2mm,font=\fontsize{10}{12}\selectfont},flow/.style={-{Stealth[length=2mm]},thick,draw=teal},plain/.style={align=left,font=\fontsize{10}{12}\selectfont}}
 \input{../report/submission_metadata}
+% Chart helpers for the leakage and calibration slides (defined here because
+% macro parameters cannot be defined inside a Beamer frame).
+\newcommand{\deckhbar}[4]{\node[anchor=east,align=right] at (-2,#1) {#2}; \fill[#3] (0,#1-3) rectangle (#4*150,#1+3); \node[anchor=west,font=\footnotesize\bfseries] at (#4*150+1,#1) {#4};}
+\newcommand{\deckcbar}[6]{% y, label, buy, hold, sell, Brier
+  \node[anchor=east,align=right] at (-2,#1) {#2};
+  \fill[teal] (0,#1-3.2) rectangle ++(#3*0.5,6.4);
+  \fill[grey] (#3*0.5,#1-3.2) rectangle ++(#4*0.5,6.4);
+  \fill[warning] (#3*0.5+#4*0.5,#1-3.2) rectangle ++(#5*0.5,6.4);
+  \ifnum#3>9 \node[white,font=\footnotesize] at (#3*0.25,#1) {#3};\fi
+  \ifnum#4>9 \node[font=\footnotesize] at (#3*0.5+#4*0.25,#1) {#4};\fi
+  \ifnum#5>9 \node[white,font=\footnotesize] at (#3*0.5+#4*0.5+#5*0.25,#1) {#5};\fi
+  \node[anchor=west,font=\footnotesize] at (96,#1) {#6};}
 
 
 \begin{document}
@@ -41,7 +55,7 @@
 {\footnotesize Fall 2026\qquad Submission date: \submissiondate}
 
 
-\note{Assigned presenter: Ahmed Javaid. Planned speaking: 20 seconds. Introduce the team and the educational purpose. No trades are executed. The actual submission date remains blank because it was not supplied. Source: report/main.tex.}
+\note{Assigned presenter: Ahmed Javaid. Planned speaking: 20 seconds. Introduce the team and the educational purpose. No trades are executed. The actual submission date remains blank because it was not supplied. Definitions: NVDA is NVIDIA's stock ticker; Mid-1 is the first FYP-1 evaluation. Source: report/main.tex.}
 
 \end{frame}
 
@@ -57,7 +71,7 @@
 \vspace{2mm}\lead{The learner needs evidence they can inspect.}
 
 
-\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 40 seconds. Describe the retail task and the harder leakage/unchecked-text problem. Avoid claiming all commercial products share these failures. Source: report Chapter 1; concept Section 2 is reference.}
+\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 40 seconds. Describe the retail task and the harder leakage/unchecked-text problem. Avoid claiming all commercial products share these failures. Definitions: leakage means a historical test uses information that was not available on the decision day. Source: report Chapter 1; concept Section 2 is reference.}
 
 \end{frame}
 
@@ -75,7 +89,7 @@ PF-09 & Mechanisms and design implications & Closed\\\bottomrule\end{tabular}
 \vspace{1.5mm}{\footnotesize Status describes the technical response; remaining evaluation stays in the plan.}
 
 
-\note{Assigned presenter: Ahmed Javaid. Planned speaking: 45 seconds. Explain that documentation closure is separate from supervisor sign-off. LLM, divergence and participant benefit are not completed. Source: report Table panel-actions and original proposal action register.}
+\note{Assigned presenter: Ahmed Javaid. Planned speaking: 45 seconds. Explain that documentation closure is separate from supervisor sign-off. LLM, divergence and participant benefit are not completed. Definitions: PF-01 to PF-09 are the nine proposal-panel feedback items; Closed means the document or software response exists, Partial means its evaluation remains. Source: report Table panel-actions and original proposal action register.}
 
 \end{frame}
 
@@ -90,14 +104,14 @@ PF-09 & Mechanisms and design implications & Closed\\\bottomrule\end{tabular}
 \vspace{3mm}{\small No novelty claim in sentiment, XGBoost, SHAP-to-text or QLoRA. No profit claim.}
 
 
-\note{Assigned presenter: Soban Ahmad. Planned speaking: 45 seconds. State both evaluation and status for each contribution. Proposal slide 8 explicitly excludes novelty in imported methods and profit claims. Sources: approved proposal slide 8; report Section 2.5.}
+\note{Assigned presenter: Soban Ahmad. Planned speaking: 45 seconds. State both evaluation and status for each contribution. Proposal slide 8 explicitly excludes novelty in imported methods and profit claims. Definitions: the canary is a deliberately leaky input the harness must catch; the verifier checks every claim against the recorded numbers; divergence is disagreement between news and social tone. Sources: approved proposal slide 8; report Section 2.5.}
 
 \end{frame}
 
 \begin{frame}{Market background and design decisions}
 
 
-\small\begin{tabular}{@{}p{.43\textwidth}p{.49\textwidth}@{}}\toprule Market mechanism & Design implication\\\midrule
+\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.43\textwidth}>{\raggedright\arraybackslash}p{.49\textwidth}@{}}\toprule Market mechanism & Design implication\\\midrule
 Sessions and timestamps & Exchange calendar; backward joins\\[1.5mm]
 Earnings, macro and flows & Eleven features; no causal valuation model\\[1.5mm]
 Absorption and noise & Baselines and null-result reporting\\[1.5mm]
@@ -105,14 +119,14 @@ Splits and changing regimes & Pin price basis and fit/evaluation periods\\[1.5mm
 News tone versus model effect & Definitions beside SHAP effects\\\bottomrule\end{tabular}
 
 
-\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 45 seconds. Give one concrete implication per row. A positive headline or SHAP value is not proof of profit or causation. Sources: Investor.gov orders/execution, NYSE calendar, Fidelity indicator guides, Fama 1970, NVIDIA split FAQs; report market-background section.}
+\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 40 seconds. Give one concrete implication per row. A positive headline or SHAP value is not proof of profit or causation. Definitions: a session is one NYSE trading day; a SHAP value shows how much one input pushed the model's score. Sources: Investor.gov orders/execution, NYSE calendar, Fidelity indicator guides, Fama 1970, NVIDIA split FAQs; report market-background section.}
 
 \end{frame}
 
 \begin{frame}{Model inventory and status}
 
 
-\small\begin{tabular}{@{}p{.31\textwidth}p{.35\textwidth}p{.26\textwidth}@{}}\toprule Component & Task & Status\\\midrule
+\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.35\textwidth}>{\raggedright\arraybackslash}p{.26\textwidth}@{}}\toprule Component & Task & Status\\\midrule
 ProsusAI FinBERT & Financial-headline sentiment & Executed, pinned original\\[.8mm]
 CryptoBERT / Cardiff & Social sentiment comparison & Same frozen 24 posts\\[.8mm]
 Project XGBoost & Eleven features to classes & Trained and evaluated\\[.8mm]
@@ -122,7 +136,7 @@ Mistral & Explainer fallback & Planned, unexecuted\\[.8mm]
 QLoRA & Student adaptation & Iteration 4\\\bottomrule\end{tabular}
 
 
-\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 40 seconds. Name the teacher from the frozen packet plan. Exact serving revision is unavailable. The full model table gives tasks, revisions, licenses and adaptation status. Sources: report model-inventory table; research reference; social and teacher receipts.}
+\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 35 seconds. Name the teacher from the frozen packet plan. Exact serving revision is unavailable. The full model table gives tasks, revisions, licenses and adaptation status. Definitions: FinBERT, CryptoBERT and Cardiff are pretrained sentiment models; QLoRA is a memory-saving fine-tuning method; the teacher writes example explanations that will later train the small student model. Sources: report model-inventory table; research reference; social and teacher receipts.}
 
 \end{frame}
 
@@ -142,19 +156,25 @@ QLoRA & Student adaptation & Iteration 4\\\bottomrule\end{tabular}
 \par\vspace{3mm}{\small LLM prose and claims must preserve the trusted record and risk-policy outcome.}
 
 
-\note{Assigned presenter: Soban Ahmad. Planned speaking: 40 seconds. Follow context to either the current deterministic template or the dashed planned LLM. The verifier is not itself an LLM. Profile supplies a trusted policy outcome. Sources: report Chapter 5; template/verifier/pipeline modules.}
+\note{Assigned presenter: Soban Ahmad. Planned speaking: 40 seconds. Follow context to either the current deterministic template or the dashed planned LLM. The verifier is not itself an LLM. Profile supplies a trusted policy outcome. Definitions: the template writes the explanation directly from the record; the LLM layer is a planned language model that must pass the same verifier. Sources: report Chapter 5; template/verifier/pipeline modules.}
 
 \end{frame}
 
-\begin{frame}{Requirements and metric targets}
+\begin{frame}{Evaluation matrix}
 
 
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.49\textwidth}\lead{Observable acceptance}\begin{itemize}\item All eleven features inspectable\item Complete profile; fixed probabilities\item Wrong prose/JSON rejected\item Observe headline and policy fallback\item Date, horizon, confidence and limits\end{itemize}\end{column}
-\begin{column}{.47\textwidth}\lead{Planned explanation targets}\begin{tabular}{@{}lr@{}}Numeric fidelity &$\geq0.98$\\[2mm]Direction consistency &$\geq0.95$\\[2mm]Claim recall &$\geq0.80$\\[2mm]Unverifiable rate &$\leq0.15$\\\end{tabular}\par\vspace{3mm}{\small Prediction: macro-F1 lift, Brier/reliability. Social: F1/recall/kappa. Users: time/errors/completion.}\end{column}\end{columns}
+\footnotesize\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.3\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.1\textwidth}@{}}\toprule Metric & Target & Achieved & Met?\\\midrule
+Leakage canary & Leak caught: lift above +0.03 & +0.2104 (interval +0.170 to +0.242) & \leavevmode{\color{teal}\bfseries Met}\\
+Clean arm & Lift within ±0.03, interval holds 0 & 1 session −0.024; 5 sessions −0.044 & Partly\\
+Prediction & Beat the random and linear baselines & 0.2843 against 0.3287 and 0.2796 & \leavevmode{\color{warning}\bfseries Not met}\\
+Calibration & Lower Brier, usable confidence & Raw 0.793; temperature 0.667 & \leavevmode{\color{warning}\bfseries Not met}\\
+Social model & Pick the better model & Cardiff 0.602; CryptoBERT 0.256 & Done\\
+Explanations & Fidelity ≥ 0.98, recall ≥ 0.80 & Not yet measured & Mid-2\\
+Users, speed & Comprehension; p95 under 800 ms & Not yet measured & FYP-2\\\bottomrule\end{tabular}
+\par\vspace{0.5mm}{\scriptsize Pass rule: code/config/spike.yaml. Full matrix and definitions: report Table 7.1.}
 
 
-\note{Assigned presenter: Ahmed Javaid. Planned speaking: 40 seconds. These are proposal targets, not new measured LLM scores. The current strict grammar checker has additional contradiction and required-claim gates. Independent annotation kappa and participant results are unmeasured. Sources: report requirements and metrics matrix.}
+\note{Assigned presenter: Ahmed Javaid. Planned speaking: 40 seconds. Read the Met column from top to bottom: the leakage check works, prediction and calibration do not, and the explanation, user and speed targets wait for components that are not built. Definitions: macro-F1 averages the F1 scores of Buy, Hold and Sell; lift is macro-F1 minus the random guesser's; the Brier score is the mean squared error of the probabilities; p95 means 95 percent of responses are faster. Sources: report evaluation matrix and recorded harness, engine and social results.}
 
 \end{frame}
 
@@ -170,38 +190,47 @@ QLoRA & Student adaptation & Iteration 4\\\bottomrule\end{tabular}
 \vspace{3mm}{\small Frozen multiclass NVDA / 21 December 2023. Profile and checking run live; model outputs are saved.}
 
 
-\note{Assigned presenter: Shared. Planned speaking: 180 seconds. Ahmed 50 seconds: open onboarding and evidence. Rafay 50 seconds: score profile and show both abstain. Soban 80 seconds: show policy/diagnostic class, valid candidate, probability corruption, retained rejection and checked Observe fallback. End with restored valid facts. Sources: demonstration handout and presenter.}
+\note{Assigned presenter: Shared. Planned speaking: 180 seconds. Ahmed 50 seconds: open onboarding and evidence. Rafay 50 seconds: score profile and show both abstain. Soban 80 seconds: show policy/diagnostic class, valid candidate, probability corruption, retained rejection and checked Observe fallback. End with restored valid facts. Definitions: Observe means no Buy or Sell is shown because the confidence is too low; the allowance R runs from 0 (cautious) to 1 (bold). Sources: demonstration handout and presenter.}
 
 \end{frame}
 
-\begin{frame}{Leakage experiment and linear baseline}
+\begin{frame}{Leakage check and baselines}
 
 
-\small\begin{tabular}{@{}lrr@{}}\toprule Five-session CV & Macro-F1 & SD / lift\\\midrule
-Clean XGBoost & 0.2843 & SD 0.0537\\[2mm]
-Linear & 0.2796 & SD 0.0559\\[2mm]
-Stratified random & 0.3287 & XGBoost lift -0.0444\\[2mm]
-Centred Bollinger fault & 0.5390 & Lift +0.2104\\\bottomrule\end{tabular}\par
-\vspace{3mm}{\small Final 186 cases, isotonic: XGBoost 0.2238; linear frozen 0.1800 / refit 0.1896.}
-\vspace{3mm}\lead{Canary fires; clean prediction has no established useful advantage.}
+\centering\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \v in {0,0.1,0.2,0.3,0.4,0.5} {\draw[black!12] (\v*150,-2) -- (\v*150,38); \node[anchor=north,color=muted,font=\footnotesize] at (\v*150,-2) {\v};}
+\draw[dashed,grey,thick] (49.3,-2) -- (49.3,40) node[anchor=south,font=\footnotesize,color=muted] {random 0.3287};
+\deckhbar{32}{Centred Bollinger fault}{warning}{0.5390}
+\deckhbar{24.5}{Shuffled-folds fault}{warning!55}{0.4457}
+\deckhbar{17}{Stratified random}{grey}{0.3287}
+\deckhbar{9.5}{Clean XGBoost}{teal}{0.2843}
+\deckhbar{2}{Linear baseline}{teal!45}{0.2796}
+\node[anchor=north,font=\footnotesize,color=muted] at (40,-6) {five-session macro-F1 over six walk-forward folds};
+\end{tikzpicture}
+\par\lead{The canary fires (+0.2104); the clean model is below random.}
 
 
-\note{Assigned presenter: Ahmed Javaid. Planned speaking: 50 seconds. The six-fold mean and fold SD differ from final-case evaluation. Raw frozen final macro-F1 is 0.3182, not another CV score. Gate A is partial and Gate B not passed. Sources: saved recovery01 engine_frozen_alpaca and engine_refit_alpaca metrics; harness results.}
+\note{Assigned presenter: Ahmed Javaid. Planned speaking: 50 seconds. The two faults score far above random, so the harness catches leakage; the honest model scores below random and level with the linear model, so Gate A is partial and Gate B is not passed. The six-fold mean differs from the final 186-case evaluation. Definitions: stratified random guesses in the training class proportions; the canary is a centred Bollinger feature that sees future prices; lift is macro-F1 minus the random score. Sources: saved recovery01 harness results and engine metrics.}
 
 \end{frame}
 
 \begin{frame}{Calibration and abstention}
 
 
-\small\begin{tabular}{@{}lrr@{}}\toprule Frozen mode & Buy / Hold / Sell & Brier\\\midrule
-Raw & 40 / 51 / 95 & 0.7929\\[2mm]
-Isotonic & 186 / 0 / 0 & 0.6105\\[2mm]
-Temperature & 40 / 51 / 95 & 0.6667\\\bottomrule\end{tabular}\par
-\vspace{4mm}\lead{T = 1000: confidence approaches one-third.}
-\begin{itemize}\item Brier $2/3$ is the constant one-third forecast.\item Best profile threshold is 50\%; real confidence is about 33\%.\item Both profile examples stay Observe. Controlled 0.70 fixtures show the gate behavior.\end{itemize}
+\centering\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\node[anchor=west,font=\footnotesize\bfseries] at (96,40) {Brier};
+\deckcbar{33}{Actual outcomes}{94}{30}{62}{--}
+\deckcbar{23}{Raw model}{40}{51}{95}{0.793}
+\deckcbar{13}{Isotonic}{186}{0}{0}{0.610}
+\deckcbar{3}{Temperature}{40}{51}{95}{0.667}
+\fill[teal] (0,42) rectangle ++(3,3); \node[anchor=west,font=\footnotesize] at (3.5,43.5) {Buy};
+\fill[grey] (16,42) rectangle ++(3,3); \node[anchor=west,font=\footnotesize] at (19.5,43.5) {Hold};
+\fill[warning] (33,42) rectangle ++(3,3); \node[anchor=west,font=\footnotesize] at (36.5,43.5) {Sell};
+\end{tikzpicture}
+\par\vspace{1mm}{\footnotesize Temperature T = 1000 keeps each choice but makes every probability about one-third.\\Even the boldest profile needs 50\%; real cases reach 33\%, so all show Observe.}
 
 
-\note{Assigned presenter: Soban Ahmad. Planned speaking: 30 seconds. Explain plainly that this is a no-signal diagnosis. Preserved class ranking is not usable confidence. The policy is post-hoc and does not personalize XGBoost. Source: saved temperature summary and risk-policy tests.}
+\note{Assigned presenter: Soban Ahmad. Planned speaking: 30 seconds. Compare each bar with the actual outcomes: isotonic calls everything Buy, and temperature keeps the raw choices but with no usable confidence. This is a no-signal diagnosis; the profile only decides whether a direction is shown. Definitions: calibration adjusts probabilities; temperature divides the model's scores by T before turning them into probabilities, and a large T makes the three classes nearly equal; the Brier score of a constant one-third forecast is 0.667. Sources: saved temperature summary, sensitivity check and risk-policy tests.}
 
 \end{frame}
 
@@ -218,7 +247,7 @@ Volatility caused the move & Refuse unsupported causal claim\\\bottomrule\end{ta
 \vspace{0mm}{\footnotesize Current checker: template grammar only. Free-prose claim binding: Mid-2.}
 
 
-\note{Assigned presenter: Soban Ahmad. Planned speaking: 25 seconds. Do not present this hypothetical integrated-social paragraph as current model output or report hypothetical metric scores. The constrained payload must remain bound to displayed prose. Sources: concept 10.8 and report LLM-design subsection.}
+\note{Assigned presenter: Soban Ahmad. Planned speaking: 25 seconds. Do not present this hypothetical integrated-social paragraph as current model output or report hypothetical metric scores. The constrained payload must remain bound to displayed prose. Definitions: a claims payload lists each claim with the exact words that state it. Sources: concept 10.8 and report LLM-design subsection.}
 
 \end{frame}
 
@@ -230,22 +259,46 @@ Volatility caused the move & Refuse unsupported causal claim\\\bottomrule\end{ta
 \vspace{4mm}{\footnotesize Counts are distinct scopes, not a synthetic total. Actual commit/run: report Appendix D.}
 
 
-\note{Assigned presenter: Ahmed Javaid. Planned speaking: 15 seconds. State actual runner counts and the five-job workflow structure. CI does not rerun full science or compile the PDF. A screenshot is unnecessary because the run is directly linked in Appendix D. Sources: new local job receipts and workflow file.}
+\note{Assigned presenter: Ahmed Javaid. Planned speaking: 15 seconds. State actual runner counts and the five-job workflow structure. CI does not rerun full science or compile the PDF. A screenshot is unnecessary because the run is directly linked in Appendix D. Definitions: CI, continuous integration, runs the tests on every change; the delivery job publishes the checked bundle. Sources: new local job receipts and workflow file.}
+
+\end{frame}
+
+\begin{frame}{What a user can and cannot do}
+
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}\lead{The user can}\footnotesize\begin{itemize}\setlength{\itemsep}{1mm}
+\item pick 1 of 6 recorded experiments and 1 of 186 NVDA days (29 Mar to 21 Dec 2023)
+\item inspect the 11 inputs and their SHAP effects
+\item answer the 18-question risk profile
+\item edit, check or corrupt an explanation and see the checked fallback
+\item browse the recorded studies
+\end{itemize}\end{column}
+\begin{column}{.49\textwidth}\lead{The user cannot}\footnotesize\begin{itemize}\setlength{\itemsep}{1mm}
+\item get live or current suggestions, or choose other stocks
+\item get Buy or Sell on a real case: confidence is about 33\%, below the 50\% minimum
+\item see social signals in the decision
+\item chat or get free-form LLM explanations
+\item keep a profile, log in, trade, or reach it over the internet
+\end{itemize}\end{column}\end{columns}
+
+
+\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 25 seconds. Read the two columns as the honest boundary of the Mid-1 slice; each cannot item is either planned for the final product or deliberately excluded, such as trading. Definitions: recorded means computed before the demonstration; live means computed during it; the viewer listens only on this computer (127.0.0.1). Source: report Table user-scope.}
 
 \end{frame}
 
 \begin{frame}{Remaining plan and Q\&A}
 
 
-\small\begin{tabular}{@{}p{.24\textwidth}p{.68\textwidth}@{}}\toprule Stage & Remaining work\\\midrule
+\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.68\textwidth}@{}}\toprule Stage & Remaining work\\\midrule
 Final-1 / Iteration 2 & Broader data, divergence ablation, engine/service and deployment\\[3mm]
 Mid-2 / Iteration 3 & Prompted explainer, constrained claims, NFR/parity and acceptance preparation\\[3mm]
 Final-2 / Iteration 4 & QLoRA comparison, broader evaluation and participant/external-install evidence\\\bottomrule\end{tabular}\par
-\vspace{4mm}{\small Implemented: template + verifier. Predictor usefulness and user benefit remain evaluation questions.}
+\vspace{4mm}{\small Implemented: template + verifier. Predictor usefulness and user benefit remain evaluation questions.}\par
 \vspace{4mm}\lead{Questions}
 
 
-\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 45 seconds. Summarize the staged plan and invite questions. The scheduled 660 seconds exclude Q&A. Each member receives 220 seconds with shared demonstration allocation. Source: report Chapter 9 and team guide.}
+\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 30 seconds. Summarize the staged plan and invite questions. The scheduled 660 seconds exclude Q\&A. Each member receives 220 seconds with shared demonstration allocation. Definitions: Iteration 3 is the Mid-2 milestone; QLoRA is the student fine-tune planned for Iteration 4; NFR means a non-functional requirement such as speed. Source: report Chapter 9 and team guide.}
 
 \end{frame}
 

@@ -14,10 +14,25 @@
 \usepackage{tikz-uml}
 \usepackage{titlesec}
 \usepackage{longtable}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{xurl}
 \hypersetup{ocgcolorlinks=false,pageanchor=false}
 \usetikzlibrary{positioning,shapes.geometric,arrows.meta,calc,fit}
+% FIGURE-HELPERS-START
+% Every diagram and chart uses one sans-serif family, never hyphenates inside
+% a box and is only ever shrunk to the text width (never enlarged), so its
+% text keeps the size it was drawn at (8 pt or more).
+\usetikzlibrary{backgrounds,shapes.multipart,decorations.pathreplacing}
+\tikzset{every picture/.append style={execute at begin picture={\sffamily}},
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}}
+\newcommand{\fitfigure}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+% Chart colours, shared with the slides: teal for the model or Buy, brick for the
+% linear baseline or Sell, grey for the random baseline or Hold.
+\definecolor{invteal}{HTML}{007F83}
+\definecolor{invbrick}{HTML}{B04C35}
+\definecolor{invgrey}{HTML}{9AA5AD}
+% FIGURE-HELPERS-END
 
 % Information about the Thesis
 % -----------------------------------------------------------------------------
@@ -71,6 +86,20 @@
 \setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
 \renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.9}\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.7}
 \setlength{\tabcolsep}{3pt}
+% Ragged-right paragraph columns for dense tables, so narrow cells are not stretched.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Long-table captions span the text width instead of a stretched 4-inch block.
+\setlength{\LTcapwidth}{\textwidth}
+% Model and library names are never split across lines.
+\hyphenation{FinBERT CryptoBERT XGBoost TreeSHAP RoBERTa}
+% Start a new page unless #1 of it is still free. Placed before a heading that
+% leads directly into a long table: longtable moves the table to the next page
+% when its caption, header and first row do not fit, and the heading must go too.
+\makeatletter
+\newcommand{\keepspace}[1]{\par\penalty-100\begingroup
+  \setlength{\dimen@}{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\break\fi\endgroup}
+\makeatother
 % The class title includes lists; defer them to the authored front matter.
 % User-selected report date. Execution/revision receipts retain their actual dates.
 \makeatletter
@@ -119,6 +148,8 @@
 \begingroup\small\setstretch{1}\setlength{\parskip}{0pt}\listoftables\endgroup
 \cleardoublepage
 \input{chapters/07_abbreviations}
+\cleardoublepage
+\input{chapters/08_glossary}
 
 \cleardoublepage
 \pagenumbering{arabic}

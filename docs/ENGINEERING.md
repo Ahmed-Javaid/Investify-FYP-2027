@@ -81,7 +81,7 @@ identity and restores the original tracked `code/source_revision.json` bytes.
 Entries: [report/main.tex](../report/main.tex) and
 [presentation/main.tex](../presentation/main.tex). Reviewed PDF/source hashes:
 [current_delivery.json](../deliverables/current_delivery.json). Current PDFs
-are selected by the delivery configuration; this revision has 14 slides. Read the matching new review receipt for the report page count.
+are selected by the delivery configuration; this revision has 15 slides. Read the matching new review receipt for the report page count.
 
 Use prepared Tectonic with TEMP/TMP and compiler cache under E:\AI-Tools. From
 each source folder: `tectonic --outdir <new-directory> --keep-logs --keep-intermediates main.tex`.
@@ -114,5 +114,5 @@ The institutional class/logo are unchanged. This workstation has prepared
 Tectonic 0.17.0 (XeTeX and bibliography processing); standalone xelatex/bibtex
 executables are unavailable. Build with `python -B tools/build_mid1_pdfs.py --run-id NEW`
 from the repository root, then render and inspect before publishing new PDFs.
-Use `--expected-slides 14` with the publication reviewer. Original evidence JSON
+Use `--expected-slides 15` (now the default) with the publication reviewer. Original evidence JSON
 and scientific run files must remain unchanged; new receipts get fresh identities.
