@@ -1,6 +1,6 @@
 {
   "title": "Investify FYP-1 Mid-1",
-  "status": "Compiled and visually reviewed 15-slide revision answering the supervisor's Mid-1 meeting items; 660 planned seconds plus Q&A.",
+  "status": "Compiled and visually reviewed 15-slide revision answering the supervisor's Mid-1 meeting items; 660 planned seconds plus Q&A. Presenter of slide 14 to be confirmed; member seconds count it under the suggested presenter.",
   "source_entry": "presentation/main.tex",
   "assessment_date": null,
   "planned_seconds": 660,
@@ -136,7 +136,8 @@
       "title": "What a user can and cannot do",
       "speaker_notes": "Read the two columns as the honest boundary of the Mid-1 slice; each cannot item is either planned for the final product or deliberately excluded, such as trading. Definitions: recorded means computed before the demonstration; live means computed during it; the viewer listens only on this computer (127.0.0.1). Source: report Table user-scope.",
       "planned_seconds": 25,
-      "assigned_presenter": "Rafay Ul Haq",
+      "assigned_presenter": "To be confirmed",
+      "suggested_presenter": "Rafay Ul Haq",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
@@ -150,6 +151,6 @@
       "body_source": "presentation/main.tex"
     }
   ],
-  "compiled_output": "deliverables/Investify_FYP1_Mid_Presentation_v1_2_20261020.pdf",
-  "delivery_receipt": "evidence/handbook_presentation_delivery_20261020v12.json"
+  "compiled_output": "deliverables/Investify_FYP1_Mid_Presentation_v1_2_20261020b.pdf",
+  "delivery_receipt": "evidence/handbook_presentation_delivery_20261020v12b.json"
 }

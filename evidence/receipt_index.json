@@ -5,8 +5,8 @@
   "recoverable_from_commit": "5caa00ca518dc3aacfb8bdd91f776202a27fe6b3",
   "recovery_command": "git show <commit>:evidence/<name>",
   "retained_receipts_note": "Receipts still cited by code, documents, tools or the delivery configuration stay as files under evidence/.",
-  "removed_count": 312,
-  "removed_bytes": 12981892,
+  "removed_count": 313,
+  "removed_bytes": 13692258,
   "receipts": [
     {
       "name": "Investify_Mid1_Groupmates_20261014_v3_receipt.json",
@@ -2320,6 +2320,15 @@
       "schema": "investify-requirements-traceability-receipt-v1",
       "recorded": "2026-10-13T23:27:32.695171+00:00",
       "superseded_by": "requirements_traceability_20261015_cleanup_run02.json"
+    },
+    {
+      "name": "documentation_layout_20261020_v12.json",
+      "bytes": 573,
+      "sha256": "c8fd88c84be2acb935d8a53d6652fd5ca7b9e6683ac3eaa8ddda2cb7d777a28f",
+      "schema": "investify-consolidated-documentation-validation-v1",
+      "recorded": "2026-10-19T20:28:52.394115+00:00",
+      "superseded_by": "documentation_layout_20261020_v12b.json",
+      "recoverable_from_commit": "372c01515b67b03713387691199148423554ed5b"
     }
   ],
   "removed_run_directories": [
@@ -2334,7 +2343,7 @@
     "evidence/recovery_social_declaration_20261012"
   ],
   "superseded_deliverables": {
-    "note": "Dead intermediate and superseded delivery artifacts. The protected *_Revised_20261014 pair stays as history; deliverables/current_delivery.json selects the *_v1_2_20261020 pair published after the supervisor's Mid-1 meeting items were addressed. Entries without their own recoverable_from_commit are recoverable at the commit named at the top of this index; the others at the commit they name.",
+    "note": "Dead intermediate and superseded delivery artifacts. The protected *_Revised_20261014 pair stays as history; deliverables/current_delivery.json selects the *_v1_2_20261020b pair published after the supervisor's Mid-1 meeting items were addressed. Entries without their own recoverable_from_commit are recoverable at the commit named at the top of this index; the others at the commit they name.",
     "files": [
       {
         "name": "deliverables/Investify_FYP1_Mid_Report_v1_1_20261014.pdf",
@@ -2397,6 +2406,34 @@
         "sha256": "d91e2b2efdb12e4f0b48c7ee746e8f5b47c33d7a38e0e3d304c14b442fbc6ddd",
         "superseded_by": "the 20261020v12 delivery",
         "recoverable_from_commit": "cc6d0fc8d630cbefb59da57da86d96fe8d2c031a"
+      },
+      {
+        "name": "deliverables/Investify_FYP1_Mid_Report_v1_2_20261020.pdf",
+        "bytes": 606697,
+        "sha256": "49ca1659a408364a6eea64b0b71499aa354ceb5ad0e95313d3643de8494c0688",
+        "superseded_by": "the 20261020v12b delivery",
+        "recoverable_from_commit": "372c01515b67b03713387691199148423554ed5b"
+      },
+      {
+        "name": "deliverables/Investify_FYP1_Mid_Presentation_v1_2_20261020.pdf",
+        "bytes": 76548,
+        "sha256": "75c125e6599a49f5960bda27fcc0817b7e69e0d7399c36716bb8007aefe225c0",
+        "superseded_by": "the 20261020v12b delivery",
+        "recoverable_from_commit": "372c01515b67b03713387691199148423554ed5b"
+      },
+      {
+        "name": "evidence/handbook_report_delivery_20261020v12.json",
+        "bytes": 23229,
+        "sha256": "f5cb79e52040c5383cc2047889f42b4b59944cc80e98c0fad3bde9d250ca7f8c",
+        "superseded_by": "the 20261020v12b delivery",
+        "recoverable_from_commit": "372c01515b67b03713387691199148423554ed5b"
+      },
+      {
+        "name": "evidence/handbook_presentation_delivery_20261020v12.json",
+        "bytes": 3319,
+        "sha256": "9e76633192890c99721645f31c61f6c956181b499ee7ee7958737cd645b4ef9d",
+        "superseded_by": "the 20261020v12b delivery",
+        "recoverable_from_commit": "372c01515b67b03713387691199148423554ed5b"
       }
     ]
   },

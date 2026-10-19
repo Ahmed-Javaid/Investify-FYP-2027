@@ -176,25 +176,45 @@ under upper limits from 10 to 1,000,000, reproducing the recorded fit at 1,000,
 and replays the 372 recorded decisions under 20 threshold lines). Both receipts
 record their tool's SHA-256; regenerate under a new name if a tool changes.
 
-Build `--run-id 20261020v12`: 118 pages and 15 slides, zero overfull boxes and
-zero unresolved references; every page was rendered and inspected. The
-`*_v1_2_20261020` pair and its `20261020v12` receipts are selected by
-`deliverables/current_delivery.json` (revision `mid1-v1.2`). The superseded
-`*_v1_1_20261015` pair and its `20261015allocation` receipts were indexed in
-the [artifact index](../evidence/receipt_index.json) and remain recoverable
-from commit `cc6d0fc`. The deck now has 15 slides, so the slide assertion in
-`update_mid1_technical_status.py` and the reviewer's default
+Build `--run-id 20261020v12b`: 118 pages and 15 slides, zero overfull boxes
+and zero unresolved references; every page was rendered and inspected. The
+`*_v1_2_20261020b` pair and its `20261020v12b` receipts are selected by
+`deliverables/current_delivery.json` (revision `mid1-v1.2`). They replace the
+first v1.2 build (`20261020v12`, commit `372c015`), whose rendered pages are
+byte-identical: only the hidden speaker note of slide 14 changed. That pair,
+its receipts and its documentation check, and the `*_v1_1_20261015` pair with
+its `20261015allocation` receipts, are indexed in the
+[artifact index](../evidence/receipt_index.json) with the commit that holds
+their bytes (`372c015` and `cc6d0fc`). The deck now has 15 slides, so the slide
+assertion in `update_mid1_technical_status.py` and the reviewer's default
 `--expected-slides` are 15. The documentation check is
-`evidence/documentation_layout_20261020_v12.json` (named, not linked). It ran
+`evidence/documentation_layout_20261020_v12b.json` (named, not linked). It ran
 without `--check-preservation`, because 223 of the 347 protected files are
 Git-ignored and exist only in the main checkout; the other 124 match their
 recorded hashes.
 
-Left for the team, as instructed: Appendix F (meeting form), the work-division
-tables and anything about commit history. Table 8.2 and the sentence above it
-still describe the fourteen-slide split, as does the speaking schedule in
-[TEAM_GUIDE.md](TEAM_GUIDE.md#speaking-schedule). The deck notes now plan Rafay
-on slides 2, 5, 6, 14 and 15 (40, 40, 35, 25 and 30 seconds) plus 50 seconds of
-the demonstration; Ahmed's and Soban's slides and times are unchanged, and each
-member still has 220 seconds. The Gantt's "this report (about week 10)" marker
-is inferred from the 11 September proposal defence falling in handbook week 4.
+Slide 14 (what a user can and cannot do) has no confirmed presenter yet: its
+note says "to be confirmed (suggested: Rafay, within Rafay's 220 seconds)", and
+the outline lists it as `To be confirmed` with a `suggested_presenter`. The
+notes give Rafay slides 2, 5, 6 and 15 (40, 40, 35 and 30 seconds) plus 50
+seconds of the demonstration, so the suggestion keeps Rafay at 220 seconds.
+Ahmed's and Soban's slides and times are unchanged.
+
+Left for the team, as the user confirmed: Appendix F (meeting form), the
+work-division tables and anything about commit history. Three places still
+describe the old fourteen-slide split and need the team's update:
+
+- the Section 8.4 sentence "The revised fourteen-slide talk allocates 220
+  seconds per member" in `report/chapters/chapter9_development_evidence.tex`;
+- Table 8.2 in `report/chapters/equal_member_allocation.tex`: its caption
+  ("across the fourteen slides", also printed in the List of Tables) and
+  Rafay's primary slides "2, 5, 6, 14" (slide 14 is now the can/cannot slide;
+  the plan and Q&A slide is 15);
+- the [speaking schedule](TEAM_GUIDE.md#speaking-schedule) in `TEAM_GUIDE.md`:
+  slides 5, 6 and 14 still show 45, 40 and 45 seconds with slide 14 as "Plan +
+  Q&A transition", there is no row for the new slide 14 or for slide 15, and
+  slides 8 and 10 use the old topics ("Requirements/metrics", "Leakage/linear
+  results" instead of "Evaluation matrix", "Leakage check and baselines").
+
+The Gantt's "this report (about week 10)" marker is inferred from the 11
+September proposal defence falling in handbook week 4.

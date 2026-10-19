@@ -1,9 +1,9 @@
 {
   "schema": "investify-document-delivery-v3",
-  "checked_utc": "2026-10-19T20:24:58.924042+00:00",
+  "checked_utc": "2026-10-19T20:34:12.186846+00:00",
   "status": "compiled_and_layout_reviewed_submission_copy",
-  "output": "deliverables/Investify_FYP1_Mid_Report_v1_2_20261020.pdf",
-  "pdf_sha256": "49ca1659a408364a6eea64b0b71499aa354ceb5ad0e95313d3643de8494c0688",
+  "output": "deliverables/Investify_FYP1_Mid_Report_v1_2_20261020b.pdf",
+  "pdf_sha256": "32c2f291f5276afe0f4530f401a2b77a77ee244ff944b6facfc80f4499cf2a7e",
   "pages": 118,
   "empty_text_pages": [],
   "outside_page_annotations": [],
@@ -108,9 +108,9 @@
     "version": "0.17.0",
     "engine": "Tectonic XeTeX"
   },
-  "build_directory": "E:\\AI-Tools\\Temp\\investify-report-build-20261020v12",
+  "build_directory": "E:\\AI-Tools\\Temp\\investify-report-build-20261020v12b",
   "compile_log_sha256": "b207b7a106aec73920adefb1ce789eab7431faecbda3a42f3267c393bf99b82c",
-  "render_directory": "E:\\AI-Tools\\Temp\\investify-render-20261020v12-report",
+  "render_directory": "E:\\AI-Tools\\Temp\\investify-render-20261020v12b-report",
   "rendered_pages": {
     "page-01.png": "12342e57186fa5ce97139ee6b7b65758c9bf4c5a21a27c1640a6120f9a5a724b",
     "page-02.png": "b0d1db5945fb1de2de067392c450d7eddf941cddd57e3924771c6e780ae3def3",

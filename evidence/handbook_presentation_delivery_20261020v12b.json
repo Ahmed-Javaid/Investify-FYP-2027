@@ -1,15 +1,15 @@
 {
   "schema": "investify-document-delivery-v3",
-  "checked_utc": "2026-10-19T20:24:59.405645+00:00",
+  "checked_utc": "2026-10-19T20:34:12.726104+00:00",
   "status": "compiled_and_layout_reviewed_submission_copy",
-  "output": "deliverables/Investify_FYP1_Mid_Presentation_v1_2_20261020.pdf",
-  "pdf_sha256": "75c125e6599a49f5960bda27fcc0817b7e69e0d7399c36716bb8007aefe225c0",
+  "output": "deliverables/Investify_FYP1_Mid_Presentation_v1_2_20261020b.pdf",
+  "pdf_sha256": "8356d68fa83b43f0a688dd9c93d904c8716580836d5a77153c0b37a9470ab494",
   "pages": 15,
   "empty_text_pages": [],
   "outside_page_annotations": [],
   "source_entry": "presentation/main.tex",
   "compiled_source_files": {
-    "presentation/main.tex": "6303e0a903a896a1892a97f2cbd7d45234ddb01e4c47fd10e02b4486bcd319d9",
+    "presentation/main.tex": "df16b8b1ee0427e86ebcb05fe7601c1d31457f31946ecfd98d051c78329aeff4",
     "report/submission_metadata.tex": "c6d9994fbf00ab3304bb2b7d7973e927aac72179e52eeb7fcaaaf4cf09cf2182"
   },
   "source_inventory_scope": "Conservative inventory of authored source/assets, including auxiliary figures",
@@ -19,9 +19,9 @@
     "version": "0.17.0",
     "engine": "Tectonic XeTeX"
   },
-  "build_directory": "E:\\AI-Tools\\Temp\\investify-report-build-presentation-20261020v12",
+  "build_directory": "E:\\AI-Tools\\Temp\\investify-report-build-presentation-20261020v12b",
   "compile_log_sha256": "fad83737c49e8a4ccc451d4bc1dc4731e1ad221c91529a7bb2e750f08ae517d1",
-  "render_directory": "E:\\AI-Tools\\Temp\\investify-render-20261020v12-deck",
+  "render_directory": "E:\\AI-Tools\\Temp\\investify-render-20261020v12b-deck",
   "rendered_pages": {
     "page-01.png": "6f93269f0d82faa995c5128c5b944dfa748e9b51f9d5580c18120bc37478c473",
     "page-02.png": "30862405118c72e15bc43d524d94178ef6196d967baecfa1f6a232b5b39b2859",
