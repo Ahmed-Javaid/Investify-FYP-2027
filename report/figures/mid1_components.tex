@@ -1,0 +1,10 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rectangle,text width=59mm,minimum height=23mm,align=center,font=\sffamily\footnotesize},>=Stealth]
+\node[b] (ui) at (75,133){\textless\textless component\textgreater\textgreater\\Presenter / widget state};
+\node[b] (data) at (32,91){Case loader + evidence context\\\texttt{load\_cases / build\_context}};\node[b] (risk) at (118,91){Capacity / tolerance / policy\\\texttt{score\_profile / apply\_risk\_policy}};
+\node[b] (check) at (32,48){Candidate emission + verifier\\\texttt{emit / verify}};\node[b] (study) at (118,48){Recorded studies / diagnosis\\Receipts, paired coverage and metrics};
+\node[b,text width=128mm] (artifact) at (75,7){Registered artifact store: cases, scientific traces, study outputs and byte identities};
+\draw[->](ui.south)-|node[pos=.25,above,font=\scriptsize]{selected case}(data.north);\draw[->](ui.south)-|node[pos=.25,above,font=\scriptsize]{answers + record}(risk.north);
+\draw[->](data.south)--node[left,font=\scriptsize]{record + candidate}(check.north);\draw[->](ui.east)--(160,133)--(160,48)--node[above,font=\scriptsize]{study selection}(study.east);
+\draw[->](artifact.north)-|(data.west);\draw[->](artifact.north)-|(study.south);
+\draw[->,dashed](check.west)--(0,48)--(0,133)--node[above,font=\scriptsize]{verification / recovery}(ui.west);
+\end{tikzpicture}}

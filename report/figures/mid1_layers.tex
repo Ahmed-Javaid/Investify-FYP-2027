@@ -1,0 +1,7 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,text width=135mm,minimum height=23mm,align=center,font=\sffamily\footnotesize},>=Stealth]
+\node[b] (ui) at (75,119){\textbf{Presentation}\\Overview / Decision / Evidence / Risk / Explanation / Studies};
+\node[b] (app) at (75,81){\textbf{Application}\\Case loading, current-state ownership, confidence policy and emission};
+\node[b] (domain) at (75,43){\textbf{Domain}\\Validated records, feature meanings, tolerance/capacity and claim checks};
+\node[b] (files) at (75,5){\textbf{Artifacts / runtime}\\Versioned JSON traces, original models, study receipts and local session memory};
+\draw[->](ui)--node[right,font=\scriptsize]{user action}(app);\draw[->](app)--node[right,font=\scriptsize]{validated contract}(domain);\draw[->](domain)--node[right,font=\scriptsize]{read / retain identity}(files);
+\end{tikzpicture}}

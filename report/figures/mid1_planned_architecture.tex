@@ -1,0 +1,17 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,text width=39mm,minimum height=18mm,align=center,font=\sffamily\small},planned/.style={b,dashed,fill=gray!7},>=Stealth]
+\node[b] (data) at (23,91){Data / sentiment\\Prices + news; social study};
+\node[b] (engine) at (78,91){Predictive model\\XGBoost / calibration};
+\node[b] (context) at (133,91){SHAP / context\\All values and definitions};
+\node[b] (template) at (78,53){Current explanation\\Deterministic template};
+\node[planned] (llm) at (133,53){Explanation layer (LLM)\\Planned: Mid-2};
+\node[b] (profile) at (23,53){Investor profiling\\Trusted policy outcome};
+\node[b] (guard) at (78,15){Explanation verifier\\Retain rejection / fallback};
+\node[b] (ui) at (23,15){Interface / service\\Streamlit; service later};
+\draw[->](data)--(engine);\draw[->](engine)--(context);
+\draw[->](context.south west)--(template.north east);
+\draw[->,dashed](context)--(llm);
+\draw[->](template)--(guard);\draw[->,dashed](llm.south)--(133,15)--(guard.east);
+\draw[->](profile)--(template);\draw[->,dashed](profile.north)--(23,68)--(133,68)--(llm.north);
+\draw[->](profile.south)--(23,34)--(56,34)--(guard.north west);
+\draw[->](guard)--(ui);
+\end{tikzpicture}}

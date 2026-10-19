@@ -1,0 +1,37 @@
+\chapter{Detailed Test Cases}
+\label{app:tests}
+Inputs and observations below distinguish real retained cases from explicit diagnostic fixtures. Final execution receipts identify the current source snapshot and test scopes.
+\begingroup\small
+\begin{longtable}{p{0.10\textwidth}p{0.21\textwidth}p{0.23\textwidth}p{0.22\textwidth}p{0.15\textwidth}}
+\caption{Individual input, expected-result and actual-result test cases.}\label{tab:individual-tests}\\
+\toprule ID / case & Purpose & Input & Expected & Actual\\\midrule
+\endfirsthead
+\toprule ID / case & Purpose & Input & Expected & Actual\\\midrule
+\endhead
+TC-01 & Valid NVDA case & 2023-12-21, multiclass frozen & Valid source/date record; no replacement & Loaded; probabilities normalized\\
+TC-02 & Malformed input & Missing/invalid record & Error and no invented class & Error/refusal regression passed\\
+TC-03 & Displayed probability corruption & 1.00\% prose beside correct JSON & Reject candidate; checked fallback & Rejected; fallback accepted\\
+TC-04 & Structured contradiction & Correct prose, incorrect JSON claim & Independent payload rejection & Rejected in verifier regression\\
+TC-05 & Empty/omitted display claim & Missing decision or notice & No acceptance from payload alone & Rejected by hard coverage gate\\
+TC-06 & Unsupported strict sentence & Unparsed market prose & Strict rejection & Rejected; clean template accepted\\
+TC-07 & Wrong feature value/direction & Modified supported claim & Reject mismatch against record & Value and sign checks passed\\
+TC-08 & Fallback failure & Template fails verification & Error, no success claim & Failure path regression passed\\
+TC-09 & Edited candidate & Edit after accepted verdict & Old verdict disappears & Widget invalidation passed\\
+TC-10 & Changed case & Select another session & Reset candidate/result identity & Widget case-change passed\\
+TC-11 & Incomplete profile & Only three tolerance answers & Refuse incomplete eighteen-answer form & ValueError; no profile\\
+TC-12 & Minimum tolerance & All published minimum choices & Total 13, allowance 0 & 13; R=0.000\\
+TC-13 & Maximum tolerance & Maximum choices, full capacity & Total 47, allowance 1 & 47; R=1.000\\
+TC-14 & Protective capacity cap & No buffer, high tolerance & Capacity binds below 0.4 & Conservative; cap binds\\
+TC-15 & Direction preservation & Controlled Buy/Sell confidence 0.70 & Low R abstains; high R retains direction & Low: Observe; high: original class\\
+TC-16 & Real uncertainty & Near-uniform corrected records & No unsupported directional suggestion & Hold remains neutral; others Observe\\
+TC-17 & Calibration availability & Outcome ends at evaluation start & Refuse fit & ValueError before fit\\
+TC-18 & Multiclass replay & 186 margin vectors per mode & Same raw argmax; sum 1 & All rows preserve order\\
+TC-19 & Extreme margins & 10000, 9999, -10000 & Stable finite normalized output & Passed; first class remains largest\\
+TC-20 & Invalid temperature & Zero, negative, boolean, NaN & Refuse calibration parameter & All invalid values refused\\
+TC-21 & Study partial output & Failed/missing candidate rows & No paired score substitution & Coverage refusal passed\\
+TC-22 & Original CryptoBERT probes & Five authored crypto sentences & Outputs vary; retain raw results & Both directions; neutral probe failed\\
+TC-23 & Delivery admission & Failed, stale or wrong-commit receipt & Do not deliver & Nine guard cases passed\\
+TC-24 & Checkout content drift & Changed bytes beyond newline translation & Refuse restoration & Content and path refusal passed\\
+\bottomrule\end{longtable}
+\endgroup
+TC-15 and TC-19--20 are controlled fixtures; TC-22 is a model diagnostic. Suite receipts remain separate.

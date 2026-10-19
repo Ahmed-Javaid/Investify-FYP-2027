@@ -1,0 +1,15 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rounded corners,text width=48mm,minimum height=15mm,align=center,font=\sffamily\footnotesize},d/.style={draw,diamond,aspect=2.5,align=center,font=\sffamily\scriptsize,inner sep=1mm},>=Stealth]
+\node[circle,fill,minimum size=3mm,inner sep=0] (start) at (75,192){};
+\node[b] (load) at (75,175){Load and validate selected record};\node[d] (valid) at (75,151){Valid?};
+\node[b] (candidate) at (75,126){Read current text/payload; verify independently};\node[d] (pass) at (75,101){Candidate passes?};
+\node[b] (accept) at (28,76){Emit candidate and accepted report};\node[b] (fallback) at (122,76){Retain rejection; render fallback};
+\node[d] (fallbackpass) at (122,46){Fallback passes?};\node[b] (emit) at (76,18){Emit checked replacement};\node[b] (error) at (20,18){Show error; no verified output};
+\node[circle,draw,double,fill=black,minimum size=4mm,inner sep=0] (end) at (75,-11){};
+\draw[->](start)--(load);\draw[->](load)--(valid);\draw[->](valid)--node[right]{yes}(candidate);\draw[->](candidate)--(pass);
+\draw[->](valid.west)--node[above]{no}(-15,151)--(-15,18)--(error.west);
+\draw[->](pass.west)-|node[pos=.25,above]{yes}(accept.north);\draw[->](pass.east)-|node[pos=.25,above]{no}(fallback.north);
+\draw[->](fallback)--(fallbackpass);\draw[->](fallbackpass.south)|-node[pos=.25,above]{yes}(emit.east);
+\draw[->](fallbackpass.east)--node[above]{no}(154,46)--(154,0)--(20,0)--(error.south);
+\draw[->](accept.south)--(28,55)--(-30,55)--(-30,-11)--(end.west);
+\draw[->](emit.south)--(end.north);\draw[->](error.south)|-(end.west);
+\end{tikzpicture}}

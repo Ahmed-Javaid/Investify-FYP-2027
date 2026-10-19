@@ -1,0 +1,15 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rectangle,text width=58mm,align=left,inner sep=2mm,font=\sffamily\footnotesize},>=Stealth]
+\node[b] (collection) at (34,159){\textbf{CaseCollection}\\\rule{56mm}{0.2pt}\\source : string\\sha256 : digest\\records : map[session,record]\\\rule{56mm}{0.2pt}\\identity(session)};
+\node[b] (record) at (116,159){\textbf{DecisionRecord}\\\rule{56mm}{0.2pt}\\ticker, session, horizon\\decision, probabilities\\feature\_vector, shap\_values\\base\_value, raw\_output\\model\_version, data\_hashes\\\rule{56mm}{0.2pt}\\from\_dict() / confidence};
+\node[b] (feature) at (116,90){\textbf{FeatureContribution}\\\rule{56mm}{0.2pt}\\name, value : feature facts\\shap\_value : float\\rank : integer\\direction : enum\\\rule{56mm}{0.2pt}\\\_\_post\_init\_\_()};
+\node[b] (profile) at (34,90){\textbf{InvestorProfile}\\\rule{56mm}{0.2pt}\\capacity\_score : float\\tolerance\_raw : 13..47\\tolerance\_score, tier\\score, binding\_axis, caps\\\rule{56mm}{0.2pt}\\score\_profile() / to\_dict()};
+\node[b] (candidate) at (34,22){\textbf{Explanation}\\\rule{56mm}{0.2pt}\\text : string\\payload : optional map\\case/profile identity : UI binding\\\rule{56mm}{0.2pt}\\\textit{Data transfer object}};
+\node[b] (report) at (116,22){\textbf{VerificationReport}\\\rule{56mm}{0.2pt}\\passed : boolean\\claims, failed\_metrics\\numeric / directional / recall\\unverifiable\_rate\\\rule{56mm}{0.2pt}\\as\_table()};
+\draw[Diamond-](collection.east)--node[above,font=\scriptsize]{1\quad 1..*}node[below,font=\scriptsize]{indexes}(record.west);
+\draw[Diamond-](record.south)--node[right,font=\scriptsize]{1 contains 0..5 top-k}(feature.north);
+\draw[->,dashed](profile.east)--(80,90)--(80,132)--(record.south west);\node[font=\scriptsize,fill=white,inner sep=.5mm] at (62,129){reads confidence};
+\draw[->,dashed](profile.south)--node[left,font=\scriptsize]{UI risk context}(candidate.north);
+\draw[->](candidate.east)--node[above,font=\scriptsize]{1 checked by 1}node[below,font=\scriptsize]{latest attempt}(report.west);
+\draw[->,dashed](record.east)--(153,159)--(153,22)--(report.east);\node[font=\scriptsize,rotate=90,fill=white] at (153,69){source facts};
+\draw[->,dashed](record.west)--(75,159)--(75,54)--(34,54)--node[left,font=\scriptsize]{case binding}(candidate.north);
+\end{tikzpicture}}

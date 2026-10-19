@@ -1,0 +1,146 @@
+% The supplied class sets a pdfTeX-only compression parameter.
+% Keep its bytes unchanged; XeTeX uses its own PDF compression defaults.
+\ifdefined\pdfcompresslevel\else
+  \newcount\pdfcompresslevel
+\fi
+\documentclass[oneside,openany]{fast-nuces-bs}
+%\documentclass{article}
+
+\usepackage{blindtext}
+\usepackage{mathptmx}% Times Roman font
+\usepackage[T1]{fontenc}
+\usepackage{lipsum}
+\usepackage{sectsty}
+\usepackage{tikz-uml}
+\usepackage{titlesec}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{xurl}
+\hypersetup{ocgcolorlinks=false,pageanchor=false}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,calc,fit}
+
+% Information about the Thesis
+% -----------------------------------------------------------------------------
+% (All are compulsory, do not delete any line other than author Information)
+% For e.g., usually there are 3 students in a group, so leave authorone,
+% authortwo, and authorthree, and delete authorfour.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{submission_metadata}
+\department{FAST School of Computing}
+\faculty{Software Engineering}
+\degreeyear{2026}
+\degreemonth{October}
+\degreename{Software Engineering}
+\campuscity{Islamabad}
+\authorone{Ahmed Javaid}{22I-2530}
+\authortwo{Rafay Ul Haq}{22I-2520}
+\authorthree{Soban Ahmad}{22I-2460}
+\supervisor{Mr. Irfan Ullah}
+% Team-confirmed assessment term; a degree-batch range is not inferred.
+\sessionduration{\batchsession}
+% The team confirms no co-supervisor. Use the class's single-supervisor cover.
+%\cosupervisor{}
+% University Officers page indexed excerpt checked 11 October 2026.
+\deanname{Dr. Jawwad Ahmed Shamsi}
+% Current official Islamabad leadership directory checked 11 October 2026.
+% Names are metadata; no approval or signature is implied.
+\directorname{Dr. Waseem Shahzad}
+\hodname{Dr. Atif Aftab Ahmed Jilani}
+% Coordinator omitted at the team's request.
+\title{Investify}
+% Bridge the report front matter to the official class's existing metadata.
+\makeatletter
+\newcommand{\projecttitle}{\@title}
+\newcommand{\studentone}{\@authoronename{} (\@authoroneroll)}
+\newcommand{\studenttwo}{\@authortwoname{} (\@authortworoll)}
+\newcommand{\studentthree}{\@authorthreename{} (\@authorthreeroll)}
+\newenvironment{inlinefigure}{\par\noindent\begin{minipage}{\linewidth}\centering\def\@captype{figure}}{\end{minipage}\par\medskip}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Former document starts below this
+% Resolve the supplied class's mixed numeric/author-year natbib options.
+\setcitestyle{numbers,square,comma}
+\setlength{\headheight}{16pt}
+% The review PDF is single-sided; chapter transitions must not insert empty versos.
+\let\cleardoublepage\clearpage
+
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.9}\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.7}
+\setlength{\tabcolsep}{3pt}
+% The class title includes lists; defer them to the authored front matter.
+% User-selected report date. Execution/revision receipts retain their actual dates.
+\makeatletter
+\patchcmd{\maketitle}{\@degreemonth, \@degreeyear}{Submission date: \submissiondate}{}{\PackageError{Investify}{Cover date patch failed}{Check the supplied title template.}}
+\makeatother
+\let\institutionalmaketitle\maketitle
+\renewcommand{\maketitle}{%
+  \begingroup
+  \let\tableofcontents\relax
+  \let\listoffigures\relax
+  \let\listoftables\relax
+  \institutionalmaketitle
+  \endgroup
+}
+
+
+\begin{document}
+
+%\begin{acknowledgements}
+%	Your acknowledgments here
+%\end{acknowledgements}
+
+%\begin{abstract}
+%Briefly state the (1) research problem, (2) methodology, (3) key results, and (4) conclusion. Generally, abstracts are between 150 and 200 wordsâ€“roughly 10-15 sentences.
+%\end{abstract}
+
+\cleardoublepage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\input{chapters/01_students_submission}
+\input{chapters/02_anti_plagiarism}
+\input{chapters/03_authors_declaration}
+\input{chapters/04_abstract}
+\input{chapters/05_acknowledgments}
+\input{chapters/06_executive_summary}
+\cleardoublepage
+\begingroup
+\setstretch{1.0}
+\setlength{\parskip}{0pt}
+\setlength{\cftbeforechapskip}{0.5em}
+\tableofcontents
+\endgroup
+\cleardoublepage
+\begingroup\small\setstretch{1}\setlength{\parskip}{0pt}\listoffigures\endgroup
+\cleardoublepage
+\begingroup\small\setstretch{1}\setlength{\parskip}{0pt}\listoftables\endgroup
+\cleardoublepage
+\input{chapters/07_abbreviations}
+
+\cleardoublepage
+\pagenumbering{arabic}
+\input{chapters/chapter1_introduction}
+\input{chapters/chapter2_research}
+\input{chapters/chapter3_iteration_plan}
+\input{chapters/chapter4_requirements}
+\input{chapters/chapter5_design}
+\input{chapters/chapter6_iteration1}
+\input{chapters/chapter8_testing}
+\input{chapters/chapter9_development_evidence}
+\input{chapters/chapter10_fyp2_plan}
+\input{chapters/conclusion}
+
+\appendix
+\input{chapters/appendix_action_register}
+\input{chapters/appendix_requirements}
+\input{chapters/appendix_test_cases}
+\input{chapters/appendix_repository}
+\input{chapters/appendix_diagrams}
+\input{chapters/appendix_meetings}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references/references}
+\end{document}

@@ -1,0 +1,14 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,text width=63mm,inner sep=2mm,align=left,font=\sffamily\footnotesize},>=Stealth]
+\node[b] (experiment) at (35,155){\textbf{Experiment artifact}\\KEY: source + artifact digest\\model/version, ticker, horizon\\provenance and input hashes};
+\node[b] (decision) at (115,155){\textbf{Decision map entry}\\KEY: experiment + session\\class/probabilities, raw score\\base value, feature/SHAP maps};
+\node[b] (features) at (115,93){\textbf{Feature map}\\KEY: case + feature name\\value or null, SHAP effect\\top-k rank/direction when present};
+\node[b] (profile) at (35,93){\textbf{Session profile}\\KEY: session + profile summary digest\\18 answers / method version\\capacity, tolerance, allowance};
+\node[b] (candidate) at (35,26){\textbf{Candidate state}\\KEY: case + profile + text digest\\text/payload, strict mode\\latest request identity};
+\node[b] (result) at (115,26){\textbf{Result state}\\REF: current candidate identity\\candidate/fallback verdicts\\output or explicit error};
+\draw[->](experiment.east)--node[above,font=\scriptsize]{1 : 1..*}(decision.west);
+\draw[->](decision.south)--node[right,font=\scriptsize]{1 owns 11 current keys}(features.north);
+\draw[->](profile.south)--node[left,font=\scriptsize]{0..1 profile binds attempt}(candidate.north);
+\draw[->](candidate.east)--node[above,font=\scriptsize]{1 : 0..1}(result.west);
+\draw[->](decision.east)--(155,155)--(155,26)--node[above,font=\scriptsize]{case reference}(result.east);
+\node[align=center,font=\sffamily\scriptsize,text width=135mm] at (75,-18){Keys describe actual file/maps and UI identity contracts. This is a schema model, not an implemented relational database.};
+\end{tikzpicture}}

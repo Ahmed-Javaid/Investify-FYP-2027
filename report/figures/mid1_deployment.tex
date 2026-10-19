@@ -1,0 +1,9 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rounded corners,text width=62mm,minimum height=27mm,align=center,font=\sffamily\footnotesize},>=Stealth]
+\node[b] (browser) at (75,146){\textless\textless device\textgreater\textgreater\\Browser on project/groupmate laptop};
+\node[b] (server) at (75,96){\textless\textless execution environment\textgreater\textgreater\\Python 3.11 / Streamlit, loopback 8507\\Presenter + core context/profile/verifier};
+\node[b] (files) at (33,40){\textless\textless artifact\textgreater\textgreater\\Recorded cases, traces and study receipts};\node[b] (memory) at (117,40){\textless\textless session state\textgreater\textgreater\\Profile, candidate and current result};
+\draw[->](browser)--node[right,font=\scriptsize]{HTTP / WebSocket}(server);
+\draw[->](server.south)-|node[pos=.25,above,font=\scriptsize]{core reads}(files.north);\draw[->](server.south)-|node[pos=.25,above,font=\scriptsize]{local state}(memory.north);
+\node[draw,dashed,text width=137mm,align=center,font=\sffamily\footnotesize,inner sep=3mm] (ci) at (75,-5){GitHub Actions: Windows/Ubuntu checks $\rightarrow$ verified downloadable source/PDF artifact. Production hosting and trained-student serving are later deployment targets.};
+\draw[->,dashed](ci.north west)--node[left,font=\scriptsize]{clone / extract}(files.south west);
+\end{tikzpicture}}
