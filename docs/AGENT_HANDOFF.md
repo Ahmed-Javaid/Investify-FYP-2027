@@ -188,10 +188,23 @@ its `20261015allocation` receipts, are indexed in the
 their bytes (`372c015` and `cc6d0fc`). The deck now has 15 slides, so the slide
 assertion in `update_mid1_technical_status.py` and the reviewer's default
 `--expected-slides` are 15. The documentation check is
-`evidence/documentation_layout_20261020_v12b.json` (named, not linked). It ran
+`evidence/documentation_layout_20261020_docx.json` (named, not linked); the
+earlier `documentation_layout_20261020_v12b.json` is indexed. It ran
 without `--check-preservation`, because 223 of the 347 protected files are
 Git-ignored and exist only in the main checkout; the other 124 match their
 recorded hashes.
+
+The report also has an editable Word copy,
+`deliverables/Investify_FYP1_Mid_Report_v1_2_20261020b.docx` (99 Word pages),
+generated from the same `20261020v12b` LaTeX build by the new
+`tools/build_mid1_docx.py` and selected as `report_docx_receipt` in
+`deliverables/current_delivery.json` (receipt
+`evidence/handbook_report_docx_20261020v12b.json`). Every heading, figure,
+table, cross-reference and citation number is taken from that build and
+checked against it; text, tables and equations are Word content, and the TikZ
+figures are 300 dpi images. Every page of the Word-exported PDF was inspected.
+The PDF stays the reviewed submission copy: regenerate the Word copy after any
+report change instead of editing it.
 
 Slide 14 (what a user can and cannot do) has no confirmed presenter yet: its
 note says "to be confirmed (suggested: Rafay, within Rafay's 220 seconds)", and

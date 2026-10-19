@@ -11,8 +11,8 @@ Source repository: https://github.com/Ahmed-Javaid/Investify-FYP-2027.
 | Requirements, acceptance criteria and test links | [Requirements](docs/REQUIREMENTS.md) |
 | Continue development or hand work to an agent | [Agent handoff](docs/AGENT_HANDOFF.md) |
 
-Current report/presentation PDFs and the latest groupmate ZIP are in
-`deliverables/`. The share ZIP contains those PDFs, the rubric and the single
+Current report/presentation PDFs, an editable Word copy of the report and the
+latest groupmate ZIP are in `deliverables/`. The share ZIP contains those PDFs, the rubric and the single
 team guide and demonstration handout; source comes from GitHub. [Delivery configuration](deliverables/current_delivery.json).
 
 Application: `code/`; editable report: `report/main.tex`; editable slides:

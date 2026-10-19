@@ -89,6 +89,17 @@ Render with [render_pdf_windows.ps1](../tools/render_pdf_windows.ps1), inspect
 changed pages and publish a new dated receipt with
 [review_mid1_artifacts.py](../tools/review_mid1_artifacts.py). Preserve old outputs.
 
+The Word (.docx) copy of the report is generated from the finished LaTeX build,
+never edited by hand: [build_mid1_docx.py](../tools/build_mid1_docx.py) reads that
+build's numbering and bibliography, converts the text and tables with pandoc,
+inserts every TikZ figure as a 300 dpi image and lets Microsoft Word lay out the
+contents lists. It needs Windows with Word and its own environment from
+[requirements-docx.txt](../tools/requirements-docx.txt). Run `build` with
+`--report-build` set to the reviewed report build, inspect every page in the new
+`E:\AI-Tools\Temp\investify-docx-build-<ID>\sheets`, then `publish` it beside
+the PDF; the receipt is `evidence/handbook_report_docx_<ID>.json`, selected as
+`report_docx_receipt` in the delivery configuration.
+
 ## Packaging and maintenance
 
 [Groupmate packaging](../tools/package_groupmate_handover.py) selects the

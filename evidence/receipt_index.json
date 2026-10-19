@@ -5,8 +5,8 @@
   "recoverable_from_commit": "5caa00ca518dc3aacfb8bdd91f776202a27fe6b3",
   "recovery_command": "git show <commit>:evidence/<name>",
   "retained_receipts_note": "Receipts still cited by code, documents, tools or the delivery configuration stay as files under evidence/.",
-  "removed_count": 313,
-  "removed_bytes": 13692258,
+  "removed_count": 314,
+  "removed_bytes": 13692831,
   "receipts": [
     {
       "name": "Investify_Mid1_Groupmates_20261014_v3_receipt.json",
@@ -2329,6 +2329,15 @@
       "recorded": "2026-10-19T20:28:52.394115+00:00",
       "superseded_by": "documentation_layout_20261020_v12b.json",
       "recoverable_from_commit": "372c01515b67b03713387691199148423554ed5b"
+    },
+    {
+      "name": "documentation_layout_20261020_v12b.json",
+      "bytes": 573,
+      "sha256": "9483881da8f6937ea87967da1de68f450d94f7c8622c0db59183157611806434",
+      "schema": "investify-consolidated-documentation-validation-v1",
+      "recorded": "2026-10-19T20:35:14.771331+00:00",
+      "superseded_by": "documentation_layout_20261020_docx.json",
+      "recoverable_from_commit": "37ec3ca6744b528cffd83bab22882bb80ce68edc"
     }
   ],
   "removed_run_directories": [
