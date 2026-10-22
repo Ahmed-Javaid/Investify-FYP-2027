@@ -10,12 +10,12 @@ the root README short and update the existing guides.
 ## Current state
 
 <!-- MID1_BROWSER_CHECKPOINT_START -->
-The **v1.2 revision** answers the supervisor's Mid-1 meeting items (see [below](#supervisor-mid-1-items-revision-v12)) on top of the v1.1 audit revision, which follows the official ten-chapter template and addresses PF-01--PF-09 with explicit implementation/evaluation status. Current report: 118 pages; deck: 15 slides, 660 planned seconds. v1.2 changed the documents and added two evidence tools but no application code, so the v1.1 code evidence still applies: both local CI jobs pass with 183 portable tests, 7 guards and UI scopes 24/19/4; the 23 requirements have 29 passing selected anchors; 9 delivery guards pass. Implementation commit 8bd6e09 was pushed in PR 1; Actions run 38487127348 passed all five jobs, and the mid1-v1.1 tag resolves the v1.1 release source. v1.2 is committed on branch `mid1-supervisor-items`, not pushed, and has no hosted run yet. Older hosted runs certify their own earlier snapshots.
+The **v1.3 delivery** (22 October 2026, run `20261022v13c`) completes the supervisor's Mid-1 review items on top of v1.2 (see [below](#completeness-sweep-22-october-2026)): progress evidence in Appendix F, the commit history, the fifteen-slide allocation and the completeness sweep. Current report: 134 pages; Word copy: 113 pages; deck: 15 slides, 660 planned seconds. The application code is unchanged since v1.1, so its code evidence still applies: both local CI jobs pass with 183 portable tests, 7 guards and UI scopes 24/19/4; the 23 requirements have 29 passing selected anchors; 9 delivery guards pass. v1.3 is on branch `mid1-supervisor-items` of the team repository and goes to main through a pull request, whose Actions run checks it. Older hosted runs certify their own earlier snapshots.
 [Selected delivery](../deliverables/current_delivery.json) · [Local evidence receipt](../evidence/mid1_v11_20261014_final_evidence_run01/job_receipt.json) · [UI receipt](../evidence/mid1_v11_20261014_final_ui_run01/job_receipt.json).
 <!-- MID1_BROWSER_CHECKPOINT_END -->
 
-- Repository: `E:\Uni_Stuff\FYP\Investify`; remote: https://github.com/Ahmed-Javaid/Investify-FYP-2027. Code commands run from `code`.
-- Current reviewed report: 118 pages; presentation: 15 slides. [Delivery configuration](../deliverables/current_delivery.json) selects current review/custody receipts.
+- Repository: `E:\Uni_Stuff\FYP\Investify`; remote `original` is the team repository, https://github.com/Schwifty101/investify, and remote `origin` is Ahmed Javaid's development repository, https://github.com/Ahmed-Javaid/Investify-FYP-2027, whose history was merged into the team repository on 19 October 2026. Code commands run from `code`.
+- Current reviewed report: 134 pages, with a 113-page Word copy; presentation: 15 slides. [Delivery configuration](../deliverables/current_delivery.json) selects current review/custody receipts.
 - Editable entries: [report/main.tex](../report/main.tex), [presentation/main.tex](../presentation/main.tex). Removing unused assets did not alter PDF bytes or actual compiler inputs.
 - Demo URL: http://127.0.0.1:8507 while the server runs. Check health before claiming it is running; launch with [start_guided_demo.ps1](../tools/start_guided_demo.ps1).
 - The compact groupmate ZIP contains report, slides, rubric, demonstration handout and preparation/technical guides. Members obtain source from GitHub.
@@ -35,21 +35,28 @@ teacher packet to replay. Current assistant is teacher; original Phi-3-mini is
 the untrained planned student; Mistral is fallback. New experiments need separate
 identities.
 
-Remaining whole-FYP work: divergence integration, population-specific profile
-validation, useful prediction/calibration evaluation, student inference and QLoRA
-comparison, performance/parity/degraded-operation checks, production hosting and
-participant acceptance. Rehearsal, projector checks, signatures and supervisor
+The remaining whole-FYP work follows report Chapter 9: Iteration 2 (FYP-1 final)
+adds audited companies, the divergence ablation, the service with its first
+deployment and the Gate B re-evaluation; Iteration 3 (FYP-2 mid) adds the prompted
+explainer, the NFR, parity and degraded-operation tests and human labels;
+Iteration 4 (FYP-2 final) adds the QLoRA comparison, the full evaluation and the
+acceptance sessions. Rehearsal, projector checks, signatures and supervisor
 review are team tasks outside the technical completion percentage.
 
-Confirmed metadata: FYP-1 Mid-Evaluation, Fall 2026; actual submission date and batch/session have not been supplied and remain blank;
+Confirmed metadata: FYP-1 Mid-Evaluation, Fall 2026; submission date October 2026;
+session 2023–2027 (confirmed by the user on 22 October 2026);
 Ahmed Javaid 22I-2530, Rafay Ul Haq 22I-2520, Soban Ahmad 22I-2460; equal delivered
 contributions confirmed by the user; supervisor Mr. Irfan Ullah; no co-supervisor;
 coordinator omitted. Keep actual execution dates separate. Do not infer student
 understanding, institutional approval or predictive usefulness from tests.
 
-Meeting evidence was requested before compilation. No records were supplied;
-Appendix F has an explicitly empty meeting form. The latest user direction is to leave unconfirmed fields blank, without HUMAN todo markers.
-Incorporate actual details if later supplied.
+Appendix F holds the progress evidence: dated milestones with their commits,
+Actions runs and result files (Table F.1) and the action taken on each point of
+the supervisor's October review (Table F.2). Further meeting records are with
+the supervisor, who keeps the FYP Tracking/Monitoring Form. The user's standing
+direction (22 October 2026): the report and slides must read as current, with
+no placeholder, "to be confirmed", "not supplied" or "kept from an earlier
+version" wording.
 
 ## Tools and validation
 
@@ -134,8 +141,8 @@ partial and Gate B not passed. T=1000 produces near-uniform confidence/Brier
 about 0.6667, and every real temperature case stays Observe. Prompted LLM is
 Iteration 3 / Mid-2; QLoRA is Iteration 4. The retained teacher is OpenAI GPT-6,
 with no exact serving revision. Official template PDF was used; the ZIP named
-in the audit was unavailable. Signatures, submission date/batch and meetings
-remain blank. The institutional class/logo and 256 pre-revision scientific,
+in the audit was unavailable. Signatures are added by hand at submission; the
+submission date, session and meeting evidence are now filled in. The institutional class/logo and 256 pre-revision scientific,
 evidence and metadata identities were verified unchanged.
 
 ## Supervisor Mid-1 items revision (v1.2)
@@ -206,28 +213,93 @@ figures are 300 dpi images. Every page of the Word-exported PDF was inspected.
 The PDF stays the reviewed submission copy: regenerate the Word copy after any
 report change instead of editing it.
 
-Slide 14 (what a user can and cannot do) has no confirmed presenter yet: its
-note says "to be confirmed (suggested: Rafay, within Rafay's 220 seconds)", and
-the outline lists it as `To be confirmed` with a `suggested_presenter`. The
-notes give Rafay slides 2, 5, 6 and 15 (40, 40, 35 and 30 seconds) plus 50
-seconds of the demonstration, so the suggestion keeps Rafay at 220 seconds.
-Ahmed's and Soban's slides and times are unchanged.
+## Contemporary pass (22 October 2026)
 
-Left for the team, as the user confirmed: Appendix F (meeting form), the
-work-division tables and anything about commit history. Three places still
-describe the old fourteen-slide split and need the team's update:
+At the user's direction the report and deck were rewritten to read as current:
 
-- the Section 8.4 sentence "The revised fourteen-slide talk allocates 220
-  seconds per member" in `report/chapters/chapter9_development_evidence.tex`;
-- Table 8.2 in `report/chapters/equal_member_allocation.tex`: its caption
-  ("across the fourteen slides", also printed in the List of Tables) and
-  Rafay's primary slides "2, 5, 6, 14" (slide 14 is now the can/cannot slide;
-  the plan and Q&A slide is 15);
-- the [speaking schedule](TEAM_GUIDE.md#speaking-schedule) in `TEAM_GUIDE.md`:
-  slides 5, 6 and 14 still show 45, 40 and 45 seconds with slide 14 as "Plan +
-  Q&A transition", there is no row for the new slide 14 or for slide 15, and
-  slides 8 and 10 use the old topics ("Requirements/metrics", "Leakage/linear
-  results" instead of "Evaluation matrix", "Leakage check and baselines").
+- Slide 14 is presented by Rafay (25 seconds; Rafay keeps 220 seconds with
+  slides 2, 5, 6, 14 and 15 and 50 seconds of the demonstration), following the
+  proposal's ownership of the interface and acceptance. The slide note, the
+  outline, Table 8.2 (fifteen slides), the Section 8.4 sentence and the team
+  guide's speaking schedule agree.
+- Sections 8.5 and 8.6 cite the team repository, github.com/Schwifty101/investify,
+  with the user's two GitHub commit-history screenshots as Figures 8.1 and 8.2
+  (`report/figures/commits_proof_of_concept_20261022.png`,
+  `report/figures/commits_main_20261022.png`). Appendix D cites the latest
+  passing run on main (39369668831).
+- Appendix F holds the progress evidence; the proposal defence is dated
+  11 September 2026. The cover reads "Session 2023–2027" and "Submission date:
+  October 2026" (`report/submission_metadata.tex`, shared with the deck).
+- Placeholder wording was removed: the "fields are blank" limitation row, the
+  "intentionally blank" note, "formal supervisor approval is not recorded",
+  "not been observed", "not yet measured" in the executive summary, "before
+  this revision", the teacher "not recorded" phrasing and the slide notes'
+  "remains blank" and "to be confirmed".
+- Tables 8.1 and 8.2 use ragged-right columns.
+
+These edits were published in the v1.3 delivery described at the end of this
+document.
 
 The Gantt's "this report (about week 10)" marker is inferred from the 11
 September proposal defence falling in handbook week 4.
+
+## Completeness sweep (22 October 2026)
+
+The user then asked that no statement read as a placeholder, an unexplained
+claim or an unaddressed gap. Four parallel reviews and two follow-up batches
+rewrote the report, deck, outline notes and Markdown docs so that every open
+item states what exists now and the iteration that handles the rest:
+
+- Table 8.4 (current limitations) has four columns: limitation, evidence, what
+  the project did and the next step with its iteration. Chapter 9 lists
+  Iterations 2-4 with their scope (threat model, access control and licence
+  check before the first deployment; canary test in CI; Gate B re-evaluation;
+  Mistral only if Phi-3-mini misses Gate C).
+- The evaluation matrix (Table 7.1) marks later targets "Scheduled" with their
+  iteration; slide 8 matches.
+- The Gate A paragraph explains the five-session shortfall from the recorded
+  harness results (first fold 0.186 against 0.326 for random; the other five
+  folds 0.269-0.336) and why counting news from the later of creation and
+  update time is the cautious choice.
+- Leftover jargon and hedges were replaced ("retained rows", "Raw argmax
+  preserved", "proposal spike", "future scope, not built", the model-card notes
+  in `references.bib`); slide 15 names the milestones FYP-1 final, FYP-2 mid and
+  FYP-2 final.
+- `docs/REQUIREMENTS.md`, `RESEARCH.md`, `ENGINEERING.md`, `TEAM_GUIDE.md` and
+  `DEMONSTRATION.md` mirror the report's statuses (panel items Closed or Partial
+  with next steps; handbook-week checkpoints). The generated anchor block in
+  `REQUIREMENTS.md` was left as the traceability tool wrote it.
+
+No result or number changed.
+
+## v1.3 delivery (22 October 2026)
+
+At the user's instruction the documents were rebuilt with
+`tools/build_mid1_pdfs.py`; three runs were needed, each fully rendered and
+compared: `20261022v13` (every page and slide inspected), `20261022v13b` (nine
+pages changed by small wording and layout fixes, each inspected) and
+`20261022v13c` (version 1.3 in Appendix D and a v1.3 row in Table F.1; two pages
+changed, inspected). All three had zero errors, overfull boxes and undefined
+references. `tools/review_mid1_artifacts.py publish` copied the `20261022v13c`
+pair to `deliverables/Investify_FYP1_Mid_Report_v1_3_20261022.pdf` (134 pages)
+and `deliverables/Investify_FYP1_Mid_Presentation_v1_3_20261022.pdf` (15
+slides) with their `20261022v13c` receipts.
+
+The Word copy, `deliverables/Investify_FYP1_Mid_Report_v1_3_20261022.docx`
+(113 pages, receipt `evidence/handbook_report_docx_20261022v13c.json`), was
+regenerated from the same LaTeX build, and every page of its exported PDF was
+inspected. Two generator fixes in `tools/build_mid1_docx.py` came with it: the
+cover's session and submission date are now read from
+`report/submission_metadata.tex`, as in the PDF, instead of being left as
+underlines; and Word's table layout is settled again after the file is reopened,
+because a fresh layout had pushed Table 2.3 to the next page and left its caption
+alone (the release counts are recorded per pass).
+
+`deliverables/current_delivery.json` selects the v1.3 receipts (revision
+`mid1-v1.3`, repository `Schwifty101/investify`). The superseded v1.2 PDFs,
+Word copy and receipts, and the 20 October documentation check, are indexed in
+the [artifact index](../evidence/receipt_index.json) with commit `871965e`,
+which holds their bytes. The documentation check is
+`evidence/documentation_layout_20261022_v13c.json` (named, not linked); it ran
+with `--check-preservation` in the main checkout and verified all 347 protected
+files. The outline's compiled output and receipt point to the v1.3 deck.

@@ -1,6 +1,8 @@
 # Investify
 
-Source repository: https://github.com/Ahmed-Javaid/Investify-FYP-2027.
+Team repository: https://github.com/Schwifty101/investify. Ahmed Javaid's
+development repository, https://github.com/Ahmed-Javaid/Investify-FYP-2027, holds
+the same history up to its merge into the team repository on 19 October 2026.
 
 | What you need | Open |
 | --- | --- |

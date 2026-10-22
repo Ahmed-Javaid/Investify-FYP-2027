@@ -3,7 +3,7 @@
 The revised talk is fifteen slides, 660 seconds (eleven minutes), plus Q&A.
 Ahmed Javaid 22I-2530, Rafay Ul Haq 22I-2520 and Soban Ahmad 22I-2460 each have
 220 planned seconds, including the shared demonstration. Supervisor: Mr. Irfan
-Ullah; no co-supervisor. The actual submission date and batch range remain blank.
+Ullah; no co-supervisor.
 
 ## Documents and scope
 
@@ -23,8 +23,8 @@ Prompted LLM explanations are Mid-2 / Iteration 3; QLoRA is Iteration 4.
 From the repository root, install the recorded viewer in its own environment:
 
 ```powershell
-git clone https://github.com/Ahmed-Javaid/Investify-FYP-2027.git
-cd Investify-FYP-2027
+git clone https://github.com/Schwifty101/investify.git
+cd investify
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r code\requirements-demo-runtime.txt
 .\.venv\Scripts\python.exe -B tools\restore_ci_checkout.py
@@ -81,16 +81,17 @@ a separate study. The four older cases cannot issue directional suggestions.
 | 2 | Problem | Rafay | 40 |
 | 3 | Panel feedback/actions | Ahmed | 45 |
 | 4 | Contributions C1–C3 | Soban | 45 |
-| 5 | Market background/design | Rafay | 45 |
-| 6 | Model inventory | Rafay | 40 |
+| 5 | Market background/design | Rafay | 40 |
+| 6 | Model inventory | Rafay | 35 |
 | 7 | Architecture/LLM layer | Soban | 40 |
-| 8 | Requirements/metrics | Ahmed | 40 |
+| 8 | Evaluation matrix | Ahmed | 40 |
 | 9 | Shared live demo | Ahmed 50, Rafay 50, Soban 80 | 180 |
-| 10 | Leakage/linear results | Ahmed | 50 |
+| 10 | Leakage check and baselines | Ahmed | 50 |
 | 11 | Calibration/abstention | Soban | 30 |
 | 12 | Illustrative explanation | Soban | 25 |
 | 13 | Testing/CI/CD | Ahmed | 15 |
-| 14 | Plan + Q&A transition | Rafay | 45 |
+| 14 | What a user can and cannot do | Rafay | 25 |
+| 15 | Plan + Q&A transition | Rafay | 30 |
 | | Total before Q&A | 220 seconds each | 660 |
 
 The three-minute slide-9 demo is a shortened version of the five-minute practice
@@ -128,8 +129,15 @@ Practise `test_presenter_ui.py`, `test_mideval_calibration_risk_v2.py`,
 Explain the five capacity/thirteen tolerance answers, restrictive caps and
 `tau = 0.80 − 0.30 R`. No profile changes XGBoost probabilities. FinBERT is the
 news model; CryptoBERT/Cardiff executed the same frozen **24-post** held-out
-MSFT set, scoring **0.2564 / 0.6016** macro-F1 against AI references. Their
-deployment selection and independent human validity remain open.
+MSFT set, scoring **0.2564 / 0.6016** macro-F1 against AI references. Cardiff
+is the stronger model; human labels and Cohen's kappa check the choice in
+Iteration 3.
+
+On slide 14, walk through what a user can and cannot do (report Table 1.1):
+pick one of 186 recorded NVDA dates, inspect the 11 inputs and their SHAP
+effects, answer the 18-question profile and check an explanation; no live
+data, other stocks, social signals in the decision, chat, saved profiles or
+trading.
 
 ## Soban Ahmad
 
@@ -145,11 +153,13 @@ Study [record](../code/src/investify/decision_record.py),
 `test_mideval_policy_explanation.py` and `test_mideval_teacher_session.py`.
 
 Explain why isotonic emits all Buy, why **T = 1000 / Brier ≈ 0.6667** means
-near-uniform confidence, and why the future LLM is a separate layer. The
-current verifier parses template grammar only. The illustrative slide is
+near-uniform confidence, and why the planned LLM is a separate layer. Today's
+verifier reads the template's fixed sentence patterns; free-prose checking comes
+with the prompted explainer in Iteration 3. The illustrative slide is
 hypothetical; it is not system output. Teacher: OpenAI GPT-6 assistant;
-six recorded examples with deterministic JSON targets. Phi-3-mini and Mistral
-remain planned, and QLoRA is Iteration 4.
+six recorded examples with deterministic JSON targets. Phi-3-mini is the
+Iteration 3 prompted explainer, Mistral the fallback only if Phi-3-mini misses
+the targets, and QLoRA is Iteration 4.
 
 ## Questions to practise
 
@@ -157,14 +167,12 @@ remain planned, and QLoRA is Iteration 4.
 - Why does a positive SHAP contribution differ from positive news tone?
 - How can correct JSON accompany false prose, and why does the candidate fail?
 - Why do both profile extremes abstain on all real temperature cases?
-- What do the proposal gates require, and which conditions remain unmet?
-- Why is the current verifier unable to check arbitrary fluent prose?
+- What do the proposal gates require, which conditions are met, and when is each open one re-tested?
+- Why does today's verifier check only the template's sentence patterns, and what does Iteration 3 add?
 - What changes when the date/profile/text changes?
 - What exactly are C1, C2 and planned C3, and how are they evaluated?
 
 ## Team tasks
 
-Practise the full 660-second route and the longer click script. Use real records
-for meeting logs, confirm submission/batch information, and obtain actual signatures
-and supervisor review. Test the projector and network/installation before the
-session. These activities have not been performed by the automated checks.
+Practise the full 660-second route and the longer click script. Ask the supervisor to add the meeting record (the FYP Tracking/Monitoring Form) where it is needed, and sign the declarations before submission. Test the projector and network/installation before the
+session. These are team activities that the automated checks do not cover.

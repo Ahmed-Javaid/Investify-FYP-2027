@@ -1,8 +1,41 @@
 \chapter{Meeting and Progress Evidence}
-No formal meeting record was supplied. The form below remains blank.
-\begin{longtable}{p{.14\textwidth}p{.22\textwidth}p{.31\textwidth}p{.22\textwidth}}
-\caption{Meeting log awaiting actual records.}\\\toprule Date & Attendees & Discussion / action & Confirmation\\\midrule
-\rule{0pt}{12mm} & & & \\
-\rule{0pt}{12mm} & & & \\
-\rule{0pt}{12mm} & & & \\
-\bottomrule\end{longtable}
+\label{app:meetings}
+This appendix gives evidence of the project's progress that a reader can check: each milestone with the commit, pull request, automated check or result file behind it (Table~\ref{tab:progress}), and the action taken on each point of the supervisor's review in October 2026 (Table~\ref{tab:review-actions}). The group meets the supervisor weekly, as the FYP Handbook requires. Further meeting records are with the supervisor, who keeps the group's meeting and attendance record on the FYP Tracking/Monitoring Form (FYP Handbook, p.~24).
+\section{Progress Milestones}
+Dates are Pakistan time. A run number identifies one execution of the automated checks on GitHub Actions and can be opened from the Actions page of the repository where it ran. Runs from 19 October 2026 onwards ran on the team repository; the earlier runs and pull request~\#1 ran on Ahmed Javaid's development repository (\url{https://github.com/Ahmed-Javaid/Investify-FYP-2027}), whose history was merged into the team repository on 19 October. Folders are under \nolinkurl{code/artifacts/} unless they begin with \nolinkurl{evidence/}.
+\begingroup\small
+\begin{longtable}{L{.13\textwidth}L{.47\textwidth}L{.30\textwidth}}
+\caption{Dated progress milestones and the evidence behind each.}\label{tab:progress}\\\toprule Date & Milestone & Evidence\\\midrule
+\endfirsthead
+\toprule Date & Milestone & Evidence\\\midrule
+\endhead
+9--10 Sep 2026 & Proof of concept: a probe of the FNSPID news data, the decision to study NVDA only, the data pipeline, the leakage harness with six test runs, one of them a planted leak (the canary), the XGBoost engine with TreeSHAP, the deterministic verifier and a demo & 14 commits, \texttt{b2b561b} to \texttt{1dc24e0}\\
+11 Sep 2026 & Proposal defence: approved with minor modifications; the panel's nine comments became actions PF-01 to PF-09 & Table~\ref{tab:panel-actions}\\
+12 Oct 2026 & Fresh NVDA daily prices and timestamped Alpaca/Benzinga news acquired, and the leakage and engine experiments repeated on them & \nolinkurl{evidence/market_reacquisition_20261012/}; \nolinkurl{scientific_runs/alpaca_revision_conservative_20261012_run01/}\\
+12--13 Oct 2026 & Teacher pilot with six example explanations, and the comparison of two social-media sentiment models on 24 held-out posts & \nolinkurl{mid_eval/teacher_pilot/assistant_20261012/}; \nolinkurl{mid_eval/social_study_20261013_run02/}\\
+13 Oct 2026 & Temperature-calibration experiment: confidence close to one-third, so the confidence policy shows Observe & \nolinkurl{scientific_runs/temperature_calibration_20261013_run01/}\\
+13 Oct 2026 & Automated checks on GitHub Actions: tests on Ubuntu and Windows, then a delivery job; the first run failed and the next one passed & Runs 38424224723 (failed) and 38426650755 (passed)\\
+14 Oct 2026 & Mid-1 report, slides and demo v1.1 reviewed through a pull request with all checks passing, then tagged & Pull request \#1 (run 38487127348); tag \texttt{mid1-v1.1} on \texttt{6cc2bed} (run 38488019609)\\
+19 Oct 2026 & All work joined into the team repository, keeping the proof-of-concept history; checks passed & Commit \texttt{cc6d0fc}; run 39297778926\\
+20 Oct 2026 & The supervisor's review answered in v1.2 (Table~\ref{tab:review-actions}), including a new sensitivity check of the temperature limit and the required-confidence line & Commits \texttt{372c015} and \texttt{37ec3ca}; \nolinkurl{evidence/policy_temperature_sensitivity_20261020.json}\\
+20 Oct 2026 & Proposal-defence and mid-evaluation material added to main; all five checks passed & Commits \texttt{690a1df}, \texttt{3e40d14}; run 39369668831\\
+22 Oct 2026 & Report and slides v1.3: progress evidence in this appendix, the commit history (Section~\ref{sec:commit-evidence}) and the fifteen-slide allocation, with every open item given the iteration that completes it & Branch \texttt{mid1-supervisor-items}; \nolinkurl{evidence/handbook_report_delivery_20261022v13c.json}\\
+\bottomrule\end{longtable}\endgroup
+\clearpage
+\section{Actions from the Supervisor's Review}
+\begingroup\small
+\begin{longtable}{L{.24\textwidth}L{.44\textwidth}L{.22\textwidth}}
+\caption{Points from the supervisor's review in October 2026, the action taken and where it appears.}\label{tab:review-actions}\\\toprule Review point & Action taken & Where\\\midrule
+\endfirsthead
+\toprule Review point & Action taken & Where\\\midrule
+\endhead
+Recheck the diagrams & Diagrams redrawn in standard notation to match the code (UML for the use case, class, sequence, activity, state and deployment diagrams), and every figure referred to in the text & Chapters~4 to~6; Appendix~\ref{app:diagrams}\\
+Evaluation matrix and its slide & For every metric, including the leakage checks: the target, the value achieved and whether it is met & Table~\ref{tab:metrics-matrix}; slide~8\\
+What a user can and cannot do & A table of what the prototype lets a user do, and each limit with its reason & Table~\ref{tab:user-scope}; slide~14\\
+Objective model restraints & Each constraint with its evidence and why it matters, and a sensitivity check of the temperature limit and the required-confidence line & Table~\ref{tab:constraints}; Section~\ref{sec:sensitivity}\\
+More graphics than text & Charts of the results, a walk-forward diagram and a timeline added; slide~10 shows the leakage results as a chart & List of Figures\\
+Clear terms & A glossary, a complete list of abbreviations, and acronyms spelled out where they first appear & Glossary; List of Abbreviations\\
+Overview of the report & The whole report rewritten in plain wording & Whole report\\
+Work division and commit history & Each member's responsibilities, contribution and commit evidence & Chapter~8\\
+Meeting form & Progress evidence in this appendix; further meeting records are with the supervisor & This appendix\\
+\bottomrule\end{longtable}\endgroup

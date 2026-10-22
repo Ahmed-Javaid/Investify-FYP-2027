@@ -20,13 +20,13 @@ checking/comparator path and has a separate layout from Streamlit.
 | UI and recorded cases | [presenter.py](../code/app/presenter.py), [presenter_data.py](../code/app/presenter_data.py) | One page/step; source-bound cases; invalidation on changes. |
 | Authoritative record | [decision_record.py](../code/src/investify/decision_record.py) | Probability, class, feature and attribution invariants. |
 | Evidence context | [context.py](../code/src/investify/explain/context.py) | Values/missing status, maintained meanings and raw-score scope. |
-| Verification/recovery | [verifier.py](../code/src/investify/explain/verifier.py), [pipeline.py](../code/src/investify/explain/pipeline.py) | Check text/JSON independently; retain rejection; check fallback separately. |
+| Verification/recovery | [verifier.py](../code/src/investify/explain/verifier.py), [pipeline.py](../code/src/investify/explain/pipeline.py) | Check text and JSON independently; keep the rejection report; check the fallback separately. |
 | Profile/policy | [risk_profile_gl.py](../code/src/investify/risk_profile_gl.py), [risk_comparator.py](../code/src/investify/risk_comparator.py) | Eighteen explicit answers, restrictive allowance, confidence gate and fixed classifier; earlier scaling belongs to the historical comparator. |
 | Scientific engine | [engine.py](../code/src/investify/engine.py), [splits.py](../code/src/investify/harness/splits.py) | Training/calibration/TreeSHAP, causal inputs and available-label purging. |
 | Social replay | [recorded_social_replay.py](../code/src/investify/recorded_social_replay.py) | Portable opaque provenance paths without changing frozen module/source bytes. |
 | Teacher evidence | [teacher_session.py](../code/src/investify/explain/teacher_session.py) | Genuine prose, deterministic JSON targets and grouped exports remain distinct. |
 
-The profile implements five capacity factors and thirteen Grable-Lytton scoring items, using concise paraphrases; local suitability is unvalidated. Comparator
+The profile implements five capacity factors and thirteen Grable-Lytton scoring items, using concise paraphrases; Iteration 2 reviews the wording, and suitability advice for real investors is outside an educational tool's scope. Comparator
 scaling fits the first 148 records and scores only the later 38. Missing technical
 inputs refuse scoring; absent sentiment is disclosed. Neither branch personalizes
 XGBoost or establishes suitability/performance. See [research](RESEARCH.md).
@@ -52,10 +52,13 @@ The [revised-source run](https://github.com/Ahmed-Javaid/Investify-FYP-2027/acti
 
 The v1.1 implementation [commit 8bd6e09](https://github.com/Ahmed-Javaid/Investify-FYP-2027/commit/8bd6e09827052213f8f0d1fbde1ae63c1fdbf86a) passed all five jobs in [PR run 38487127348](https://github.com/Ahmed-Javaid/Investify-FYP-2027/actions/runs/38487127348). The [release tag](https://github.com/Ahmed-Javaid/Investify-FYP-2027/tree/mid1-v1.1) resolves the final source with publication evidence.
 
-CD delivers source/PDF artifacts; production hosting is later work. CI does not
-acquire current data, train/infer large models, rerun the full scientific study,
-measure participant benefit or automatically render PDFs. Corpus/label/plan
-checks disclose when original acquisition is not reconstructed. Overlapping
+CD delivers the source and PDF artifacts; the first server deployment follows in
+Iteration 2. Data acquisition, large-model training and inference, the full
+scientific study and the PDF build run outside CI with their own dated receipts,
+and participant benefit is measured in the Iteration 4 sessions. Iteration 2 adds
+the canary test to CI so that the build fails if the canary stops firing. Corpus,
+label and plan checks state when an input is a new acquisition rather than a
+reconstruction of the original. Overlapping
 suite counts must not be added into a synthetic total.
 
 Tests cover contradictions, omissions, malformed/nonfinite claims, strict-mode

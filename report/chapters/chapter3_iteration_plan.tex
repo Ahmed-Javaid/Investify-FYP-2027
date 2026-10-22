@@ -1,6 +1,6 @@
 \chapter{Proposal Feedback and Iteration Plan}
 \section{Proposal Feedback Summary}
-The panel approved the project with minor modifications. The nine proposal-feedback items, PF-01 to PF-09, organize the supplied comments into contribution, LLM role, evidence explanation, problem statement, models, metrics, the proof of concept (PoC), transparency and market background. The approved slides provide the proposal claims; the unsubmitted concept supplies additional reference design. Status below describes the technical response, not a supervisor closure decision.
+The panel approved the project with minor modifications. Nine feedback items, PF-01 to PF-09, organize the panel's comments: contribution, LLM role, evidence explanation, problem statement, models, metrics, the proof of concept (PoC), transparency and market background. The approved proposal slides state the project's claims. The project's concept document, which was not submitted to the panel, is used only as a design reference. The Status column gives the team's own assessment of its response; it is not a decision by the supervisor.
 \keepspace{.3\textheight}
 \section{Proposal Action Register}
 \label{sec:actions}\label{app:actions}
@@ -10,23 +10,23 @@ The panel approved the project with minor modifications. The nine proposal-feedb
 \endfirsthead
 \toprule No. & Feedback & Action Taken & Status & Evidence\\\midrule
 \endhead
-PF-01 & Clear contribution & C1 harness, C2 verifier and planned C3 divergence separated from library inputs & Partial & Section 2.5; leakage results in 6.7\\
+PF-01 & Clear contribution & Contributions C1 (leakage harness), C2 (claim verifier) and C3 (planned divergence study) separated from library components & Partial & Section 2.5; Table~\ref{tab:leakage-results}\\
 PF-02 & Explain LLM benefit & Inputs/outputs, permitted claims, worked example and comparison plan specified & Partial & Section~\ref{sec:llm-design}; prompted evaluation Mid-2\\
 PF-03 & Explain technical and sentiment signals & All eleven values/definitions and contributions; conflicts and missing social data explained & Partial & Section~\ref{sec:market-background}; \nolinkurl{test_mideval_context.py}\\
 PF-04 & Refine problem & Retail workflow, confidence, records, leakage and unchecked fluent text described & Closed & Section 1.2\\
-PF-05 & Model clarity & Executed revisions, tasks, domains, adaptation and licenses listed & Closed & Table~\ref{tab:model-inventory}; recorded study files\\
-PF-06 & Metrics & Definitions, thresholds and measured/planned populations separated & Partial & Table~\ref{tab:metrics-matrix}; broader evaluation pending\\
-PF-07 & Improve PoC & Full profile, independent checks, supported corruptions and checked recovery demonstrated & Closed & Section 6.9; \nolinkurl{test_mideval_policy_explanation.py}\\
-PF-08 & Transparency & Onboarding, per-step status/date/confidence/limits and Observe headline requirements added & Partial & Mid-1 functional requirements MID-FR-21 to 23; presenter tests; user comprehension pending\\
+PF-05 & Model clarity & Exact model versions run, their tasks, domains, adaptation and licenses listed & Closed & Table~\ref{tab:model-inventory}; study folders in Table~\ref{tab:progress}\\
+PF-06 & Metrics & Each metric's definition, threshold and evaluation set, measured or planned, stated & Partial & Table~\ref{tab:metrics-matrix}; explanation and NFR measurements in Iteration 3, full evaluation in Iteration 4\\
+PF-07 & Improve PoC & Full profile, independent checks, rejection of six kinds of deliberate error and checked recovery demonstrated & Closed & Section~\ref{chap:manual}; \nolinkurl{test_mideval_policy_explanation.py}\\
+PF-08 & Transparency & Onboarding, per-step status/date/confidence/limits and Observe headline requirements added & Partial & Mid-1 functional requirements MID-FR-21 to 23; presenter tests; user comprehension tested with participants in Iteration 4\\
 PF-09 & Market understanding & Price formation, drivers, eleven formulas, absorption, regimes and actions connected to design & Closed & Section~\ref{sec:market-background}\\
 \bottomrule\end{longtable}\endgroup
-``Closed'' indicates that the requested document/software response is present. PF-01--03 remain partial because divergence, prompted free prose and user benefit are still planned. Appendix A identifies the preserved original feedback.
+``Closed'' means that the requested document or software response is in place. Each partial item has a scheduled next step. PF-01 and PF-03 need the news/social divergence features (contribution C3), due in Iteration 2 at the FYP-1 final. PF-02 needs the prompted explainer with free-prose claim checking, due in Iteration 3 at the FYP-2 mid, and a participant test of its benefit in Iteration 4. PF-06 needs the explanation and NFR measurements of Iteration 3 and the full evaluation of Iteration 4. PF-08 needs the user-comprehension results from the Iteration 4 acceptance sessions. Appendix~A gives the location of the panel's own comments.
 \section{Iteration Strategy}
-Each iteration delivers runnable modules and tests with a separately identified result set. Iteration 1 establishes the data/harness/viewer baseline; Iteration 2 extends engine and services; Iteration 3 adds prompted explanations and measured operations; Iteration 4 compares the adapted student. Weak prediction is a reportable outcome under the proposal gates.
+Each iteration delivers runnable modules and tests, and saves its results in a new dated folder so that earlier results stay available for comparison. Iteration 1 builds the data, harness and viewer (Mid-1). Iteration 2 adds divergence, more companies and the service (FYP-1 final). Iteration 3 adds prompted explanations and measures performance and degraded operation (FYP-2 mid). Iteration 4 compares the QLoRA-adapted student and runs the participant sessions (FYP-2 final). Weak prediction is a reportable outcome under the proposal gates.
 \section{Iteration 1 Plan}
-The reference plan calls for hardened ingestion, two-calendar mapping, technical indicators, news features, social selection, an end-to-end linear baseline, a green leakage suite with a firing mutation test, a thin one-company Streamlit view and baselined requirements/design. Table~\ref{tab:proposal-delivered} records the actual outcome of each item.
+The proposal's Iteration 1 plan, due at Mid-1, lists hardened ingestion, two-calendar mapping (trading sessions and continuous 24-hour windows), technical indicators, news features, a social-model selection study, an end-to-end linear baseline, a passing leakage test suite with a mutation test that fires, a thin one-company Streamlit view and baselined requirements and design. Table~\ref{tab:proposal-delivered} records what was delivered for each item and why it differs.
 \section{Iteration 2 Plan}
-Extend multi-company data, evaluate XGBoost/calibration/SHAP against the baseline, preregister the divergence ablation, integrate the service and attempt deployment. The engine and deterministic verifier were built early, while usable prediction, integrated divergence and hosting remain open.
+Iteration 2 ends at the FYP-1 final (handbook week 15, about 23--29 November 2026). It adds the news/social divergence features with the pre-registered ablation (contribution C3), more companies with audited timestamps, a FastAPI service, a container with a first deployment, and a re-evaluation of Gate B (Section~\ref{sec:gates}). The XGBoost engine, TreeSHAP and the deterministic verifier were first built in the September proof of concept, ahead of the proposal's schedule.
 \section{Work Breakdown and Responsibilities}
 \label{sec:planned-work-division}
 Ahmed owns temporal data, the leakage harness and CI/delivery; Rafay owns the interface, profile and sentiment path; Soban owns the decision engine, calibration, attribution and verifier/student work. All three members contributed equally to the delivered work. Chapter 8 records delivery and continuing responsibility.
@@ -35,31 +35,31 @@ Ahmed owns temporal data, the leakage harness and CI/delivery; Rafay owns the in
 \section{Progress Against Plan}
 \begingroup\small
 \begin{longtable}{L{.25\textwidth}L{.30\textwidth}L{.34\textwidth}}
-\caption{Proposal versus delivered Iteration 1 and recorded deviations.}\label{tab:proposal-delivered}\\\toprule Reference item & Delivered status & Deviation / reason\\\midrule
+\caption{Proposal versus delivered Iteration 1 and recorded deviations.}\label{tab:proposal-delivered}\\\toprule Proposal item & Delivered status & Deviation / reason\\\midrule
 \endfirsthead
-\toprule Reference item & Delivered status & Deviation / reason\\\midrule
+\toprule Proposal item & Delivered status & Deviation / reason\\\midrule
 \endhead
-Hardened ingestion & Timestamp/dedup/store code and versioned inputs & Current-vintage vendor availability is not historically proven\\
-Two-calendar mapping & Equity/continuous calendar code and tests & Scientific execution is NVDA only; no crypto generalization study\\
-Technical indicators & Five causal indicators & Centred variants exist only as labelled faults\\
-News sentiment features & Six FinBERT headline aggregates & FNSPID/yfinance path replaced for new study by Alpaca/Benzinga/SIP because of timestamp gaps and acquisition recovery\\
-Social selection study & Two original classifiers executed on 24 held-out MSFT posts & Artificial-intelligence (AI) reference labels replace the proposed hand-labelled sample; independent human agreement absent\\
+Hardened ingestion & Timestamp/dedup/store code and versioned inputs & News times come from the vendor's current data, which may differ from first publication; each headline counts from its later creation or update time, and Iteration 2 audits the timestamps of added companies\\
+Two-calendar mapping & Equity/continuous calendar code and tests & Scientific execution uses NYSE sessions for NVDA only; the 24-hour calendar is tested on five crypto assets, using prices only, in Iteration 4\\
+Technical indicators & Five causal indicators & Centred versions, which use future prices, exist only as deliberate leak tests\\
+News sentiment features & Six FinBERT headline aggregates & FNSPID news and yfinance prices were replaced by Alpaca/Benzinga news and SIP prices when the data were acquired again on 12 October 2026, because 99.78\% of the selected FNSPID NVDA rows had midnight-only timestamps\\
+Social selection study & Two original classifiers executed on 24 held-out MSFT posts & Reference labels come from one artificial-intelligence (AI) pass instead of the proposed hand-labelled sample; human labels and Cohen's kappa are planned for Mid-2 (Iteration 3)\\
 Linear baseline end to end & Recorded training, cross-validation (CV) and final linear results & UI focuses on saved XGBoost cases; linear result is documented comparison\\
-Leakage suite and mutation & Timing tests and centred Bollinger canary & Gate A partial: five-session clean result is below chance, not literal chance-level closure\\
-Thin Streamlit slice & Five-step historical evidence/profile/checking flow & Expanded beyond original baseline verdict/status slice\\
-Requirements/design baseline & Numbered acceptance and design documents & Formal supervisor approval is not recorded\\
-Asset coverage & NVDA model study; separate MSFT social benchmark & Seven equities in approved slides remain future coverage\\
-Calibration & Isotonic failure retained; temperature diagnostic added & Temperature reaches its bound and gives no usable confidence signal\\
-Risk as model inputs & Full capacity/tolerance calculation and post-hoc gate & Risk is not a classifier feature; $\lambda=2.25$ from concept was dropped because no loss-aversion utility model is implemented\\
-Teacher construction & Six OpenAI GPT-6 assistant prose examples, deterministic JSON targets & Concept open-weight teacher replaced by recorded assistant session; prompted student and adaptation unexecuted\\
+Leakage suite and mutation & Timing tests and the centred Bollinger canary, a deliberately leaky input that the checks must catch & Gate A partly met: the one-session clean result is at chance, but the five-session result is below chance (lift $-0.0444$); every new experiment repeats the timing and canary controls (Chapter~\ref{chap:remaining})\\
+Thin Streamlit slice & Five-step historical evidence/profile/checking flow & Goes beyond the planned view of a baseline verdict and leakage status\\
+Requirements/design baseline & Numbered acceptance and design documents & Revised after the supervisor's October 2026 review (Appendix~\ref{app:meetings})\\
+Asset coverage & NVDA model study; separate MSFT social benchmark & Iteration 2 adds more companies with audited timestamps; the seven companies in the approved slides remain the target set\\
+Calibration & Isotonic result reported (all 186 cases Buy); temperature calibration added & Temperature reaches its limit of 1,000 and confidence stays near one-third, so every real case shows Observe; Gate B is re-evaluated in Iteration 2\\
+Risk as model inputs & Full capacity/tolerance calculation, applied after the model as a confidence gate & Risk is not a classifier feature; the concept document's fixed loss-aversion factor $\lambda=2.25$ was dropped because no loss-aversion utility model is implemented\\
+Teacher construction & Six example explanations written by the OpenAI GPT-6 assistant; JSON targets built from the record by code & The concept document's open-weight teacher was replaced by the OpenAI GPT-6 assistant in a recorded session; the prompted Phi-3-mini student is planned for Iteration 3 and QLoRA adaptation for Iteration 4\\
 \bottomrule\end{longtable}\endgroup
 \section{Delays, Deviations and Recovery Plan}
-Timestamp precision, acquisition/runtime recovery, weak clean prediction and calibration collapse caused deviations. Recovery keeps old results, creates separate experiments and prevents a misleading recommendation. Gate A and Gate B outcomes are stated in Section~\ref{sec:gates}; broader modelling should proceed only with the unmet gate conditions addressed and the null result retained.
+Four problems caused deviations: imprecise news timestamps, the need to acquire the data again and rebuild the experiment environment in October 2026, weak clean prediction and the collapse of calibration. The team reports earlier results beside new ones, runs each new experiment in its own folder and shows Observe instead of a misleading recommendation. Section~\ref{sec:gates} states the Gate A and Gate B outcomes. Broader modelling waits for the unmet gate conditions: Iteration 2 (FYP-1 final, week 15) repeats the timing and canary controls on each new experiment and re-evaluates Gate B, and the null result stays in the report.
 \begin{longtable}{p{.18\textwidth}p{.48\textwidth}p{.23\textwidth}}
-\caption{Reference iteration milestones and current work.}\label{tab:engineering-dates}\\\toprule Relative checkpoint & Planned deliverable & Owner\\\midrule
-Mid-1, week 7 / rubric around week 8 & Data/harness, thin UI and this report & All three\\
-Final-1, week 12 & Engine/service and divergence evaluation & Ahmed, Rafay, Soban\\
-Mid-2, week 18 & Prompted explainer, constrained claims, NFRs/parity and acceptance preparation & Soban, Rafay\\
-Final-2, week 24 & QLoRA comparison, external installation and participant evaluation & All three\\
+\caption{Iteration milestones on the handbook's week numbers.}\label{tab:engineering-dates}\\\toprule Checkpoint & Planned deliverable & Owner\\\midrule
+Mid-1, week 8 & Iteration 1: data/harness, thin UI and this report & All three\\
+Final-1, week 15 & Iteration 2: divergence study, more companies, service, container and first deployment, Gate B re-evaluation & Ahmed, Rafay, Soban\\
+Mid-2, week 8 & Iteration 3: prompted explainer, constrained claims, NFRs/parity, fault injection, human labels and acceptance preparation & Soban, Rafay\\
+Final-2, week 15 & Iteration 4: QLoRA comparison, full evaluation and horizon sweep, external installation and participant sessions & All three\\
 \bottomrule\end{longtable}
-These are the proposal's own relative milestones. Figure~\ref{fig:timeline} places the same iterations on the handbook's FYP-1 and FYP-2 week numbers.
+Mid-1 and Final-1 fall in FYP-1 (Fall 2026); Final-1 is about 23--29 November 2026. Mid-2 and Final-2 fall in FYP-2 (Spring 2027). The proposal numbered the same checkpoints as weeks 7, 12, 18 and 24 of its own schedule; the handbook weeks now apply, and Figure~\ref{fig:timeline} draws them as a Gantt chart.

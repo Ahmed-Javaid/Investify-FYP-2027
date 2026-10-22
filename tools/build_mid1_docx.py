@@ -156,8 +156,12 @@ def metadata():
     main = (REPORT / 'main.tex').read_text(encoding='utf-8')
     one = lambda name: re.search(r'\\' + name + r'\{([^}]*)\}', main).group(1)  # noqa: E731
     authors = re.findall(r'\\author(?:one|two|three|four)\{([^}]*)\}\{([^}]*)\}', main)
+    # The cover date and session are shared with the presentation, as in the PDF.
+    shared = (REPORT / 'submission_metadata.tex').read_text(encoding='utf-8')
+    defined = lambda name: re.search(r'\\newcommand\{\\' + name + r'\}\{([^}]*)\}', shared).group(1)  # noqa: E731
     return {'title': one('title'), 'department': one('department'), 'campus': one('campuscity'),
-            'supervisor': one('supervisor'), 'authors': authors}
+            'supervisor': one('supervisor'), 'authors': authors,
+            'submission_date': defined('submissiondate'), 'session': defined('batchsession')}
 
 
 def document_parts():
@@ -364,8 +368,8 @@ def latex_for_pandoc(build, target):
     text = re.sub(r'\\guillemotright(?:\{\}|(?![a-zA-Z])[ \t]*)', '\u00bb', text)
     meta = metadata()
     people = {f'student{word}': f'{name} ({roll})' for word, (name, roll) in zip(('one', 'two', 'three'), meta['authors'])}
-    for macro, value in dict(people, projecttitle=meta['title'], submissiondate='\\_' * 14,
-                             batchsession='\\_' * 14).items():
+    for macro, value in dict(people, projecttitle=meta['title'], submissiondate=meta['submission_date'],
+                             batchsession=meta['session']).items():
         text = re.sub(r'\\' + macro + r'(?![a-zA-Z])(\{\})?', lambda m: value, text)
     return text, widths, images
 
@@ -406,18 +410,18 @@ def cover(meta):
             + '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="3700"/>'
             '<w:gridCol w:w="1900"/></w:tblGrid>' + rows + '</w:tbl>')
     logo = {'t': 'Image', 'c': [['', [], [['width', '4.5cm']]], [], [(REPORT / 'ThesisFigs/FASTLogo.jpg').as_posix(), '']]}
-    blank = '_' * 14
+    dashes = lambda value: value.replace('---', '—').replace('--', '–')  # noqa: E731  TeX dash ligatures
     return [styled('Cover Title', inlines(meta['title'])),
             styled('Cover Label', inlines('Project Team')),
             {'t': 'RawBlock', 'c': ['openxml', team]},
-            styled('Cover Session', inlines('Session ' + blank)),
+            styled('Cover Session', inlines('Session ' + dashes(meta['session']))),
             styled('Cover Supervisor Label', inlines('Supervised by')),
             styled('Cover Supervisor', inlines(meta['supervisor'])),
             styled('Cover Logo', [logo]),
             styled('Cover Organization', inlines(meta['department'])),
             styled('Cover Organization', inlines('National University of Computer and Emerging Sciences')
                    + [{'t': 'LineBreak'}] + inlines(meta['campus'] + ', Pakistan')),
-            styled('Cover Organization', inlines('Submission date: ' + blank))]
+            styled('Cover Organization', inlines('Submission date: ' + dashes(meta['submission_date'])))]
 
 
 def placeholder(block):
@@ -745,6 +749,21 @@ def release_gaps(document, gap):
     return released
 
 
+def settle(document, gap):
+    """Fill the contents lists first, then release gap-making tables until the layout settles."""
+    releases = []
+    for _ in range(15):
+        document.Repaginate()
+        for index in range(1, document.TablesOfContents.Count + 1):
+            document.TablesOfContents(index).Update()
+        document.Fields.Update()
+        document.Repaginate()
+        releases.append(release_gaps(document, gap))
+        if not releases[-1]:
+            return releases
+    raise RuntimeError(f'Table pagination did not settle: {releases}')
+
+
 def word_finish(path, pdf):
     """Let Word lay out the contents lists and page numbers, then export a PDF copy."""
     import pythoncom
@@ -758,19 +777,19 @@ def word_finish(path, pdf):
             document.SetCompatibilityMode(15)
         setup = document.PageSetup
         gap = 0.4 * (setup.PageHeight - setup.TopMargin - setup.BottomMargin)
-        releases = []
-        # Fill the contents lists first, then release gap-making tables until the layout settles.
-        for _ in range(15):
-            document.Repaginate()
-            for index in range(1, document.TablesOfContents.Count + 1):
-                document.TablesOfContents(index).Update()
-            document.Fields.Update()
-            document.Repaginate()
-            releases.append(release_gaps(document, gap))
-            if not releases[-1]:
+        releases = settle(document, gap)
+        # Word lays out a reopened file afresh, which can still push a kept-together table to the
+        # next page, so reopen and settle again until a fresh layout needs no further release.
+        for _ in range(5):
+            document.Save()
+            document.Close(False)
+            document = word.Documents.Open(str(path), False, False, False)
+            again = settle(document, gap)
+            releases += again
+            if again == [0]:
                 break
         else:
-            raise RuntimeError(f'Table pagination did not settle: {releases}')
+            raise RuntimeError(f'Table pagination did not settle after reopening: {releases}')
         pages = document.ComputeStatistics(2)
         document.Save()
         document.ExportAsFixedFormat(str(pdf), 17)

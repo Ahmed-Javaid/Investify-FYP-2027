@@ -5,26 +5,29 @@ Plain one-line meanings of the terms used in this report.
 \begingroup\setlength{\tabcolsep}{4pt}
 \begin{longtable}{L{.27\textwidth}L{.65\textwidth}}
 Allowance, $R$ & The risk allowance: a number from 0 (most cautious) to 1 (most risk-tolerant), the smaller of the capacity score and the tolerance score.\\
+Arm & One version of the walk-forward evaluation, run on the same rows: the clean version, or one that breaks a timing rule on purpose (shuffled folds, no purge, a centred window or same-session news).\\
 Baseline & A simple comparison method that a useful model has to beat.\\
 Binding axis & Whichever of capacity or tolerance is lower, and therefore sets the allowance.\\
 Bollinger position & Where the latest close sits between the lower and upper 20-day Bollinger bands (0 at the lower band, 1 at the upper band).\\
 Bootstrap interval & A range found by re-sampling the six fold results many times; 95\% of the re-sampled means fall inside it.\\
 Brier score & The average squared gap between the predicted probabilities and what happened; 0 is perfect and a constant one-third forecast scores 0.667.\\
-C1, C2, C3 & The contributions: C1 the leakage-checked evaluation harness, C2 the claim checker with a checked fallback, C3 the planned news and social divergence study.\\
+C1, C2, C3 & The contributions: C1 the leakage-checked evaluation harness, C2 the claim checker with a checked fallback, C3 the planned news and social divergence study (Iteration 2).\\
 Calibration & Adjusting probabilities so that, for example, 70\% predictions come true about 70\% of the time.\\
-Canary & A deliberately leaky input (the centred Bollinger position) that the harness must catch; if it is not caught, the leakage check is broken.\\
+Canary & A deliberately leaky input that the harness must catch: a Bollinger position computed on a window centred on the day, so it uses future prices. If it is not caught, the leakage check is broken.\\
 Capacity & A person's financial ability to absorb a loss: time horizon, savings buffer, income stability, dependants and age.\\
 Checked fallback & The template explanation shown in place of a rejected one, after it passes its own check.\\
 Claim & One checkable statement in an explanation, such as a probability, a feature value or a SHAP direction.\\
 Cohen's kappa & Agreement between two labellers after removing the agreement expected by chance.\\
 Confidence & The probability of the class the model chose.\\
-Decision record & The saved entry for one case: class, probabilities, the 11 inputs, SHAP values and identities.\\
-Divergence & Disagreement between the tone of formal news and of informal social posts; a planned input (C3).\\
+Decision record & The saved entry for one case: class, probabilities, the 11 inputs, SHAP values, the model version and fingerprints (hashes) of the data and code it came from.\\
+Divergence & Disagreement between the tone of formal news and of informal social posts; a planned input (C3, Iteration 2).\\
 Embargo & An extra gap: training rows dated within five calendar days before a test block are removed.\\
 F1 score & For one class, the balance of precision and recall: $2\times\text{precision}\times\text{recall}/(\text{precision}+\text{recall})$.\\
 Fold & One train-then-test round of the walk-forward evaluation; there are six.\\
-Gate A, B, C & The proposal's go/no-go checks: A, leakage controls work (week 7); B, the model beats the linear baseline and is better calibrated (week 12); C, checked explanations and a deployed system (week 18).\\
+Frozen and refit classifiers & Frozen: one model, trained once, both fits the calibration and predicts the 186 final cases. Refit: a model retrained on the rows before the final test block, which reuses the calibration fitted on the frozen model.\\
+Gate A, B, C & The proposal's go/no-go checks: A, leakage controls work (Mid-1); B, the model beats the linear baseline and is better calibrated (FYP-1 final); C, checked explanations and a deployed system (FYP-2 mid).\\
 Grable--Lytton scale & A published 13-question risk-tolerance questionnaire whose total runs from 13 to 47.\\
+Harness & The evaluation code that builds the walk-forward folds, applies the purge and embargo, and runs the clean and deliberately faulty arms.\\
 Hold & The class for a small expected move: a label score between $-0.5$ and $+0.5$.\\
 Isotonic calibration & A calibration that maps scores to probabilities with a step-shaped curve that never goes down.\\
 Label & The correct class used to train and test the model: Buy, Hold or Sell, computed from the five-session return (Figure~\ref{fig:label-timing}).\\
@@ -33,16 +36,17 @@ Lift & A model's macro-F1 minus the random guesser's macro-F1.\\
 Macro-F1 & The average of the F1 scores of Buy, Hold and Sell, so that each class counts equally.\\
 Mutation test & Breaking the pipeline on purpose to check that the tests notice.\\
 Observe & The headline shown when the prototype withholds a Buy or Sell suggestion because the confidence is too low for the profile.\\
+Parity (live and backtest) & Checking that the deployed service gives the same output as the recorded historical experiment for the same date and inputs; planned for Iteration 3.\\
 Precision & Of the cases the model gave a class, the share that really were that class.\\
 Purge & Removing training rows whose five-session label would end on or after the start of the test block.\\
 Recall & Of the cases that really were a class, the share the model found.\\
-Reference labels & The answer key for the social study; here they come from a single AI pass, not from human annotators.\\
+Reference labels & The answer key for the social study; here they come from a single AI pass, not from human annotators. Human labels and Cohen's kappa follow in Iteration 3 (Mid-2).\\
 Reliability curve & A chart of predicted probability against how often the event actually happened.\\
 Required confidence, $\tau$ & The confidence a Buy or Sell needs before it is shown: $\tau(R)=0.80-0.30R$.\\
 Session & One trading day on the New York Stock Exchange calendar.\\
 SHAP value & How much one input pushed the model's score for the chosen class up (supports) or down (opposes).\\
 Stratified random guesser & A baseline that picks classes at random in the proportions seen in training.\\
-Teacher and student & A large model writes example explanations (teacher) to train a small local model (student) later.\\
+Teacher and student & A large model (teacher: the OpenAI GPT-6 assistant) writes example explanations that will train a small local model (student: Phi-3-mini) with QLoRA in Iteration 4.\\
 Temperature calibration & Dividing the model's scores by one number $T$ before turning them into probabilities; a large $T$ makes all classes nearly equal.\\
 Template explanation & The fixed-format explanation that code writes directly from the decision record.\\
 Tolerance & A person's willingness to accept risk, measured by the Grable--Lytton items.\\
