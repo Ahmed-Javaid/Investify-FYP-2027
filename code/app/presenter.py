@@ -184,7 +184,7 @@ def profile_view(collection, record):
     if st.session_state.get('ui_profile_kind'):
         st.caption(st.session_state['ui_profile_kind'] + '. Fictional demonstration answers.')
     with st.expander('Complete the five capacity and thirteen tolerance answers'):
-        st.caption('Grable-Lytton item scoring uses concise paraphrases. No unanswered choice is defaulted.')
+        st.caption('Grable-Lytton items are plain-language paraphrases that keep the published choices and scoring. No unanswered choice is defaulted.')
         with st.form('ui_profile_form'):
             columns = st.columns(2)
             labels = {'horizon': 'When will you need this money?', 'buffer': 'Emergency expenses buffer',

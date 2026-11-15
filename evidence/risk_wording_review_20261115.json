@@ -1,0 +1,565 @@
+{
+  "schema": "investify-risk-wording-review-v1",
+  "created_utc": "2026-11-15T12:46:24.208880+00:00",
+  "reviewed_on": "2026-11-15",
+  "scope": "Iteration 2 item: review the wording of the thirteen Grable-Lytton tolerance items shown by the interface.",
+  "module": {
+    "path": "code/src/investify/risk_profile_gl.py",
+    "sha256_after_change": "6d13c2db1c306e748df8a910652c70001201aee64c81f44c826e5dc5bb5e309d",
+    "sha256_before_change": "8f4cfd3976ca652a054c227e72b397a3404892d52923d9a63513fba3878785a2",
+    "previous_version_commit": "5089998d3d293d7422a9f9282509d2c7d70acb89",
+    "line_endings": "LF; .gitattributes sets * -text, so these bytes are the same in every checkout"
+  },
+  "source": {
+    "url": "https://static.arnaudsylvain.fr/2017/03/The-Grable-and-Lytton-risk-tolerance-scale-15-year-retrospective.pdf",
+    "citation": "Kuzniak, Rabbani, Heo, Ruiz-Menjivar and Grable (2015), The Grable and Lytton risk-tolerance scale: A 15-year retrospective, Financial Services Review 24, 177-192.",
+    "sections_read": "Appendix A, the 13 items (journal pages 189-190), and the scoring key (page 191).",
+    "pdf_sha256": "f3e1ebd03c619da0aecbd183293d941fff771f7536925965b6aaa5967dccd690",
+    "how_read": "PDF fetched on 15 November 2026; its text layer extracted with PyMuPDF and read item by item.",
+    "published_scoring_key": [
+      [
+        4,
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "published_key_matches_weights": true
+  },
+  "method": [
+    "Each terse stem became one clear question, and each option a short phrase, written in the project's own words.",
+    "Scenario, number and order of options, every amount and probability, and the weights were kept; scoring, tolerance_band, the capacity questions and all other logic are unchanged.",
+    "Where the old wording had dropped part of the published scenario, it was restored: item 3 (the saved-for holiday, three weeks before leaving), item 5 (comfort judged from experience), item 7 (the money now sits in safe government bonds), items 9-10 (the gift comes on top of what you already own), item 11 (all of it into one investment).",
+    "Amounts gained thousands separators only ($1000 is now $1,000); their values are unchanged.",
+    "Options were kept to 40 characters or fewer after a browser check at 375 px phone width showed longer options cut off in the open list; at desktop and 800 px widths every label and option shows in full."
+  ],
+  "reviewer_to_confirm": "Rafay Ul Haq",
+  "scoring_changed": false,
+  "checks": {
+    "weights_identical_to_previous_tuple_and_published_key": true,
+    "option_counts_and_order_identical": true,
+    "amounts_and_probabilities_kept_per_option": true,
+    "example_totals_low_middle_high": [
+      13,
+      24,
+      47
+    ],
+    "max_question_words": 21,
+    "max_option_words": 8,
+    "max_option_characters": 40,
+    "dollar_signs_per_question_label_at_most": 1,
+    "longest_word_run_shared_with_published_items": 5,
+    "requirement_anchor_lines_unchanged": {
+      "tolerance_band": 30,
+      "example_answers": 56,
+      "score_profile": 65,
+      "apply_risk_policy": 102
+    }
+  },
+  "interface": {
+    "renders_gl_items": [
+      "code/app/presenter.py profile_view: one selectbox per item, label \"<n>. <question>\", options as plain text; profile_example fills the same option strings."
+    ],
+    "does_not_render_gl_items": [
+      "code/app/mideval_demo.html with code/app/demo_state.js and code/src/investify/demo_server.py /api/profile-contract, which serve the separate three-question prototype in code/src/investify/risk_profile.py."
+    ],
+    "markdown_note": "Streamlit labels accept Markdown with $...$ as LaTeX, so each question keeps at most one dollar sign; selectbox options are not Markdown, so options may show two amounts.",
+    "caption_updated": "code/app/presenter.py: the form caption now says the items are plain-language paraphrases that keep the published choices and scoring."
+  },
+  "tests": {
+    "run_from": "code/",
+    "suites": [
+      {
+        "command": "python -B -m unittest discover -s tests -p \"test_mideval*.py\"",
+        "interpreter": "Python 3.11.9, standard library",
+        "ran": 183,
+        "passed": 179,
+        "errors": 4,
+        "failures": 0,
+        "not_passing": [
+          "test_mideval_llm_evaluation.EvaluationPlanTests.test_plan_only_never_calls_a_model_or_reports_generation_quality",
+          "test_mideval_llm_evaluation.EvaluationPlanTests.test_progress_retains_the_completed_failed_example_before_early_exit",
+          "test_mideval_llm_evaluation.EvaluationPlanTests.test_unavailable_provider_is_blocked_and_no_faithfulness_score_is_invented",
+          "test_mideval_llm_evaluation.EvaluationPlanTests.test_unconfigured_evaluation_is_blocked_without_provider_calls"
+        ],
+        "cause_of_errors": "The four tests call evaluate(), which calls source_revision(code/). The tracked code/source_revision.json declaration lists files relative to code/ that are missing or modified in this checkout (first: .github/workflows/mideval-evidence.yml; 12 missing, 22 modified of 199). Neither edited file is in that declaration.",
+        "same_errors_before_change": true,
+        "isolated_rerun": {
+          "ran": 183,
+          "passed": 183,
+          "errors": 0,
+          "failures": 0,
+          "not_passing": [],
+          "how": "Temporary copy without .git or .env, given a current declaration as code/scripts/run_mid1_ci.py does in CI; the worktree file was not touched."
+        }
+      },
+      {
+        "command": "python -B -m unittest discover -s tests -p test_presenter_ui.py -v",
+        "interpreter": "E:\\AI-Tools\\Temp\\investify-ui-py311 (requirements-demo-runtime.txt: streamlit 1.63.0)",
+        "ran": 19,
+        "passed": 19,
+        "errors": 0,
+        "failures": 0,
+        "not_passing": []
+      },
+      {
+        "command": "python -B -m unittest discover -s tests -p test_streamlit_mideval.py -v",
+        "interpreter": "E:\\AI-Tools\\Temp\\investify-ui-py311 (requirements-demo-runtime.txt: streamlit 1.63.0)",
+        "ran": 24,
+        "passed": 24,
+        "errors": 0,
+        "failures": 0,
+        "not_passing": []
+      }
+    ],
+    "tests_changed": [],
+    "additional_checks": [
+      "Streamlit AppTest of app/streamlit_app.py: all 13 labels and option lists match GL_ITEMS; highest choices submit as 47/47 (High), lowest as 13/47 (Low); an unanswered item is refused; both fictional examples still apply.",
+      "Built-in browser at 800 px and 375 px: labels wrap without overlap, dollar amounts show as text, and every option is readable in the open list at 375 px; at 375 px the closed box shortens selected values over about 35 characters with an ellipsis, as Streamlit does for any long value.",
+      "ruff 0.14.0 check --select E4,E9,F on the CI UI file list plus risk_profile_gl.py: no findings."
+    ]
+  },
+  "limits": "The wording is not population-validated, and suitability advice for real investors is outside an educational tool's scope.",
+  "items": [
+    {
+      "item": 1,
+      "old_question": "Friend's risk description?",
+      "new_question": "How would your closest friend describe you when it comes to taking risks?",
+      "old_options": [
+        "Speculator",
+        "Researcher",
+        "Cautious",
+        "Avoider"
+      ],
+      "new_options": [
+        "Takes big gambles",
+        "Takes risks only after enough research",
+        "Generally cautious",
+        "Avoids risk whenever possible"
+      ],
+      "weights": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "new_question_words": 13,
+      "new_option_words": [
+        3,
+        6,
+        2,
+        4
+      ],
+      "reason": "Old stem did not say who describes whom or about what; one-word options such as 'Researcher' hid the published meanings, now stated as behaviours."
+    },
+    {
+      "item": 2,
+      "old_question": "Game-show choice?",
+      "new_question": "On a TV game show, you can pick one of these options. Which do you take?",
+      "old_options": [
+        "$1000 certain",
+        "50%: $5000",
+        "25%: $10000",
+        "5%: $100000"
+      ],
+      "new_options": [
+        "$1,000 cash, guaranteed",
+        "A 50% chance to win $5,000",
+        "A 25% chance to win $10,000",
+        "A 5% chance to win $100,000"
+      ],
+      "weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "new_question_words": 16,
+      "new_option_words": [
+        3,
+        6,
+        6,
+        6
+      ],
+      "reason": "Old stem gave no setting or instruction; the options now read as the four game-show choices with their stated chances and prizes."
+    },
+    {
+      "item": 3,
+      "old_question": "Job lost before holiday?",
+      "new_question": "Three weeks before a once-in-a-lifetime holiday you saved for, you lose your job. What do you do?",
+      "old_options": [
+        "Cancel",
+        "Downgrade",
+        "Continue",
+        "Extend"
+      ],
+      "new_options": [
+        "Cancel the holiday",
+        "Take a much cheaper holiday instead",
+        "Go as planned to prepare for job-hunting",
+        "Extend it: maybe your last luxury trip"
+      ],
+      "weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "new_question_words": 17,
+      "new_option_words": [
+        3,
+        6,
+        7,
+        7
+      ],
+      "reason": "Old stem dropped the saved-for holiday and the three-week timing; one-word options now carry the published reasons (preparing to job-hunt, a last luxury trip)."
+    },
+    {
+      "item": 4,
+      "old_question": "$20000 unexpected: invest where?",
+      "new_question": "You are suddenly given $20,000 to invest. Where would you put it?",
+      "old_options": [
+        "Deposits",
+        "Quality bonds",
+        "Equities"
+      ],
+      "new_options": [
+        "Bank savings or insured deposits",
+        "Safe, top-rated bonds or bond funds",
+        "Company shares or stock funds"
+      ],
+      "weights": [
+        1,
+        2,
+        3
+      ],
+      "new_question_words": 12,
+      "new_option_words": [
+        5,
+        6,
+        5
+      ],
+      "reason": "Old stem was a fragment and 'Deposits'/'Equities' were jargon; options now name bank or insured deposits, safe bonds or bond funds, and shares or stock funds."
+    },
+    {
+      "item": 5,
+      "old_question": "Equity-investing comfort?",
+      "new_question": "Based on your experience so far, how comfortable are you putting money into stocks or stock funds?",
+      "old_options": [
+        "No comfort",
+        "Some comfort",
+        "High comfort"
+      ],
+      "new_options": [
+        "Not comfortable at all",
+        "Fairly comfortable",
+        "Very comfortable"
+      ],
+      "weights": [
+        1,
+        2,
+        3
+      ],
+      "new_question_words": 17,
+      "new_option_words": [
+        4,
+        2,
+        2
+      ],
+      "reason": "'Equity-investing comfort?' was jargon and left out that comfort is judged from experience; options are now complete comfort levels."
+    },
+    {
+      "item": 6,
+      "old_question": "Risk evokes?",
+      "new_question": "What do you think of first when you hear the word 'risk'?",
+      "old_options": [
+        "Downside",
+        "Ambiguity",
+        "Potential",
+        "Excitement"
+      ],
+      "new_options": [
+        "Losing something",
+        "Not knowing what will happen",
+        "A chance to gain",
+        "A thrill or excitement"
+      ],
+      "weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "new_question_words": 12,
+      "new_option_words": [
+        2,
+        5,
+        4,
+        4
+      ],
+      "reason": "'Risk evokes?' was unclear, and 'Ambiguity' and 'Potential' drifted from the published meanings; options now express loss, uncertainty, opportunity and thrill plainly."
+    },
+    {
+      "item": 7,
+      "old_question": "Experts favour hard assets over bonds:",
+      "new_question": "Your savings are mostly in safe government bonds. Experts expect gold and property to do better. What do you do?",
+      "old_options": [
+        "Keep bonds",
+        "Half cash/half assets",
+        "All assets",
+        "Borrow for assets"
+      ],
+      "new_options": [
+        "Keep the bonds",
+        "Half to cash, half to gold or property",
+        "Put it all in gold or property",
+        "All in gold or property, plus a loan"
+      ],
+      "weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "new_question_words": 20,
+      "new_option_words": [
+        3,
+        8,
+        7,
+        8
+      ],
+      "reason": "Old stem left out that the money now sits in safe government bonds, and 'assets' was undefined; options now name gold or property and the borrowing in the last choice."
+    },
+    {
+      "item": 8,
+      "old_question": "Choose best/worst payoff:",
+      "new_question": "Each choice shows an investment's best-case gain and worst-case loss. Which investment would you pick?",
+      "old_options": [
+        "+200/0",
+        "+800/-200",
+        "+2600/-800",
+        "+4800/-2400"
+      ],
+      "new_options": [
+        "Best: gain $200; worst: lose nothing",
+        "Best: gain $800; worst: lose $200",
+        "Best: gain $2,600; worst: lose $800",
+        "Best: gain $4,800; worst: lose $2,400"
+      ],
+      "weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "new_question_words": 15,
+      "new_option_words": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "reason": "The '+200/0' notation was cryptic; each option now states its best-case gain and worst-case loss in dollars."
+    },
+    {
+      "item": 9,
+      "old_question": "Extra $1000: gain choice?",
+      "new_question": "You are given $1,000 on top of what you already own. Which of these do you choose?",
+      "old_options": [
+        "500 guaranteed",
+        "50% 1000, otherwise 0"
+      ],
+      "new_options": [
+        "Gain $500 for sure",
+        "50% chance: gain $1,000 or nothing"
+      ],
+      "weights": [
+        1,
+        3
+      ],
+      "new_question_words": 17,
+      "new_option_words": [
+        4,
+        6
+      ],
+      "reason": "Old wording lacked context and currency signs; the question states the $1,000 gift and stays neutral like the published item, and the options state the sure and 50% gains."
+    },
+    {
+      "item": 10,
+      "old_question": "Extra $2000: loss choice?",
+      "new_question": "You are given $2,000 on top of what you already own. Which of these do you choose?",
+      "old_options": [
+        "500 guaranteed loss",
+        "50% lose 1000, otherwise 0"
+      ],
+      "new_options": [
+        "Lose $500 for sure",
+        "50% chance: lose $1,000 or nothing"
+      ],
+      "weights": [
+        1,
+        3
+      ],
+      "new_question_words": 17,
+      "new_option_words": [
+        4,
+        6
+      ],
+      "reason": "Same repair as item 9 for the loss-framed pair; the question stays neutral and the options state the sure and 50% losses."
+    },
+    {
+      "item": 11,
+      "old_question": "$100000 inheritance; one allocation?",
+      "new_question": "You inherit $100,000, but must put all of it into one investment. Which do you choose?",
+      "old_options": [
+        "Cash",
+        "Mixed fund",
+        "15 equities",
+        "Commodities"
+      ],
+      "new_options": [
+        "Bank savings or a money-market fund",
+        "A fund mixing stocks and bonds",
+        "Shares in 15 different companies",
+        "Gold, silver, oil or other commodities"
+      ],
+      "weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "new_question_words": 16,
+      "new_option_words": [
+        6,
+        6,
+        5,
+        6
+      ],
+      "reason": "Fragment stem left out the all-in-one condition; options now describe a savings or money-market fund, a stock-and-bond fund, shares in 15 companies and commodities."
+    },
+    {
+      "item": 12,
+      "old_question": "$20000: low/medium/high risk mix?",
+      "new_question": "You must invest $20,000. Which mix of low-, medium- and high-risk investments appeals to you most?",
+      "old_options": [
+        "60/30/10",
+        "30/40/30",
+        "10/40/50"
+      ],
+      "new_options": [
+        "60% low, 30% medium, 10% high risk",
+        "30% low, 40% medium, 30% high risk",
+        "10% low, 40% medium, 50% high risk"
+      ],
+      "weights": [
+        1,
+        2,
+        3
+      ],
+      "new_question_words": 16,
+      "new_option_words": [
+        7,
+        7,
+        7
+      ],
+      "reason": "'60/30/10' did not say what the numbers meant; options now give the low-, medium- and high-risk percentages."
+    },
+    {
+      "item": 13,
+      "old_question": "Trusted geologist; 20% success, payoff 50-100x or 0; stake?",
+      "new_question": "How much would you put into a trusted geologist friend's gold mine: 20% chance of 50-100 times your money, otherwise nothing?",
+      "old_options": [
+        "No stake",
+        "1 monthly salary",
+        "3 monthly salaries",
+        "6 monthly salaries"
+      ],
+      "new_options": [
+        "Nothing at all",
+        "1 month's pay",
+        "3 months' pay",
+        "6 months' pay"
+      ],
+      "weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "new_question_words": 21,
+      "new_option_words": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "reason": "Abbreviated stem ('50-100x or 0; stake?') becomes one complete question; options give the stake in months of pay."
+    }
+  ]
+}
