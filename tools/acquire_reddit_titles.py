@@ -5,11 +5,12 @@ Only the fields the study uses are kept (id, subreddit, created_utc, title and t
 archive's retrieval time) together with the SHA-256 of every full response; author and
 body fields are dropped. Requests are sequential with a minimum gap between them.
 
-Each subreddit is first probed with a one-day title search. Where title search answers,
-every company's search terms are searched over yearly chunks, and a chunk the archive
-cannot answer is halved down to one day. Days that still fail, and whole subreddits whose
-title search does not answer, are listed in full and filtered locally for the subreddits
-the rule file allows; anything else is recorded as a gap. --resume continues a stopped run.
+Each subreddit is probed with a one-day title search. Where the archive answers it, every
+company's search terms are searched over yearly chunks (100 posts per request: the archive
+refuses limit=auto with a title search). Where title search times out, the rule file allows
+listing stocks, investing and StockMarket in full and filtering locally; listings page
+through calendar months. In both modes a range the archive cannot answer is halved down to
+one day; a day that still fails is recorded as a gap. --resume continues a stopped run.
 """
 import argparse
 from datetime import datetime, timezone
@@ -31,11 +32,12 @@ USER_AGENT = 'investify-fyp-research/1.0 (academic, non-commercial)'
 KEEP = ('id', 'subreddit', 'created_utc', 'title', 'retrieved_on', 'retrieved_utc')
 FULL_PAGE = 100            # a response with fewer posts than this ends the range
 DAY = 86400
-SCHEMA = 'investify-reddit-title-download-v1'
+SCHEMA = 'investify-reddit-title-download-v2'
 LISTING_ALLOWED = {'stocks', 'investing', 'StockMarket'}
 # PLTR has no price rows before its first session (2020-09-30), so its search starts a month earlier.
 COMPANY_SEARCH_START = {'PLTR': '2020-09-01'}
 PROBE_DAY = ('2019-01-02', 'AAPL')
+TIMEOUT_WAITS = (10, 30, 60)
 
 
 def now():
@@ -68,8 +70,12 @@ def committed_rule_file(path):
                                   'sha256': hashlib.sha256(blob.replace(b'\r\n', b'\n')).hexdigest()}
 
 
+class RequestRejected(RuntimeError):
+    """The archive refused the request itself (not a timeout or rate limit): a client bug."""
+
+
 class Archive:
-    """Sequential client: a minimum gap between requests, short retries for the archive's
+    """Sequential client: a minimum gap between requests, patient retries for the archive's
     own query timeouts, longer backoff for rate limits, server errors and lost connections."""
 
     def __init__(self, gap_seconds, sleeper=time.sleep):
@@ -93,28 +99,28 @@ class Archive:
         except (URLError, TimeoutError, OSError) as error:
             return 'connection', None, type(error).__name__, None
 
-    def get(self, params, *, timeout_retries=1):
-        timeouts, backoff, note = 0, iter((10, 30, 60, 120)), None
+    def get(self, params):
+        """(status, raw bytes) on success; (status, None, note) after exhausting retries on
+        timeouts, rate limits or server errors. Any other refusal raises RequestRejected."""
+        timeouts, backoff = iter(TIMEOUT_WAITS), iter((10, 30, 60, 120))
         while True:
             status, raw, note, reset = self._once(params)
             if raw is not None:
                 return status, raw, None
             if status == 422 and 'Timeout' in (note or ''):
-                timeouts += 1
-                if timeouts > timeout_retries:
+                wait = next(timeouts, None)
+                if wait is None:
                     return status, None, note
-                self.sleep(5)
-                continue
-            if status == 429:
+                self.sleep(wait)
+            elif status == 429:
                 self.sleep(min(float(reset or 30), 300))
-                continue
-            if status in ('connection', 500, 502, 503, 504):
+            elif status in ('connection', 500, 502, 503, 504):
                 wait = next(backoff, None)
                 if wait is None:
                     return status, None, note
                 self.sleep(wait)
-                continue
-            return status, None, note
+            else:
+                raise RequestRejected(f'{status}: {note} for {params}')
 
 
 def page_count(folder):
@@ -125,7 +131,7 @@ def fetch_range(archive, folder, params_base, start, end, record):
     """Page forward through [start, end) for one query; True if complete, False if it failed."""
     cursor, seen_last = start, None
     while True:
-        params = dict(params_base, after=cursor, before=end, limit='auto', sort='asc')
+        params = dict(params_base, after=cursor, before=end, sort='asc')
         status, raw, note = archive.get(params)
         if raw is None:
             record['failures'].append({'after': cursor, 'before': end, 'status': status, 'note': note})
@@ -149,7 +155,8 @@ def fetch_range(archive, folder, params_base, start, end, record):
 
 
 def chunked(archive, folder, params_base, start, end, record):
-    """Title search over [start, end), halving a chunk the archive cannot answer, down to a day."""
+    """Fetch [start, end), halving a range the archive cannot answer, down to one day.
+    Returns the days that still failed."""
     if fetch_range(archive, folder, params_base, start, end, record):
         record['completed_ranges'].append([start, end])
         return []
@@ -179,10 +186,25 @@ def chunks(start, end, unit):
 
 
 def new_record():
-    return {'pages': 0, 'posts': 0, 'failures': [], 'completed_ranges': [], 'unanswered': [], 'done': False}
+    return {'pages': 0, 'posts': 0, 'failures': [], 'completed_ranges': [], 'gaps': [], 'done': False}
 
 
-def run(rule, identity, snapshot, receipt, archive, *, resume):
+def run_record(archive, folder, params_base, pieces, record, save):
+    """Fetch each piece with halving; skip pieces already finished on an earlier run."""
+    folder.mkdir(parents=True, exist_ok=True)
+    record['pages'] = page_count(folder)
+    finished = {tuple(piece) for piece in record['completed_ranges']}
+    done_until = max([end for _, end in record['completed_ranges']] + [pieces[0][0]]) if pieces else 0
+    for piece in pieces:
+        if tuple(piece) in finished or piece[1] <= done_until:
+            continue
+        record['gaps'] += chunked(archive, folder, params_base, max(piece[0], done_until), piece[1], record)
+        save()
+    record['done'] = True
+    save()
+
+
+def run(rule, identity, snapshot, receipt, archive, *, resume, earlier_attempts):
     social = rule['social_data']
     window_start, window_end = epoch(social['window']['start']), epoch(social['window']['end']) + DAY
     state_path = snapshot / 'state.json'
@@ -196,67 +218,38 @@ def run(rule, identity, snapshot, receipt, archive, *, resume):
         if subreddit not in state['modes']:
             day, term = PROBE_DAY
             status, raw, note = archive.get({'subreddit': subreddit, 'title': term, 'after': epoch(day),
-                                             'before': epoch(day) + DAY, 'limit': 'auto', 'sort': 'asc'},
-                                            timeout_retries=2)
-            state['modes'][subreddit] = {'title_search': raw is not None, 'probe_status': status, 'probe_note': note}
+                                             'before': epoch(day) + DAY, 'limit': FULL_PAGE, 'sort': 'asc'})
+            title_search = raw is not None or subreddit not in LISTING_ALLOWED
+            state['modes'][subreddit] = {'title_search': title_search, 'probe_status': status, 'probe_note': note}
             save()
-        title_search = state['modes'][subreddit]['title_search']
-        unanswered = []
-        if title_search:
+        if state['modes'][subreddit]['title_search']:
             for company, terms in social['search_terms'].items():
                 start = max(window_start, epoch(COMPANY_SEARCH_START.get(company, social['window']['start'])))
                 for term in terms:
                     key = f'{subreddit}/{company}/{term}'
                     record = state['streams'].setdefault(key, new_record())
-                    folder = snapshot / subreddit / company / term
-                    folder.mkdir(parents=True, exist_ok=True)
-                    if not record['done']:
-                        record['pages'] = page_count(folder)
-                        done_until = max([end for _, end in record['completed_ranges']] + [start])
-                        for piece in chunks(done_until, window_end, 'year') if done_until < window_end else []:
-                            record['unanswered'] += chunked(archive, folder, {'subreddit': subreddit, 'title': term},
-                                                            piece[0], piece[1], record)
-                            save()
-                        record['done'] = True
-                        save()
-                        print(f'{now()[:19]} {key}: posts={record["posts"]} pages={record["pages"]} '
-                              f'unanswered_days={len(record["unanswered"])} requests={archive.requests}', flush=True)
-                    unanswered += record['unanswered']
-            ranges = sorted({tuple(piece) for piece in unanswered})
-        else:
-            ranges = [tuple(piece) for piece in chunks(window_start, window_end, 'month')]
-        listing = state['listing'].setdefault(subreddit, dict(new_record(), ranges=[list(r) for r in ranges],
-                                                              gaps=[], mode='whole_subreddit' if not title_search
-                                                              else 'unanswered_days'))
-        if ranges and not listing['done']:
-            if subreddit in LISTING_ALLOWED:
-                folder = snapshot / subreddit / '_listing'
-                folder.mkdir(parents=True, exist_ok=True)
-                listing['pages'] = page_count(folder)
-                finished = {tuple(piece) for piece in listing['completed_ranges'] + listing['gaps']}
-                for piece in ranges:
-                    if piece in finished:
+                    if record['done']:
                         continue
-                    if fetch_range(archive, folder, {'subreddit': subreddit}, piece[0], piece[1], listing):
-                        listing['completed_ranges'].append(list(piece))
-                    else:
-                        listing['gaps'].append(list(piece))
-                    save()
-                    if len(listing['completed_ranges']) % 6 == 0:
-                        print(f'{now()[:19]} {subreddit} listing: ranges done={len(listing["completed_ranges"])}'
-                              f'/{len(ranges)} posts={listing["posts"]} requests={archive.requests}', flush=True)
-            else:
-                listing['gaps'] = [list(piece) for piece in ranges]
-            listing['done'] = True
-            save()
-            print(f'{now()[:19]} {subreddit} listing ({listing["mode"]}): ranges={len(ranges)} '
-                  f'posts={listing["posts"]} gaps={len(listing["gaps"])}', flush=True)
+                    run_record(archive, snapshot / subreddit / company / term,
+                               {'subreddit': subreddit, 'title': term, 'limit': FULL_PAGE},
+                               chunks(start, window_end, 'year'), record, save)
+                    print(f'{now()[:19]} {key}: posts={record["posts"]} pages={record["pages"]} '
+                          f'gaps={len(record["gaps"])} requests={archive.requests}', flush=True)
+        else:
+            record = state['listing'].setdefault(subreddit, new_record())
+            if not record['done']:
+                run_record(archive, snapshot / subreddit / '_listing', {'subreddit': subreddit, 'limit': 'auto'},
+                           chunks(window_start, window_end, 'month'), record, save)
+            print(f'{now()[:19]} {subreddit} listing: posts={record["posts"]} pages={record["pages"]} '
+                  f'gaps={len(record["gaps"])} requests={archive.requests}', flush=True)
     report = {'schema': SCHEMA, 'completed_utc': now(), 'rule_file': identity, 'snapshot_directory': str(snapshot),
               'source': BASE, 'kept_fields': list(KEEP), 'search_start_overrides': COMPANY_SEARCH_START,
-              'listing_note': 'Listings page forward through calendar months or single days with limit=auto; '
-                              'they return every post in the range, the same posts a day-by-day listing returns.',
+              'earlier_attempts': earlier_attempts,
+              'listing_note': 'Listings page forward through calendar months with limit=auto and return every '
+                              'post in the range, the same posts a day-by-day listing returns.',
               'status': 'downloaded', 'requests_this_invocation': archive.requests, 'modes': state['modes'],
               'streams': state['streams'], 'listing': state['listing'],
+              'gap_days': sum(len(r['gaps']) for r in list(state['streams'].values()) + list(state['listing'].values())),
               'posts_received_before_deduplication': sum(r['posts'] for r in state['streams'].values())
               + sum(r['posts'] for r in state['listing'].values())}
     write_new(receipt, (json.dumps(report, indent=1) + '\n').encode('utf-8'))
@@ -269,6 +262,8 @@ def main():
     parser.add_argument('--snapshot', type=Path, required=True)
     parser.add_argument('--receipt', type=Path, required=True)
     parser.add_argument('--gap-seconds', type=float, default=1.5)
+    parser.add_argument('--earlier-attempt', action='append', default=[],
+                        help='a stopped earlier attempt to record in the receipt, as "folder: reason"')
     parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
     rule, identity = committed_rule_file(args.rule_file)
@@ -282,9 +277,10 @@ def main():
     if args.gap_seconds < 1:
         raise ValueError('Keep at least one second between requests')
     snapshot.mkdir(parents=True, exist_ok=args.resume)
-    report = run(rule, identity, snapshot, receipt, Archive(args.gap_seconds), resume=args.resume)
+    report = run(rule, identity, snapshot, receipt, Archive(args.gap_seconds), resume=args.resume,
+                 earlier_attempts=args.earlier_attempt)
     print(json.dumps({'status': report['status'], 'posts': report['posts_received_before_deduplication'],
-                      'requests': report['requests_this_invocation']}, indent=2))
+                      'gap_days': report['gap_days'], 'requests': report['requests_this_invocation']}, indent=2))
     print('Receipt:', receipt)
     return 0
 
