@@ -7,10 +7,12 @@ body fields are dropped. Requests are sequential with a minimum gap between them
 
 Each subreddit is probed with a one-day title search. Where the archive answers it, every
 company's search terms are searched over yearly chunks (100 posts per request: the archive
-refuses limit=auto with a title search). Where title search times out, the rule file allows
-listing stocks, investing and StockMarket in full and filtering locally; listings page
-through calendar months. In both modes a range the archive cannot answer is halved down to
-one day; a day that still fails is recorded as a gap. --resume continues a stopped run.
+refuses limit=auto with a title search). For stocks, investing and StockMarket, the rule file
+allows a full listing filtered locally where title search keeps failing: the first title
+search that still fails after its retries switches that subreddit to listing, and the
+failure is recorded. Listings page through calendar months. Elsewhere a range the archive
+cannot answer is halved down to one day; a day that still fails is recorded as a gap.
+--resume continues a stopped run.
 """
 import argparse
 from datetime import datetime, timezone
@@ -154,12 +156,19 @@ def fetch_range(archive, folder, params_base, start, end, record):
             return True
 
 
-def chunked(archive, folder, params_base, start, end, record):
+class SwitchToListing(Exception):
+    """Title search failed in a subreddit the rule file allows to be listed in full."""
+
+
+def chunked(archive, folder, params_base, start, end, record, stop_on_failure=False):
     """Fetch [start, end), halving a range the archive cannot answer, down to one day.
-    Returns the days that still failed."""
+    Returns the days that still failed. With stop_on_failure, the first failure ends title
+    search for the subreddit instead (the rule file then lists it in full)."""
     if fetch_range(archive, folder, params_base, start, end, record):
         record['completed_ranges'].append([start, end])
         return []
+    if stop_on_failure:
+        raise SwitchToListing(record['failures'][-1])
     if end - start <= DAY:
         return [[start, end]]
     middle = start + (end - start) // 2
@@ -189,7 +198,7 @@ def new_record():
     return {'pages': 0, 'posts': 0, 'failures': [], 'completed_ranges': [], 'gaps': [], 'done': False}
 
 
-def run_record(archive, folder, params_base, pieces, record, save):
+def run_record(archive, folder, params_base, pieces, record, save, stop_on_failure=False):
     """Fetch each piece with halving; skip pieces already finished on an earlier run."""
     folder.mkdir(parents=True, exist_ok=True)
     record['pages'] = page_count(folder)
@@ -198,8 +207,11 @@ def run_record(archive, folder, params_base, pieces, record, save):
     for piece in pieces:
         if tuple(piece) in finished or piece[1] <= done_until:
             continue
-        record['gaps'] += chunked(archive, folder, params_base, max(piece[0], done_until), piece[1], record)
-        save()
+        try:
+            record['gaps'] += chunked(archive, folder, params_base, max(piece[0], done_until), piece[1], record,
+                                      stop_on_failure)
+        finally:
+            save()
     record['done'] = True
     save()
 
@@ -223,19 +235,26 @@ def run(rule, identity, snapshot, receipt, archive, *, resume, earlier_attempts)
             state['modes'][subreddit] = {'title_search': title_search, 'probe_status': status, 'probe_note': note}
             save()
         if state['modes'][subreddit]['title_search']:
-            for company, terms in social['search_terms'].items():
-                start = max(window_start, epoch(COMPANY_SEARCH_START.get(company, social['window']['start'])))
-                for term in terms:
-                    key = f'{subreddit}/{company}/{term}'
-                    record = state['streams'].setdefault(key, new_record())
-                    if record['done']:
-                        continue
-                    run_record(archive, snapshot / subreddit / company / term,
-                               {'subreddit': subreddit, 'title': term, 'limit': FULL_PAGE},
-                               chunks(start, window_end, 'year'), record, save)
-                    print(f'{now()[:19]} {key}: posts={record["posts"]} pages={record["pages"]} '
-                          f'gaps={len(record["gaps"])} requests={archive.requests}', flush=True)
-        else:
+            try:
+                for company, terms in social['search_terms'].items():
+                    start = max(window_start, epoch(COMPANY_SEARCH_START.get(company, social['window']['start'])))
+                    for term in terms:
+                        key = f'{subreddit}/{company}/{term}'
+                        record = state['streams'].setdefault(key, new_record())
+                        if record['done']:
+                            continue
+                        run_record(archive, snapshot / subreddit / company / term,
+                                   {'subreddit': subreddit, 'title': term, 'limit': FULL_PAGE},
+                                   chunks(start, window_end, 'year'), record, save,
+                                   stop_on_failure=subreddit in LISTING_ALLOWED)
+                        print(f'{now()[:19]} {key}: posts={record["posts"]} pages={record["pages"]} '
+                              f'gaps={len(record["gaps"])} requests={archive.requests}', flush=True)
+            except SwitchToListing as failure:
+                state['modes'][subreddit].update(title_search=False, switched_to_listing_utc=now(),
+                                                 title_search_failure=failure.args[0])
+                save()
+                print(f'{now()[:19]} {subreddit}: title search failed {failure.args[0]}; listing in full', flush=True)
+        if not state['modes'][subreddit]['title_search']:
             record = state['listing'].setdefault(subreddit, new_record())
             if not record['done']:
                 run_record(archive, snapshot / subreddit / '_listing', {'subreddit': subreddit, 'limit': 'auto'},
