@@ -9,67 +9,31 @@ earlier is overwritten: both outputs must not exist yet.
 """
 import argparse
 from datetime import datetime, timezone
-import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
 import numpy as np
-import pandas as pd
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from investify.panel import gate_b  # noqa: E402
 from investify.panel.calendar import CUTOFF_RULE, NYSEActualCloseCalendar  # noqa: E402
-from investify.panel.data import bars_frame, news_frame, read_pages  # noqa: E402
+from investify.panel.inputs import load_audited_inputs, score_headlines, sha256_file  # noqa: E402
 from investify.panel.harness import PANEL_ARMS, build_panel_matrices, panel_row_mask, run_panel_arm  # noqa: E402
 from investify.panel.protocols import load_committed  # noqa: E402
 from investify.panel.splits import SPLIT_CONTRACT  # noqa: E402
 
 CODE = Path(__file__).resolve().parents[1]
 REPOSITORY = CODE.parent
-FINBERT = Path("E:/AI-Tools/Cache/models/ProsusAI_finbert_0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031")
-FINBERT_REVISION = "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
-OCTOBER_SCORES = Path("E:/AI-Tools/Cache/finbert_scores/alpaca_revision_conservative_20261012_run01/finbert_scores.parquet")
 PACKAGES = ("numpy", "pandas", "scikit-learn", "scipy", "xgboost", "pandas_market_calendars", "torch", "transformers")
-
-
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def git(*args) -> str:
     return subprocess.check_output(["git", "-C", str(REPOSITORY), *args], text=True).strip()
-
-
-def score_headlines(news: dict[str, pd.DataFrame], cache_dir: Path, threads: int) -> tuple[dict, dict]:
-    """Attach FinBERT polarity to every headline, scoring only texts not already cached."""
-    import torch
-    from investify.features.sentiment import FinBERTScorer
-
-    torch.set_num_threads(threads)
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    cache_file = cache_dir / "finbert_scores.parquet"
-    seeded = False
-    if not cache_file.exists() and OCTOBER_SCORES.exists():
-        shutil.copyfile(OCTOBER_SCORES, cache_file)     # the October cache stays untouched
-        seeded = True
-    scorer = FinBERTScorer(str(cache_dir), device="cpu", model_path=FINBERT)
-    texts = pd.concat([frame[["headline"]] for frame in news.values()], ignore_index=True).drop_duplicates()
-    scorer.score(texts, text_col="headline", batch_size=64)
-    scored = {}
-    for ticker, frame in news.items():
-        merged = scorer.score(frame, text_col="headline")
-        if merged["polarity"].isna().any():
-            raise ValueError(f"{ticker}: headlines without a score")
-        scored[ticker] = merged
-    return scored, {"cache": str(cache_file), "cache_sha256": sha256_file(cache_file),
-                    "seeded_from_october_cache": seeded, "model_path": str(FINBERT), "revision": FINBERT_REVISION,
-                    "unique_headlines": int(len(texts)), "threads": threads}
 
 
 def strip_arrays(result: dict) -> dict:
@@ -104,23 +68,9 @@ def main() -> int:
     cfg = yaml.safe_load((CODE / "config/spike.yaml").read_text(encoding="utf-8"))
     started = datetime.now(timezone.utc).isoformat()
 
-    snapshot = Path(audit["snapshot"])
-    prices, news, inputs = {}, {}, {}
-    for ticker in audit["admitted"]:
-        company = audit["companies"][ticker]
-        news_folder = Path(company["news_source"])
-        symbols = ["FB", "META"] if ticker == "META" else [ticker]
-        frame, counts = news_frame(read_pages(news_folder), ticker=ticker, symbols=symbols,
-                                   start=company["window"]["start"], end="2023-12-31")
-        if counts["kept_rows"] != company["news_counts"]["kept_rows"]:
-            raise ValueError(f"{ticker}: news rows differ from the audit")
-        bars = bars_frame(read_pages(snapshot / ticker / "prices" / "all"), ticker)
-        prices[ticker] = bars[["ticker", "date", "open", "high", "low", "close", "volume"]].copy()
-        news[ticker] = frame
-        inputs[ticker] = {"news_pages": str(news_folder), "news_rows": int(len(frame)),
-                          "price_pages": str(snapshot / ticker / "prices" / "all"), "price_rows": int(len(bars)),
-                          "price_adjustment": "all (split and cash dividend)"}
-        print(f"{ticker}: {len(frame)} headlines, {len(bars)} bars", flush=True)
+    prices, news, inputs = load_audited_inputs(audit)
+    for ticker in news:
+        print(f"{ticker}: {inputs[ticker]['news_rows']} headlines, {inputs[ticker]['price_rows']} bars", flush=True)
 
     scored, scoring = score_headlines(news, args.score_cache.resolve(), args.threads)
     calendar = NYSEActualCloseCalendar()
