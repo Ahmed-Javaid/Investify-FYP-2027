@@ -93,8 +93,43 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  leakage-canary:
+    # The build fails if the deliberately leaked arm stops being detected. The test drives the
+    # real harness code over a seeded synthetic market, because the NVDA store is Git-ignored
+    # and licensed; every real experiment also repeats the canary on its own data.
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Keep Git checkout translation explicit
+        working-directory: .
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.11'
+      - name: Install the pinned harness runtime
+        run: python -B -m pip install -r requirements-canary.txt
+      - name: Fail the build if the leakage canary stops firing
+        run: python -B -m pytest tests/test_ci_leak_canary.py tests/test_panel_calendar.py -v -p no:cacheprovider --junitxml=artifacts/ci_evidence/leakage-canary/junit.xml
+      - name: Keep the canary test report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: leakage-canary-${{ matrix.os }}
+          path: code/artifacts/ci_evidence/leakage-canary/
+          if-no-files-found: warn
+          retention-days: 14
+
   delivery:
-    needs: [evidence, streamlit-ui]
+    needs: [evidence, streamlit-ui, leakage-canary]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
