@@ -16,23 +16,30 @@ from investify.panel.data import bars_frame, news_frame, read_pages
 FINBERT = Path("E:/AI-Tools/Cache/models/ProsusAI_finbert_0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031")
 FINBERT_REVISION = "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
 OCTOBER_SCORES = Path("E:/AI-Tools/Cache/finbert_scores/alpaca_revision_conservative_20261012_run01/finbert_scores.parquet")
-WINDOW_END = "2023-12-31"
 
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def load_audited_inputs(audit: dict):
-    """Prices and news for every company the audit admitted, checked against the audit's counts."""
+def load_audited_inputs(audit: dict, rule: dict):
+    """Prices and news for every company the audit admitted, checked against the audit's counts.
+
+    The news window is the audit rule's (each candidate's window_start, else the rule window),
+    exactly as scripts/audit_panel_companies.py read it, so holiday headlines that map to the
+    first session are kept.
+    """
     snapshot = Path(audit["snapshot"])
+    starts = {candidate["ticker"]: candidate.get("window_start", rule["window"]["start"])
+              for candidate in rule["candidates"]}
+    starts.setdefault(rule["reference_company"]["ticker"], rule["window"]["start"])
     prices, news, inputs = {}, {}, {}
     for ticker in audit["admitted"]:
         company = audit["companies"][ticker]
         folder = Path(company["news_source"])
         symbols = ["FB", "META"] if ticker == "META" else [ticker]
         frame, counts = news_frame(read_pages(folder), ticker=ticker, symbols=symbols,
-                                   start=company["window"]["start"], end=WINDOW_END)
+                                   start=starts[ticker], end=rule["window"]["end"])
         if counts["kept_rows"] != company["news_counts"]["kept_rows"]:
             raise ValueError(f"{ticker}: news rows differ from the audit")
         bars = bars_frame(read_pages(snapshot / ticker / "prices" / "all"), ticker)

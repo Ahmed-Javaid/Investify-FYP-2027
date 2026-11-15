@@ -61,14 +61,14 @@ def main() -> int:
         raise ValueError(f"Commit the code and rules before a scientific run:\n{dirty}")
     untracked = git("status", "--porcelain", "--", "code/src", "code/scripts", "code/config").splitlines()
     gate_rule, gate_identity = load_committed(CODE / "config/protocols/gate_b_20261115_v1.yaml", REPOSITORY)
-    _, audit_rule_identity = load_committed(CODE / "config/protocols/company_audit_20261115_v1.yaml", REPOSITORY)
+    audit_rule, audit_rule_identity = load_committed(CODE / "config/protocols/company_audit_20261115_v1.yaml", REPOSITORY)
     audit = json.loads(args.audit_receipt.read_text(encoding="utf-8"))
     if audit["rule_file"]["sha256"] != audit_rule_identity["sha256"]:
         raise ValueError("The audit receipt was produced under a different rule file")
     cfg = yaml.safe_load((CODE / "config/spike.yaml").read_text(encoding="utf-8"))
     started = datetime.now(timezone.utc).isoformat()
 
-    prices, news, inputs = load_audited_inputs(audit)
+    prices, news, inputs = load_audited_inputs(audit, audit_rule)
     for ticker in news:
         print(f"{ticker}: {inputs[ticker]['news_rows']} headlines, {inputs[ticker]['price_rows']} bars", flush=True)
 

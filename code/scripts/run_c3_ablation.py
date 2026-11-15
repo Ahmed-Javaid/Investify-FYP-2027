@@ -59,6 +59,7 @@ def main() -> int:
         raise ValueError("Commit the code and rules before a scientific run")
     rule, c3_identity = load_committed(CODE / "config/protocols/c3_divergence_20261115_v1.yaml", REPOSITORY)
     _, gate_identity = load_committed(CODE / "config/protocols/gate_b_20261115_v1.yaml", REPOSITORY)
+    audit_rule, _ = load_committed(CODE / "config/protocols/company_audit_20261115_v1.yaml", REPOSITORY)
     audit = json.loads(args.audit_receipt.read_text(encoding="utf-8"))
     gate = json.loads(args.gate_b_receipt.read_text(encoding="utf-8"))
     if gate["provenance"]["rule_files"]["gate_b"]["sha256"] != gate_identity["sha256"]:
@@ -66,7 +67,7 @@ def main() -> int:
     cfg = yaml.safe_load((CODE / "config/spike.yaml").read_text(encoding="utf-8"))
     started = datetime.now(timezone.utc).isoformat()
 
-    prices, news, inputs = load_audited_inputs(audit)
+    prices, news, inputs = load_audited_inputs(audit, audit_rule)
     scored_news, news_scoring = score_headlines(news, args.score_cache.resolve(), args.threads)
     calendar = NYSEActualCloseCalendar()
     clean = build_panel_matrices(prices, scored_news, cfg, calendar, variants=("A_CLEAN",))["A_CLEAN"]
