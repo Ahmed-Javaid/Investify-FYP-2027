@@ -1,0 +1,5 @@
+# The real settings and the deployment record stay on the VM.
+.env
+.state/
+# The root .gitignore ignores every .env.*; keep the names-only example tracked.
+!.env.example
