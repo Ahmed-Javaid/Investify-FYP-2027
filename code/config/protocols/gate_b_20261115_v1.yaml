@@ -84,3 +84,18 @@ bug_rule: >
   are reported.
 outputs:
   receipt: "the run's receipt under evidence/ records this file's SHA-256, the commit that fixed it and the code commit that ran"
+
+amendments_before_any_result:
+  # Added on 15 November 2026 while writing the panel code, before any panel headline was
+  # scored and before any model was trained on panel data. Git history holds both versions.
+  - scaling_fallback: >
+      A company with fewer than 20 training rows in a fold is scaled in that fold with the
+      scaler fitted on all companies' training rows. This affects PLTR, whose first rows with a
+      200-session average (July 2021) fall inside a test block with no PLTR training rows.
+  - calibration_function: >
+      multiclass_calibration.fit_temperature requires one row per date, which a panel cannot
+      meet. The panel uses investify.panel.calibration.fit_temperature: the same objective, the
+      same bounds (0.05 to 1000) and the same 120-step search, accepting several companies per date.
+  - permutation: >
+      The permuted-label arms shuffle all of a fold's training labels together, across
+      companies, with numpy default_rng(42) created once per arm and horizon.
