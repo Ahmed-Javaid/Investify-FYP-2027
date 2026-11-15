@@ -24,7 +24,7 @@ compose() {
 [[ $# -eq 1 ]] || die "usage: bash $0 <commit-or-tag>"
 ref="$1"
 [[ "$ref" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$ ]] || die "refusing an unusual ref name"
-[[ -f "$here/.env" ]] || die "create $here/.env from .env.example first"
+[[ -f "$here/.env" ]] || die "create $here/.env from example.env first"
 grep -Eq '^INVESTIFY_DOMAIN=.+' "$here/.env" || die ".env needs INVESTIFY_DOMAIN"
 grep -Eq '^(INVESTIFY_BASIC_AUTH_USERS|INVESTIFY_API_KEYS)=.+' "$here/.env" ||
 	die ".env needs INVESTIFY_BASIC_AUTH_USERS or INVESTIFY_API_KEYS; the service refuses to start without one"

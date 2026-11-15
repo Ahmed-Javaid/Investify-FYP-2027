@@ -79,7 +79,7 @@ ssh -i ~/.ssh/investify_vm azureuser@investify-f26003.<region>.cloudapp.azure.co
 4. Create the settings file and paste in the printed entries, comma-separated:
 
    ```bash
-   cp deploy/azure-vm/.env.example deploy/azure-vm/.env
+   cp deploy/azure-vm/example.env deploy/azure-vm/.env
    chmod 600 deploy/azure-vm/.env
    nano deploy/azure-vm/.env   # INVESTIFY_DOMAIN, INVESTIFY_BASIC_AUTH_USERS, INVESTIFY_API_KEYS
    ```

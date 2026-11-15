@@ -1,6 +1,6 @@
 # Investify research service on one Azure VM: the service behind Caddy.
 # deploy.sh and rollback.sh set INVESTIFY_IMAGE_TAG; the other values come from
-# .env beside this file (copy .env.example). Images are built on the VM by
+# .env beside this file (copy example.env). Images are built on the VM by
 # deploy.sh and never pulled from or pushed to a registry; only the public
 # caddy image is pulled.
 name: investify

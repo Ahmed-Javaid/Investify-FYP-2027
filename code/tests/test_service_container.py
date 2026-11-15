@@ -219,7 +219,7 @@ class DeploymentFileTests(unittest.TestCase):
 
     def test_env_example_lists_every_interpolated_name_and_no_values(self):
         names = set()
-        for line in self.read(DEPLOY / ".env.example").splitlines():
+        for line in self.read(DEPLOY / "example.env").splitlines():
             if line.strip() and not line.startswith("#"):
                 self.assertRegex(line, r"^[A-Z][A-Z0-9_]*=$")
                 names.add(line[:-1])
