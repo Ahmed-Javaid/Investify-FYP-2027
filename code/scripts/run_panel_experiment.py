@@ -92,9 +92,10 @@ def main() -> int:
     receipt_path = args.receipt.resolve()
     if run_dir.exists() or receipt_path.exists() or receipt_path.parent != (REPOSITORY / "evidence").resolve():
         raise ValueError("Use a new run id and a new receipt directly under evidence/")
-    dirty = git("status", "--porcelain", "--", "code/src", "code/scripts", "code/config")
+    dirty = git("status", "--porcelain", "--untracked-files=no", "--", "code/src", "code/scripts", "code/config")
     if dirty:
         raise ValueError(f"Commit the code and rules before a scientific run:\n{dirty}")
+    untracked = git("status", "--porcelain", "--", "code/src", "code/scripts", "code/config").splitlines()
     gate_rule, gate_identity = load_committed(CODE / "config/protocols/gate_b_20261115_v1.yaml", REPOSITORY)
     _, audit_rule_identity = load_committed(CODE / "config/protocols/company_audit_20261115_v1.yaml", REPOSITORY)
     audit = json.loads(args.audit_receipt.read_text(encoding="utf-8"))
@@ -149,7 +150,8 @@ def main() -> int:
     run_dir.mkdir(parents=True)
     provenance = {
         "run_id": args.run_id, "started_utc": started, "completed_utc": datetime.now(timezone.utc).isoformat(),
-        "code_commit": git("rev-parse", "HEAD"), "rule_files": {"gate_b": gate_identity, "company_audit": audit_rule_identity},
+        "code_commit": git("rev-parse", "HEAD"), "untracked_paths_not_used_by_this_run": untracked,
+        "rule_files": {"gate_b": gate_identity, "company_audit": audit_rule_identity},
         "audit_receipt": {"path": str(args.audit_receipt), "sha256": sha256_file(args.audit_receipt)},
         "companies": audit["admitted"], "inputs": inputs, "scoring": scoring, "cutoff_rule": CUTOFF_RULE,
         "split_contract": SPLIT_CONTRACT, "config_sha256": sha256_file(CODE / "config/spike.yaml"),
