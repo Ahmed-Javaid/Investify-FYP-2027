@@ -15,6 +15,7 @@ from pathlib import Path
 import socket
 import ssl
 import statistics
+import subprocess
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -58,11 +59,25 @@ def certificate(host):
                     'not_after': cert.get('notAfter')}
 
 
+def compare_sources(reported, commit):
+    """Match the live /health file fingerprints against the files of one commit."""
+    rows = {}
+    for name, live in sorted((reported or {}).items()):
+        posix = name.replace('\\', '/')
+        blob = subprocess.run(['git', '-C', str(ROOT), 'show', f'{commit}:code/{posix}'],
+                              capture_output=True, check=False).stdout
+        rows[posix] = hashlib.sha256(blob).hexdigest() == live if blob else False
+    return {'commit': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', commit], text=True).strip(),
+            'files': len(rows), 'matched': sum(rows.values()),
+            'mismatched': sorted(name for name, same in rows.items() if not same)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('url', help='the service base URL, for example https://investify-f26003.onrender.com')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--health-samples', type=int, default=30)
+    parser.add_argument('--commit', help='a commit whose files the live /health fingerprints should match')
     args = parser.parse_args()
     base = args.url.rstrip('/')
     parts = urlsplit(base)
@@ -90,6 +105,8 @@ def main():
                                         'p95': round(sorted(times)[max(0, int(len(times) * 0.95) - 1)], 4),
                                         'max': round(max(times), 4), 'last_status': status}
     checks['health_body'] = health
+    if args.commit:
+        checks['served_sources'] = compare_sources((health or {}).get('source_sha256'), args.commit)
 
     refused = []
     for path in PROTECTED:
@@ -112,12 +129,15 @@ def main():
     except (URLError, OSError) as error:
         checks['plain_http'] = {'status': None, 'error': type(error).__name__}
 
+    served = checks.get('served_sources')
     report['passed'] = bool(checks['health_first_request']['status'] == 200 and checks['health_first_request']['ready']
-                            and checks['all_protected_routes_refused'])
+                            and checks['all_protected_routes_refused']
+                            and (served is None or (served['files'] and not served['mismatched'])))
     output.write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
     print(json.dumps({'passed': report['passed'], 'health': checks['health_first_request'],
                       'refused': [(row['path'], row['status']) for row in refused],
-                      'certificate': checks['certificate']['issuer']}, indent=1))
+                      'certificate': checks['certificate']['issuer'], 'served_sources': served,
+                      'security_headers': checks['security_headers'], 'plain_http': checks['plain_http']}, indent=1))
     print('Receipt:', output)
     return 0 if report['passed'] else 1
 
