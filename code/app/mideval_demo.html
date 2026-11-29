@@ -1,47 +1,403 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="daylight">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Investify | Evidence behind a decision</title>
+<title>Investify | See the evidence. Check every claim.</title>
 <style>
-:root{color-scheme:light;--ink:#16202b;--soft:#526170;--paper:#f7f8f6;--line:#d4dbe0;--accent:#0f766e}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1160px;margin:auto;padding:32px 24px 64px}header{border-bottom:1px solid var(--line);padding-bottom:18px}
-.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-h1{font-size:34px;line-height:1.2;margin:8px 0}h2{font-size:22px;margin:28px 0 12px}h3{font-size:17px;margin:0 0 8px}
-p{margin:8px 0}.muted{color:var(--soft);font-size:14px}.notice{border:1px solid #e3d2a9;border-left:4px solid #a16207;background:#fffdf7;padding:14px 18px;margin:20px 0;border-radius:6px}
-.controls,.facts,.metrics{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}.controls label{min-width:200px;flex:1}
-label{font-size:14px;font-weight:600;display:block}select,textarea,button{font:inherit}select,textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);padding:10px;margin-top:6px}
-textarea{min-height:235px;font:13px/1.6 ui-monospace,Consolas,monospace;resize:vertical}button{background:var(--accent);color:white;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:600}button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5cbcb2;outline-offset:2px}
-.fact,.metric{flex:1;min-width:160px;background:white;border:1px solid var(--line);border-radius:6px;padding:16px}.fact span,.metric span{display:block;color:var(--soft);font-size:13px}.fact strong{font-size:25px}.metric strong{font:22px ui-monospace,Consolas,monospace}
-.scroll{overflow:auto;background:white;border:1px solid var(--line);border-radius:6px}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;background:#edf1ef}th,td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}td.number{white-space:nowrap;font-family:ui-monospace,Consolas,monospace}.definition{font-size:13px;color:var(--soft);max-width:520px}.definition a{color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid var(--line);border-radius:6px;padding:18px;font:13px/1.7 ui-monospace,Consolas,monospace}.check{font-weight:400;display:flex;align-items:flex-start;gap:8px;margin:12px 0}.check input{margin-top:5px}.actions{display:flex;gap:12px;flex-wrap:wrap}.result{border-left:4px solid var(--accent);padding:14px 18px;background:white;margin-top:18px}.result.rejected{border-color:#c2410c}#claim-table{max-height:380px}footer{border-top:1px solid var(--line);margin-top:32px;padding-top:12px}[hidden]{display:none!important}
-@media(max-width:620px){main{padding:24px 14px}h1{font-size:28px}.fact,.metric{min-width:130px}th,td{padding:10px}button{width:100%}}
+:root{--sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif;--display:"Segoe UI Variable Display","SF Pro Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--mono:"Cascadia Mono","JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.16,.84,.24,1)}
+:root,[data-palette=daylight]{color-scheme:light;--bg:#F5F7FB;--bg-rgb:245,247,251;--bg2:#EAEFF7;--bg2-rgb:234,239,247;--solid:#FFFFFF;--line-rgb:30,41,59;--line:rgba(30,41,59,.14);--line2:rgba(30,41,59,.26);--panel:rgba(255,255,255,.84);--panel2:rgba(30,41,59,.045);--text:#0B1324;--text2:#334155;--muted:#5B6B82;--teal:#0F766E;--cyan:#0369A1;--violet:#6D28D9;--amber:#B45309;--accent-soft:rgba(3,105,161,.08);--buy:#15803D;--hold:#B45309;--sell:#BE123C;--observe:#1D4ED8;--grad:linear-gradient(100deg,#0D9488 0%,#0284C7 48%,#7C3AED 100%);--on-grad:#FFFFFF;--a1:#7DD3FC;--a2:#C4B5FD;--aurora:.42;--up:22,163,74;--down:220,38,38;--ma:109,40,217;--beam:13,148,136;--area:2,132,199;--shadow:0 24px 50px -28px rgba(15,23,42,.35)}
+[data-palette=midnight]{color-scheme:dark;--bg:#060A14;--bg-rgb:6,10,20;--bg2:#0A1122;--bg2-rgb:10,17,34;--solid:#0C1324;--line-rgb:148,163,184;--line:rgba(148,163,184,.15);--line2:rgba(148,163,184,.28);--panel:rgba(148,163,184,.055);--panel2:rgba(148,163,184,.09);--text:#ECF1FA;--text2:#AAB7CC;--muted:#7887A1;--teal:#2DD4BF;--cyan:#38BDF8;--violet:#A78BFA;--amber:#FBBF24;--accent-soft:rgba(56,189,248,.10);--buy:#34D399;--hold:#FBBF24;--sell:#FB7185;--observe:#60A5FA;--grad:linear-gradient(100deg,#2DD4BF 0%,#38BDF8 48%,#A78BFA 100%);--on-grad:#04121A;--a1:#0EA5E9;--a2:#7C3AED;--aurora:.34;--up:34,197,94;--down:239,68,68;--ma:167,139,250;--beam:45,212,191;--area:56,189,248;--shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+[data-palette=slate]{color-scheme:dark;--bg:#1C2638;--bg-rgb:28,38,56;--bg2:#243149;--bg2-rgb:36,49,73;--solid:#26344C;--line-rgb:203,213,225;--line:rgba(203,213,225,.2);--line2:rgba(203,213,225,.36);--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.09);--text:#F8FAFC;--text2:#D3DCE8;--muted:#9FB0C6;--teal:#5EEAD4;--cyan:#7DD3FC;--violet:#C4B5FD;--amber:#FCD34D;--accent-soft:rgba(125,211,252,.14);--buy:#4ADE80;--hold:#FCD34D;--sell:#FDA4AF;--observe:#93C5FD;--grad:linear-gradient(100deg,#5EEAD4 0%,#7DD3FC 48%,#C4B5FD 100%);--on-grad:#0F172A;--a1:#0EA5E9;--a2:#8B5CF6;--aurora:.22;--up:74,222,128;--down:248,113,113;--ma:196,181,253;--beam:94,234,212;--area:125,211,252;--shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+[data-palette=paper]{color-scheme:light;--bg:#FBF8F1;--bg-rgb:251,248,241;--bg2:#F2ECDF;--bg2-rgb:242,236,223;--solid:#FFFDF8;--line-rgb:41,37,36;--line:rgba(41,37,36,.14);--line2:rgba(41,37,36,.27);--panel:rgba(255,253,248,.86);--panel2:rgba(41,37,36,.045);--text:#1C1917;--text2:#44403C;--muted:#78716C;--teal:#0F766E;--cyan:#1E40AF;--violet:#9D174D;--amber:#B45309;--accent-soft:rgba(15,118,110,.08);--buy:#15803D;--hold:#B45309;--sell:#B91C1C;--observe:#1E40AF;--grad:linear-gradient(100deg,#0F766E 0%,#1E40AF 100%);--on-grad:#FFFFFF;--a1:#99F6E4;--a2:#FBCFE8;--aurora:.4;--up:21,128,61;--down:185,28,28;--ma:30,64,175;--beam:15,118,110;--area:15,118,110;--shadow:0 24px 50px -28px rgba(41,37,36,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .5s ease,color .5s ease}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 10%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 80% 60% at 50% 10%,#000 20%,transparent 80%)}
+.aurora{position:fixed;border-radius:50%;filter:blur(100px);opacity:var(--aurora);pointer-events:none;z-index:0}
+.aurora.one{width:640px;height:640px;left:-220px;top:-200px;background:radial-gradient(circle,var(--a1),transparent 66%);animation:drift1 24s ease-in-out infinite alternate}
+.aurora.two{width:600px;height:600px;right:-200px;top:8%;background:radial-gradient(circle,var(--a2),transparent 66%);animation:drift2 28s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(140px,90px) scale(1.18)}}@keyframes drift2{to{transform:translate(-110px,130px) scale(.88)}}
+a{color:inherit}button,select,textarea,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,calc(100% - 56px));margin:0 auto;position:relative;z-index:1}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.small{font-size:13.5px}.muted{color:var(--muted)}
+.tag{font:600 11.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.tag.acc{color:var(--teal)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.frame{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:32px;-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+.box{background:rgba(var(--bg2-rgb),.6);border:1px solid var(--line);border-radius:24px;padding:22px}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:80}
+.nav{position:sticky;top:0;z-index:60;background:rgba(var(--bg-rgb),.78);border-bottom:1px solid var(--line);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font:750 19px/1 var(--display);letter-spacing:-.02em;text-decoration:none}
+.links{display:flex;gap:2px}.links a{font-size:14px;color:var(--text2);padding:8px 13px;border-radius:999px;text-decoration:none;transition:color .2s,background-color .2s}.links a:hover{color:var(--text);background:var(--panel2)}.links .tag{margin-right:6px;font-size:10.5px}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}.nav-right form{margin:0}
+.wip{display:inline-flex;align-items:center;gap:9px;font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text2);padding:9px 13px;border:1px solid var(--line2);border-radius:999px;background:var(--panel)}
+.wip i{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:pulse 2.2s infinite}@keyframes pulse{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;gap:11px;padding:13px 20px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);font-weight:650;font-size:15px;cursor:pointer;text-decoration:none;transition:border-color .25s,transform .25s var(--ease),box-shadow .25s,opacity .2s}
+.btn:hover{border-color:var(--text2);transform:translateY(-2px)}.btn .arr{font-family:var(--mono);transition:transform .25s var(--ease)}.btn:hover .arr{transform:translate(3px,-3px)}
+.btn.primary{border:0;color:var(--on-grad);background:var(--grad);box-shadow:0 12px 30px -12px rgba(var(--area),.6)}.btn.sm{padding:8px 14px;font-size:13.5px}.btn:disabled{opacity:.5;cursor:default;transform:none}
+/* ticker tape */
+.tape{position:relative;z-index:2;border-bottom:1px solid var(--line);background:rgba(var(--bg2-rgb),.75);overflow:hidden;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tape .run{display:inline-flex;animation:tape 50s linear infinite}.tape:hover .run{animation-play-state:paused}
+.tape span{display:inline-flex;align-items:center;gap:10px;font:12px/1 var(--mono);letter-spacing:.06em;color:var(--text2);padding:11px 26px;border-right:1px solid var(--line)}
+.tape b{color:var(--text);font-weight:600}.tape em{font-style:normal}.tape .up{color:var(--buy)}.tape .dn{color:var(--sell)}.tape .nu{color:var(--observe)}
+@keyframes tape{to{transform:translateX(-50%)}}
+/* hero */
+.hero{position:relative;z-index:1;min-height:calc(100vh - 140px);padding:70px 0 0;overflow:hidden;display:flex;flex-direction:column}
+#chart{position:absolute;left:0;right:0;bottom:0;height:72%;width:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(var(--bg-rgb),.9) 30%,rgba(var(--bg-rgb),.2) 62%,rgba(var(--bg-rgb),0) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(var(--bg-rgb),0) 22%)}
+.hero .wrap{z-index:2}
+.hero h1{font:800 clamp(44px,6.6vw,96px)/.98 var(--display);letter-spacing:-.05em;margin:22px 0 26px;max-width:11.5em}
+.l{display:block;overflow:hidden;padding-bottom:.08em}.l>span{display:block;transform:translateY(110%)}
+.hero h1 .l>span{animation:up 1.1s var(--ease) forwards}.hero h1 .l:nth-child(2)>span{animation-delay:.12s}.hero h1 .l:nth-child(3)>span{animation-delay:.24s}
+.gtext{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+@keyframes up{to{transform:none}}@keyframes fade{to{opacity:1}}
+.hero .sub{max-width:560px;font-size:18.5px;color:var(--text2);margin:0 0 34px;opacity:0;animation:fade 1s .5s forwards;text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1s .65s forwards}
+.chart-label{position:absolute;right:28px;bottom:18px;z-index:2;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.callout{position:absolute;z-index:3;top:0;left:0;pointer-events:none;font:12px/1.35 var(--mono);color:var(--text);background:rgba(var(--bg2-rgb),.94);border:1px solid var(--line2);border-radius:16px;padding:8px 12px;white-space:nowrap;opacity:0;transition:opacity .45s;box-shadow:var(--shadow)}
+.callout.show{opacity:1}.callout b{font-weight:700;margin-right:7px}.callout.ok b{color:var(--buy)}.callout.no b{color:var(--sell)}.callout small{display:block;color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.pin{position:absolute;z-index:3;top:0;left:0;width:1px;background:var(--line2);pointer-events:none;opacity:0;transition:opacity .45s}.pin.show{opacity:1}
+.cross{position:absolute;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s;background:rgba(var(--area),.3)}.cross.v{top:0;bottom:0;width:1px}.cross.h{left:0;right:0;height:1px}
+.readout{position:absolute;z-index:3;top:0;left:0;pointer-events:none;font:11px var(--mono);color:var(--text2);background:var(--solid);border:1px solid var(--line2);border-radius:999px;padding:5px 10px;opacity:0;transition:opacity .2s}
+/* sections */
+.section{position:relative;z-index:1;padding:110px 0}
+.head{max-width:900px;margin-bottom:54px}
+h2{font:780 clamp(34px,4.4vw,60px)/1.03 var(--display);letter-spacing:-.045em;margin:18px 0 20px}
+h2 .l>span{transition:transform 1.1s var(--ease)}h2 .l:nth-child(2)>span{transition-delay:.1s}.in h2 .l>span{transform:none}
+h2 .dim{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:-.02em;color:var(--teal)}
+.lead{font-size:18px;color:var(--text2);margin:0;max-width:660px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.reveal.in{opacity:1;transform:none}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border:1px solid currentColor;border-radius:999px}
+.chip.obs{color:var(--observe)}.chip.ok{color:var(--buy)}.chip.no{color:var(--sell)}.chip.plain{color:var(--text2);border-color:var(--line2)}.chip.plan{color:var(--violet)}
+/* certificate + stats */
+.cert-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px}
+.cert{padding:30px;overflow:hidden}.cert-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.score{display:flex;align-items:flex-end;gap:22px;margin:24px 0 10px}.score b{font:780 92px/.85 var(--display);letter-spacing:-.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.score sup{font-size:.34em;vertical-align:top;margin-left:6px;letter-spacing:-.02em}
+.score p{margin:0 0 6px;color:var(--text2);font-size:14.5px;max-width:280px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.tile{position:relative;padding:15px 16px 13px;background:var(--panel2);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.tile::before{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;background:radial-gradient(circle,var(--tint,var(--cyan)) 0%,transparent 70%);opacity:.22}
+.tile span{font-size:12.5px;color:var(--text2)}.tile b,.tile strong{display:block;font:600 25px/1.15 var(--mono);margin-top:4px}
+.tile .bar{height:4px;border-radius:9px;background:var(--line);margin-top:11px;overflow:hidden}.tile .bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--tint,var(--cyan));transition:width 1.3s var(--ease)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:24px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.stat b{font:780 clamp(40px,4.4vw,60px)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.stat p{margin:12px 0 0;color:var(--text2);font-size:14px}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:60px}
+.stage{position:sticky;top:96px;height:min(620px,calc(100vh - 130px))}
+.stage .frame{height:100%;padding:22px;display:flex;flex-direction:column}
+.stage-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.stage svg{width:100%;flex:1;min-height:0}
+.steps{padding:12vh 0 22vh}.step{min-height:68vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}.step.active{opacity:1}
+.step .num{font:600 13px var(--mono);color:var(--teal);letter-spacing:.1em}.step h3{font:750 34px/1.05 var(--display);letter-spacing:-.04em;margin:12px 0 14px}.step p{margin:0;color:var(--text2);font-size:17px;max-width:440px}
+.step ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}.step li{font:13px var(--mono);color:var(--text2);padding-left:18px;position:relative}.step li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:2px;background:var(--grad)}
+.layer{transition:opacity .7s var(--ease)}.stage[data-step="1"] .s2{opacity:0}
+.stage[data-step="3"] .candles,.stage[data-step="4"] .candles,.stage[data-step="3"] .s2,.stage[data-step="4"] .s2{opacity:.12}.stage[data-step="3"] .s1,.stage[data-step="4"] .s1{opacity:.07}
+.overlay{position:absolute;left:22px;right:22px;bottom:22px;top:64px;pointer-events:none}
+.ov3,.ov4{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.stage[data-step="3"] .ov3,.stage[data-step="4"] .ov4{opacity:1;transform:none}
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.triad div{background:rgba(var(--bg2-rgb),.94);border:1px solid var(--line2);border-radius:22px;padding:12px 14px}.triad span{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase}.triad b{display:block;font:600 25px var(--mono)}
+.sbars{display:grid;gap:7px;background:rgba(var(--bg2-rgb),.94);border:1px solid var(--line2);border-radius:22px;padding:14px 16px}
+.sbar{display:grid;grid-template-columns:150px 1fr 66px;gap:10px;align-items:center;font:12px var(--mono);color:var(--text2)}
+.sbar .t{height:10px;position:relative}.sbar .t::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line2)}
+.sbar .t i{position:absolute;top:0;bottom:0;border-radius:9px;transition:transform 1.1s var(--ease);transform:scaleX(0)}.sbar .t i.p{left:50%;transform-origin:left;background:linear-gradient(90deg,var(--teal),var(--cyan))}.sbar .t i.n{right:50%;transform-origin:right;background:linear-gradient(270deg,var(--sell),#F59E0B)}
+.stage[data-step="3"] .sbar .t i{transform:scaleX(1)}
+.xlines{background:rgba(var(--bg2-rgb),.94);border:1px solid var(--line2);border-radius:22px;padding:12px 16px;display:grid;gap:6px;font:12.5px/1.45 var(--mono)}
+.xlines div{display:grid;grid-template-columns:18px 1fr;gap:8px;opacity:.25;transition:opacity .4s}.xlines i{font-style:normal;font-weight:700}.stage[data-step="4"] .xlines div{opacity:1}.xlines .ok i{color:var(--buy)}.xlines .no{color:var(--sell)}.xlines .fb i{color:var(--cyan)}
+.xlines div:nth-child(2){transition-delay:.15s}.xlines div:nth-child(3){transition-delay:.3s}.xlines div:nth-child(4){transition-delay:.45s}.xlines div:nth-child(5){transition-delay:.6s}.xlines div:nth-child(6){transition-delay:.75s}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.member{padding:26px 24px 24px;transition:transform .5s var(--ease)}.member:hover{transform:translateY(-6px)}
+.avatar{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,var(--teal),var(--cyan),var(--violet),var(--teal));margin-bottom:20px}
+.member:hover .avatar{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.avatar span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--solid);font:750 22px var(--display)}.member:hover .avatar span{animation:spin 3s linear infinite reverse}
+.member h3{font:750 23px/1.1 var(--display);letter-spacing:-.03em;margin:0 0 6px}.member .role{color:var(--text2);margin:0 0 18px;font-size:15px}
+.member ul{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}.member li{font:12.5px var(--mono);color:var(--text2);display:flex;justify-content:space-between;gap:10px}.member li span:last-child{color:var(--muted)}
+.sup{margin-top:22px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:20px 26px}
+/* roadmap */
+.road{position:relative;padding:20px 22px 10px}.road svg{width:100%;height:auto;display:block;overflow:visible}
+.road .grid line{stroke:var(--line)}.road .hist{fill:none;stroke:var(--teal);stroke-width:3}.road .fc{fill:none;stroke:var(--violet);stroke-width:1.6;stroke-dasharray:6 7;transition:opacity .6s}
+.road .cone{fill:var(--accent-soft);transition:opacity .6s}.road text{fill:var(--muted);font:11px var(--mono);letter-spacing:.08em}
+.road .pt{fill:var(--bg);stroke:var(--violet);stroke-width:1.6}.road .pt.done{fill:var(--cyan);stroke:var(--cyan)}
+.road .here{fill:none;stroke:var(--cyan);stroke-width:1.6;transform-origin:center;transform-box:fill-box;animation:ring 2s ease-out infinite}@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.ms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.ms{padding:20px 22px 18px}.ms h3{font:750 19px/1.15 var(--display);letter-spacing:-.025em;margin:10px 0 12px}.ms ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.ms li{font-size:14px;color:var(--text2);padding-left:16px;position:relative}
+.ms li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--muted)}.ms.done li::before{background:var(--buy);border-color:var(--buy)}
+.now{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--grad);color:var(--on-grad);font:700 10px var(--mono);letter-spacing:.08em}
+/* showcase */
+.toolbar{padding:22px 26px;margin-bottom:16px}
+.pickers{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:7px;min-width:230px;flex:1}
+select,textarea{width:100%;border:1px solid var(--line2);background:var(--solid);color:var(--text);border-radius:16px;padding:11px 14px}
+select{border-radius:999px;cursor:pointer}
+.tool-actions{display:flex;gap:8px;flex-wrap:wrap}
+.strip-wrap{margin-top:16px;min-width:0}.strip{display:flex;gap:2px;height:44px;align-items:flex-end;min-width:0}.strip button{flex:1 1 0;min-width:0;border:0;padding:0;border-radius:3px 3px 0 0;cursor:pointer;opacity:.72;transition:opacity .2s,transform .2s;transform-origin:bottom}
+.strip button:hover{opacity:1;transform:scaleY(1.12)}.strip button.sel{opacity:1;outline:2px solid var(--text);outline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:12px var(--mono);color:var(--text2);margin-top:9px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.status{margin:12px 0 0;font-size:14.5px;color:var(--text2)}
+.tabs{display:flex;gap:6px;padding:6px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;border-radius:999px}
+.tab{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border:0;border-radius:999px;background:transparent;cursor:pointer;color:var(--text2);font-size:14.5px;font-weight:620;white-space:nowrap;transition:background-color .3s,color .3s}
+.tab .n{font:700 11.5px var(--mono);width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50%}.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:var(--text);background:var(--solid);box-shadow:0 0 0 1px var(--line2)}.tab[aria-selected=true] .n{background:var(--grad);border:0;color:var(--on-grad)}
+.panel{display:none;padding:32px}.panel.active{display:block;animation:fade .5s}
+.p-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap;margin-bottom:24px}.p-head h3{font:750 30px/1.08 var(--display);letter-spacing:-.04em;margin:10px 0 10px}.p-head p{margin:0;color:var(--text2);max-width:660px}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+/* decision */
+.bigout{display:flex;gap:26px;align-items:center;flex-wrap:wrap}.triangle{width:190px;height:170px;flex:none}.triangle text{fill:var(--text2);font:11px var(--mono)}
+.big-class{font:780 46px/1 var(--display);letter-spacing:-.04em;margin:8px 0 10px}
+.kvs{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;color:var(--text2)}.kvs b{color:var(--text);font-family:var(--mono)}
+.thr{margin-top:24px}.thr .sc{position:relative;height:46px;margin-top:12px;border-bottom:1px solid var(--line2)}
+.thr .band{position:absolute;bottom:0;height:16px;border-radius:999px;background:repeating-linear-gradient(135deg,rgba(var(--ma),.5) 0 2px,transparent 2px 7px);border:1px solid var(--violet)}
+.thr .mk{position:absolute;bottom:0;width:3px;height:34px;border-radius:3px;background:var(--observe);transition:left 1s var(--ease)}.thr .tk{position:absolute;top:52px;transform:translateX(-50%);font:11.5px var(--mono);color:var(--muted);white-space:nowrap}
+.policy-action{font:780 44px/1 var(--display);letter-spacing:-.04em;margin:10px 0 12px;color:var(--observe)}
+.limit{margin-top:18px;padding:16px 18px;border-radius:22px;border:1px solid rgba(var(--ma),.35);background:rgba(var(--ma),.06);font-size:14.5px;color:var(--text2)}.limit b{color:var(--text)}
+/* evidence */
+.fbars{display:grid;gap:12px;margin-top:12px}
+.fbar{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(80px,1fr) 136px;gap:12px;align-items:center}
+.fname strong{display:block;font-size:14.5px}.fname details{font-size:12.5px;color:var(--muted)}.fname summary{cursor:pointer;list-style:none}.fname summary::-webkit-details-marker{display:none}.fname details p{margin:4px 0 0}
+.ftrack{height:12px;position:relative}.ftrack::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line2)}
+.ftrack i{position:absolute;top:0;bottom:0;border-radius:9px}.ftrack i.p{left:50%;background:linear-gradient(90deg,var(--teal),var(--cyan))}.ftrack i.n{right:50%;background:linear-gradient(270deg,var(--sell),#F59E0B)}
+.fnum{text-align:right;font:12.5px/1.35 var(--mono)}.fnum b{display:block;font-size:13.5px;color:var(--text)}.fnum span{color:var(--muted)}
+/* AI explainer */
+.ai-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px}
+.asks{display:grid;gap:8px;margin:12px 0 18px}.asks button{text-align:left;padding:11px 14px;border:1px solid var(--line2);border-radius:20px;background:var(--panel);color:var(--text2);font-size:14.5px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.asks button:disabled{cursor:default}.asks em{font:600 10px var(--mono);font-style:normal;letter-spacing:.08em;color:var(--violet);border:1px solid currentColor;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.sent ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;font:12.5px var(--mono);color:var(--text2)}.sent li::before{content:"✓ ";color:var(--buy)}.sent li.no::before{content:"✗ ";color:var(--sell)}
+.bubble{position:relative;padding:22px 24px;border-radius:30px;background:linear-gradient(180deg,rgba(var(--area),.08),rgba(var(--ma),.05));border:1px solid rgba(var(--area),.3)}
+.bub-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ai-dot{width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:var(--on-grad);font:800 11px var(--display)}
+.bub-head .tag{margin-left:auto}.tag.live{color:var(--cyan)}.tag.okt{color:var(--buy)}.tag.badt{color:var(--sell)}
+.generated{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;font:14px/1.75 var(--sans);max-height:460px;overflow:auto;padding-right:6px}
+.generated .ln{display:block;padding:2px 8px;border-radius:12px;transition:background-color .35s}.generated .ln.ok{background:rgba(var(--up),.08)}.generated .ln.ok::after{content:" ✓";color:var(--buy);font-weight:700}.generated .ln.bad{background:rgba(var(--down),.1);color:var(--sell)}.generated .ln.bad::after{content:" ✗";font-weight:700}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--cyan);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.claimbar{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:12.5px var(--mono);color:var(--text2)}.claimbar b{color:var(--text)}
+.gen-status{margin:6px 0 0;font-size:14px;color:var(--text2)}
+details>summary{cursor:pointer;color:var(--text2);font-size:14px;margin-top:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.6 var(--mono);margin:8px 0 0}
+/* explanation check */
+.inject{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.inject button{padding:8px 13px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font:12.5px var(--mono);color:var(--text2);border-radius:999px;transition:border-color .2s,color .2s,background-color .2s}
+.inject button:hover{color:var(--text)}.inject button[aria-pressed=true]{border-color:var(--amber);color:var(--amber);background:rgba(180,83,9,.08)}
+textarea{min-height:270px;font:13px/1.6 var(--mono);resize:vertical}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--text2);margin-top:10px}.check input{margin-top:4px;width:16px;height:16px;accent-color:var(--cyan)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.result{padding:22px;border:1px solid rgba(var(--up),.5);background:rgba(var(--up),.07);border-radius:24px}.result.rejected{border-color:rgba(var(--down),.55);background:rgba(var(--down),.07)}
+.result h3,.result h4{font:750 22px/1.15 var(--display);letter-spacing:-.03em;margin:8px 0 8px}.result p{margin:0;color:var(--text2);font-size:14.5px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.metric{position:relative;padding:14px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:22px}.metric span{display:block;font-size:12.5px;color:var(--text2)}.metric strong{display:block;font:600 24px var(--mono);margin-top:2px}.metric.bad strong{color:var(--sell)}
+.emitted{background:var(--solid);border:1px solid var(--line);border-radius:20px;padding:14px 16px;max-height:260px;overflow:auto}
+.check-lines{display:grid;gap:3px;margin-top:12px;font:12.5px/1.5 var(--mono)}.check-lines div{display:grid;grid-template-columns:18px 1fr;gap:8px;padding:5px 10px;border-radius:12px}.check-lines .ok i{color:var(--buy)}.check-lines .bad{background:rgba(var(--down),.09);color:var(--sell)}.check-lines i{font-style:normal;font-weight:700}
+.scroll{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:18px;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:12.5px}th{text-align:left;background:var(--panel2);position:sticky;top:0}th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+/* risk */
+.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+#profile-fields label{display:flex;flex-direction:column;gap:9px;padding:16px 18px;border:1px solid var(--line);border-radius:24px;background:var(--panel2);font-size:14.5px;font-weight:600}
+#profile-fields select{font-weight:500}
+.risk-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}.risk-actions p{margin:0;color:var(--text2);font-size:14px}
+.rcard .rclass{font:780 36px/1 var(--display);letter-spacing:-.03em;margin:10px 0 6px}.rcard p{margin:0;color:var(--text2);font:13px var(--mono)}
+.policy-strip{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.policy-strip b{font:780 26px var(--display);color:var(--observe)}
+/* research */
+.audit{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
+.co{padding:14px;border:1px solid var(--line);background:rgba(var(--bg2-rgb),.6);border-radius:22px}.co b{font:600 15px var(--mono)}.co .n{font:12px var(--mono);color:var(--text2);margin-top:4px}
+.co .cv{height:44px;margin-top:12px;position:relative;border-bottom:1px solid var(--line2)}.co .cv i{position:absolute;left:0;bottom:0;width:100%;height:0;border-radius:10px 10px 0 0;background:linear-gradient(180deg,rgba(var(--area),.85),rgba(var(--ma),.15));transition:height 1.3s var(--ease)}.co .cv::after{content:"";position:absolute;left:-2px;right:-2px;bottom:50%;border-top:1px dashed var(--amber)}
+.co small{display:block;margin-top:8px;font:11px var(--mono);color:var(--muted)}
+.viz text{fill:var(--text2);font:11.5px var(--mono)}.viz .ax{stroke:var(--line2)}.viz .chance{stroke:var(--amber);stroke-dasharray:5 5}
+.conds{display:grid;margin-top:16px;border-top:1px solid var(--line2)}.cond{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}.cond .y{color:var(--buy);font-weight:700}.cond .x{color:var(--sell);font-weight:700}.cond .mono{font-size:12px;color:var(--text2)}
+.note{margin-top:22px;padding:18px 20px;border-radius:24px;border:1px solid rgba(var(--area),.35);background:var(--accent-soft);color:var(--text2);font-size:15px}.note b{color:var(--text)}
+.facts-foot{margin-top:18px;padding:18px 24px;font-size:13.5px;color:var(--text2)}.facts-foot p{margin:4px 0}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:50px 0 90px;margin-top:60px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}footer h4{color:var(--text);font:700 14px var(--display);margin:0 0 10px}footer p{margin:0 0 6px}
+.palette{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:4px;padding:7px 8px 7px 16px;border-radius:999px;background:rgba(var(--bg2-rgb),.92);border:1px solid var(--line2);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.palette .tag{margin-right:6px}.palette button{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:transparent;color:var(--text2);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:13.5px;font-weight:600}
+.palette button:hover{color:var(--text)}.palette button[aria-pressed=true]{border-color:var(--line2);background:var(--panel2);color:var(--text)}.palette i{width:15px;height:15px;border-radius:50%;border:4px solid;flex:none}
+@media(max-width:1060px){.links{display:none}.cert-grid,.cols,.cols2,.ai-grid{grid-template-columns:1fr}.story{grid-template-columns:1fr;gap:0}.stage{top:72px;height:46vh;z-index:2}.steps{padding:4vh 0 10vh}.step{min-height:62vh}.audit{grid-template-columns:repeat(4,1fr)}.team{grid-template-columns:1fr 1fr}.ms-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.wrap{width:calc(100% - 28px)}.hero{padding-top:44px;min-height:auto}.hero h1{font-size:44px}#chart{height:58%}.hero .cta .btn{flex:1;justify-content:center}.hero-space{height:300px!important}.wip{display:none}.section{padding:80px 0}.tiles,.metrics{grid-template-columns:1fr 1fr}.score b{font-size:70px}.stat{min-height:140px;padding:18px}.team,.ms-grid,.qgrid{grid-template-columns:1fr}.panel{padding:20px}.toolbar{padding:18px}.audit{grid-template-columns:repeat(2,1fr)}.sbar{grid-template-columns:110px 1fr 58px}.fbar{grid-template-columns:1fr;gap:6px}.fnum{text-align:left}footer .wrap{grid-template-columns:1fr}.step h3{font-size:28px}.road{overflow-x:auto}.road svg{min-width:640px}.palette{left:12px;right:12px;bottom:12px;justify-content:center}.palette .tag,.palette span{display:none}.tabs{border-radius:26px}.strip{gap:0}.pickers{flex-direction:column;align-items:stretch}.field{min-width:0;width:100%}.tool-actions .btn{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.l>span{transform:none}.hero .sub,.hero .cta,.reveal{opacity:1;transform:none}}
 </style>
 </head>
-<body><main>
-<header><div class="eyebrow">Investify · FYP-1 final evaluation</div><h1>Evidence behind a decision</h1><p class="muted">Explore historical technical and news evidence, then check an explanation against the recorded facts.</p></header>
-<div class="notice"><strong>Current model limitation</strong><p>Both saved evaluation folds predict Buy for every session. A verified explanation establishes consistency with the recorded model output. Predictive usefulness has not been demonstrated.</p></div>
-<p id="status" role="status" aria-live="polite">Loading historical records…</p>
-<div class="controls"><label for="corpus">News corpus<select id="corpus"></select></label><label for="session">Recorded session<select id="session"></select></label><div style="align-self:end"><button id="retry-record" class="secondary">Retry selected record</button><button id="refresh-catalog" class="secondary">Refresh sources</button></div></div>
-<p id="catalog-limitations" class="muted"></p>
-<div id="workspace" hidden>
-<div class="facts"><div class="fact"><span>Recorded model decision</span><strong id="decision"></strong></div><div class="fact"><span>Prediction horizon</span><strong id="horizon"></strong></div><div class="fact"><span>Calibrated probability</span><strong id="confidence"></strong></div></div>
-<p id="probabilities" class="muted"></p><p id="interpretation"></p>
-<section aria-labelledby="risk-title"><h2 id="risk-title">Risk-dependent linear comparator</h2><p>Answer the capacity and tolerance questions to change a separate news/technical blend. The recorded classifier decision and probabilities above stay the same.</p><p class="muted">Project prototype: questions, weights and caps are not a validated risk instrument. Scaling uses the first 148 saved rows; only the later 38 sessions are scored. Scores are weighted z-scores, not probabilities or expected returns.</p><button id="retry-profile" class="secondary">Retry profile questions</button><form id="risk-form"><div class="controls" id="profile-fields"></div><button id="compare-risk" type="submit">Compare profile blend</button></form><p id="risk-status" role="status" aria-live="polite">Complete every answer; no defaults are assumed.</p><div id="risk-result" hidden><div class="facts"><div class="fact"><span>Fixed R = 0.5 comparator</span><strong id="risk-fixed"></strong><p id="risk-fixed-score"></p></div><div class="fact"><span>Profile blend comparator</span><strong id="risk-conditioned"></strong><p id="risk-conditioned-score"></p></div></div><p id="risk-formula"></p><details><summary>Profile calculation and comparator inputs</summary><pre id="risk-audit"></pre></details></div><p class="muted">R is the smaller capacity/tolerance score. A smaller R gives news less weight; it need not give a more conservative action. Suitability and predictive performance are unvalidated. <a href="https://syndication.finra.org/content/know-your-risk-tolerance" target="_blank" rel="noopener">Ability and willingness reference</a>; this reference does not validate the project weights.</p></section>
-<section><h2>Technical analysis</h2><div class="scroll"><table><thead><tr><th>Indicator and meaning</th><th>Recorded input</th><th>Raw-score contribution</th><th>Effect on selected class</th></tr></thead><tbody id="technical"></tbody></table></div></section>
-<section><h2>News sentiment</h2><div class="scroll"><table><thead><tr><th>Feature and meaning</th><th>Recorded input</th><th>Raw-score contribution</th><th>Effect on selected class</th></tr></thead><tbody id="news"></tbody></table></div></section>
-<section aria-labelledby="guided-title"><h2 id="guided-title">Explain the indicators</h2><p>Use the same recorded facts with reviewed technical and news definitions. A configured local LLM can attempt this constrained contract; unavailable or rejected generation uses the verified deterministic comparator.</p><p id="generator-status" class="muted">Checking local generator configuration?</p><button id="explain">Explain selected record</button><div id="generation-result" hidden><p id="generation-status" role="status" aria-live="polite"></p><pre id="generated"></pre><details><summary>Generation attempts (unverified raw output)</summary><pre id="generation-attempts"></pre></details></div></section>
-<section aria-labelledby="verification-title"><h2 id="verification-title">Check the explanation</h2><p>The text and its JSON claims are checked independently against the decision record. Edit a claim to see rejection and the verified fallback.</p><p class="muted">This checks supported claim sentences and exact reviewed definitions. Local generation is enabled only when a model is explicitly configured; arbitrary market prose is not certified.</p>
-<div class="controls"><label for="corruption">Example error<select id="corruption"><option value="probability">Wrong probability beside correct JSON</option><option value="direction">Reversed contribution direction</option><option value="value">Wrong feature value</option><option value="class">Wrong decision class</option><option value="notice">Missing advisory notice</option><option value="unsupported">Unsupported sentence</option></select></label><div style="align-self:end"><button id="inject" class="secondary">Inject example error</button></div></div>
-<label for="candidate">Candidate explanation<textarea id="candidate" spellcheck="false"></textarea></label>
-<label class="check"><input type="checkbox" id="payload" checked>Also check the original JSON claims. This lets you demonstrate that correct JSON cannot hide wrong displayed text.</label>
-<label class="check"><input type="checkbox" id="strict" checked>Reject sentences outside the supported claim grammar. With this disabled, the existing unverifiable-claim rate threshold applies.</label>
-<div class="actions"><button id="verify">Verify explanation</button><button id="reset" class="secondary">Restore correct explanation</button></div>
-<div id="result" class="result" role="status" aria-live="polite" hidden><h3 id="verdict"></h3><p id="failure"></p></div>
-<div id="reports" hidden><h3 style="margin-top:22px">Candidate verification</h3><div class="metrics" id="metrics"></div><h3>What is shown to the user</h3><pre id="emitted"></pre><details><summary>Candidate claim report</summary><div class="scroll" id="claim-table"><table><thead><tr><th>Source</th><th>Claim</th><th>Subject</th><th>Claimed</th><th>Recorded</th><th>Result</th><th>Reason</th></tr></thead><tbody id="claims"></tbody></table></div></details><p class="muted" id="contract"></p></div>
+<body>
+<div class="aurora one"></div><div class="aurora two"></div>
+<div class="progress" id="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset=".5" stop-color="#0284C7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="1.5" y="1.5" width="29" height="29" rx="10" fill="none" stroke="url(#mg)" stroke-width="2"/><path d="M6.5 17.5l3-3.2 2.8 2.6 2.4-2.2 3.3 4.3 7.5-8.6" fill="none" stroke="url(#mg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Investify</a>
+  <nav class="links" aria-label="Sections"><a href="#how"><span class="tag">01</span>How it works</a><a href="#team"><span class="tag">02</span>Team</a><a href="#roadmap"><span class="tag">03</span>Progress</a><a href="#showcase"><span class="tag">04</span>Showcase</a></nav>
+  <div class="nav-right"><span class="wip"><i></i>Work in progress · Iteration 2/4</span><form method="post" action="/logout"><button class="btn sm" type="submit">Sign out</button></form></div>
+</div></header>
+<div class="tape" aria-label="Iteration 2 results"><div class="run" id="tape"></div></div>
+
+<main id="top">
+<section class="hero">
+  <canvas id="chart" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="tag acc">FAST NUCES · FYP F26-003 · Research prototype</span>
+    <h1><span class="l"><span>See the evidence</span></span><span class="l"><span>behind a stock call.</span></span><span class="l"><span class="gtext">Check every claim.</span></span></h1>
+    <p class="sub">Investify shows which technical indicators and news signals pushed a model's Buy, Hold or Sell call, and by how much. Then it checks every number in the explanation against the recorded facts, before anyone reads it.</p>
+    <div class="cta"><a class="btn primary" href="#showcase">Open the live showcase <span class="arr">↗</span></a><a class="btn" href="#how">How it works <span class="arr">↓</span></a></div>
+    <div class="hero-space" style="height:34vh"></div>
+  </div>
+  <span class="chart-label">Illustrative random walk · not market data</span>
+  <div class="cross v" id="cv"></div><div class="cross h" id="ch"></div><div class="readout" id="ro"></div>
 </section>
-<footer><p id="coverage"></p><p id="data" class="muted"></p><p id="notice"></p><p id="model" class="muted"></p></footer>
-</div>
+
+<section class="section" style="padding-top:80px"><div class="wrap cert-grid">
+  <article class="frame cert reveal" aria-label="The checked explanation of the selected record">
+    <div class="cert-top"><span class="tag" id="cert-title">Explanation certificate</span><span class="chip ok" id="cert-chip">Checking…</span></div>
+    <div class="score"><b class="mono" id="cert-score">—</b><p id="cert-text">The claim checker reads the selected record's explanation, live, against the recorded decision.</p></div>
+    <div class="chips" id="cert-chips"></div>
+    <div class="tiles" id="cert-tiles"></div>
+  </article>
+  <div class="stats">
+    <div class="frame stat reveal"><span class="tag">Recorded decisions</span><div><b data-count="744" id="stat-records">744</b><p>NVDA decisions you can open and check: four record sets of 186 sessions</p></div></div>
+    <div class="frame stat reveal"><span class="tag">Companies audited</span><div><b data-count="7">7</b><p>passed the news-timestamp audit</p></div></div>
+    <div class="frame stat reveal"><span class="tag">Headlines scored</span><div><b data-count="55218">55,218</b><p>for the seven-company study</p></div></div>
+    <div class="frame stat reveal"><span class="tag">Values reproduced</span><div><b data-count="4334">4,334</b><p>matched exactly when rerun from scratch</p></div></div>
+  </div>
+</div></section>
+
+<section class="section" id="how" style="padding-top:30px"><div class="wrap">
+  <div class="head reveal"><span class="tag acc">01 · How it works</span><h2><span class="l"><span>Four steps from raw news</span></span><span class="l"><span class="dim">to a claim you can trust.</span></span></h2></div>
+  <div class="story">
+    <div class="stage" id="stage" data-step="1"><div class="frame">
+      <div class="stage-top"><span class="tag acc" id="stage-tag">Step 01 · Gather</span><span class="tag">Illustrative chart</span></div>
+      <svg id="story-svg" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="overlay">
+        <div class="ov3"><span class="tag">Recorded case · NVDA · 21 Dec 2023 · frozen classifier</span><div class="triad"><div><span style="color:var(--buy)">Buy</span><b>33.34%</b></div><div><span style="color:var(--hold)">Hold</span><b>33.32%</b></div><div><span style="color:var(--sell)">Sell</span><b>33.33%</b></div></div><div class="sbars" id="story-bars"></div></div>
+        <div class="ov4"><span class="tag">The checker, line by line</span><div class="xlines"><div class="ok"><i>✓</i><span>decision for 2023-12-21: Buy</span></div><div class="ok"><i>✓</i><span>calibrated confidence: 33.34%</span></div><div class="ok"><i>✓</i><span>macd_hist 0.0963 supports, +0.1874</span></div><div class="no"><i>✗</i><span>"confidence 1.00%" · outside ±0.5 points</span></div><div class="ok"><i>✓</i><span>non-advice notice present</span></div><div class="fb"><i>→</i><span>tampered text replaced by the verified template</span></div></div></div>
+      </div>
+    </div></div>
+    <div class="steps">
+      <div class="step" data-step="1"><span class="num">01 / 04</span><h3>Gather without peeking</h3><p>Prices and headlines for seven companies, 2018 to 2023. A headline counts only after its session's actual close, and the five sessions a label looks ahead to stay hidden from the model.</p><ul><li>13:00 close on the 12 early-close days</li><li>34 headlines moved by that rule</li><li>every company passes a timestamp audit</li></ul></div>
+      <div class="step" data-step="2"><span class="num">02 / 04</span><h3>Measure eleven signals</h3><p>Five technical indicators from the price series and six from the news: FinBERT headline sentiment, its momentum and spread, and how many headlines appeared.</p><ul><li>RSI, MACD histogram, Bollinger position</li><li>distance from the 200-day average, volume trend</li><li>scaled inside each training fold only</li></ul></div>
+      <div class="step" data-step="3"><span class="num">03 / 04</span><h3>Decide and attribute</h3><p>XGBoost gives Buy, Hold and Sell probabilities for the next five sessions. Temperature calibration says how far to trust them, and TreeSHAP shows how hard each signal pushed.</p><ul><li>a profile needs 50 to 80% to show a direction</li><li>here the top class holds 33.34%: Observe</li></ul></div>
+      <div class="step" data-step="4"><span class="num">04 / 04</span><h3>Check every claim</h3><p>The checker compares every number, direction and definition with the record. One wrong digit and the reader gets the verified template instead.</p><ul><li>57 claims checked on this case</li><li>6 kinds of tampering caught in the showcase</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="team" style="padding-top:20px"><div class="wrap">
+  <div class="head reveal"><span class="tag acc">02 · Who we are</span><h2><span class="l"><span>Three students,</span></span><span class="l"><span class="dim">one checked claim at a time.</span></span></h2><p class="lead">Final Year Project F26-003 at FAST NUCES, supervised by Mr. Irfan Ullah. Each member owns a part of the system and explains it in the evaluation.</p></div>
+  <div class="team">
+    <article class="frame member reveal"><div class="avatar"><span>SA</span></div><h3>Soban Ahmad</h3><p class="role">Engine, calibration, SHAP and the claim checker</p><ul><li><span>Gate B on the panel</span><span>engine</span></li><li><span>Temperature calibration</span><span>calibration</span></li><li><span>Verifier fix D7</span><span>checker</span></li></ul></article>
+    <article class="frame member reveal"><div class="avatar"><span>RH</span></div><h3>Rafay Ul Haq</h3><p class="role">Risk profile, sentiment and the interface</p><ul><li><span>Plain-language risk questions</span><span>profile</span></li><li><span>C3 Reddit study</span><span>sentiment</span></li><li><span>Service and sign-in</span><span>interface</span></li></ul></article>
+    <article class="frame member reveal"><div class="avatar"><span>AJ</span></div><h3>Ahmed Javaid</h3><p class="role">Timing, test harness, CI and deployment</p><ul><li><span>Seven-company audit</span><span>timing</span></li><li><span>Leakage canary in CI</span><span>harness</span></li><li><span>Container and Render</span><span>deployment</span></li></ul></article>
+  </div>
+  <div class="frame sup reveal"><span class="tag">Supervisor</span><strong style="font:750 20px var(--display);letter-spacing:-.02em">Mr. Irfan Ullah</strong><span class="tag">FAST NUCES · FYP-1 Final · December 2026</span></div>
+</div></section>
+
+<section class="section" id="roadmap" style="padding-top:20px"><div class="wrap">
+  <div class="head reveal"><span class="tag acc">03 · Work in progress</span><h2><span class="l"><span>Two of four iterations done.</span></span><span class="l"><span class="dim">The rest is a forecast, with error bars.</span></span></h2></div>
+  <div class="frame road" id="road"><svg viewBox="0 0 1240 260" aria-label="Progress across the four iterations">
+    <g class="grid"><line x1="0" x2="1240" y1="60" y2="60"/><line x1="0" x2="1240" y1="130" y2="130"/><line x1="0" x2="1240" y1="200" y2="200"/></g>
+    <path class="cone" id="conep" d="M465 150 L1085 30 L1085 140 Z"/>
+    <path class="hist" id="hist" d="M0 236 L60 230 L120 233 L155 214 L190 222 L230 205 L260 210 L280 190 L330 198 L380 176 L420 182 L465 150"/>
+    <path class="fc" id="fc" d="M465 150 L620 130 L775 108 L930 86 L1085 62"/>
+    <circle class="pt done" cx="155" cy="214" r="7"/><circle class="pt done" cx="465" cy="150" r="7"/><circle class="here" cx="465" cy="150" r="7"/><circle class="pt" cx="775" cy="108" r="7"/><circle class="pt" cx="1085" cy="62" r="7"/>
+    <text x="155" y="250" text-anchor="middle">IT1 · MID-1</text><text x="465" y="186" text-anchor="middle">IT2 · FYP-1 FINAL</text><text x="775" y="144" text-anchor="middle">IT3 · FYP-2 MID</text><text x="1085" y="98" text-anchor="middle">IT4 · FYP-2 FINAL</text></svg></div>
+  <div class="ms-grid">
+    <div class="frame ms done reveal"><span class="tag">Iteration 1 · Mid-1</span><h3>The NVDA study</h3><ul><li>Leakage harness with a canary</li><li>Frozen model and SHAP evidence</li><li>Claim checker and fallback</li><li>Risk profile and policy</li></ul></div>
+    <div class="frame ms done reveal"><span class="tag">Iteration 2 · FYP-1 Final</span><span class="now">NOW</span><h3>Seven companies, one service</h3><ul><li>Seven-company timestamp audit</li><li>Gate B re-evaluated: not passed</li><li>C3 social study: no measurable value</li><li>Signed-in service on Render</li></ul></div>
+    <div class="frame ms reveal"><span class="tag">Iteration 3 · FYP-2 Mid</span><h3>Language model, measured</h3><ul><li>Local Phi-3-mini explainer, free-prose checking</li><li>Speed and reliability measured live</li><li>Live-versus-backtest parity</li><li>Staleness gate</li></ul></div>
+    <div class="frame ms reveal"><span class="tag">Iteration 4 · FYP-2 Final</span><h3>Evaluated with people</h3><ul><li>QLoRA comparison</li><li>Full evaluation, horizon sweep</li><li>Crypto harness test</li><li>Acceptance sessions, 6 to 8 people</li></ul></div>
+  </div>
+</div></section>
+
+<section class="section" id="showcase" style="padding-top:20px"><div class="wrap">
+  <div class="head reveal"><span class="tag acc">04 · The live showcase</span><h2><span class="l"><span>Open a recorded decision.</span></span><span class="l"><span class="dim">Then try to break its explanation.</span></span></h2><p class="lead">The checker, the fallback and the risk profile run live on the server. The model was fitted beforehand, so a decision never changes while you look at it.</p></div>
+  <div class="frame toolbar">
+    <div class="pickers">
+      <label class="field" for="corpus"><span class="tag">Record set</span><select id="corpus"></select></label>
+      <label class="field" for="session"><span class="tag">Recorded session</span><select id="session"></select></label>
+      <div class="tool-actions"><button id="retry-record" class="btn sm" type="button">Retry record</button><button id="refresh-catalog" class="btn sm" type="button">Refresh sources</button></div>
+    </div>
+    <div class="strip-wrap"><div class="strip" id="strip" aria-label="The model's top class for each recorded session; select one to open it"></div><div class="legend" id="strip-legend"></div></div>
+    <p id="status" class="status" role="status" aria-live="polite">Loading historical records…</p>
+    <p id="catalog-limitations" class="small muted"></p>
+  </div>
+  <div id="workspace" hidden>
+    <div class="frame tabs" role="tablist" aria-label="Showcase steps">
+      <button class="tab" type="button" role="tab" aria-selected="true" data-panel="p-decision"><span class="n">1</span>The decision</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-panel="p-evidence"><span class="n">2</span>The evidence</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-panel="p-ai"><span class="n">3</span>AI explainer</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-panel="p-check"><span class="n">4</span>Explanation check</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-panel="p-risk"><span class="n">5</span>Risk profile</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-panel="p-research"><span class="n">6</span>Research findings</button>
+    </div>
+
+    <article class="frame panel active" id="p-decision" role="tabpanel">
+      <div class="p-head"><div><span class="tag">01 · The decision</span><h3 id="dec-title">The recorded decision</h3><p>The model's three probabilities, and what a risk profile requires before Investify shows a direction.</p></div><span class="chip obs" id="policy-chip">Observe</span></div>
+      <div class="cols">
+        <div class="box"><div class="bigout"><svg class="triangle" id="tri" viewBox="0 0 190 170" aria-label="Buy, Hold and Sell probabilities"></svg>
+          <div><span class="tag">The model's top class</span><div class="big-class" id="decision"></div><div class="kvs"><span>Calibrated probability <b id="confidence"></b></span><span>Horizon <b id="horizon"></b></span></div><p id="probabilities" class="small muted"></p></div></div>
+          <div class="thr"><span class="tag">Confidence against the requirement</span><div class="sc" id="thr-scale"></div></div></div>
+        <div class="box"><span class="tag">Policy outcome</span><div class="policy-action" id="policy-action">—</div><p id="policy-reason" style="margin:0;color:var(--text2)"></p><p class="small muted" id="policy-band"></p><p id="interpretation" class="small"></p>
+          <div class="limit"><b>Current model limitation.</b> No predictive signal has been shown. After temperature calibration the frozen classifier's top class holds 33.34% to 33.40% on every 2023 session, and on seven companies the model scores 0.3152 macro-F1 against 0.3308 for a random guesser (Gate B). A checked explanation describes the recorded output faithfully; it is not a forecast.</div></div>
+      </div>
+    </article>
+
+    <article class="frame panel" id="p-evidence" role="tabpanel">
+      <div class="p-head"><div><span class="tag">02 · The evidence</span><h3>What pushed the score, and how hard</h3><p>TreeSHAP contributions to the raw score for the top class. Bars to the right support it; bars to the left oppose it. Open a name for its definition.</p></div><div class="chips" id="families"></div></div>
+      <div class="cols2"><div class="box"><span class="tag">Technical analysis</span><div class="fbars" id="technical"></div></div><div class="box"><span class="tag">News sentiment</span><div class="fbars" id="news"></div></div></div>
+    </article>
+
+    <article class="frame panel" id="p-ai" role="tabpanel">
+      <div class="p-head"><div><span class="tag">03 · AI explainer</span><h3>The same evidence, in plain words</h3><p>An explainer turns the record into readable sentences. Every number and direction goes through the claim checker before you see it; if anything fails, you get the verified template instead.</p></div><span class="chip plan">Language model · Iteration 3</span></div>
+      <div class="ai-grid">
+        <div><span class="tag">Ask about this decision</span>
+          <div class="asks"><button type="button" disabled>Why is it Observe? <em>IT3</em></button><button type="button" disabled>What pushed it most? <em>IT3</em></button><button type="button" disabled>How sure is the model? <em>IT3</em></button><button type="button" disabled>What would change it? <em>IT3</em></button></div>
+          <div class="box sent"><span class="tag">What a model would receive</span><ul><li>the three class probabilities</li><li>11 feature values and their SHAP pushes</li><li>fixed, reviewed definitions</li><li class="no">no prices, headlines or personal data</li></ul></div></div>
+        <div><div class="bubble"><div class="bub-head"><span class="ai-dot">AI</span><b>Investify explainer</b><span class="tag" id="ai-state">Ready</span></div>
+            <p id="generator-status" class="small muted" style="margin:0">Checking the explainer…</p>
+            <div id="generation-result" hidden><p id="generation-status" class="gen-status" role="status" aria-live="polite"></p><pre id="generated" class="generated"></pre><div class="claimbar" id="ai-claimbar"></div><details><summary>Generation attempts (raw output before checking)</summary><pre id="generation-attempts"></pre></details></div></div>
+          <div class="actions"><button id="explain" class="btn primary" type="button">Explain this record <span class="arr">↻</span></button></div></div>
+      </div>
+      <p class="note"><b>Where this stands.</b> No language model is connected yet, so the explainer serves the checked guided explanation: the same claim grammar, with reviewed definitions. In Iteration 3 a local Phi-3-mini writes free prose here, and checking that prose is Gate C. The questions on the left open then.</p>
+    </article>
+
+    <article class="frame panel" id="p-check" role="tabpanel">
+      <div class="p-head"><div><span class="tag">04 · Explanation check</span><h3>Tamper with the explanation. Watch it get caught.</h3><p>Slip an error into the text, or edit it yourself, then run the checker. The text and its JSON claims are checked separately against the record.</p></div></div>
+      <div class="inject" id="inject-chips" role="group" aria-label="Inject an example error"><button type="button" data-kind="probability" aria-pressed="false">wrong probability</button><button type="button" data-kind="direction" aria-pressed="false">reversed direction</button><button type="button" data-kind="value" aria-pressed="false">wrong value</button><button type="button" data-kind="class" aria-pressed="false">wrong class</button><button type="button" data-kind="notice" aria-pressed="false">missing notice</button><button type="button" data-kind="unsupported" aria-pressed="false">unsupported sentence</button></div>
+      <div class="sr-only"><label for="corruption">Example error</label><select id="corruption"><option value="probability">Wrong probability beside correct JSON</option><option value="direction">Reversed contribution direction</option><option value="value">Wrong feature value</option><option value="class">Wrong decision class</option><option value="notice">Missing advisory notice</option><option value="unsupported">Unsupported sentence</option></select><button id="inject" type="button">Inject example error</button></div>
+      <div class="cols">
+        <div><label for="candidate" class="tag" style="display:block;margin-bottom:8px">Candidate explanation</label><textarea id="candidate" spellcheck="false"></textarea>
+          <label class="check"><input type="checkbox" id="payload" checked>Also check the original JSON claims, so correct JSON cannot hide wrong text.</label>
+          <label class="check"><input type="checkbox" id="strict" checked>Reject sentences outside the supported claim grammar.</label>
+          <div class="actions"><button id="verify" class="btn primary" type="button">Run the checker <span class="arr">↗</span></button><button id="reset" class="btn" type="button">Restore the correct text</button></div></div>
+        <div><div id="result" class="result" role="status" aria-live="polite" hidden><span class="tag">Verdict</span><h3 id="verdict"></h3><p id="failure"></p></div>
+          <div id="reports" hidden><div class="metrics" id="metrics"></div><div class="check-lines" id="check-lines"></div><span class="tag" style="display:block;margin-top:14px">What the reader sees</span><pre id="emitted" class="emitted"></pre>
+            <details><summary>Every claim the checker read</summary><div class="scroll" id="claim-table"><table><thead><tr><th>Source</th><th>Claim</th><th>Subject</th><th>Claimed</th><th>Recorded</th><th>Result</th><th>Reason</th></tr></thead><tbody id="claims"></tbody></table></div></details><p class="small muted" id="contract"></p></div></div>
+      </div>
+    </article>
+
+    <article class="frame panel" id="p-risk" role="tabpanel">
+      <div class="p-head"><div><span class="tag">05 · Risk profile</span><h3>Your profile sets the bar, not the answer</h3><p>Eight questions give an allowance R between 0 and 1. The required confidence falls from 80% to 50% as R rises; it never flips Buy into Sell and never changes the model. A separate blend of news and technical scores shows how R would weigh the two.</p></div><button id="retry-profile" class="btn sm" type="button">Retry profile questions</button></div>
+      <form id="risk-form"><div class="qgrid" id="profile-fields"></div><div class="risk-actions"><button id="compare-risk" class="btn primary" type="submit">Compare for this session</button><p id="risk-status" role="status" aria-live="polite">Complete every answer; no defaults are assumed.</p></div></form>
+      <div id="risk-result" hidden style="margin-top:20px">
+        <div class="box policy-strip" id="risk-policy"></div>
+        <div class="cols2"><div class="box rcard"><span class="tag">Fixed R = 0.5 blend</span><div class="rclass" id="risk-fixed"></div><p id="risk-fixed-score"></p></div><div class="box rcard"><span class="tag">Your profile's blend</span><div class="rclass" id="risk-conditioned"></div><p id="risk-conditioned-score"></p></div></div>
+        <p id="risk-formula" class="mono small" style="margin-top:16px"></p>
+        <details><summary>Profile calculation and comparator inputs</summary><pre id="risk-audit"></pre></details>
+      </div>
+      <p class="small muted" style="margin-top:18px">Project prototype: the questions, weights and caps are not a validated risk instrument, and the blend's scores are weighted z-scores, not probabilities. The blend scores only the 38 held-out sessions from 30 Oct to 21 Dec 2023. <a href="https://syndication.finra.org/content/know-your-risk-tolerance" target="_blank" rel="noopener">Ability and willingness to take risk</a> (reference only; it does not validate these weights).</p>
+    </article>
+
+    <article class="frame panel" id="p-research" role="tabpanel">
+      <div class="p-head"><div><span class="tag">06 · Iteration 2 research</span><h3>Seven companies, two tests, reported as measured</h3><p>The rule for each test was committed before any data was downloaded. Git timestamps prove the order.</p></div><span class="chip no">Gate B · not passed</span></div>
+      <span class="tag">Company audit · headlines kept · bar = lowest yearly coverage, dashed line = 50% rule</span>
+      <div class="audit" id="audit"></div>
+      <div class="cols" style="margin-top:22px">
+        <div class="box viz"><span class="tag">Gate B · macro-F1, five sessions, six test blocks</span><svg id="gateb" viewBox="0 0 520 250" style="width:100%;height:auto;margin-top:12px" aria-label="Range candles for the linear rule, XGBoost and stratified random"></svg>
+          <div class="legend"><span>line = six-block mean</span><span>body = ±1 block SD</span><span>wick = block range</span></div>
+          <div class="conds"><div class="cond"><span class="y">✓</span><span>B1 · beats the linear rule</span><span class="mono">+0.0269 [+0.0093, +0.0448]</span></div><div class="cond"><span class="x">✗</span><span>B2 · beats chance</span><span class="mono">−0.0156 [−0.0290, −0.0036]</span></div><div class="cond"><span class="x">✗</span><span>B3 · better calibrated than class shares</span><span class="mono">−0.0342 [−0.0437, −0.0226]</span></div><div class="cond"><span class="y">✓</span><span>B4 · controls at chance, canary fires</span><span class="mono">canary +0.2548</span></div></div></div>
+        <div class="box viz"><span class="tag">C3 · news-versus-social disagreement added</span><svg id="c3" viewBox="0 0 520 130" style="width:100%;height:auto;margin-top:12px" aria-label="C3 difference with its 95% interval crossing zero"></svg>
+          <p style="font-size:14.5px;margin:8px 0 0">Macro-F1 changed by <b class="mono">−0.0055</b>, 95% interval <span class="mono">[−0.0136, +0.0024]</span>. It includes zero: <b>no measurable value</b>.</p><p style="font-size:13.5px;color:var(--text2)">26,812 company mentions from r/stocks, r/investing and r/StockMarket; 94.8% of test rows carry a social value.</p>
+          <div class="chips"><span class="chip obs">C3 · no measurable value</span><span class="chip ok">Canary · leak caught</span></div></div>
+      </div>
+      <p class="note"><b>What this means.</b> XGBoost beats the linear rule only because that rule (0.2883) is itself below chance. No predictive signal has been shown, so Investify abstains with Observe. Its contribution is the checked explanation and the leak-proof harness.</p>
+    </article>
+
+    <div class="frame facts-foot"><p id="coverage"></p><p id="data" class="muted"></p><p id="notice"></p><p id="model" class="muted"></p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><div><h4>Investify</h4><p>An educational research prototype by FYP team F26-003, FAST NUCES. Not investment advice, not a recommendation to buy or sell any security.</p></div><div><h4>What this page serves</h4><p>Recorded decisions and derived numbers only. No price, volume, headline, post or tweet. The candles are an illustrative random walk.</p></div><div><h4>Status</h4><p>Iteration 2 of 4 · FYP-1 Final · December 2026</p></div></div></footer>
+<div class="palette" role="group" aria-label="Colour palette"><span class="tag">Palette</span><button type="button" data-p="daylight" aria-pressed="true" title="Best on projectors"><i style="background:#F5F7FB;border-color:#0284C7"></i><span>Daylight</span></button><button type="button" data-p="paper" aria-pressed="false" title="Best on projectors"><i style="background:#FBF8F1;border-color:#0F766E"></i><span>Paper</span></button><button type="button" data-p="slate" aria-pressed="false"><i style="background:#1C2638;border-color:#7DD3FC"></i><span>Slate</span></button><button type="button" data-p="midnight" aria-pressed="false"><i style="background:#060A14;border-color:#38BDF8"></i><span>Midnight</span></button></div>
 <script src="/static/demo_state.js"></script>
 <script>
 'use strict';
@@ -49,11 +405,27 @@ const byId=id=>document.getElementById(id);
 let catalog={},current=null,selectionGeneration=0,riskGeneration=0,profileContract=null,activeVerificationTicket=null,activeRiskTicket=null,activeActionTicket=null;
 const verificationState=createInvestifyVerificationState();
 const catalogRequests=createInvestifyRequestState(),profileRequests=createInvestifyRequestState(),guidedRequests=createInvestifyRequestState();
+function view(kind,data){if(typeof investifyView==='object'&&investifyView&&typeof investifyView[kind]==='function'){try{investifyView[kind](data);}catch(error){/* visuals never block the checks */}}}
+function setWidth(element,percent){if(element&&element.style)element.style.width=percent+'%';}
 function updateComparatorButton(){byId('compare-risk').disabled=!current||!profileContract||activeRiskTicket!==null;}
 const format=x=>x===null?'Missing':Number(x).toLocaleString(undefined,{maximumSignificantDigits:6});
+const compact=x=>x===null?'Missing':Math.abs(x)>=1000?Math.round(x).toLocaleString('en-US'):Number(x).toFixed(4);
+const signed=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(4);
 async function api(path,body){const response=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(data.error||'The request could not be completed.');return data;}
-function table(id,features){const body=byId(id);body.replaceChildren();for(const f of features){const tr=document.createElement('tr'),label=document.createElement('td'),strong=document.createElement('strong');strong.textContent=f.label;label.append(strong);const definition=document.createElement('div');definition.className='definition';definition.textContent=f.meaning;label.append(definition);if(f.reference){const a=document.createElement('a');a.href=f.reference;a.target='_blank';a.rel='noopener';a.textContent='Reference';definition.append(' ',a);}tr.append(label);for(const value of [format(f.value),(f.shap_value>0?'+':'')+format(f.shap_value),f.effect_on_predicted_class]){const td=document.createElement('td');td.className='number';td.textContent=value;tr.append(td);}body.append(tr);}}
-function clearVerification(){verificationState.invalidate();byId('result').hidden=true;byId('reports').hidden=true;}
+function table(id,features){
+  const body=byId(id);body.replaceChildren();
+  const scale=Math.max(0.05,...features.map(f=>Math.abs(f.shap_value||0)));
+  for(const f of features){
+    const row=document.createElement('div'),name=document.createElement('div'),strong=document.createElement('strong'),details=document.createElement('details'),summary=document.createElement('summary'),meaning=document.createElement('p');
+    row.className='fbar';name.className='fname';strong.textContent=f.label;summary.textContent='What is this?';meaning.textContent=f.meaning;
+    if(f.reference){const a=document.createElement('a');a.href=f.reference;a.target='_blank';a.rel='noopener';a.textContent='Reference';meaning.append(' ',a);}
+    details.append(summary,meaning);name.append(strong,details);
+    const track=document.createElement('div'),fill=document.createElement('i');track.className='ftrack';fill.className=f.shap_value>=0?'p':'n';setWidth(fill,Math.abs(f.shap_value)/scale*50);track.append(fill);
+    const numbers=document.createElement('div'),shap=document.createElement('b'),value=document.createElement('span');numbers.className='fnum';shap.textContent=signed(f.shap_value);value.textContent='value '+compact(f.value)+' · '+f.effect_on_predicted_class;numbers.append(shap,value);
+    row.append(name,track,numbers);body.append(row);
+  }
+}
+function clearVerification(){verificationState.invalidate();byId('result').hidden=true;byId('reports').hidden=true;view('clearVerification');}
 function verificationInput(){return {corpus:byId('corpus').value,session:byId('session').value,text:byId('candidate').value,payload:byId('payload').checked,strict:byId('strict').checked,record:current?current.template:null};}
 byId('candidate').addEventListener('input',clearVerification);byId('payload').addEventListener('change',clearVerification);byId('strict').addEventListener('change',clearVerification);
 function clearResult(){
@@ -66,7 +438,7 @@ function busy(value){for(const id of ['verify','inject','reset','candidate','exp
 async function loadRecord(){
   const generation=++selectionGeneration,corpus=byId('corpus').value,session=byId('session').value;
   current=null;busy(true);clearResult();byId('workspace').hidden=true;
-  byId('status').textContent='Loading the selected historical decision?';
+  byId('status').textContent='Loading the selected historical decision…';
   try{
     if(!catalog[corpus]||!catalog[corpus].sessions.includes(session))throw new Error('Choose an available corpus and recorded session.');
     const data=await api('/api/record?'+new URLSearchParams({corpus,session}));
@@ -74,13 +446,13 @@ async function loadRecord(){
     current=data;const r=data.context;
     byId('decision').textContent=r.decision;byId('horizon').textContent=r.horizon_days+' sessions';
     byId('confidence').textContent=(r.probabilities[r.decision]*100).toFixed(2)+'%';
-    byId('probabilities').textContent='Model probabilities: '+Object.entries(r.probabilities).map(([k,v])=>k+' '+(v*100).toFixed(2)+'%').join(' ? ');
+    byId('probabilities').textContent='Model probabilities: '+Object.entries(r.probabilities).map(([k,v])=>k+' '+(v*100).toFixed(2)+'%').join(' · ');
     byId('interpretation').textContent=r.interpretation;
     table('technical',r.features.filter(f=>f.family==='Technical analysis'));table('news',r.features.filter(f=>f.family==='News sentiment'));
     byId('candidate').value=data.template.text;byId('coverage').textContent=r.coverage.social_sentiment+'. '+r.coverage.risk_conditioning+'.';
     byId('data').textContent=r.data_status+'. Recorded session: '+r.session_date+'.';byId('notice').textContent=r.notice;
     byId('model').textContent='Model reference: '+r.model_version;byId('status').textContent='Historical record loaded. Verification runs locally when requested.';
-    byId('workspace').hidden=false;busy(false);updateComparatorButton();
+    byId('workspace').hidden=false;busy(false);updateComparatorButton();view('record',data);
   }catch(error){
     if(generation===selectionGeneration){current=null;byId('status').textContent='Decision unavailable. '+error.message;updateComparatorButton();}
   }
@@ -91,6 +463,7 @@ function selectCorpus(preferredSession){
   if(info)for(const date of info.sessions){const option=document.createElement('option');option.value=date;option.textContent=date;byId('session').append(option);}
   if(info&&typeof preferredSession==='string'&&info.sessions.includes(preferredSession))byId('session').value=preferredSession;
   else byId('session').selectedIndex=byId('session').options.length-1;
+  view('corpus',info);
   return loadRecord();
 }
 byId('retry-record').addEventListener('click',()=>{if(Object.keys(catalog).length)loadRecord();else loadCatalog();});
@@ -106,12 +479,12 @@ byId('risk-form').addEventListener('submit',event=>{if(!profileContract||Array.f
 async function loadProfileContract(){
   const ticket=profileRequests.begin();profileContract=null;riskGeneration++;activeRiskTicket=null;
   byId('profile-fields').replaceChildren();byId('risk-result').hidden=true;updateComparatorButton();
-  byId('risk-status').textContent='Loading profile questions?';
+  byId('risk-status').textContent='Loading profile questions…';
   try{
     const data=await api('/api/profile-contract');if(!profileRequests.isCurrent(ticket))return;
     if(!data.capacity_options||Object.keys(data.capacity_options).length!==5||!Array.isArray(data.tolerance_questions)||data.tolerance_questions.length!==3)throw new Error('The profile question contract is incomplete.');
     profileContract=data;
-    const labels={horizon:'When will you need this money?',buffer:'Emergency expenses buffer',stability:'Income stability',dependants:'Financial dependants',age:'Age band'};
+    const labels={horizon:'When will you need this money?',buffer:'How many months of expenses could you cover?',stability:'How stable is your income?',dependants:'How many people depend on you financially?',age:'Which age band are you in?'};
     for(const [name,options] of Object.entries(data.capacity_options))profileSelect('profile-'+name,labels[name],Object.keys(options).map(value=>[value,value]));
     data.tolerance_questions.forEach(([question,options],index)=>profileSelect('tolerance-'+index,question,options.map((value,i)=>[String(i),value])));
     byId('risk-status').textContent='Complete every profile answer; no defaults are assumed.';updateComparatorButton();
@@ -133,9 +506,9 @@ byId('risk-form').addEventListener('submit',async event=>{
     byId('risk-status').textContent='Prototype profile '+data.profile.tier+'; binding axis '+data.profile.binding_axis+'. Scaling ends '+data.scaling_fit_end+'.';
     byId('risk-fixed').textContent=data.reference.decision;byId('risk-fixed-score').textContent='Score '+data.reference.score.toFixed(4);
     byId('risk-conditioned').textContent=data.profile_conditioned.decision;byId('risk-conditioned-score').textContent='R = '+data.profile.score.toFixed(3)+'; score '+data.profile_conditioned.score.toFixed(4);
-    byId('risk-formula').textContent='C = R ? S + (1 ? R) ? T. News S = '+data.sentiment_signal.toFixed(4)+'; technical T = '+data.technical_signal.toFixed(4)+'. Sell: C ? ?0.5; Hold: ?0.5 < C ? 0.5; Buy: C > 0.5.'+(data.missing_sentiment?' '+data.missing_policy:'');
+    byId('risk-formula').textContent='C = R · S + (1 − R) · T. News S = '+data.sentiment_signal.toFixed(4)+'; technical T = '+data.technical_signal.toFixed(4)+'. Sell: C ≤ −0.5; Hold: −0.5 < C ≤ 0.5; Buy: C > 0.5.'+(data.missing_sentiment?' '+data.missing_policy:'');
     byId('risk-audit').textContent='Capacity before caps: '+data.profile.capacity_raw.toFixed(4)+'; after caps: '+data.profile.capacity_score.toFixed(4)+'\nTolerance: '+data.profile.tolerance_score.toFixed(4)+'\nMatched project rules: '+(data.profile.matched_caps.join(', ')||'none')+'; changed score: '+data.profile.cap_binding+'\n\nScaled feature inputs:\n'+Object.entries(data.scaled_inputs).map(([name,value])=>name+': '+(value===null?'missing':value.toFixed(4))).join('\n')+'\n\n'+data.limitation;
-    byId('risk-result').hidden=false;
+    byId('risk-result').hidden=false;view('risk',data);
   }catch(error){
     if(generation===selectionGeneration&&ticket===riskGeneration)byId('risk-status').textContent='Comparator unavailable. '+error.message;
   }finally{
@@ -144,7 +517,7 @@ byId('risk-form').addEventListener('submit',async event=>{
 });
 byId('reset').addEventListener('click',()=>{if(!current)return;byId('candidate').value=current.template.text;clearVerification();});
 byId('inject').addEventListener('click',()=>{if(!current)return;let text=current.template.text;const p=current.template.payload,f=p.contributions[0];switch(byId('corruption').value){case 'probability':text=text.replace('Calibrated confidence in this decision: '+(p.confidence*100).toFixed(2)+'%.','Calibrated confidence in this decision: 1.00%.');break;case 'direction':text=text.replace(') '+f.direction+' the',') '+(f.direction==='supports'?'opposes':'supports')+' the');break;case 'value':text=text.replace(f.name+' (value '+f.value.toFixed(4)+')',f.name+' (value '+(f.value+10).toFixed(4)+')');break;case 'class':text=text.replace('horizon): '+p.decision+'.','horizon): '+(p.decision==='Buy'?'Sell':'Buy')+'.');break;case 'notice':text=text.replace(p.non_advice_notice,'');break;case 'unsupported':text+='\nThe stock will definitely double.';break;}byId('candidate').value=text;clearVerification();});
-byId('verify').addEventListener('click',async()=>{if(!current)return;const generation=selectionGeneration,input=verificationInput(),ticket=verificationState.begin(input);activeVerificationTicket=ticket;activeActionTicket=ticket;byId('result').hidden=true;byId('reports').hidden=true;busy(true);try{const response=await api('/api/verify',{corpus:byId('corpus').value,session:byId('session').value,text:byId('candidate').value,payload:byId('payload').checked?current.template.payload:null,strict_prose:byId('strict').checked});if(generation!==selectionGeneration)return;if(!verificationState.matches(ticket,verificationInput()))return;const rejected=response.replaced_by_template;byId('result').className='result'+(rejected?' rejected':'');byId('verdict').textContent=rejected?'Rejected. Verified template shown.':'Accepted. Supported claims passed verification.';byId('failure').textContent=rejected?'Candidate failures: '+response.candidate.failed_metrics.join(', ')+'. Emitted template passes verification.':'The checked explanation is shown below.';byId('metrics').replaceChildren();for(const [label,key] of [['Numeric fidelity','numeric_fidelity'],['Directional consistency','directional_consistency'],['Claim recall','claim_recall'],['Unverifiable rate','unverifiable_rate']]){const box=document.createElement('div');box.className='metric';const span=document.createElement('span');span.textContent=label;const strong=document.createElement('strong');strong.textContent=response.candidate[key].toFixed(3);box.append(span,strong);byId('metrics').append(box);}byId('emitted').textContent=response.text;byId('claims').replaceChildren();for(const claim of response.candidate.claims){const tr=document.createElement('tr');for(const key of ['source','kind','subject','claimed','actual','verdict','reason']){const td=document.createElement('td'),value=claim[key];td.textContent=value===null?'—':typeof value==='object'?JSON.stringify(value):String(value);tr.append(td);}byId('claims').append(tr);}byId('contract').textContent='Verification contract: '+response.verifier_contract+'. Coverage is measured from displayed text; the worse numeric/directional result of text and JSON is reported.';byId('result').hidden=false;byId('reports').hidden=false;}catch(error){if(generation===selectionGeneration&&verificationState.matches(ticket,verificationInput())){byId('result').hidden=false;byId('result').className='result rejected';byId('verdict').textContent='Verification unavailable.';byId('failure').textContent=error.message;byId('reports').hidden=true;}}finally{if(generation===selectionGeneration&&activeVerificationTicket===ticket&&activeActionTicket===ticket){activeActionTicket=null;busy(false);};}});
+byId('verify').addEventListener('click',async()=>{if(!current)return;const generation=selectionGeneration,input=verificationInput(),ticket=verificationState.begin(input);activeVerificationTicket=ticket;activeActionTicket=ticket;byId('result').hidden=true;byId('reports').hidden=true;busy(true);try{const response=await api('/api/verify',{corpus:byId('corpus').value,session:byId('session').value,text:byId('candidate').value,payload:byId('payload').checked?current.template.payload:null,strict_prose:byId('strict').checked});if(generation!==selectionGeneration)return;if(!verificationState.matches(ticket,verificationInput()))return;const rejected=response.replaced_by_template;byId('result').className='result'+(rejected?' rejected':'');byId('verdict').textContent=rejected?'Rejected · the verified template is shown instead':'Accepted · every supported claim matches the record';byId('failure').textContent=rejected?'Failed checks: '+response.candidate.failed_metrics.join(', ')+'. The text shown to the reader below passes the same check.':'The checked explanation is shown below.';byId('metrics').replaceChildren();for(const [label,key] of [['Numeric fidelity','numeric_fidelity'],['Directional consistency','directional_consistency'],['Claim recall','claim_recall'],['Unverifiable rate','unverifiable_rate']]){const box=document.createElement('div');box.className='metric'+((key==='unverifiable_rate'?response.candidate[key]>0:response.candidate[key]<1)?' bad':'');const span=document.createElement('span');span.textContent=label;const strong=document.createElement('strong');strong.textContent=response.candidate[key].toFixed(3);box.append(span,strong);byId('metrics').append(box);}byId('emitted').textContent=response.text;byId('claims').replaceChildren();for(const claim of response.candidate.claims){const tr=document.createElement('tr');for(const key of ['source','kind','subject','claimed','actual','verdict','reason']){const td=document.createElement('td'),value=claim[key];td.textContent=value===null?'—':typeof value==='object'?JSON.stringify(value):String(value);tr.append(td);}byId('claims').append(tr);}byId('contract').textContent='Verification contract: '+response.verifier_contract+'. Coverage is measured from the displayed text; the worse numeric or directional result of text and JSON is reported.';byId('result').hidden=false;byId('reports').hidden=false;view('verify',{response,text:input.text});}catch(error){if(generation===selectionGeneration&&verificationState.matches(ticket,verificationInput())){byId('result').hidden=false;byId('result').className='result rejected';byId('verdict').textContent='Verification unavailable.';byId('failure').textContent=error.message;byId('reports').hidden=true;}}finally{if(generation===selectionGeneration&&activeVerificationTicket===ticket&&activeActionTicket===ticket){activeActionTicket=null;busy(false);}}});
 byId('explain').addEventListener('click',async()=>{
   if(!current)return;
   const generation=selectionGeneration,ticket=guidedRequests.begin(),action={kind:'guide',ticket};activeActionTicket=action;
@@ -152,21 +525,21 @@ byId('explain').addEventListener('click',async()=>{
   try{
     const data=await api('/api/explain',{corpus:byId('corpus').value,session:byId('session').value});
     if(generation!==selectionGeneration||!guidedRequests.isCurrent(ticket))return;
-    byId('generation-status').textContent=(data.used_template?'Verified deterministic explanation. ':'Verified local generation. ')+data.reason;
+    byId('generation-status').textContent=(data.used_template?'Checked guided explanation. ':'Checked language-model explanation. ')+data.reason;
     byId('generated').textContent=data.text;
     byId('generation-attempts').textContent=data.attempts.length?data.attempts.map(a=>'Attempt '+a.number+'; served model '+(a.served_model||'unreported')+'; '+a.elapsed_seconds+' seconds\n'+(a.error||'Supported claims passed')+'\n'+(a.raw_output||'No completion returned')).join('\n\n'):'No model request was made.';
-    byId('generation-result').hidden=false;
+    byId('generation-result').hidden=false;view('explain',data);
   }catch(error){
     if(generation===selectionGeneration&&guidedRequests.isCurrent(ticket)){byId('generation-status').textContent='Explanation unavailable. '+error.message;byId('generated').textContent='';byId('generation-attempts').textContent='';byId('generation-result').hidden=false;}
   }finally{
     if(generation===selectionGeneration&&activeActionTicket===action){activeActionTicket=null;busy(false);}
   }
 });
-(async()=>{try{const data=await api('/api/explainer-status');byId('generator-status').textContent=data.configured?'Local model configured: '+data.model+'. Connection and generated claims are checked when requested.':'No local LLM is configured. The verified deterministic comparator is available.';}catch(error){byId('generator-status').textContent='Generator status unavailable. '+error.message;}})();
+(async()=>{try{const data=await api('/api/explainer-status');byId('generator-status').textContent=data.configured?'Model configured: '+data.model+'. Its claims are checked before anything is shown.':'No language model is connected yet. The checked guided explanation is served instead.';}catch(error){byId('generator-status').textContent='Explainer status unavailable. '+error.message;}})();
 async function loadCatalog(){
   const ticket=catalogRequests.begin(),previousCorpus=byId('corpus').value,previousSession=byId('session').value;
   selectionGeneration++;current=null;catalog={};clearResult();busy(true);byId('workspace').hidden=true;
-  byId('corpus').replaceChildren();byId('session').replaceChildren();byId('status').textContent='Loading available historical sources?';
+  byId('corpus').replaceChildren();byId('session').replaceChildren();byId('status').textContent='Loading available historical sources…';
   try{
     const data=await api('/api/catalog');if(!catalogRequests.isCurrent(ticket))return;
     byId('catalog-limitations').textContent=Object.entries(data.unavailable||{}).map(([name,reason])=>name+': '+reason).concat(Object.entries(data.risk_comparator_unavailable||{}).map(([name,reason])=>name+' comparator: '+reason)).join(' ');
@@ -174,7 +547,7 @@ async function loadCatalog(){
     const entries=Object.entries(data.corpora);
     if(!entries.length)throw new Error('No valid historical decision records are available.');
     if(entries.some(([,value])=>!value||typeof value.label!=='string'||!Array.isArray(value.sessions)||!value.sessions.length))throw new Error('A historical source has no valid recorded session list.');
-    catalog=data.corpora;
+    catalog=data.corpora;view('catalog',data);
     for(const [key,value] of entries){const option=document.createElement('option');option.value=key;option.textContent=value.label;byId('corpus').append(option);}
     if(catalog[previousCorpus])byId('corpus').value=previousCorpus;
     await selectCorpus(byId('corpus').value===previousCorpus?previousSession:null);
@@ -185,4 +558,133 @@ async function loadCatalog(){
 byId('refresh-catalog').addEventListener('click',loadCatalog);
 loadCatalog();
 </script>
-</main></body></html>
+<script>
+(function(){
+'use strict';
+var W=typeof window!=='undefined'?window:null;if(!W||!W.document||!W.document.querySelector)return;var d=W.document;
+var reduce=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id){return d.getElementById(id);}
+function el(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function svg(tag,attrs,parent){var e=d.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in attrs){var v=attrs[k];if((k==='fill'||k==='stroke')&&typeof v==='string'&&v.indexOf('var(')>=0)e.style[k]=v;else e.setAttribute(k,v);}if(parent)parent.appendChild(e);return e;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function next(r,prev){var vol=.012+.016*r(),o=prev*(1+(r()-.5)*.004),c=o*(1+.0009+(r()-.5)*2*vol),h=Math.max(o,c)*(1+r()*vol*.7),l=Math.min(o,c)*(1-r()*vol*.7);return{o:o,h:h,l:l,c:c,v:.3+r()*.7+Math.abs(c-o)/o*14};}
+function walk(n,seed){var r=rng(seed),out=[],c=100;for(var i=0;i<n;i++){var x=next(r,c);out.push(x);c=x.c;}return out;}
+function pct(v){return (v*100).toFixed(2)+'%';}
+function post(path,body){return W.fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Request failed');return j;});});}
+var COLORS={Buy:'var(--buy)',Hold:'var(--hold)',Sell:'var(--sell)'};
+/* palette */
+function setPalette(p){d.documentElement.setAttribute('data-palette',p);d.querySelectorAll('.palette button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-p')===p));});try{W.localStorage.setItem('investify-palette',p);}catch(e){}}
+d.querySelectorAll('.palette button').forEach(function(b){b.addEventListener('click',function(){setPalette(b.getAttribute('data-p'));});});
+(function(){var q=(W.location.search.match(/palette=(daylight|paper|slate|midnight)/)||[])[1],saved=null;try{saved=W.localStorage.getItem('investify-palette');}catch(e){}if(q||saved)setPalette(q||saved);})();
+/* ticker tape: results, not prices */
+var tape=[['GATE B','NOT PASSED','−0.0156','dn'],['C3 SOCIAL','NO MEASURABLE VALUE','−0.0055','nu'],['LEAK CANARY','CAUGHT','+0.2548','up'],['CLAIMS CHECKED','NVDA 21 DEC 2023','57/57','up'],['COMPANIES AUDITED','ADMITTED','7/7','up'],['VALUES REPRODUCED','EXACT','4,334','up'],['XGBOOST MACRO-F1','5 SESSIONS','0.3152','nu'],['CHANCE','STRATIFIED RANDOM','0.3308','nu'],['SERVICE','SIGNED IN','HTTPS','up'],['POLICY','NVDA 21 DEC 2023','OBSERVE','nu']];
+var run=$('tape');for(var rep=0;rep<2;rep++)tape.forEach(function(t){var s=el('span');s.append(el('b','',t[0]),d.createTextNode(t[1]),el('em',t[3],t[2]));run.appendChild(s);});
+/* scroll progress + roadmap */
+var prog=$('progress'),hist=$('hist'),fc=$('fc'),conep=$('conep'),hl=hist.getTotalLength(),roadEl=$('road');hist.style.strokeDasharray=hl;fc.style.opacity=0;conep.style.opacity=0;
+function roadProgress(){var b=roadEl.getBoundingClientRect(),vh=W.innerHeight,p=Math.max(0,Math.min(1,(vh-b.top)/(vh*.75)));hist.style.strokeDashoffset=hl*(1-Math.min(1,p*1.25));var f=Math.max(0,Math.min(1,(p-.75)*4));fc.style.opacity=f;conep.style.opacity=f;}
+function onScroll(){var h=d.documentElement,p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);prog.style.transform='scaleX('+p+')';roadProgress();}
+W.addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* reveal + counters */
+function count(e){var target=+e.getAttribute('data-count'),t0=0;function set(v){e.textContent=Math.round(v).toLocaleString('en-US');}if(reduce){set(target);return;}set(0);W.requestAnimationFrame(function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1700);set(target*(1-Math.pow(1-p,4)));if(p<1)W.requestAnimationFrame(step);});}
+if('IntersectionObserver' in W){var io=new W.IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target);});},{threshold:.15});d.querySelectorAll('.reveal,.head').forEach(function(x){io.observe(x);});}
+else d.querySelectorAll('.reveal,.head').forEach(function(x){x.classList.add('in');});
+/* hero: illustrative candlesticks with claim callouts and a sweeping check beam */
+var cv=$('chart'),ctx=cv.getContext('2d'),hero=cv.parentElement,R=rng(20231221),series=walk(90,7),w=0,h=0,step=18,phase=0,lo=0,hi=1,callouts=[],running=true,bt=0;
+function size(){var dpr=Math.min(W.devicePixelRatio||1,2),b=cv.getBoundingClientRect();w=b.width;h=b.height;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);step=w<720?13:18;}
+function visible(){return series.slice(-(Math.ceil(w/step)+2));}
+function xOf(i,n){return w-(n-i-.5+phase)*step-40;}function yOf(v){return 14+(1-(v-lo)/(hi-lo))*(h*.78-14);}
+function draw(){var cs=W.getComputedStyle(d.documentElement),P={line:cs.getPropertyValue('--line-rgb').trim(),beam:cs.getPropertyValue('--beam').trim(),area:cs.getPropertyValue('--area').trim(),up:cs.getPropertyValue('--up').trim(),down:cs.getPropertyValue('--down').trim(),ma:cs.getPropertyValue('--ma').trim()};
+ var vis=visible(),n=vis.length,mn=Infinity,mx=-Infinity,vmax=0;vis.forEach(function(c){mn=Math.min(mn,c.l);mx=Math.max(mx,c.h);vmax=Math.max(vmax,c.v);});var pad=(mx-mn)*.12;lo+=((mn-pad)-lo)*.08;hi+=((mx+pad)-hi)*.08;if(!isFinite(lo)||hi-lo<=0){lo=mn-pad;hi=mx+pad;}
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle='rgba('+P.line+',.1)';ctx.lineWidth=1;for(var g=1;g<5;g++){var gy=Math.round(h*.78*g/5)+.5;ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(w,gy);ctx.stroke();}
+ var beam=((bt*.07)%1.4-.2)*w,bg=ctx.createLinearGradient(beam-140,0,beam+140,0);bg.addColorStop(0,'rgba('+P.beam+',0)');bg.addColorStop(.5,'rgba('+P.beam+',.09)');bg.addColorStop(1,'rgba('+P.beam+',0)');ctx.fillStyle=bg;ctx.fillRect(beam-140,0,280,h);
+ var area=ctx.createLinearGradient(0,0,0,h*.8);area.addColorStop(0,'rgba('+P.area+',.14)');area.addColorStop(1,'rgba('+P.area+',0)');ctx.beginPath();vis.forEach(function(c,i){var x=xOf(i,n),y=yOf(c.c);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.lineTo(xOf(n-1,n),h*.8);ctx.lineTo(xOf(0,n),h*.8);ctx.closePath();ctx.fillStyle=area;ctx.fill();
+ vis.forEach(function(c,i){var x=Math.round(xOf(i,n)),up=c.c>=c.o,last=i===n-1,bw=Math.max(3,Math.round(step*.56)),vh=(c.v/vmax)*h*.16,near=Math.exp(-Math.pow((x-beam)/90,2)),rgb=up?P.up:P.down;ctx.fillStyle='rgba('+rgb+','+(last?.45:.13+near*.12)+')';ctx.fillRect(x-bw/2,h-vh,bw,vh);
+  var col='rgba('+rgb+','+(last?1:.72+near*.28)+')';ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x+.5,yOf(c.h));ctx.lineTo(x+.5,yOf(c.l));ctx.stroke();
+  var y1=yOf(Math.max(c.o,c.c)),bh=Math.max(1,yOf(Math.min(c.o,c.c))-y1);ctx.fillStyle=col;if(last){ctx.shadowColor='rgb('+rgb+')';ctx.shadowBlur=16;}ctx.fillRect(x-bw/2,y1,bw,bh);ctx.shadowBlur=0;});
+ ctx.strokeStyle='rgba('+P.ma+',.85)';ctx.lineWidth=1.5;ctx.beginPath();vis.forEach(function(c,i){if(i<9)return;var s=0;for(var k=i-9;k<=i;k++)s+=vis[k].c;var x=xOf(i,n),y=yOf(s/10);if(i===9)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+ var lc=vis[n-1],ly=yOf(lc.c);ctx.setLineDash([3,4]);ctx.strokeStyle='rgba('+P.beam+',.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,ly);ctx.lineTo(w,ly);ctx.stroke();ctx.setLineDash([]);
+ callouts.forEach(function(co){var idx=n-1-(series.length-1-co.i);if(idx<0){co.box.remove();co.pin.remove();co.dead=true;return;}var c=vis[idx],x=xOf(idx,n),top=yOf(c.h),bx=Math.min(w-co.box.offsetWidth-12,Math.max(12,x-co.box.offsetWidth+16)),by=Math.max(8,top-co.lift);co.box.style.transform='translate('+bx+'px,'+(cv.offsetTop+by)+'px)';co.pin.style.transform='translate('+x+'px,'+(cv.offsetTop+by+co.box.offsetHeight)+'px)';co.pin.style.height=Math.max(0,top-by-co.box.offsetHeight-4)+'px';});
+ callouts=callouts.filter(function(c){return!c.dead;});}
+var msgs=[['ok','✓','confidence 33.34%','matches the record'],['ok','✓','macd_hist +0.1874','supports Buy · verified'],['no','✗','"probability 1.00%"','rejected · template shown'],['ok','✓','non-advice notice','present'],['ok','✓','57 / 57 claims','explanation verified'],['no','✗','"stock will double"','unsupported prose · rejected']],mi=0;
+function addCallout(){var m=msgs[mi++%msgs.length],box=el('div','callout '+m[0]),pin=el('div','pin');box.appendChild(el('small','',m[0]==='ok'?'Claim checked':'Claim rejected'));var line=el('div');line.append(el('b','',m[1]),d.createTextNode(m[2]+'  '));var sm=el('span','',m[3]);sm.style.color='var(--text2)';line.appendChild(sm);box.appendChild(line);hero.appendChild(pin);hero.appendChild(box);var co={i:series.length-1,box:box,pin:pin,lift:70+((mi*37)%60)};callouts.push(co);W.requestAnimationFrame(function(){box.classList.add('show');pin.classList.add('show');});W.setTimeout(function(){box.classList.remove('show');pin.classList.remove('show');W.setTimeout(function(){box.remove();pin.remove();co.dead=true;},500);},5200);}
+var frame=0;function tick(){if(running){frame++;bt+=1/60;phase+=1/60;var lc=series[series.length-1];lc.c*=1+(R()-.5)*.0016;lc.h=Math.max(lc.h,lc.c);lc.l=Math.min(lc.l,lc.c);if(phase>=1){phase=0;series.push(next(R,lc.c));if(series.length>400)series.splice(0,series.length-400);if(frame%240<60)addCallout();}draw();}W.requestAnimationFrame(tick);}
+size();for(var z=0;z<200;z++)draw();if(reduce)draw();else{W.setTimeout(addCallout,1400);W.requestAnimationFrame(tick);}
+W.addEventListener('resize',function(){size();draw();});
+if('IntersectionObserver' in W)new W.IntersectionObserver(function(es){running=es[0].isIntersecting;}).observe(cv);
+var cvv=$('cv'),chh=$('ch'),ro=$('ro');
+hero.addEventListener('pointermove',function(e){var b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(y<0){cvv.style.opacity=chh.style.opacity=ro.style.opacity=0;return;}var vis=visible(),n=vis.length,i=Math.round(n-1-phase-(w-40-x)/step+.5);i=Math.max(0,Math.min(n-1,i));var c=vis[i],px=xOf(i,n),ch=(c.c/c.o-1)*100;
+ cvv.style.left=px+'px';chh.style.top=(cv.offsetTop+y)+'px';cvv.style.opacity=chh.style.opacity=ro.style.opacity=1;ro.textContent='candle '+(series.length-n+i)+' · '+(ch>=0?'+':'')+ch.toFixed(2)+'% · illustrative';ro.style.transform='translate('+Math.min(px+12,w-230)+'px,'+(cv.offsetTop+y+12)+'px)';});
+hero.addEventListener('pointerleave',function(){cvv.style.opacity=chh.style.opacity=ro.style.opacity=0;});
+/* story: sticky stage driven by the active step */
+var st=$('story-svg'),S=walk(56,11),smn=Infinity,smx=-Infinity;S.forEach(function(c){smn=Math.min(smn,c.l);smx=Math.max(smx,c.h);});var DEC=46,sw=640/56;function sy(v){return 24+(1-(v-smn)/(smx-smn))*250;}
+var gGrid=svg('g',{},st);for(var g2=0;g2<5;g2++)svg('line',{x1:0,x2:640,y1:24+g2*62,y2:24+g2*62,stroke:'var(--line)'},gGrid);
+var win=svg('g',{'class':'layer s1'},st);svg('rect',{x:(DEC+.5)*sw,y:10,width:5*sw,height:282,rx:8,fill:'var(--accent-soft)',stroke:'var(--teal)','stroke-dasharray':'4 4'},win);svg('text',{x:(DEC+.5)*sw+6,y:26,fill:'var(--teal)','font-size':'11','font-family':'monospace'},win).textContent='HIDDEN 5';
+svg('line',{x1:(DEC+.5)*sw,x2:(DEC+.5)*sw,y1:6,y2:300,stroke:'var(--text)'},win);svg('text',{x:(DEC+.5)*sw-6,y:318,'text-anchor':'end',fill:'var(--text2)','font-size':'11','font-family':'monospace'},win).textContent='DECISION';
+var cg=svg('g',{'class':'layer candles'},st);S.forEach(function(c,i){var x=(i+.5)*sw,up=c.c>=c.o,hid=i>DEC,col=hid?'var(--line2)':up?'rgb(var(--up))':'rgb(var(--down))';svg('line',{x1:x,x2:x,y1:sy(c.h),y2:sy(c.l),stroke:col},cg);var y1=sy(Math.max(c.o,c.c)),bh=Math.max(1,sy(Math.min(c.o,c.c))-y1);svg('rect',{x:x-sw*.3,y:y1,width:sw*.6,height:bh,rx:1,fill:col,stroke:col},cg);});
+var news=svg('g',{'class':'layer s1'},st),rN=rng(5);for(var k=0;k<=DEC;k++){var cnt=Math.floor(rN()*4);for(var q=0;q<cnt;q++)svg('rect',{x:(k+.5)*sw-1.5,y:360-q*7,width:3,height:5,rx:1,fill:'var(--text2)'},news);}svg('text',{x:0,y:384,fill:'var(--muted)','font-size':'11','font-family':'monospace'},news).textContent='HEADLINES PER SESSION (counted after the close)';
+var ind=svg('g',{'class':'layer s2'},st),up2='',dn2='',ma='';S.forEach(function(c,i){if(i<9||i>DEC)return;var a=S.slice(i-9,i+1).map(function(x){return x.c;}),m=a.reduce(function(p,q){return p+q;},0)/10,sd=Math.sqrt(a.reduce(function(p,q){return p+(q-m)*(q-m);},0)/10),x=(i+.5)*sw;ma+=(ma?'L':'M')+x+' '+sy(m);up2+=(up2?'L':'M')+x+' '+sy(m+2*sd);dn2=' L'+x+' '+sy(m-2*sd)+dn2;});
+svg('path',{d:up2+dn2.replace(' L','L')+'Z',fill:'var(--accent-soft)',stroke:'var(--observe)'},ind);svg('path',{d:ma,fill:'none',stroke:'var(--violet)','stroke-width':'2'},ind);svg('text',{x:6,y:16,fill:'var(--observe)','font-size':'11','font-family':'monospace'},ind).textContent='BOLLINGER BAND · 10-SESSION AVERAGE · 11 SIGNALS';
+var stage=$('stage'),stageTag=$('stage-tag'),names=['','Step 01 · Gather','Step 02 · Measure','Step 03 · Decide','Step 04 · Check'];
+if('IntersectionObserver' in W){var sio=new W.IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target.getAttribute('data-step');stage.setAttribute('data-step',s);stageTag.textContent=names[s];d.querySelectorAll('.step').forEach(function(x){x.classList.toggle('active',x===e.target);});}});},{rootMargin:'-45% 0px -45% 0px'});d.querySelectorAll('.step').forEach(function(s){sio.observe(s);});}
+function sbars(host,rows,scale){rows.forEach(function(r){var row=el('div','sbar'),t=el('div','t'),i=el('i',r[1]>=0?'p':'n');i.style.width=(Math.abs(r[1])/scale*50)+'%';t.appendChild(i);var v=el('span','',(r[1]>=0?'+':'−')+Math.abs(r[1]).toFixed(4));v.style.textAlign='right';row.append(el('span','',r[0]),t,v);host.appendChild(row);});}
+sbars($('story-bars'),[['MACD histogram',.1874],['Variation in sentiment',.1782],['Volume trend',.1477],['Headline count',-.1312],['Average sentiment',.0759]],.2);
+/* research findings (Iteration 2 receipts; tests/test_web_findings.py checks these numbers) */
+[['NVDA',6768,58.3],['AAPL',17628,96.8],['TSLA',23409,95.2],['MSFT',9254,74.9],['META',11341,93.6],['AMD',4751,65.5],['PLTR',1885,61.4]].forEach(function(r){var a=el('div','co');a.appendChild(el('b','',r[0]));a.appendChild(el('div','n',r[1].toLocaleString('en-US')+' headlines'));var c2=el('div','cv'),bar=el('i');bar.setAttribute('data-h',r[2]);c2.appendChild(bar);a.appendChild(c2);a.appendChild(el('small','','lowest year '+r[2]+'%'));$('audit').appendChild(a);});
+var gb=$('gateb'),GY=function(v){return 20+(1-(v-.23)/.12)*190;};
+[.24,.27,.30,.33].forEach(function(v){svg('line',{x1:60,x2:510,y1:GY(v),y2:GY(v),'class':'ax'},gb);svg('text',{x:52,y:GY(v)+4,'text-anchor':'end'},gb).textContent=v.toFixed(2);});
+svg('line',{x1:60,x2:510,y1:GY(.3308),y2:GY(.3308),'class':'chance'},gb);svg('text',{x:64,y:GY(.3308)-6,fill:'var(--amber)'},gb).textContent='chance 0.3308';
+var gbItems=[];[['Linear rule',[.3193,.2937,.2540,.3071,.3111,.2445],'var(--violet)'],['XGBoost',[.3113,.3193,.3173,.3342,.3215,.2875],'var(--cyan)'],['Stratified random',[.3298,.3319,.3322,.3265,.3324,.3320],'var(--amber)']].forEach(function(r,k){var vals=r[1],m=vals.reduce(function(a,b){return a+b;},0)/6,sd=Math.sqrt(vals.reduce(function(a,b){return a+(b-m)*(b-m);},0)/5),x=145+k*140,g=svg('g',{},gb);
+ svg('line',{x1:x,x2:x,y1:GY(Math.max.apply(null,vals)),y2:GY(Math.min.apply(null,vals)),stroke:r[2]},g);svg('rect',{x:x-20,y:GY(m+sd),width:40,height:GY(m-sd)-GY(m+sd),rx:6,fill:r[2],'fill-opacity':.22,stroke:r[2]},g);svg('line',{x1:x-26,x2:x+26,y1:GY(m),y2:GY(m),stroke:k===1?'var(--teal)':r[2],'stroke-width':'2.5'},g);
+ svg('text',{x:x,y:234,'text-anchor':'middle'},g).textContent=r[0];svg('text',{x:x+30,y:GY(m)+4},g).textContent=m.toFixed(4);g.style.transformOrigin=x+'px 210px';g.style.transform='scaleY(0)';g.style.transition='transform 1.1s cubic-bezier(.16,.84,.24,1) '+(k*.12)+'s';gbItems.push(g);});
+var c3=$('c3'),X=function(v){return 30+(v+.02)/.03*460;};svg('line',{x1:30,x2:490,y1:80,y2:80,'class':'ax'},c3);[-.02,-.01,0,.01].forEach(function(v){svg('text',{x:X(v),y:104,'text-anchor':'middle'},c3).textContent=(v>0?'+':'')+v.toFixed(2);});
+svg('line',{x1:X(0),x2:X(0),y1:10,y2:80,'class':'chance'},c3);svg('text',{x:X(0)+6,y:20,fill:'var(--amber)'},c3).textContent='no change';
+var ci=svg('g',{},c3);svg('rect',{x:X(-.0136),y:42,width:X(.0024)-X(-.0136),height:16,rx:8,fill:'var(--accent-soft)',stroke:'var(--observe)'},ci);svg('line',{x1:X(-.0055),x2:X(-.0055),y1:36,y2:64,stroke:'var(--text)','stroke-width':'2.5'},ci);ci.style.transformOrigin=X(-.0055)+'px 50px';ci.style.transform='scaleX(0)';ci.style.transition='transform 1.1s cubic-bezier(.16,.84,.24,1)';
+function research(){gbItems.forEach(function(g){g.style.transform='none';});ci.style.transform='none';d.querySelectorAll('#audit .cv i').forEach(function(b){b.style.height=b.getAttribute('data-h')+'%';});}
+/* tabs */
+var tabs=d.querySelectorAll('.tab');function openTab(t){tabs.forEach(function(x){x.setAttribute('aria-selected',String(x===t));});d.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id===t.getAttribute('data-panel'));});if(t.getAttribute('data-panel')==='p-research')W.setTimeout(research,60);}
+tabs.forEach(function(t){t.addEventListener('click',function(){openTab(t);});});
+/* inject chips drive the existing example-error control */
+d.querySelectorAll('#inject-chips button').forEach(function(b){b.addEventListener('click',function(){if($('inject').disabled)return;$('corruption').value=b.getAttribute('data-kind');d.querySelectorAll('#inject-chips button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});$('inject').click();});});
+$('reset').addEventListener('click',function(){d.querySelectorAll('#inject-chips button').forEach(function(x){x.setAttribute('aria-pressed','false');});});
+/* live hooks called by the page logic */
+var decisions={},tri=$('tri');
+function drawTriangle(p){tri.textContent='';var A=[95,14],B=[12,158],C=[178,158];svg('polygon',{points:A+' '+B+' '+C,fill:'var(--accent-soft)',stroke:'var(--line2)'},tri);[['BUY',95,9,'middle'],['HOLD',12,170,'start'],['SELL',178,170,'end']].forEach(function(t){svg('text',{x:t[1],y:t[2],'text-anchor':t[3]},tri).textContent=t[0];});
+ svg('circle',{cx:(A[0]+B[0]+C[0])/3,cy:(A[1]+B[1]+C[1])/3,r:3,fill:'var(--line2)'},tri);var x=A[0]*p.Buy+B[0]*p.Hold+C[0]*p.Sell,y=A[1]*p.Buy+B[1]*p.Hold+C[1]*p.Sell;svg('circle',{cx:x,cy:y,r:14,fill:'none',stroke:'var(--observe)','stroke-dasharray':'3 3'},tri);svg('circle',{cx:x,cy:y,r:6,fill:'var(--observe)'},tri);}
+function drawThreshold(pol){var sc=$('thr-scale');sc.textContent='';var lo2=pol.required_boldest*100,hi2=pol.required_most_cautious*100,c=pol.confidence*100,band=el('div','band');band.style.left=lo2+'%';band.style.width=(hi2-lo2)+'%';sc.appendChild(band);var mk=el('div','mk');mk.style.left='0%';sc.appendChild(mk);W.setTimeout(function(){mk.style.left=c+'%';},60);
+ [[0,'0%'],[c,pct(pol.confidence)],[lo2,lo2.toFixed(0)+'%'],[hi2,hi2.toFixed(0)+'%'],[100,'100%']].forEach(function(t){var tk=el('span','tk',t[1]);tk.style.left=t[0]+'%';sc.appendChild(tk);});}
+function drawStrip(corpus){var strip=$('strip'),leg=$('strip-legend');strip.textContent='';leg.textContent='';var map=decisions[corpus]||{},dates=Object.keys(map).sort(),counts={Buy:0,Hold:0,Sell:0},sel=$('session').value;
+ dates.forEach(function(dt){var b=el('button');b.type='button';b.title=dt+' · '+map[dt];b.setAttribute('aria-label',dt+', model top class '+map[dt]);b.style.background=COLORS[map[dt]]||'var(--line2)';b.style.height=(map[dt]==='Buy'?100:map[dt]==='Hold'?62:80)+'%';if(dt===sel)b.className='sel';b.addEventListener('click',function(){$('session').value=dt;$('session').dispatchEvent(new Event('change'));});counts[map[dt]]=(counts[map[dt]]||0)+1;strip.appendChild(b);});
+ ['Buy','Hold','Sell'].forEach(function(k){var s=el('span');var i=el('i');i.style.background=COLORS[k];s.append(i,d.createTextNode(k+' '+(counts[k]||0)));leg.appendChild(s);});leg.appendChild(el('span','',dates.length+' sessions · select one to open it'));}
+function certificate(data){var corpus=$('corpus').value,session=$('session').value,label=(($('corpus').selectedOptions||[])[0]||{}).textContent||corpus;
+ $('cert-title').textContent='Explanation certificate · NVDA · '+session;$('cert-chip').textContent='Checking…';$('cert-chip').className='chip plain';
+ post('/api/verify',{corpus:corpus,session:session,text:data.template.text,payload:data.template.payload,strict_prose:true}).then(function(r){if($('session').value!==session||$('corpus').value!==corpus)return;var c=r.candidate,ok=c.claims.filter(function(x){return x.verdict==='verifiable-correct';}).length,total=c.claims.length;
+  $('cert-score').textContent='';$('cert-score').append(d.createTextNode(String(ok)),el('sup','','/'+total));$('cert-chip').textContent=c.passed?'✓ Verified':'✗ Rejected';$('cert-chip').className='chip '+(c.passed?'ok':'no');
+  $('cert-text').textContent='claims in this record\'s explanation match the recorded decision: every number, direction and definition. Record set: '+label+'.';
+  var chips=$('cert-chips');chips.textContent='';var pol=data.policy||{};chips.append(el('span','chip obs','Policy · '+(pol.action_every_profile||pol.action_boldest||'Observe')),el('span','chip plain','Top class '+data.context.decision+' · '+pct(data.context.probabilities[data.context.decision])),el('span','chip plain',data.context.horizon_days+'-session horizon'));
+  var tiles=$('cert-tiles');tiles.textContent='';[['Numeric fidelity','numeric_fidelity','var(--buy)'],['Directional consistency','directional_consistency','var(--cyan)'],['Claim recall','claim_recall','var(--violet)'],['Unverifiable rate','unverifiable_rate','var(--hold)']].forEach(function(m){var t=el('div','tile');t.style.setProperty('--tint',m[2]);var v=c[m[1]],bar=el('div','bar'),i=el('i');bar.appendChild(i);t.append(el('span','',m[0]),el('b','',v.toFixed(3)),bar);tiles.appendChild(t);W.setTimeout(function(){i.style.width=Math.max(2,(m[1]==='unverifiable_rate'?v:v)*100)+'%';},80);});}).catch(function(){$('cert-chip').textContent='Checker unavailable';});}
+var aiTimer=0;
+W.investifyView={
+ catalog:function(data){decisions={};var total=0;Object.keys(data.corpora||{}).forEach(function(k){decisions[k]=data.corpora[k].decisions||{};total+=data.corpora[k].sessions.length;});var s=$('stat-records');if(s&&total){s.setAttribute('data-count',total);s.textContent=total.toLocaleString('en-US');}},
+ corpus:function(){drawStrip($('corpus').value);},
+ record:function(data){var r=data.context,pol=data.policy||{};drawStrip($('corpus').value);drawTriangle(r.probabilities);
+  $('dec-title').textContent='NVDA · '+r.session_date+' · '+r.horizon_days+'-session horizon';
+  var action=pol.action_every_profile||pol.action_boldest||'Observe';$('policy-action').textContent=action;$('policy-chip').textContent=action;
+  $('policy-reason').textContent=pol.action_every_profile?(pol.eligible?'The top class holds '+pct(pol.confidence)+'. Even the boldest profile needs '+pct(pol.required_boldest)+' before a direction is shown, so every profile sees '+pol.action_every_profile+'.':pol.reason+' Every profile sees Observe.'):'A bold enough profile could see '+pol.action_boldest+': it needs '+pct(pol.required_boldest)+' and the record has '+pct(pol.confidence)+'.';
+  $('policy-band').textContent='Required confidence: '+pct(pol.required_most_cautious)+' for the most cautious profile, '+pct(pol.required_boldest)+' for the boldest.';
+  if(pol.required_boldest!==undefined)drawThreshold(pol);
+  var fam=$('families');fam.textContent='';Object.keys(r.family_contributions||{}).forEach(function(k){var v=r.family_contributions[k];fam.appendChild(el('span','chip plain',k+' '+(v>=0?'+':'−')+Math.abs(v).toFixed(4)));});
+  certificate(data);},
+ clearVerification:function(){$('check-lines').textContent='';},
+ verify:function(x){var claims=x.response.candidate.claims||[],box=$('check-lines');box.textContent='';x.text.split('\n').forEach(function(line){if(!line.trim())return;var mine=claims.filter(function(c){return c.span&&c.source==='displayed text'&&(line.indexOf(c.span)>=0||c.span.indexOf(line)>=0);}),bad=mine.some(function(c){return c.verdict!=='verifiable-correct';}),row=el('div',mine.length?(bad?'bad':'ok'):'');row.append(el('i','',mine.length?(bad?'✗':'✓'):'·'),el('span','',line));box.appendChild(row);});},
+ explain:function(data){W.clearTimeout(aiTimer);var pre=$('generated'),lines=data.text.split('\n'),claims=(data.emitted&&data.emitted.claims)||[],state=$('ai-state'),k=0,spans=[];pre.textContent='';state.textContent='Writing…';state.className='tag live';
+  lines.forEach(function(t){var s=el('span','ln',t);s.style.opacity=0;pre.appendChild(s);spans.push(s);});
+  function verdictFor(t){var mine=claims.filter(function(c){return c.span&&(t.indexOf(c.span)>=0||c.span.indexOf(t)>=0);});return mine.length?(mine.some(function(c){return c.verdict!=='verifiable-correct';})?'bad':'ok'):'';}
+  var bar=$('ai-claimbar'),okc=claims.filter(function(c){return c.verdict==='verifiable-correct';}).length;
+  (function reveal(){if(k<spans.length){spans[k].style.opacity=1;k++;aiTimer=W.setTimeout(reveal,reduce?0:35);return;}k=0;state.textContent='Checking claims…';(function check(){if(k<spans.length){var v=verdictFor(lines[k]);if(v)spans[k].classList.add(v);k++;aiTimer=W.setTimeout(check,reduce?0:45);return;}
+   state.textContent=data.emitted&&data.emitted.passed?'Verified':'Rejected';state.className='tag '+(data.emitted&&data.emitted.passed?'okt':'badt');bar.textContent='';bar.append(el('span','',''),d.createTextNode(''));bar.textContent='';[['Claims checked',claims.length],['Verified',okc],['Rejected',claims.length-okc]].forEach(function(p){var s=el('span','',p[0]+' ');s.appendChild(el('b','',String(p[1])));bar.appendChild(s);});})();})();},
+ risk:function(data){var p=data.policy,box=$('risk-policy');box.textContent='';if(!p)return;box.append(el('span','tag','Policy for this profile'),el('b','',p.action),el('span','','R = '+p.allowance.toFixed(3)+' → needs '+pct(p.required)+'; this record has '+pct(p.confidence)+'. '+p.reason));}
+};
+})();
+</script>
+</body>
+</html>

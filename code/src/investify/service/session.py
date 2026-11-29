@@ -110,21 +110,36 @@ def parse_login_form(body: bytes) -> tuple[str, str] | None:
 
 _STYLE = """
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F8F5F2;color:#13202E;
-font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-main{width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid #E4DDD5;border-radius:14px;
-padding:32px 28px;box-shadow:0 10px 30px rgba(19,32,46,.08)}
-.brand{margin:0 0 18px;font-size:14px;font-weight:800;letter-spacing:.14em;color:#267B86}
-h1{margin:0 0 6px;font-size:22px;line-height:1.25}
-.lead{margin:0 0 18px;font-size:14px;color:#4A5665}
-.error{margin:0 0 4px;padding:10px 12px;border-radius:9px;background:#FBEAEA;color:#8A2328;font-size:14px}
-label{display:block;margin:14px 0 6px;font-size:13px;font-weight:600}
-input{width:100%;padding:11px 12px;border:1px solid #CFC6BC;border-radius:9px;background:#FFFDFB;color:inherit;font:inherit}
-input:focus{outline:3px solid rgba(38,123,134,.25);border-color:#267B86}
-button{width:100%;margin-top:22px;padding:12px;border:0;border-radius:9px;background:#267B86;color:#fff;
-font:inherit;font-weight:700;cursor:pointer}
-button:hover{background:#1F6670}
-.note{margin:22px 0 0;font-size:12px;color:#6B7480}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#F5F7FB;color:#0B1324;
+font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+background-image:radial-gradient(circle at 10% 6%,rgba(125,211,252,.45),transparent 38%),
+radial-gradient(circle at 94% 16%,rgba(196,181,253,.45),transparent 36%)}
+main{width:min(960px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:rgba(255,255,255,.88);
+border:1px solid rgba(30,41,59,.14);border-radius:32px;box-shadow:0 30px 60px -32px rgba(15,23,42,.35);overflow:hidden}
+.story{padding:42px 40px;background:linear-gradient(160deg,rgba(13,148,136,.08),rgba(124,58,237,.07));
+border-right:1px solid rgba(30,41,59,.1)}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 30px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+h1{margin:0 0 14px;font-size:36px;line-height:1.04;letter-spacing:-.045em}
+h1 em{display:block;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;color:#0F766E}
+.lead{margin:0 0 22px;color:#334155;font-size:15px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px;color:#334155}
+.facts li{padding-left:18px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#0284C7}
+.wip{display:inline-block;margin-top:26px;padding:8px 14px;border:1px solid rgba(30,41,59,.2);border-radius:999px;
+font:600 11.5px/1 "Cascadia Mono",ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#5B6B82}
+.form{padding:42px 38px}
+h2{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
+.sub{margin:0 0 18px;font-size:14px;color:#5B6B82}
+.error{margin:0 0 4px;padding:11px 15px;border-radius:16px;background:#FDECEE;color:#9F1239;font-size:14px}
+label{display:block;margin:16px 0 7px;font-size:13px;font-weight:650}
+input{width:100%;padding:13px 17px;border:1px solid rgba(30,41,59,.26);border-radius:999px;background:#fff;color:inherit;font:inherit}
+input:focus{outline:3px solid rgba(2,132,199,.25);border-color:#0284C7}
+button{width:100%;margin-top:24px;padding:14px;border:0;border-radius:999px;color:#fff;font:inherit;font-weight:700;cursor:pointer;
+background:linear-gradient(100deg,#0D9488,#0284C7 48%,#7C3AED);box-shadow:0 12px 28px -12px rgba(2,132,199,.6)}
+button:hover{filter:brightness(1.06)}
+.note{margin:22px 0 0;font-size:12.5px;color:#5B6B82}
+@media(max-width:760px){main{grid-template-columns:1fr}.story{border-right:0;border-bottom:1px solid rgba(30,41,59,.1);
+padding:30px 26px}.form{padding:30px 26px}h1{font-size:30px}}
 """
 _STYLE_HASH = base64.b64encode(hashlib.sha256(_STYLE.encode("ascii")).digest()).decode("ascii")
 LOGIN_POLICY = (f"default-src 'none'; style-src 'sha256-{_STYLE_HASH}'; form-action 'self'; "
@@ -144,9 +159,16 @@ def login_page(message: str | None = None) -> bytes:
 </head>
 <body>
 <main>
-<p class="brand">INVESTIFY</p>
-<h1>Sign in to the research service</h1>
-<p class="lead">Recorded NVDA decisions with checked explanations. An educational research prototype, not investment advice.</p>
+<section class="story">
+<p class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset=".5" stop-color="#0284C7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="1.5" y="1.5" width="29" height="29" rx="10" fill="none" stroke="url(#mark)" stroke-width="2"/><path d="M6.5 17.5l3-3.2 2.8 2.6 2.4-2.2 3.3 4.3 7.5-8.6" fill="none" stroke="url(#mark)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Investify</p>
+<h1>See the evidence. <em>Check every claim.</em></h1>
+<p class="lead">An educational research prototype: it shows what pushed a model's Buy, Hold or Sell call and checks every number in the explanation. Not investment advice.</p>
+<ul class="facts"><li>FAST NUCES, Final Year Project F26-003</li><li>Soban Ahmad, Rafay Ul Haq and Ahmed Javaid</li><li>Supervised by Mr. Irfan Ullah</li></ul>
+<span class="wip">Work in progress &middot; Iteration 2 of 4</span>
+</section>
+<section class="form">
+<h2>Sign in to the research service</h2>
+<p class="sub">For the FYP evaluation panel, the supervisor and the team.</p>
 {notice}<form method="post" action="{LOGIN_PATH}">
 <label for="username">Username</label>
 <input id="username" name="username" autocomplete="username" required maxlength="{MAX_USERNAME_LENGTH}" autofocus>
@@ -154,7 +176,8 @@ def login_page(message: str | None = None) -> bytes:
 <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="{MAX_SECRET_LENGTH}">
 <button type="submit">Sign in</button>
 </form>
-<p class="note">For the FYP evaluation panel, the supervisor and the team (FYP F26-003).</p>
+<p class="note">Recorded NVDA decisions with checked explanations. No prices, headlines or posts are served.</p>
+</section>
 </main>
 </body>
 </html>
