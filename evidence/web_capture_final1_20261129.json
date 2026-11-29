@@ -1,0 +1,170 @@
+{
+  "schema": "investify-web-capture-v1",
+  "label": "Screenshots of the research service's web page for the FYP-1 final report. Recorded historical case only; the hero candles are an illustrative random walk, not market data.",
+  "started_utc": "2026-11-29T18:04:52.349613+00:00",
+  "finished_utc": "2026-11-29T18:05:15.135668+00:00",
+  "case": {
+    "ticker": "NVDA",
+    "session": "2023-12-21",
+    "horizon_sessions": 5,
+    "record_set": "Alpaca, multiclass calibration (frozen)"
+  },
+  "server": {
+    "module": "investify.demo_server",
+    "bound_to": "127.0.0.1 only",
+    "why": "the same page and view functions as the FastAPI service, without sign-in; the parity tests compare their responses byte for byte"
+  },
+  "browser": {
+    "driver": "Playwright for Python 1.62.0",
+    "engine": "Microsoft Edge 158.0.4370.45, headless",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "device_scale_factor": 2,
+    "reduced_motion": "reduce",
+    "palette": "daylight",
+    "phone": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "viewport_and_scroll_width": [
+        390,
+        390
+      ]
+    }
+  },
+  "checks": {
+    "page_errors": 0,
+    "phone_horizontal_overflow": false
+  },
+  "values_shown": {
+    "certificate_chip": "✓ Verified",
+    "certificate_score": "57/57",
+    "certificate_tiles": "Numeric fidelity1.000Directional consistency1.000Claim recall1.000Unverifiable rate0.000",
+    "explanation_check_verdict": "Rejected · the verified template is shown instead",
+    "explanation_check_metrics": "Numeric fidelity0.947Directional consistency1.000Claim recall0.968Unverifiable rate0.000",
+    "risk_policy": "Policy for this profileObserveR = 0.448 → needs 66.56%; this record has 33.34%. Withhold a directional suggestion at this profile allowance/confidence.",
+    "risk_fixed_blend": "Sell Score -0.5720",
+    "risk_profile_blend": "Sell R = 0.448; score -0.5201",
+    "ai_explainer_state": "Verified",
+    "ai_explainer_claims": "Claims checked 181Verified 181Rejected 0"
+  },
+  "source_identity": {
+    "commit": "7b235446287d5c4e6a88abff0bd510eb1933546c",
+    "files": {
+      "code/app/mideval_demo.html": {
+        "sha256_at_commit": "693b4204e873efd4df641aced03842fbd8393c13085aa944e3264799bb0c19ef",
+        "sha256_on_disk": "693b4204e873efd4df641aced03842fbd8393c13085aa944e3264799bb0c19ef"
+      },
+      "code/app/demo_state.js": {
+        "sha256_at_commit": "82d17d26fc8b9a2bb2b9f33e73488a26e7086cf9afc555cd9475543e4dffa150",
+        "sha256_on_disk": "82d17d26fc8b9a2bb2b9f33e73488a26e7086cf9afc555cd9475543e4dffa150"
+      },
+      "code/src/investify/demo_server.py": {
+        "sha256_at_commit": "e258fb2fb85ff22e38ca0a83531a9784108eb587825c67e7b4cc45e8b6abb75f",
+        "sha256_on_disk": "e258fb2fb85ff22e38ca0a83531a9784108eb587825c67e7b4cc45e8b6abb75f"
+      },
+      "code/src/investify/service/session.py": {
+        "sha256_at_commit": "5cd04cf4ae9c8d5eae5c55dfe6c290cbc913a68ec235b1e890e55dc7e6dc5023",
+        "sha256_on_disk": "5cd04cf4ae9c8d5eae5c55dfe6c290cbc913a68ec235b1e890e55dc7e6dc5023"
+      }
+    },
+    "match": true
+  },
+  "screenshots": [
+    {
+      "file": "report/figures/web_final1_20261129/01-sign-in.png",
+      "sha256": "1799827443b16578a64060a703d5941a01a107fd58b75ce122261f061d6e8ccf",
+      "bytes": 540765,
+      "width_px": 1920,
+      "height_px": 968,
+      "shows": "Sign-in page (investify.service.session.login_page), scriptless"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/02-home-hero.png",
+      "sha256": "692383bdbffde587f804c16fe5819dae7c317646ab31c8f85f2046b47df35800",
+      "bytes": 2703869,
+      "width_px": 2880,
+      "height_px": 1914,
+      "shows": "Home page hero with the illustrative random-walk candles"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/03-certificate-and-stats.png",
+      "sha256": "f097403c3ed9fd574f6aa407c796800d169345503ad96e15f9ebc9b17d93977a",
+      "bytes": 319844,
+      "width_px": 2480,
+      "height_px": 986,
+      "shows": "Live explanation certificate and the four headline numbers"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/04-showcase-toolbar.png",
+      "sha256": "17a4fafdca61ed9cde8711fc1c18262f587900a145ebff0b983620f9de196dea",
+      "bytes": 71761,
+      "width_px": 2480,
+      "height_px": 494,
+      "shows": "Showcase toolbar: record set, session and the 186-session strip"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/05-decision.png",
+      "sha256": "acbdce3d1ef1e5f55f71785f08cc33c3fe8e88feb3b80d31db4189cf7c52d110",
+      "bytes": 289542,
+      "width_px": 2480,
+      "height_px": 1470,
+      "shows": "Decision tab: probabilities, confidence against the 50-80% band, policy outcome"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/06-evidence.png",
+      "sha256": "3af268864eda2b0d1a749de6f991d3267206b07bde9f608d02a523bc84192c09",
+      "bytes": 298127,
+      "width_px": 2480,
+      "height_px": 1490,
+      "shows": "Evidence tab: TreeSHAP contributions of the eleven inputs"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/07-ai-explainer.png",
+      "sha256": "e4d32ee60ad328dee063beb31854c4aab7b71714ccea0466bd1bfb44f53c2b1e",
+      "bytes": 730927,
+      "width_px": 2480,
+      "height_px": 2234,
+      "shows": "AI explainer tab after Explain this record: checked guided explanation"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/08-explanation-check.png",
+      "sha256": "3dc74aecb99a1f118caf607229acfa59000947fa707c385b3c6c3ba7617b89bc",
+      "bytes": 735239,
+      "width_px": 2480,
+      "height_px": 2932,
+      "shows": "Explanation check after Wrong probability and Run the checker"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/09-risk-profile.png",
+      "sha256": "75e0d90da7616c56e4e85dff07dc49eeaf33baaea34c09ce4b6812f51fb07975",
+      "bytes": 425835,
+      "width_px": 2480,
+      "height_px": 2484,
+      "shows": "Risk profile: every question at its third option, then Compare for this session"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/10-research-findings.png",
+      "sha256": "893fb95d052f3f672e9bc400aa7275c70407980e79afdb60cda53b4c6f59fea8",
+      "bytes": 386759,
+      "width_px": 2480,
+      "height_px": 2300,
+      "shows": "Research findings: company audit, Gate B and C3"
+    },
+    {
+      "file": "report/figures/web_final1_20261129/11-phone-home.png",
+      "sha256": "e2cc8329897bb12ff1759d987dce3a99a033990928b239db411204a8fd016488",
+      "bytes": 823575,
+      "width_px": 780,
+      "height_px": 1688,
+      "shows": "Home page at a 390-pixel phone width"
+    }
+  ],
+  "tool": {
+    "path": "tools/capture_web_showcase.py",
+    "sha256": "7933bcc72e0fac6ab6d596a5b8325eb146cfe5e6f3cd808a0d715ec232efd445"
+  }
+}

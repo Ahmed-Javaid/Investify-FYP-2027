@@ -57,7 +57,7 @@ What Iteration 2 delivered, which every member should be able to state:
 | --- | --- | --- |
 | 1. More companies whose news passes NVDA's timestamp audit | All six candidates (AAPL, TSLA, MSFT, META, AMD, PLTR) admitted beside NVDA | Ahmed |
 | 2. News against social divergence (C3), test plan fixed first | Rule v1 fixed 15 Nov 16:39; rule v2 (three subreddits) 29 Nov 16:49, before any title was scored. No measurable value: NSD minus N at 5 sessions is −0.0055 (−0.0136 to +0.0024) | Rafay |
-| 3. Service in a container and a first deployment, after a threat model, access control and terms check | Service with a sign-in page, access control, threat model, terms table and container done; 85 service tests pass. The first deployment runs on Render at https://investify-mim7.onrender.com (slide 12) | Rafay, Ahmed |
+| 3. Service in a container and a first deployment, after a threat model, access control and terms check | Service with a sign-in page, access control, threat model, terms table and container done; 101 service tests pass. The first deployment runs on Render at https://investify-mim7.onrender.com (slide 12) | Rafay, Ahmed |
 | 4. Canary test in continuous integration (CI), so the build fails if it stops firing | Job `leakage-canary` on Ubuntu and Windows; delivery waits for it | Ahmed |
 | 5. Re-evaluate Gate B | Not passed: B1 and B4 met, B2 and B3 not met | Soban |
 | 6. Actual-close cutoff, dividend adjustment, risk wording | All three done | Ahmed, Rafay |
@@ -85,13 +85,27 @@ Also part of Iteration 2, after its main runs:
   and SameSite=Strict, lasts eight hours and is Secure in production, and
   `POST /logout` clears it. Scripts keep HTTP Basic or an `X-API-Key` header.
   Production responses also carry HSTS for a year. Its 15 tests bring the
-  service tests to 85, all passing.
+  service tests to 85; the served records, the web page and the optional Gemini
+  explainer then add 16, for 101,
+  all passing.
 - **First deployment on Render:** Azure for Students did not accept the
   university email domain during student verification, so the service runs as
   a Render free web service at https://investify-mim7.onrender.com, built from
   `code/Dockerfile` on branch `iteration2` and rebuilt on each push that
   changes `code/`; [render.yaml](../render.yaml) records its settings. The
-  report's first-deployment section gives the outside check.
+  report's first-deployment section gives both outside checks.
+- **Web page:** signing in opens the Investify home page and a live showcase
+  (Decision, Evidence, AI explainer, Explanation check, Risk profile, Research
+  findings) in the Daylight colour scheme, chosen for projectors. It serves
+  four record sets, 744 records, and opens on the Mid-1 temperature records,
+  where the confidence policy shows Observe. The report's web page section
+  shows every tab.
+- **Optional Gemini explainer:** the service can hand the explanation to
+  Google's Gemini API (`gemini-3.5-flash-lite`). It is off unless
+  `INVESTIFY_EXPLAINER=gemini` and `GEMINI_API_KEY` are set in Render's
+  dashboard; every reply still passes the claim checker or the guided
+  explanation is shown. The engineering guide gives the steps and Google's
+  free-tier data use.
 - **Tests:** the portable suite now holds 185 tests, all passing.
 
 Implemented and shown live: saved historical cases with a candlestick price
@@ -342,8 +356,8 @@ the [wording review](../evidence/risk_wording_review_20261115.json), the
 [research service section](ENGINEERING.md#research-service-and-first-deployment)
 with its threat model and terms table. Practise `test_panel_social.py` (12
 tests), `test_service_security.py`, `test_service_credentials.py`,
-`test_service_parity.py`, `test_service_signin.py` (15) and
-`test_presenter_ui.py`.
+`test_service_parity.py`, `test_service_signin.py` (15),
+`test_service_web_findings.py` (6) and `test_presenter_ui.py`.
 
 Be ready to explain:
 
@@ -373,8 +387,8 @@ Be ready to explain:
 - the Reddit terms: Arctic Shift states no licence, so Reddit's terms govern;
   use is non-commercial academic research, raw posts stay local and Git-ignored,
   and only per-session aggregates are used;
-- the service: same routes and byte-identical responses for all 372 recorded
-  sessions; on every route except `/health` and the sign-in page, browsers use
+- the service: same routes and byte-identical responses for all 744 recorded
+  decisions; on every route except `/health` and the sign-in page, browsers use
   the sign-in page and its session cookie (HMAC-SHA256-signed, HttpOnly,
   SameSite=Strict, eight hours; `POST /logout` ends it) and scripts use HTTP
   Basic or `X-API-Key`; a request that changes data on the strength of the
@@ -484,8 +498,8 @@ design decision in it.
   Iteration 3; C3 ran on three subreddits under rule v2 because the
   r/wallstreetbets title search kept timing out.
 - **Architecture: why does the service call the demonstration server's
-  functions?** One code path: the responses are byte-identical for all 372
-  recorded sessions, and sign-in is checked before routing, so a caller without
+  functions?** One code path: the responses are byte-identical for all 744
+  recorded decisions, and sign-in is checked before routing, so a caller without
   credentials cannot tell which routes exist.
 - **Code ownership: show the file and function.** The authentication and rate
   limits in `service/middleware.py`, the sign-in page and session cookie in

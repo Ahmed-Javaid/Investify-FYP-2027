@@ -133,7 +133,9 @@ play the backup video described in the
 4. Open `/health`: it answers without a sign-in, with `"ready": true`, the
    number of recorded sessions and the source hashes. Go back to the sign-in
    page and sign in with the right password (typed by the member who created
-   the account): the research page **Evidence behind a decision** loads.
+   the account): the Investify home page loads, and its explanation
+   certificate shows **57/57** claims verified for NVDA on 21 December 2023;
+   the showcase is below it.
 
    Say: **"Browsers sign in on this page, scripts with a password or a key, and
    nothing but /health and this page opens without one. Passwords are stored

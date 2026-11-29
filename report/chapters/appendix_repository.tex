@@ -36,7 +36,7 @@ python -B -m pytest tests/test_ci_leak_canary.py
 python -B -m unittest discover -s tests
  -p "test_service_*.py" -v
 \end{verbatim}\end{quote}
-Each command is one line. Run the two local jobs one after the other, because each temporarily rewrites the shared file that records the source version (\nolinkurl{code/source_revision.json}) and then restores it. The third command runs the 34 panel and canary tests with the pinned harness runtime (\nolinkurl{code/requirements-canary.txt}); the hosted \texttt{leakage-canary} job runs its first two files. The fourth runs the 85 service tests, of which 44 skip when FastAPI is not installed. On GitHub Actions, each Windows and Ubuntu job runs in its own fresh copy of the repository, and the delivery job runs only when all six test checks have passed on the same commit.
+Each command is one line. Run the two local jobs one after the other, because each temporarily rewrites the shared file that records the source version (\nolinkurl{code/source_revision.json}) and then restores it. The third command runs the 34 panel and canary tests with the pinned harness runtime (\nolinkurl{code/requirements-canary.txt}); the hosted \texttt{leakage-canary} job runs its first two files. The fourth runs the 101 service tests, of which 46 skip when FastAPI is not installed. On GitHub Actions, each Windows and Ubuntu job runs in its own fresh copy of the repository, and the delivery job runs only when all six test checks have passed on the same commit.
 \clearpage
 \keepspace{.3\textheight}
 \section{Document Control and Disclosures}

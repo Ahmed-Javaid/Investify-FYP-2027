@@ -34,7 +34,7 @@ The machine-readable matrix of the Mid-1 IDs is \nolinkurl{code/docs/requirement
 
 \keepspace{.3\textheight}
 \section{Iteration 2 Requirements}
-Every Iteration 2 requirement is implemented and passes its named tests: the 34 panel and canary tests and the 85 service tests (Chapter~\ref{chap:testing}). The status column names the related work that later iterations finish. Paths in the implementation column are relative to \nolinkurl{code/src/investify/} unless they start with \nolinkurl{code/}, \nolinkurl{deploy/} or \nolinkurl{.github/}; \nolinkurl{render.yaml} is at the repository root.
+Every Iteration 2 requirement is implemented and passes its named tests: the 34 panel and canary tests and the 101 service tests (Chapter~\ref{chap:testing}). The status column names the related work that later iterations finish. Paths in the implementation column are relative to \nolinkurl{code/src/investify/} unless they start with \nolinkurl{code/}, \nolinkurl{deploy/} or \nolinkurl{.github/}; \nolinkurl{render.yaml} is at the repository root.
 \begingroup\small
 \begin{longtable}{L{0.12\textwidth}L{0.25\textwidth}L{0.36\textwidth}L{0.17\textwidth}}
 \caption{Iteration 2 requirement, implementation, test and status traceability.}\label{tab:traceability-it2}\\
@@ -85,7 +85,7 @@ FR-7 & Restrictive capacity/tolerance tier & MID-FR-12, 20 & Implemented: scores
 FR-8 & Verified explanations over 200 cases & MID-FR-03--05, 23 & Partial: all 744 template explanations of the temperature records pass the checker; the 200-case study of generated explanations follows the prompted explainer in Iteration 3\\
 FR-9 & Per-claim score/report & MID-FR-03--05 & Implemented for supported claims\\
 FR-10 & Controls on every evaluation and CI & MID-FR-07; IT2-FR-06, 08; leakage canary tests & Implemented: the CI job \texttt{leakage-canary} fails the build if the canary stops firing, and every experiment repeats the timing and canary controls on its own data and records them in its receipt\\
-FR-11 & Live/backtest parity with a pinned clock & IT2-FR-10 (service and demonstration parity) & Partial: the service answers exactly as the demonstration server for all 372 recorded sessions; live-versus-backtest parity with a pinned clock is tested in Iteration 3\\
+FR-11 & Live/backtest parity with a pinned clock & IT2-FR-10 (service and demonstration parity) & Partial: the service answers exactly as the demonstration server for all 744 recorded decisions; live-versus-backtest parity with a pinned clock is tested in Iteration 3\\
 FR-12 & Feed/history degraded state & MID-FR-01, 07, 11; IT2-NFR-07 & Partial: invalid or missing saved inputs are refused, and the service answers unexpected errors without details; fault injection and degraded operation are Iteration 3\\
 FR-13 & Persist model version, data hash and timestamps & MID-FR-01, 11, 18, 19; IT2-FR-10 & Implemented: saved records name their model and data versions, and recomputing them reproduces the saved scores; the service serves those records unchanged, its \texttt{/health} route reports the SHA-256 of the demonstration source files, and every Iteration 2 receipt records its rule files' checksums and commits\\
 FR-14 & Notice/horizon on every response & MID-FR-21--23; IT2-FR-10 & Implemented: the walkthrough shows them, and the service's record responses carry the horizon and the advisory notice, byte-identical to the demonstration server\\
