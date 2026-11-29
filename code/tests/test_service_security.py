@@ -129,7 +129,9 @@ class AccessControlTests(unittest.TestCase):
                 self.assertTrue(response.headers["www-authenticate"].startswith('Basic realm="Investify'))
 
     def test_wrong_or_malformed_credentials_are_refused(self):
-        for headers in (basic("soban", PASSWORD + "x"), basic("nobody", PASSWORD), {"X-API-Key": API_KEY[:-1] + "A"},
+        # Change the key's last character; "A" alone would equal the key whenever it already ends in "A".
+        wrong_key = API_KEY[:-1] + ("B" if API_KEY.endswith("A") else "A")
+        for headers in (basic("soban", PASSWORD + "x"), basic("nobody", PASSWORD), {"X-API-Key": wrong_key},
                         {"X-API-Key": "short"}, {"Authorization": "Basic !!!"}, {"Authorization": "Bearer " + API_KEY},
                         {**basic("soban", PASSWORD), **KEY}):
             with self.subTest(headers=sorted(headers)):
