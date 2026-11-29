@@ -1,0 +1,23 @@
+% C3 frame of deck v2.0, written from the committed C3 receipt. The first-deployment
+% frame is in deployment_frame.tex, which main.tex inputs after the testing slide.
+\begin{frame}{C3: news against Reddit divergence}
+\footnotesize Seven companies, 2018--2023, 5-session horizon. Titles from r/stocks, r/investing and r/StockMarket: 26,812 company mentions; 94.8\% of test rows have a social value.
+
+\vspace{2mm}
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{.07\textwidth}>{\raggedright\arraybackslash}p{.42\textwidth}>{\raggedleft\arraybackslash}p{.11\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}@{}}\toprule
+\mdseries Arm & Inputs & Macro-F1 & Change from N (95\% interval)\\\midrule
+N & News and technical (11 features) & 0.3152 & Reference\\
+NS & + Reddit polarity, volume, momentum & 0.3131 & −0.0021 (−0.0125 to +0.0079)\\
+\leavevmode{\color{warning}NSD} & + news minus Reddit polarity & 0.3096 & \leavevmode{\color{warning}\bfseries −0.0055 (−0.0136 to +0.0024)}\\
+NDT & + news against price trend & 0.3072 & −0.0080 (−0.0127 to −0.0033)\\\bottomrule\end{tabular}}
+
+\vspace{2mm}
+\begin{itemize}\setlength{\itemsep}{.6mm}
+\item Primary test, NSD minus N: the interval includes zero, so \textbf{no measurable value}.
+\item Rule fixed before scoring; canary LEAK, both permuted-label controls PASS.
+\item Divergence stays out of the served engine; Iteration 3 adds r/wallstreetbets.
+\end{itemize}
+
+\note{Assigned presenter: Rafay Ul Haq. Planned speaking: 35 seconds. Say what was tested and the rule that decided it: news and Reddit tone were scored separately, and their disagreement had to raise five-session macro-F1 with a 95 percent interval above zero, while the canary still leaks and both permuted-label controls pass. Read the NSD row: minus 0.0055, interval minus 0.0136 to plus 0.0024, so no measurable value; the other rows show that adding Reddit or the trend feature does not help either. Say why r/wallstreetbets is missing: the archive's title search kept timing out, so rule version 2 dropped it before any title was scored, and Iteration 3 reruns the full four-subreddit design and adds human labels with Cohen's kappa for the titles. Definitions: C3 is the project's third contribution, the divergence ablation; an ablation compares the same model with and without some inputs; macro-F1 averages the F1 scores of Buy, Hold and Sell; polarity is the probability of positive minus negative tone; a subreddit is one Reddit discussion forum; a permuted-label control trains on shuffled labels and must score at chance. Sources: evidence/c3\_divergence\_20261129\_run01.json and the C3 results table in the report's Iteration 2 chapter.}
+\end{frame}

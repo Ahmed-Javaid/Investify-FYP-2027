@@ -1,108 +1,192 @@
-# Investify: five-minute demonstration
+# Investify: FYP-1 final live demonstration (slide 14)
 
-Open **http://127.0.0.1:8507**. If it is not running, use the
-[team guide's setup commands](TEAM_GUIDE.md#demo-setup). Keep the server
-terminal open. This demonstration inspects a historical decision, applies a
-risk profile, and catches a false explanation.
+The committee's format is an uninterrupted talk of 5–7 minutes, then a live
+demonstration, then questions. The talk (slides 1–13) takes 390 seconds. The
+live demonstration on slide 14 follows it and takes 210 seconds in three parts
+of 70 seconds: Rafay Ul Haq, then Soban Ahmad, then Ahmed Javaid.
 
-## 1. Choose the case and explain the decision
+The demonstration goes beyond the happy path three times: a tampered
+explanation is rejected by the checker, a wrong password gets status 401, and a
+confidence below the profile's required level shows Observe. Setup commands are
+in the [team guide](TEAM_GUIDE.md#demo-setup). If the live demonstration fails,
+play the backup video described in the
+[team guide](TEAM_GUIDE.md#demo-video-backup).
 
-On **Overview**, click **Open the decision walkthrough**. Expand **Case
-selection**, choose **Alpaca, multiclass calibration (frozen)** and session
-**2023-12-21**. Then collapse the selector. On **Onboarding**, state the educational purpose, loss risk and that no trades are executed. Click **Next** to open **Decision**.
+## Before the demonstration
 
-Say: **“A session is a stock-market trading day. We are loading NVDA's saved
-decision for this date, predicting its next five trading sessions.”** Weekends
-and holidays do not count. The study ends in December 2023 because this is the
-recorded evaluation dataset; it is not today's market feed.
+1. The recorded viewer runs at **http://127.0.0.1:8507** and shows
+   **Overview**. Keep its server terminal open, out of sight.
+2. An editor shows `.github/workflows/mideval-evidence.yml` at the
+   `leakage-canary` job. A second tab holds
+   `evidence/panel_gate_b_20261115_run01.json`, the backup for the research
+   findings.
+3. A terminal shows the finished canary run from the team guide: three passed
+   tests.
+4. A private browser window is ready for the research service, signed out: the
+   deployed address from the report's first-deployment section, or the local
+   service at **http://127.0.0.1:8000/**. The member who created the
+   demonstration account types its password; no password appears on screen or
+   in any file.
+5. The backup video is open in a player, paused at the start.
 
-On **Decision**, show the three probabilities. Buy is about **33.34%**, Hold
-**33.32%**, and Sell **33.33%**. Say: **“Buy is the largest raw class, but the
-probabilities are almost equal. The application withholds a directional
-recommendation.”** Calibration converts model scores into probability estimates;
-these estimates do not establish accuracy or expected profit.
+## 1. Rafay Ul Haq, 70 seconds: the decision, its evidence and the risk profile
 
-## 2. Show what entered the model
+1. On **Overview**, click **Open the decision walkthrough**. The case caption
+   reads **NVDA / 2023-12-21 / 5 trading sessions** with the frozen multiclass
+   calibration. If it shows another case, choose this one in the case selector
+   (**Change the recorded case**). On **Onboarding**, say that Investify is
+   educational, that losses are possible and that no trades are executed, then
+   click **Next**.
+2. On **Decision**, point at the policy outcome, **No recommendation
+   (Observe)**, and at the confidence gauge: the calibrated probability of the
+   recorded class is **33.3%** (33.34% in the record), far below the
+   confidence that a profile requires.
+3. Point at the candlestick chart: NVDA's daily bars up to 21 December 2023,
+   with the 20-day Bollinger band and the 200-day average. The decision day is
+   marked; the sessions that the label looks ahead to are not shown.
 
-Open **Evidence → Technical analysis → MACD histogram**. Show the value
-**0.0963** and contribution **+0.1874**.
+   Say: **"This is NVDA's recorded decision for 21 December 2023, looking five
+   trading sessions ahead. The chart is historical context, not a forecast, and
+   the gauge shows why the headline is Observe: the model is barely more sure
+   than a guess among three classes."**
+4. In **Not sure what to decide?**, pick one question, for example **Why is it
+   Observe?**, and point at the first line of the answer. Say that every answer
+   is built by fixed rules from this record, with its exact numbers; the
+   language-model version that answers free questions comes in Iteration 3.
+5. Click **Next** to open **Evidence**. Under **Technical analysis**, choose
+   **MACD histogram**: value **0.0963**, contribution **+0.1874**. Switch to
+   **News sentiment** and choose **Average headline sentiment**: **−0.1419**,
+   contribution **+0.0759**.
 
-Say: **“Technical analysis supplies numerical price and volume inputs. MACD
-histogram measures momentum: the difference between the MACD line and its signal
-line. SHAP explains how this fitted model used an input for this decision.”**
-A positive contribution supports the raw Buy score; a negative one opposes it.
-**+0.1874 is a model-score contribution, not 18.74% confidence or profit.**
+   Say: **"FinBERT scores the tone of each headline; SHAP shows how this model
+   used the input. Slightly negative tone with a positive contribution is not a
+   contradiction: one describes the text, the other the model's response."**
+6. Click **Next** to open **Risk profile**. Expand the form and point at
+   question 2: **"On a TV game show, you can pick one of these options. Which do
+   you take?"** At Mid-1 this item read "Game-show choice?". Collapse the form,
+   click **Cautious example**, then **Higher-tolerance example**: **R = 0,
+   required confidence 80%** and **R = 1, required confidence 50%**.
 
-The other technical inputs are RSI (recent price momentum), distance from the
-200-session average, position within volatility bands, and volume trend.
+   Say: **"Both profiles need more confidence than the record's 33.34%, so both
+   show Observe. The profile decides whether a direction may be shown; it never
+   changes the model's probabilities."** This is the first case beyond the
+   happy path.
 
-Switch to **News sentiment → Headline count**: show **10** and contribution
-**−0.1312**. Then select **Average headline sentiment**: **−0.1419**, contribution
-**+0.0759**.
+## 2. Soban Ahmad, 70 seconds: a tampered explanation and the research findings
 
-Say: **“FinBERT scores financial headline tone. Polarity is positive probability
-minus negative probability. These aggregated inputs come from the most recent
-prior completed news session. SHAP shows the model's response to them.”**
-The slightly negative tone and positive contribution describe different things:
-the text's tone and this model's learned response. This panel traces inputs;
-it does not display a live news feed. Expand **All eleven feature values and
-definitions** briefly if asked about coverage.
+1. Click **Next** to open **Explanation check**, then **Check explanation**:
+   the unchanged candidate is accepted.
+2. Click **Inject wrong probability**, then **Check explanation**. Show
+   **Candidate rejected** and **Verified fallback emitted**. The candidate
+   claims **1.00%**; the separately checked replacement restores **33.34%** and
+   keeps **Policy outcome: Observe**. This is the second case beyond the happy
+   path.
 
-## 3. Demonstrate the risk profile
+   Say: **"The checker compares every number, direction and feature name in
+   the text with the record. A wrong number is rejected, and the replacement is
+   checked on its own before it is shown."**
+3. Click **Restore record facts**, then **Check explanation**, leaving a clean
+   accepted result.
+4. Open **Research findings** (on Overview, **See the research findings**).
+   Choose **Gate B**: not passed. Point at the four conditions: B1 met
+   (+0.0269 over the linear rule), B2 not met (−0.0156 against chance), B3 not
+   met (−0.0342 on calibration), B4 met (permuted labels at chance, canary
+   caught). Choose **C3 divergence**: no measurable value, with NSD minus N at
+   −0.0055 and its interval from −0.0136 to +0.0024.
 
-Open **Risk profile**. Click **Cautious example**, then **Higher-tolerance example**.
-Show **R = 0 / required confidence 80%** versus **R = 1 / required confidence 50%**.
+   Say: **"Both rules were committed before their results. XGBoost beats the
+   linear rule only because that rule is below chance, so Gate B is not passed,
+   and adding Reddit divergence did not help. Both null results are reported as
+   they came out."**
 
-Say: **“Five capacity answers assess ability to bear loss; thirteen tolerance
-answers assess willingness. The lower score, with additional restrictions,
-determines R and the confidence requirement.”** These are fictional examples.
-Both return **Observe**, because **33.34% is below both thresholds**. That is
-expected. The profile changes the requirement; it does not alter probabilities
-or reverse Buy into Sell.
+   If the findings view does not load, show the receipt tab instead:
+   `"gate_b_status": "not_passed"` and the four `conditions`,
+   `B1_beats_linear` true, `B2_beats_chance` false, `B3_better_calibrated`
+   false and `B4_controls` true.
 
-## 4. Catch an incorrect explanation — the main demonstration
+## 3. Ahmed Javaid, 70 seconds: the canary in CI and the service sign-in
 
-Open **Explanation check**:
+1. In the editor, show the `leakage-canary` job: it runs on `ubuntu-latest` and
+   `windows-latest`, its step is **Fail the build if the leakage canary stops
+   firing**, and the `delivery` job lists it under `needs`, so nothing is
+   delivered while the canary is quiet.
+2. Switch to the canary terminal and point at
+   `test_canary_fires_and_the_clean_arm_does_not PASSED` and
+   `test_the_check_fails_when_the_leak_is_removed PASSED`.
 
-1. Click **Check explanation**. The unchanged candidate should be accepted.
-2. Click **Inject wrong probability**, then **Check explanation** again.
-3. Show **Candidate rejected** and **Verified fallback emitted**. The replacement retains **Policy outcome: Observe**. The candidate
-   falsely says **1.00%**; the independently checked replacement restores **33.34%**.
-4. Edit the text: the old verdict becomes invalid. Finish with **Restore record
-   facts → Check explanation**, leaving a clean accepted result.
+   Say: **"The job runs the real harness code on a seeded random-walk market.
+   The centred arm must read LEAK, at +0.2439, and the clean arm PASS, at
+   +0.0137. The mutation test replaces the centred feature by the trailing one
+   and shows that the check then fails, so a quiet detector breaks the
+   build."**
+3. Switch to the private window and open the service address. The browser asks
+   for a username and password:
+   - click **Cancel**: the page answers `{"error": "Authentication required"}`
+     with status 401;
+   - reload, type the demonstration username with a wrong password, then click
+     **Cancel** when the prompt returns: 401 again. This is the third case
+     beyond the happy path.
+4. Open `/health`: it answers without a sign-in, with `"ready": true`, the
+   number of recorded sessions and the source hashes. Go back, reload and sign
+   in with the right password (typed by the member who created the account):
+   the research page **Evidence behind a decision** loads.
 
-Say: **“The checker compares the explanation the user sees with the recorded
-facts. Correct structured data cannot hide a false number in its text. We reject
-the contradiction and separately check the replacement.”** Changing the case,
-profile or text invalidates its previous verification.
+   Say: **"Every route except /health needs a sign-in. Passwords are stored only
+   as salted hashes in environment variables, ten failed sign-ins in a minute
+   lock the client out with status 429, and no response contains a price,
+   volume, headline, post or tweet."**
 
-## What the six case choices mean
+## Beyond the happy path
 
-All six contain **the same 186 NVDA evaluation dates**, not six stocks.
-Alpaca supplies market/news data; FNSPID is an alternative historical news corpus.
+| Case | What to do | What the panel sees |
+| --- | --- | --- |
+| Tampered explanation | Explanation check: **Inject wrong probability**, then **Check explanation** | **Candidate rejected**; the checked fallback restores 33.34% and still says Observe |
+| Wrong password | Service prompt: the demonstration username with a wrong password | Status 401, `{"error": "Authentication required"}`; nothing else is reachable |
+| Confidence below the threshold | Risk profile: **Cautious example**, then **Higher-tolerance example** | Required confidence 80% and 50% against 33.34%: Observe for both |
+| Defect D7, if the panel asks | Explanation check: replace the confidence in the editable candidate with a percentage of several hundred digits, then **Check explanation** | Rejected as an invalid claim, with the checked fallback; fixed in Iteration 2, commit `239fade` |
 
-| Choice | Why it exists |
-| --- | --- |
-| **Alpaca, multiclass calibration (frozen)** | Main demo: corrected calibration preserves raw classes and exposes low confidence. “Frozen” means the fitted classifier/scaler stayed fixed through calibration and evaluation. |
-| **Alpaca, multiclass calibration (refit)** | Comparison: classifier trained again offline on a later available training block, with earlier calibration transferred. Selecting it does not retrain. |
-| **Fresh Alpaca, frozen classifier** | October rerun preserving the original calibration failure: every output became Buy. |
-| **Fresh Alpaca, refit classifier** | The original refit comparison had the same all-Buy failure. “Fresh” means rerun recently on historical data. |
-| **Archived Alpaca** | September Alpaca baseline, retained for comparison. |
-| **Archived FNSPID** | Original corpus baseline; timestamp precision and ticker coverage motivated the source change. |
-
-Stay on the first case during the main demonstration. The four older cases are
-ineligible for directional suggestions. The temperature diagnostic preserves class order;
-it does not establish useful predictive performance.
+Show one wrong password only. Ten failed sign-ins in a minute lock the client
+out with status 429, which would block the correct sign-in for the rest of
+that minute.
 
 ## If asked what runs live
 
-**Profile scoring, confidence gating, explanation checks, rejection and fallback
-run live.** Model fitting, headline scoring and predictions were recorded offline;
-opening this demo does not call a language model or fetch current prices.
+**Profile scoring, the confidence gate, the decision helper's answers, the
+explanation checks, rejection and fallback, and the service's sign-in run
+live.** Model fitting, headline scoring, predictions, the Gate B and C3 runs
+and the canary run shown in the terminal were recorded before the talk;
+opening the demonstration does not call a language model or fetch current
+prices. The canary test can be run again on request with the command in the
+team guide.
 
-The optional **Experiments** screens show separate leakage, social-model and
-teacher/student studies. FinBERT scores the news features. CryptoBERT and Cardiff
-are compared on social posts, with Cardiff ahead; the social features join the
-model in Iteration 2, the prompted explainer in Iteration 3 and the QLoRA student
-in Iteration 4. Use the [team guide](TEAM_GUIDE.md) for deeper questions and
-member speaking assignments.
+## What the case choices mean
+
+All six recorded cases contain **the same 186 NVDA evaluation dates**, not six
+stocks. Alpaca supplies market and news data; FNSPID is an alternative
+historical news corpus. The six companies added in Iteration 2 are in the
+Gate B and C3 studies, shown under **Research findings**, not in the
+walkthrough.
+
+| Choice | Why it exists |
+| --- | --- |
+| **Alpaca, multiclass calibration (frozen)** | Main demonstration: temperature calibration keeps the raw classes and exposes low confidence. "Frozen" means the fitted classifier and scaler stayed fixed through calibration and evaluation. |
+| **Alpaca, multiclass calibration (refit)** | Comparison: the classifier trained again offline on a later training block, with the earlier calibration transferred. Selecting it does not retrain. |
+| **Fresh Alpaca, frozen classifier** | October rerun keeping the original calibration failure: every output became Buy. |
+| **Fresh Alpaca, refit classifier** | The original refit comparison, with the same all-Buy failure. |
+| **Archived Alpaca** | September Alpaca baseline, kept for comparison. |
+| **Archived FNSPID** | Original corpus baseline; its timestamp precision and ticker coverage motivated the source change. |
+
+Stay on the first case during the demonstration. The four older cases are
+ineligible for directional suggestions.
+
+## If something fails
+
+- **The viewer does not answer:** restart it with the team guide's command, or
+  run `powershell -File tools\start_guided_demo.ps1` on the project laptop.
+- **The deployed address does not load:** switch to the local service at
+  http://127.0.0.1:8000/ prepared before the talk.
+- **The canary terminal was closed:** show the job in the workflow file and
+  re-run the test with the team guide's command after the questions, if the
+  panel asks.
+- **Nothing on the laptop works:** play the backup video and narrate it in the
+  same three parts.

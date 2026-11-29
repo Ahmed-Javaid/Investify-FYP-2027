@@ -1,155 +1,146 @@
 {
-  "title": "Investify FYP-1 Mid-1",
-  "status": "Compiled and visually reviewed 15-slide v1.3 deck; 660 planned seconds plus Q&A.",
+  "title": "Investify FYP-1 Final Evaluation",
+  "status": "Deck v2.0 in the committee's FYP-1 final format: 14 slides. Slides 1-13 are the uninterrupted talk, 390 planned seconds (130 per member, within the committee's 5-7 minutes); slide 14 is the live demonstration that follows, 210 planned seconds (70 per member); questions follow. planned_seconds and member_seconds count the talk and the demonstration together. Slide 8 comes from presentation/iteration2_late.tex and slide 12 from presentation/deployment_frame.tex.",
   "source_entry": "presentation/main.tex",
   "assessment_date": null,
-  "planned_seconds": 660,
+  "planned_seconds": 600,
   "member_seconds": {
-    "Ahmed Javaid": 220,
-    "Rafay Ul Haq": 220,
-    "Soban Ahmad": 220
+    "Ahmed Javaid": 200,
+    "Rafay Ul Haq": 200,
+    "Soban Ahmad": 200
   },
   "slides": [
     {
       "number": 1,
       "title": "Investify",
-      "speaker_notes": "Introduce the team and the educational purpose. No trades are executed. Definitions: NVDA is NVIDIA's stock ticker; Mid-1 is the first FYP-1 evaluation. Source: report/main.tex.",
-      "planned_seconds": 20,
+      "speaker_notes": "Introduce Ahmed Javaid, Rafay Ul Haq and Soban Ahmad and the purpose in one sentence: Investify shows a learner the evidence behind a recorded stock decision and checks every explanation against that record; it executes no trades. The talk covers the poster, the Mid-1 feedback, the iteration plan, Iteration 2 and Forms 10 and 13, and the live demonstration follows it. Definitions: FYP is the final-year project; Mid-1 is the first FYP-1 evaluation, in October 2026; an iteration is one planned block of work that ends at an evaluation. Sources: the report's title page and Chapter 1.",
+      "planned_seconds": 10,
       "assigned_presenter": "Ahmed Javaid",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
       "number": 2,
-      "title": "Problem",
-      "speaker_notes": "Describe the retail investor's task, then the two harder problems: leakage in historical tests, and fluent explanations that nobody checks. Do not claim that every commercial product has these failures. Definitions: leakage means a historical test uses information that was not available on the decision day. Source: report Chapter 1, with Section 2 of the project's concept document as background.",
-      "planned_seconds": 40,
+      "title": "Project poster",
+      "speaker_notes": "This is the final poster, designed at 22.5 by 34.5 inches in portrait, as the poster guidelines require. Read it from the top: the one-line objective; the system flow from the risk profile through stock history, sentiment data and the prediction engine to explainable AI; the five work stages with their tools; and the team in roll-number order with the supervisor and the campus. The poster states the design goal, and the result slides show where it stands: Gate B is not passed, so the confidence policy shows Observe instead of Buy or Sell. The five numbered stages are work streams; slide 4 places them in the four timed iterations. Rafay Ul Haq made the poster in Canva, as Form 13 records. Definitions: SHAP, SHapley Additive exPlanations, measures how much each input pushed the model's score; FinBERT and Cardiff RoBERTa are pretrained sentiment models for financial news and for social posts; XGBoost is the gradient-boosted tree model; Phi-3-mini is a small open language model; QLoRA is a memory-saving fine-tuning method; AI is artificial intelligence; Observe means no Buy or Sell is shown because the confidence is too low. Sources: Poster/FYPPoster-F26-003-Investify.pdf (final-poster commit dee67f4) and Poster/poster\\_req.md.",
+      "planned_seconds": 30,
       "assigned_presenter": "Rafay Ul Haq",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
       "number": 3,
-      "title": "Panel feedback and actions",
-      "speaker_notes": "Explain that Closed means the team has delivered the response; it is not a sign-off by the supervisor or the panel. The partial items are evaluated with the divergence study in Iteration 2, the language-model explainer at Mid-2 and the user study in Iteration 4. Definitions: PF-01 to PF-09 are the nine proposal-panel feedback items; Closed means the document or software response exists; Partial means the response exists and its evaluation is scheduled. Source: report Table 3.1 and Appendix A.",
-      "planned_seconds": 45,
+      "title": "Mid-evaluation feedback and actions",
+      "speaker_notes": "After the Mid-1 evaluation the supervisor reviewed the report and slides and raised nine points in October 2026. Report and slides v1.2 on 20 October and v1.3 on 22 October answered all nine: diagrams redrawn in standard notation to match the code; an evaluation matrix with the target, the value and whether it is met for every metric; a table of what a user can and cannot do; evidence and a sensitivity check for each model restraint; charts instead of text; a glossary and an abbreviation list; plain wording throughout; the member table with the commit history; and the progress evidence beside the supervisor's meeting record. This deck keeps those changes, with charts on most slides and a definitions line in every note. Of the nine proposal-panel items, six are done; PF-01 and PF-03 closed in Iteration 2, when C3 ran with its rule file and its result. Three are partly done, each with a scheduled step: PF-02 waits for the prompted explainer of Iteration 3, PF-06 for the measurements of Iterations 3 and 4, and PF-08 for the acceptance sessions of Iteration 4. Form 10 in Appendix G holds all 22 actions with owners, due dates and evidence. Definitions: UML is the Unified Modeling Language; PF-01 to PF-09 are the nine proposal-panel feedback items; Done means the requested document or software response is in place; Partly means the response exists and its remaining step is scheduled; C3 is the news-versus-social divergence study; a walk-forward diagram shows training always on earlier dates than testing. Sources: the report's proposal-panel action table, Table F.2 of the supervisor's review and Form 10.",
+      "planned_seconds": 35,
       "assigned_presenter": "Ahmed Javaid",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
       "number": 4,
-      "title": "Contributions C1--C3",
-      "speaker_notes": "For each contribution, say how it is evaluated and where it stands. Gate A is partly met: the clean one-session run is at chance level, but the five-session run scores 0.044 below random. Proposal slide 8 explicitly excludes novelty in imported methods and profit claims. Definitions: the canary is a deliberately leaky input the harness must catch; the verifier checks every claim against the recorded numbers; divergence is disagreement between news and social tone; an ablation compares the model with and without one input. Sources: approved proposal slide 8; report Section 2.5.",
-      "planned_seconds": 45,
+      "title": "Iteration plan",
+      "speaker_notes": "The project runs in four iterations, each ending at an evaluation on the handbook's weeks. Iteration 1 ended at Mid-1 in week 8 with the NVDA data, the leakage harness with its canary, the engine with SHAP, the claim checker and the walkthrough viewer; Gate A was partly met. Iteration 2 ends here, at the FYP-1 final in week 15, and the next slides report its six items. Iteration 3 ends at the FYP-2 mid in spring week 8: the prompted Phi-3-mini explainer with free-prose claim checking (Gate C), the eight non-functional requirements and live-versus-backtest parity measured on the deployed service, fault injection and the staleness gate, human labels with Cohen's kappa, the four-subreddit C3 rerun and the acceptance-study preparation. Iteration 4 ends at the FYP-2 final in spring week 15: the QLoRA comparison, the full evaluation and horizon sweep with quiet and volatile periods reported apart, the crypto harness test, acceptance sessions with 6 to 8 participants and one finance-faculty reviewer, and an installation by someone outside the team. Every iteration fixes its deciding rules in Git before its data, and repeats the timing checks and the canary. Definitions: NVDA is NVIDIA's ticker; SHAP measures how much each input pushed the model's score; CI, continuous integration, runs the tests on every change; C3 is the news-versus-social divergence study; QLoRA is a memory-saving fine-tuning method; Gates A, B and C are the proposal's go/no-go checks: working leakage controls, a model that beats its baselines and is better calibrated, and checked explanations on a deployed system; NFR means non-functional requirement, a quality target such as speed or memory; parity means the live service gives the same results as the backtest; fault injection switches off an input on purpose to test degraded operation; the staleness gate withholds a decision after a sharp price move since the last complete session; Cohen's kappa measures agreement between two human labellers; the crypto harness test runs the harness on BTC, ETH, SOL, DOGE and ADA (Bitcoin, Ether, Solana, Dogecoin and Cardano). Sources: the report's iteration plan, its milestone table and its remaining-plan chapter.",
+      "planned_seconds": 30,
       "assigned_presenter": "Soban Ahmad",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
       "number": 5,
-      "title": "Market background and design decisions",
-      "speaker_notes": "Give one concrete implication per row. A positive headline or SHAP value is not proof of profit or causation. Definitions: a session is one NYSE trading day; a SHAP value shows how much one input pushed the model's score; absorption means prices take in public news quickly, so simple signals fade; a regime is a calm or a volatile market period; split adjustment rescales older prices after a stock split. Sources: Investor.gov orders/execution, NYSE calendar, Fidelity indicator guides, Fama 1970, NVIDIA split FAQs; report market-background section.",
-      "planned_seconds": 40,
-      "assigned_presenter": "Rafay Ul Haq",
+      "title": "Iteration 2: six items and results",
+      "speaker_notes": "These are the six approved Iteration 2 items, each with its owner. Items 1, 4 and 6 are done. C3 ran under a rule fixed before any Reddit title was scored and found no measurable value. The service, its access control, threat model, terms table, container and deployment files are built, and the first deployment has its own slide. Gate B was re-evaluated on seven companies and is not passed. The first line at the bottom proves the order: the company-audit, Gate B and C3 rules were committed at 16:39 on 15 November, before any company data was downloaded; three Gate B details at 16:58, before any headline was scored or any model trained; the Gate B run at 18:13; and C3 rule version 2 at 16:49 on 29 November, before any Reddit title was scored. The last line names the four design changes since Mid-1, each reflected in the report's diagrams. Definitions: NVDA is NVIDIA's ticker, and AAPL, TSLA, MSFT, META, AMD and PLTR are Apple, Tesla, Microsoft, Meta Platforms, Advanced Micro Devices and Palantir; C3 is the news-versus-social divergence ablation, which compares the same model with and without social inputs; the canary is a deliberately leaky input the checks must catch; CI, continuous integration, runs the tests on every change; Gate B is the proposal's FYP-1 final test of prediction and calibration; a commit is one recorded change in Git, stored with its time. Sources: the report's Iteration 2 chapter, the rule files in code/config/protocols and the commit history.",
+      "planned_seconds": 30,
+      "assigned_presenter": "Soban Ahmad",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
       "number": 6,
-      "title": "Model inventory and status",
-      "speaker_notes": "Name the teacher, the OpenAI GPT-6 assistant, as written in the teacher plan that was fixed before the examples were made. The assistant does not show its exact model revision, so the plan records the model family and keeps the six saved examples. Mistral is the planned fallback explainer. The full model table gives tasks, revisions, licences and adaptation status. Definitions: FinBERT, CryptoBERT and Cardiff are pretrained sentiment models; QLoRA is a memory-saving fine-tuning method; the teacher writes example explanations that will later train the small student model. Sources: report model-inventory table, and the saved social-study and teacher-pilot results.",
+      "title": "Seven companies pass the audit",
+      "speaker_notes": "The audit rule was fixed before any company data was downloaded. A company joins only if its news timestamps pass the same checks as NVDA's: under 1 percent midnight-only timestamps, 100 percent symbol tags, no missing or extra sessions, split-day moves under 30 percent, at least 50 percent of sessions with news in every year, and no gap longer than 20 sessions. All six candidates passed beside NVDA; the lowest yearly coverage is NVDA's own 58.3 percent in 2019, and the longest gap is AMD's 10 sessions. PLTR listed on 30 September 2020, so its window has 818 sessions. Two data rules changed for every company. News counts up to each session's actual close: 12 of the 1,509 sessions from 2018 to 2023 closed at 13:00, which moves 34 headlines. Labels and indicators use closes adjusted for splits and cash dividends; the split-only series is kept for comparison. Event time stays the later of a headline's creation and update times; NVDA has 4,009 updated headlines, 51 of them moved to a later session. The seven companies form the panel: 8,444 rows at 5 sessions, six date-block test folds from 17 July 2019 to 21 December 2023, with scaling fitted per company inside each training fold. Definitions: a session is one New York Stock Exchange trading day; a midnight-only timestamp reads exactly 00:00 and hides the real publication time; a symbol tag is the vendor's list of tickers a story is about; AAPL is Apple, TSLA Tesla, MSFT Microsoft, META Meta Platforms (ticker FB until 8 June 2022), AMD Advanced Micro Devices and PLTR Palantir Technologies; SIP daily bars are daily prices from the securities information processor, the consolidated feed of all United States exchanges; API means application programming interface. Sources: the company audit receipt and rule; Benzinga news through the Alpaca news API (version v1beta1) and SIP daily bars, both downloaded on 15 November 2026.",
       "planned_seconds": 35,
-      "assigned_presenter": "Rafay Ul Haq",
+      "assigned_presenter": "Ahmed Javaid",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
       "number": 7,
-      "title": "Architecture with the planned LLM layer",
-      "speaker_notes": "Follow the arrow from SHAP and context: today it goes to the deterministic template, and the dashed path is the language model planned for Mid-2. The verifier is ordinary code, not a language model. The profile supplies the policy outcome that the verifier trusts. Definitions: the template writes the explanation directly from the record; the LLM layer is a planned language model that must pass the same verifier. Sources: report Chapter 5; template/verifier/pipeline modules.",
-      "planned_seconds": 40,
+      "title": "Gate B: not passed",
+      "speaker_notes": "Gate B asks whether the engine predicts and calibrates better than its baselines on the seven-company panel; a condition is met when its 95 percent interval lies on the correct side of zero. B1 is met: XGBoost scores 0.3152 macro-F1 against 0.2883 for the linear rule, a lead of +0.0269 with interval +0.0093 to +0.0448. B2 is not met: the stratified random guesser scores 0.3308, so XGBoost sits 0.0156 below chance, interval -0.0290 to -0.0036. The B1 lead exists only because the linear rule is itself below chance. B3 is not met: over folds 1 to 5 the temperature-calibrated Brier score is about 0.665 to 0.669, worse than the 0.618 to 0.658 of the class-frequency forecast; the fold temperatures were 10.70, 7.64, 3.87, 15.38 and 1000, the last at the upper bound. B4 is met: both permuted-label controls stay at chance, and the canary is caught at +0.2548; the other deliberate faults, shuffled folds and the centred 200-session average, also read LEAK. So Gate B is not passed, and the harness, not the signal, is what works. In the 2023 block the model predicted Sell 848 times against 433 true Sells, over-predicting Sell in a rising year, and the mean top probability is 0.33 to 0.39, so the confidence policy still shows Observe. At Mid-1, on NVDA alone, the clean lift was -0.0444; on seven companies it is -0.0156. The 1-session horizon is reported and decides nothing: XGBoost 0.3428 against 0.3321 for chance. Definitions: macro-F1 averages the F1 scores of Buy, Hold and Sell; lift is macro-F1 minus the stratified random guesser's; the Brier score is the mean squared error of the probabilities, lower is better; temperature calibration divides the model's scores by one fitted number before turning them into probabilities; the class-frequency forecast gives every row the training fold's class shares; a permuted-label control trains on shuffled labels and must score at chance. Sources: the Gate B receipt and the run folder of the seven-company panel.",
+      "planned_seconds": 45,
       "assigned_presenter": "Soban Ahmad",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
       "number": 8,
-      "title": "Evaluation matrix",
-      "speaker_notes": "Read the Met column from top to bottom: the leakage check works, prediction and calibration do not, the explanation and speed targets are measured at Mid-2, and the user targets in the acceptance sessions at the FYP-2 final. Definitions: the canary is a planted leak the check must catch; the clean run is the honest model with no planted fault; macro-F1 averages the F1 scores of Buy, Hold and Sell; lift is macro-F1 minus the random guesser's; the Brier score is the mean squared error of the probabilities; p95 means 95 percent of responses are faster. Sources: report evaluation matrix and recorded harness, engine and social results.",
-      "planned_seconds": 40,
-      "assigned_presenter": "Ahmed Javaid",
+      "title": "C3: news against Reddit divergence",
+      "speaker_notes": "Say what was tested and the rule that decided it: news and Reddit tone were scored separately, and their disagreement had to raise five-session macro-F1 with a 95 percent interval above zero, while the canary still leaks and both permuted-label controls pass. Read the NSD row: minus 0.0055, interval minus 0.0136 to plus 0.0024, so no measurable value; the other rows show that adding Reddit or the trend feature does not help either. Say why r/wallstreetbets is missing: the archive's title search kept timing out, so rule version 2 dropped it before any title was scored, and Iteration 3 reruns the full four-subreddit design and adds human labels with Cohen's kappa for the titles. Definitions: C3 is the project's third contribution, the divergence ablation; an ablation compares the same model with and without some inputs; macro-F1 averages the F1 scores of Buy, Hold and Sell; polarity is the probability of positive minus negative tone; a subreddit is one Reddit discussion forum; a permuted-label control trains on shuffled labels and must score at chance. Sources: evidence/c3\\_divergence\\_20261129\\_run01.json and the C3 results table in the report's Iteration 2 chapter.",
+      "planned_seconds": 35,
+      "assigned_presenter": "Rafay Ul Haq",
+      "shared_seconds": null,
+      "body_source": "presentation/iteration2_late.tex"
+    },
+    {
+      "number": 9,
+      "title": "Service and access control",
+      "speaker_notes": "Follow a request from the left. The browser or a script reaches the service over HTTPS only; plain HTTP is redirected. Before any route runs, the service checks the sign-in or the API key, the rate limit and the request size. The FastAPI service runs in its container as the non-root user 10001 and reads only the recorded files of the 372 sessions. It exposes the same routes as the standard-library demo server by calling that server's functions, and the parity tests show byte-identical responses for all 372 recorded sessions. Every route except /health needs a sign-in, production refuses to start without credentials, and the API documentation exists only in development. The image is python 3.11-slim with hash-pinned dependencies; on every pull request the image workflow builds it and starts it behind the Caddy web server on GitHub, and slide 12 gives the first deployment. Definitions: FastAPI is a Python web framework; HTTPS is encrypted HTTP; HTTP Basic is the browser's own username-and-password prompt; an X-API-Key header carries a key for scripts; API means application programming interface; PBKDF2-SHA256 is a slow, salted password hash; 429 is the HTTP status for too many requests; JSON is the text format of the requests; KiB is a binary kilobyte; Caddy is a web server that obtains HTTPS certificates by itself. Sources: the service package, the Dockerfile, the deployment files and the engineering guide's research-service section.",
+      "planned_seconds": 35,
+      "assigned_presenter": "Rafay Ul Haq",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
-      "number": 9,
-      "title": "Live demonstration",
-      "speaker_notes": "Ahmed 50 seconds: open onboarding and evidence. Rafay 50 seconds: score the cautious and the higher-tolerance profiles and show that both give Observe. Soban 80 seconds: show the Observe outcome beside the model's diagnostic class, accept the unchanged explanation, inject the wrong 1.00 percent probability, show that the rejected text and its report stay on screen, and show the checked fallback, which still says Observe. End by restoring the record's facts and checking again, so the explanation is accepted. Definitions: Observe means no Buy or Sell is shown because the confidence is too low; the allowance R runs from 0 (cautious) to 1 (bold); frozen means the classifier stayed fixed while it was calibrated and evaluated. Sources: the demonstration handout and the Streamlit presenter.",
-      "planned_seconds": 180,
-      "assigned_presenter": "Shared",
-      "shared_seconds": {
-        "Ahmed Javaid": 50,
-        "Rafay Ul Haq": 50,
-        "Soban Ahmad": 80
-      },
-      "body_source": "presentation/main.tex"
-    },
-    {
       "number": 10,
-      "title": "Leakage check and baselines",
-      "speaker_notes": "The two faults score far above random, so the harness catches leakage. The honest model scores below random and level with the linear model. Gate A is partly met: the one-session clean run is at chance, but this five-session run is below it. Gate B is not passed and is evaluated again in Iteration 2. These bars are six-fold means; the separate final test on 186 cases gives the raw model 0.3182. Definitions: stratified random guesses in the training class proportions; the canary is a centred Bollinger feature that sees future prices; lift is macro-F1 minus the random score. Sources: the saved harness results and engine metrics in report Chapter 6.",
-      "planned_seconds": 50,
-      "assigned_presenter": "Ahmed Javaid",
+      "title": "Threat model and terms check",
+      "speaker_notes": "The threat model was written before the first deployment and covers all six STRIDE categories; each threat has a mitigation and the test that covers it, and the six cards show one example per category. The terms table lists every data and model source with its terms. FinBERT is licensed CC BY-NC-SA 4.0, Cardiff CC BY 4.0 and CryptoBERT MIT. Benzinga's and Reddit's own terms pages could not be fetched automatically (HTTP 403), and the table says so; the Reddit titles are used for non-commercial academic research only, raw posts stay local and out of Git, and only per-session aggregates are used. Definitions: STRIDE stands for spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege; the image workflow builds the container on GitHub and checks its user, its write protection and its network access; root-owned files are files that the service's own user cannot change; a hash-pinned dependency is installed only if its fingerprint matches the one recorded; FNSPID is a public financial-news dataset; StockNet is a public tweet dataset; Arctic Shift is a public Reddit archive; CC BY-NC-SA and CC BY are Creative Commons licences. Sources: the threat model and terms table in the engineering guide, the four service test files and the service-image workflow.",
+      "planned_seconds": 30,
+      "assigned_presenter": "Rafay Ul Haq",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
       "number": 11,
-      "title": "Calibration and abstention",
-      "speaker_notes": "Compare each bar with the actual outcomes: isotonic calls everything Buy, and temperature keeps the raw choices but with no usable confidence. This is a no-signal diagnosis; the profile only decides whether a direction is shown. A sensitivity check moved the temperature limit from 10 to 1,000,000 and no real case left Observe; of 20 threshold lines, only those that drop to 0.30 or lower would show a direction. Definitions: calibration adjusts probabilities; temperature divides the model's scores by T before turning them into probabilities, and a large T makes the three classes nearly equal; the Brier score of a constant one-third forecast is 0.667. Sources: saved temperature summary, sensitivity check and risk-policy tests.",
+      "title": "Testing, CI and defects",
+      "speaker_notes": "Iteration 2 added 34 panel and canary tests and 70 service tests; without FastAPI, 38 service tests run and 32 skip cleanly, so the older jobs are unaffected. The portable suite now holds 185 tests, all passing, and the interface suites 24, 19 and 4. The workflow has three test jobs, evidence, streamlit-ui and leakage-canary, each on Ubuntu and Windows: six checks, then the delivery job, which waits for all of them. The canary job drives the real harness code over a seeded random-walk market: the centred arm reads LEAK at +0.2439 (interval +0.2142 to +0.2704) and the clean arm PASS at +0.0137 (interval -0.0123 to +0.0410), and the mutation test replaces the centred feature by the trailing one to show that the check then fails. A reproduction check re-ran the company audit, Gate B and C3 from the frozen data, and all 4,334 compared values matched the committed receipts exactly. The table lists the seven defects of Iteration 2, all fixed; D3 and D4 were caught by checks before any result was recorded, the runner's input check and the one-company equivalence test. D7 was the last: a percentage written with hundreds of digits parsed as infinity in the explanation verifier; since commit 239fade the verifier reports it as an invalid claim, the service answers with a normal rejection and the verified template fallback, and all 744 recorded explanations still pass. If speed is asked about: a laptop preview gives service p95 of 0.97 ms for /api/record and 1.95 ms for /api/verify, and TreeSHAP p95 of 3.75 ms against the 50 ms target; Iteration 3 measures the deployed environment. Definitions: CI, continuous integration, runs the tests on every change; a guard is a check on the repository's metadata or delivery inputs; a mutation test changes code on purpose to prove a test can fail; a random walk is a price series with no predictable direction; a frozen input is a saved file whose fingerprint is fixed; p95 is the time within which 95 percent of requests finish; HTTP 400 means the server refused a malformed request; listing means downloading a subreddit's posts in date order instead of searching titles; a content-security hash lets the browser run only the page's own inline script; the interface suites hold 24 tests for the tabbed viewer, 19 for the presenter and 4 for the study selectors. Sources: the test files, both workflow files, the commit history, evidence/reproduction\\_iteration2\\_20261129.json, evidence/nfr\\_preview\\_20261129.json and the report's testing chapter.",
       "planned_seconds": 30,
-      "assigned_presenter": "Soban Ahmad",
-      "shared_seconds": null,
-      "body_source": "presentation/main.tex"
-    },
-    {
-      "number": 12,
-      "title": "Illustrative explanation and claim checks",
-      "speaker_notes": "Say clearly that this paragraph is a made-up design example: social data is not in today's model, and no scores exist for it. In the planned design, the language model returns a claims list that points at the exact words on screen, and the checker tests each claim against the record. Definitions: a claims payload lists each claim with the exact words that state it. Sources: the LLM-design section of report Chapter 5, and Section 10.8 of the project's concept document.",
-      "planned_seconds": 25,
-      "assigned_presenter": "Soban Ahmad",
-      "shared_seconds": null,
-      "body_source": "presentation/main.tex"
-    },
-    {
-      "number": 13,
-      "title": "Testing and CI/CD",
-      "speaker_notes": "Read the test counts, then the five-job workflow: two test jobs, each on Windows and Ubuntu, then one delivery job that checks the source and PDFs of the same commit. CI re-checks the saved results and the reviewed PDFs; the experiments and the PDF build run outside CI with their own records. The latest passing run, 39369668831 on 20 October 2026, is linked in Appendix D. Definitions: CI, continuous integration, runs the tests on every change; core tests run on plain Python 3.11 on Windows and Ubuntu; the tabbed viewer is a second Streamlit layout that is still tested; the delivery job publishes the checked bundle. Sources: the local test logs and the GitHub Actions workflow file.",
-      "planned_seconds": 15,
       "assigned_presenter": "Ahmed Javaid",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
-      "number": 14,
-      "title": "What a user can and cannot do",
-      "speaker_notes": "Read the two columns as the boundary of this Mid-1 prototype. More companies, news and social divergence and a first server deployment come in Iteration 2, and the deployed service's live results are checked against the backtest at Mid-2. Prompted explanations that answer follow-up questions also come at Mid-2. Profiles stay in session memory by design, and trading is deliberately excluded. Definitions: recorded means computed before the demonstration; live means computed during it; the viewer listens only on this computer (127.0.0.1). Source: report Table 1.1.",
+      "number": 12,
+      "title": "First deployment",
+      "speaker_notes": "The coordinator writes this slide and its note from the deployment receipt.",
+      "planned_seconds": 20,
+      "assigned_presenter": "Ahmed Javaid",
+      "shared_seconds": null,
+      "body_source": "presentation/deployment_frame.tex"
+    },
+    {
+      "number": 13,
+      "title": "Forms 10 and 13",
+      "speaker_notes": "Both handbook forms are completed in the report as appendices. Form 10, the Panel Action Register in Appendix G, carries 22 actions, each with the occasion it was raised at, its owner, due date, status and evidence: the nine proposal-panel items, six done and three partly; the nine points of the supervisor's Mid-1 review, all done; and four actions raised in Iteration 2. Of those four, the verifier fix for D7, owned by Soban Ahmad, is done; the r/wallstreetbets C3 rerun and the human labels, owned by Rafay Ul Haq, and the Gate B re-test, owned by Soban Ahmad, carry forward to FYP-2. The last column is for the panel. Form 13, the disclosure sheet in Appendix H, lists 20 external tools, APIs, models and templates: 13 core-assist and 7 support, and none that replaces a claimed contribution. It states plainly that Codex and Claude Code helped up to Mid-1 and that Claude Code wrote much of the Iteration 2 code, tests and documents under the team's direction, that each owner reviews and defends the owned parts, and that tests, rule files, receipts and CI check the work; the reproduction check, which re-derived all 4,334 compared receipt values exactly, is part of that check. All three members sign it by hand. Definitions: PF, MR and I2 prefix the proposal-feedback, Mid-1-review and Iteration 2 actions; core-assist means an external component that helps a part tied to the hard computing problem, which the team must validate and could replace; support means tooling that does not touch the contribution; core-replacement would mean a component that is the contribution itself; API means application programming interface; GenAI means generative artificial intelligence. Sources: Appendices G and H of the report (labels app:form10 and app:form13) and the report's tools section.",
       "planned_seconds": 25,
-      "assigned_presenter": "Rafay Ul Haq",
+      "assigned_presenter": "Soban Ahmad",
       "shared_seconds": null,
       "body_source": "presentation/main.tex"
     },
     {
-      "number": 15,
-      "title": "Remaining plan and Q\\&A",
-      "speaker_notes": "Summarize the staged plan and invite questions. Iteration 2 ends at the FYP-1 final in handbook week 15, Iteration 3 at the FYP-2 mid in spring week 8, and Iteration 4 at the FYP-2 final in week 15. The scheduled 660 seconds exclude Q\\&A. Each member receives 220 seconds, including a share of the demonstration. Definitions: Iteration 3 is the Mid-2 milestone; QLoRA is the student fine-tune planned for Iteration 4; NFR means a non-functional requirement such as speed; constrained claims means every claim in the prose must point to a recorded fact; parity means the live service gives the same results as the backtest. Source: report Chapter 9 and the team guide.",
-      "planned_seconds": 30,
-      "assigned_presenter": "Rafay Ul Haq",
-      "shared_seconds": null,
+      "number": 14,
+      "title": "Live demonstration",
+      "speaker_notes": "Rafay Ul Haq 70 seconds: open the walkthrough on NVDA, 21 December 2023; show the price chart and the confidence gauge with the Observe headline, and one question in the decision helper; one technical and one news input in the evidence view; the rewritten risk questions; then the two example profiles, which need 80 and 50 percent confidence while the recorded confidence is 33.34 percent, so both show Observe. Soban Ahmad 70 seconds: check the unchanged explanation, which is accepted; inject a wrong probability and check again: the candidate is rejected and the checked fallback restores 33.34 percent and still says Observe; then open the research findings: Gate B not passed and C3 no measurable value. If the panel asks about the fixed defect D7, type a percentage with hundreds of digits into the candidate and check it: it is rejected as an invalid claim and the fallback is shown. Ahmed Javaid 70 seconds: show the leakage-canary job in the workflow and its run, where the mutation test shows the check fails without the leak; then the service: without credentials it answers 401, with a wrong password 401 again, /health answers without a sign-in, and the correct sign-in opens the recorded research page. If the live demonstration fails, play the 3 to 4 minute demonstration video. The click script is in the demonstration guide. Definitions: Observe means no Buy or Sell is shown because the confidence is too low; the confidence gauge shows the recorded confidence against the profile's required confidence; 401 is the HTTP status for a missing or wrong sign-in; a receipt is a committed file that records a run's inputs and results. Sources: the demonstration guide, the Streamlit presenter, the Gate B and C3 receipts, the CI workflow and the service package.",
+      "planned_seconds": 210,
+      "assigned_presenter": "Shared",
+      "shared_seconds": {
+        "Rafay Ul Haq": 70,
+        "Soban Ahmad": 70,
+        "Ahmed Javaid": 70
+      },
       "body_source": "presentation/main.tex"
     }
   ],
-  "compiled_output": "deliverables/Investify_FYP1_Mid_Presentation_v1_3_20261022.pdf",
-  "delivery_receipt": "evidence/handbook_presentation_delivery_20261022v13c.json"
+  "compiled_output": null,
+  "delivery_receipt": null
 }
