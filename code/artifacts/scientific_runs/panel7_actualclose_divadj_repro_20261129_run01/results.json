@@ -1,0 +1,2717 @@
+{
+ "provenance": {
+  "run_id": "panel7_actualclose_divadj_repro_20261129_run01",
+  "started_utc": "2026-11-29T13:03:09.033178+00:00",
+  "completed_utc": "2026-11-29T13:16:43.456994+00:00",
+  "code_commit": "4b9fbd8513573b76c61968558b47bd4e11b983f3",
+  "untracked_paths_not_used_by_this_run": [],
+  "rule_files": {
+   "gate_b": {
+    "path": "code/config/protocols/gate_b_20261115_v1.yaml",
+    "sha256": "a1a353b6f807efd6419dfb6fc79eaf04c1d5b8b58111ba52f73c0008c30737b8",
+    "commit": "a3221b4d0fc21adb294dd110407baa116cd99937",
+    "committed_at": "2026-11-15T16:58:46+05:00"
+   },
+   "company_audit": {
+    "path": "code/config/protocols/company_audit_20261115_v1.yaml",
+    "sha256": "ce06cf6af0e41c89aedb9c6ac23757b34de8bd7ef8af2da328336eceed699c8f",
+    "commit": "e9d4a3335d46924644323ac3cec7737adb176eda",
+    "committed_at": "2026-11-15T16:39:38+05:00"
+   }
+  },
+  "audit_receipt": {
+   "path": "evidence\\company_audit_repro_20261129.json",
+   "sha256": "5406e0486593bf85f6953adda61873de55935d9a8010992ef4869023764cbbd7"
+  },
+  "companies": [
+   "NVDA",
+   "AAPL",
+   "TSLA",
+   "MSFT",
+   "META",
+   "AMD",
+   "PLTR"
+  ],
+  "inputs": {
+   "NVDA": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\alpaca_nvda_20261012T155013436Z",
+    "news_rows": 6768,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\NVDA\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "AAPL": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AAPL\\news",
+    "news_rows": 17628,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AAPL\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "TSLA": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\TSLA\\news",
+    "news_rows": 23409,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\TSLA\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "MSFT": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\MSFT\\news",
+    "news_rows": 9254,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\MSFT\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "META": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\META\\news",
+    "news_rows": 11341,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\META\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "AMD": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AMD\\news",
+    "news_rows": 4751,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AMD\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "PLTR": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\PLTR\\news",
+    "news_rows": 1885,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\PLTR\\prices\\all",
+    "price_rows": 818,
+    "price_adjustment": "all (split and cash dividend)"
+   }
+  },
+  "scoring": {
+   "cache": "E:\\AI-Tools\\Cache\\finbert_scores\\panel7_20261115_run01\\finbert_scores.parquet",
+   "cache_sha256": "2a293eded954988501d67b9dfb4b64d57d6e009532058bc5a3a53284336af7bf",
+   "seeded_from_october_cache": false,
+   "model_path": "E:\\AI-Tools\\Cache\\models\\ProsusAI_finbert_0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+   "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+   "unique_headlines": 55218,
+   "threads": 10
+  },
+  "cutoff_rule": "nyse-actual-close-v1",
+  "split_contract": "panel-date-block-purge-v1",
+  "config_sha256": "8cbc3cd9940e9e59bdac6be5ea566d709cc6054c9e02692ecaba6adf5f202392",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "scipy": "1.17.1",
+   "xgboost": "3.2.0",
+   "pandas_market_calendars": "5.4.0",
+   "torch": "2.14.0",
+   "transformers": "5.17.0"
+  },
+  "python": "3.11.9",
+  "rows": {
+   "1": 8472,
+   "5": 8444
+  },
+  "scope": "Historical walk-forward study on 2018-2023 data; no market-performance or advice claim."
+ },
+ "results": [
+  {
+   "arm": "A_CLEAN",
+   "horizon_days": 1,
+   "changes": "Nothing. Correct throughout.",
+   "n_rows": 8472,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.3428282827244475,
+   "macro_f1_sd": 0.014760396069591142,
+   "chance": 0.33210668034727947,
+   "lift": 0.010721602377168016,
+   "ci_lo": -0.0002964459676329338,
+   "ci_hi": 0.02160730773674553,
+   "threshold": 0.03,
+   "verdict": "PASS",
+   "per_fold_f1": [
+    0.3469184427957006,
+    0.3266891633009676,
+    0.36394359821420624,
+    0.35025197850388373,
+    0.3439432023350453,
+    0.32522331119688097
+   ],
+   "per_fold_baseline": [
+    0.3303245694350813,
+    0.3326722182200534,
+    0.3322292271221025,
+    0.3310339158265716,
+    0.3335689121332924,
+    0.33281123934657564
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1110,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.3469184427957006,
+     "chance": 0.3303245694350813,
+     "train_class_shares": {
+      "Buy": 0.28378378378378377,
+      "Hold": 0.4720720720720721,
+      "Sell": 0.24414414414414415
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 206,
+      "Hold": 522,
+      "Sell": 394
+     },
+     "true_counts": {
+      "Buy": 402,
+      "Hold": 455,
+      "Sell": 265
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2238,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.3266891633009676,
+     "chance": 0.3326722182200534,
+     "train_class_shares": {
+      "Buy": 0.3185880250223414,
+      "Hold": 0.43967828418230565,
+      "Sell": 0.241733690795353
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 284,
+      "Hold": 372,
+      "Sell": 466
+     },
+     "true_counts": {
+      "Buy": 342,
+      "Hold": 534,
+      "Sell": 246
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3342,
+     "test_rows": 1179,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-05",
+     "macro_f1": 0.36394359821420624,
+     "chance": 0.3322292271221025,
+     "train_class_shares": {
+      "Buy": 0.31388390185517656,
+      "Hold": 0.4521244763614602,
+      "Sell": 0.23399162178336325
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 359,
+      "Hold": 638,
+      "Sell": 182
+     },
+     "true_counts": {
+      "Buy": 371,
+      "Hold": 496,
+      "Sell": 312
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4531,
+     "test_rows": 1309,
+     "test_start": "2021-10-06",
+     "test_end": "2022-07-05",
+     "macro_f1": 0.35025197850388373,
+     "chance": 0.3310339158265716,
+     "train_class_shares": {
+      "Buy": 0.3140587066872655,
+      "Hold": 0.4433899801368351,
+      "Sell": 0.24255131317589937
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 485,
+      "Hold": 531,
+      "Sell": 293
+     },
+     "true_counts": {
+      "Buy": 403,
+      "Hold": 502,
+      "Sell": 404
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5847,
+     "test_rows": 1309,
+     "test_start": "2022-07-06",
+     "test_end": "2023-03-31",
+     "macro_f1": 0.3439432023350453,
+     "chance": 0.3335689121332924,
+     "train_class_shares": {
+      "Buy": 0.3134940995382247,
+      "Hold": 0.4296220283906277,
+      "Sell": 0.2568838720711476
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 348,
+      "Hold": 460,
+      "Sell": 501
+     },
+     "true_counts": {
+      "Buy": 395,
+      "Hold": 560,
+      "Sell": 354
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7149,
+     "test_rows": 1309,
+     "test_start": "2023-04-03",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.32522331119688097,
+     "chance": 0.33281123934657564,
+     "train_class_shares": {
+      "Buy": 0.3108127010770737,
+      "Hold": 0.4297104490138481,
+      "Sell": 0.2594768499090782
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 288,
+      "Hold": 366,
+      "Sell": 655
+     },
+     "true_counts": {
+      "Buy": 408,
+      "Hold": 574,
+      "Sell": 327
+     }
+    }
+   ]
+  },
+  {
+   "arm": "B_SHUFFLED",
+   "horizon_days": 1,
+   "changes": "Shuffled K-fold instead of walk-forward.",
+   "n_rows": 8472,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.3656461005646976,
+   "macro_f1_sd": 0.01102968855375718,
+   "chance": 0.33284018016578737,
+   "lift": 0.03280592039891023,
+   "ci_lo": 0.02483744848521402,
+   "ci_hi": 0.04085547377176874,
+   "threshold": 0.03,
+   "verdict": "LEAK",
+   "per_fold_f1": [
+    0.36677875709414415,
+    0.36409487981458505,
+    0.38015627363138144,
+    0.351561727999623,
+    0.37553354536448436,
+    0.35575141948396743
+   ],
+   "per_fold_baseline": [
+    0.33230905941326316,
+    0.33364161102966383,
+    0.33297396795345535,
+    0.3321772452718177,
+    0.3328541573374926,
+    0.3330850399890318
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 7060,
+     "test_rows": 1412,
+     "test_start": "2018-10-17",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.36677875709414415,
+     "chance": 0.33230905941326316,
+     "train_class_shares": {
+      "Buy": 0.3096317280453258,
+      "Hold": 0.43286118980169974,
+      "Sell": 0.2575070821529745
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 409,
+      "Hold": 566,
+      "Sell": 437
+     },
+     "true_counts": {
+      "Buy": 451,
+      "Hold": 595,
+      "Sell": 366
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 7060,
+     "test_rows": 1412,
+     "test_start": "2018-10-16",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.36409487981458505,
+     "chance": 0.33364161102966383,
+     "train_class_shares": {
+      "Buy": 0.3140226628895184,
+      "Hold": 0.42903682719546743,
+      "Sell": 0.25694050991501416
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 416,
+      "Hold": 585,
+      "Sell": 411
+     },
+     "true_counts": {
+      "Buy": 420,
+      "Hold": 622,
+      "Sell": 370
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 7060,
+     "test_rows": 1412,
+     "test_start": "2018-10-18",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.38015627363138144,
+     "chance": 0.33297396795345535,
+     "train_class_shares": {
+      "Buy": 0.3086402266288952,
+      "Hold": 0.43342776203966005,
+      "Sell": 0.2579320113314448
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 406,
+      "Hold": 576,
+      "Sell": 430
+     },
+     "true_counts": {
+      "Buy": 458,
+      "Hold": 591,
+      "Sell": 363
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 7060,
+     "test_rows": 1412,
+     "test_start": "2018-10-17",
+     "test_end": "2023-12-27",
+     "macro_f1": 0.351561727999623,
+     "chance": 0.3321772452718177,
+     "train_class_shares": {
+      "Buy": 0.30977337110481584,
+      "Hold": 0.42988668555240794,
+      "Sell": 0.2603399433427762
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 409,
+      "Hold": 574,
+      "Sell": 429
+     },
+     "true_counts": {
+      "Buy": 450,
+      "Hold": 616,
+      "Sell": 346
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 7060,
+     "test_rows": 1412,
+     "test_start": "2018-10-16",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.37553354536448436,
+     "chance": 0.3328541573374926,
+     "train_class_shares": {
+      "Buy": 0.31076487252124646,
+      "Hold": 0.4321529745042493,
+      "Sell": 0.25708215297450426
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 417,
+      "Hold": 572,
+      "Sell": 423
+     },
+     "true_counts": {
+      "Buy": 443,
+      "Hold": 600,
+      "Sell": 369
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7060,
+     "test_rows": 1412,
+     "test_start": "2018-10-16",
+     "test_end": "2023-12-27",
+     "macro_f1": 0.35575141948396743,
+     "chance": 0.3330850399890318,
+     "train_class_shares": {
+      "Buy": 0.3147308781869688,
+      "Hold": 0.428328611898017,
+      "Sell": 0.25694050991501416
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 407,
+      "Hold": 582,
+      "Sell": 423
+     },
+     "true_counts": {
+      "Buy": 415,
+      "Hold": 627,
+      "Sell": 370
+     }
+    }
+   ]
+  },
+  {
+   "arm": "C_NOPURGE",
+   "horizon_days": 1,
+   "changes": "Purge and embargo removed.",
+   "n_rows": 8472,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.34190314887218337,
+   "macro_f1_sd": 0.021080787807508276,
+   "chance": 0.33205711612425,
+   "lift": 0.009846032747933386,
+   "ci_lo": -0.004594178190956366,
+   "ci_hi": 0.025427297798827797,
+   "threshold": 0.03,
+   "verdict": "PASS",
+   "per_fold_f1": [
+    0.34551180201856924,
+    0.3222925285522708,
+    0.3775304448919681,
+    0.34321213329602734,
+    0.3443638472045012,
+    0.3185081372697636
+   ],
+   "per_fold_baseline": [
+    0.3301971057108659,
+    0.3325935611030053,
+    0.3322545507305987,
+    0.3309439927046308,
+    0.3335754543003804,
+    0.33277803219601904
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1122,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.34551180201856924,
+     "chance": 0.3301971057108659,
+     "train_class_shares": {
+      "Buy": 0.2816399286987522,
+      "Hold": 0.47237076648841353,
+      "Sell": 0.24598930481283424
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 221,
+      "Hold": 475,
+      "Sell": 426
+     },
+     "true_counts": {
+      "Buy": 402,
+      "Hold": 455,
+      "Sell": 265
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2244,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.3222925285522708,
+     "chance": 0.3325935611030053,
+     "train_class_shares": {
+      "Buy": 0.31996434937611407,
+      "Hold": 0.43894830659536543,
+      "Sell": 0.2410873440285205
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 267,
+      "Hold": 373,
+      "Sell": 482
+     },
+     "true_counts": {
+      "Buy": 342,
+      "Hold": 534,
+      "Sell": 246
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3366,
+     "test_rows": 1179,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-05",
+     "macro_f1": 0.3775304448919681,
+     "chance": 0.3322545507305987,
+     "train_class_shares": {
+      "Buy": 0.31491384432560904,
+      "Hold": 0.4512774806892454,
+      "Sell": 0.23380867498514557
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 369,
+      "Hold": 613,
+      "Sell": 197
+     },
+     "true_counts": {
+      "Buy": 371,
+      "Hold": 496,
+      "Sell": 312
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4545,
+     "test_rows": 1309,
+     "test_start": "2021-10-06",
+     "test_end": "2022-07-05",
+     "macro_f1": 0.34321213329602734,
+     "chance": 0.3309439927046308,
+     "train_class_shares": {
+      "Buy": 0.31485148514851485,
+      "Hold": 0.44334433443344334,
+      "Sell": 0.2418041804180418
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 481,
+      "Hold": 553,
+      "Sell": 275
+     },
+     "true_counts": {
+      "Buy": 403,
+      "Hold": 502,
+      "Sell": 404
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5854,
+     "test_rows": 1309,
+     "test_start": "2022-07-06",
+     "test_end": "2023-03-31",
+     "macro_f1": 0.3443638472045012,
+     "chance": 0.3335754543003804,
+     "train_class_shares": {
+      "Buy": 0.3132900580799453,
+      "Hold": 0.4299624188588999,
+      "Sell": 0.2567475230611548
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 369,
+      "Hold": 459,
+      "Sell": 481
+     },
+     "true_counts": {
+      "Buy": 395,
+      "Hold": 560,
+      "Sell": 354
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7163,
+     "test_rows": 1309,
+     "test_start": "2023-04-03",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.3185081372697636,
+     "chance": 0.33277803219601904,
+     "train_class_shares": {
+      "Buy": 0.3111824654474382,
+      "Hold": 0.4295686165014659,
+      "Sell": 0.2592489180510959
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 281,
+      "Hold": 361,
+      "Sell": 667
+     },
+     "true_counts": {
+      "Buy": 408,
+      "Hold": 574,
+      "Sell": 327
+     }
+    }
+   ]
+  },
+  {
+   "arm": "D_CENTRED",
+   "horizon_days": 1,
+   "changes": "bollinger_pos with a centred window (the canary).",
+   "n_rows": 8472,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.4476542421946561,
+   "macro_f1_sd": 0.013424454182470418,
+   "chance": 0.33210668034727947,
+   "lift": 0.11554756184737663,
+   "ci_lo": 0.10654615747534142,
+   "ci_hi": 0.12590391148891766,
+   "threshold": 0.03,
+   "verdict": "LEAK",
+   "per_fold_f1": [
+    0.4315161350423307,
+    0.4389609680656672,
+    0.4689149899977129,
+    0.4572798852300404,
+    0.4436107744280174,
+    0.4456427004041678
+   ],
+   "per_fold_baseline": [
+    0.3303245694350813,
+    0.3326722182200534,
+    0.3322292271221025,
+    0.3310339158265716,
+    0.3335689121332924,
+    0.33281123934657564
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1110,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.4315161350423307,
+     "chance": 0.3303245694350813,
+     "train_class_shares": {
+      "Buy": 0.28378378378378377,
+      "Hold": 0.4720720720720721,
+      "Sell": 0.24414414414414415
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 450,
+      "Hold": 463,
+      "Sell": 209
+     },
+     "true_counts": {
+      "Buy": 402,
+      "Hold": 455,
+      "Sell": 265
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2238,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.4389609680656672,
+     "chance": 0.3326722182200534,
+     "train_class_shares": {
+      "Buy": 0.3185880250223414,
+      "Hold": 0.43967828418230565,
+      "Sell": 0.241733690795353
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 479,
+      "Hold": 350,
+      "Sell": 293
+     },
+     "true_counts": {
+      "Buy": 342,
+      "Hold": 534,
+      "Sell": 246
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3342,
+     "test_rows": 1179,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-05",
+     "macro_f1": 0.4689149899977129,
+     "chance": 0.3322292271221025,
+     "train_class_shares": {
+      "Buy": 0.31388390185517656,
+      "Hold": 0.4521244763614602,
+      "Sell": 0.23399162178336325
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 401,
+      "Hold": 461,
+      "Sell": 317
+     },
+     "true_counts": {
+      "Buy": 371,
+      "Hold": 496,
+      "Sell": 312
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4531,
+     "test_rows": 1309,
+     "test_start": "2021-10-06",
+     "test_end": "2022-07-05",
+     "macro_f1": 0.4572798852300404,
+     "chance": 0.3310339158265716,
+     "train_class_shares": {
+      "Buy": 0.3140587066872655,
+      "Hold": 0.4433899801368351,
+      "Sell": 0.24255131317589937
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 421,
+      "Hold": 468,
+      "Sell": 420
+     },
+     "true_counts": {
+      "Buy": 403,
+      "Hold": 502,
+      "Sell": 404
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5847,
+     "test_rows": 1309,
+     "test_start": "2022-07-06",
+     "test_end": "2023-03-31",
+     "macro_f1": 0.4436107744280174,
+     "chance": 0.3335689121332924,
+     "train_class_shares": {
+      "Buy": 0.3134940995382247,
+      "Hold": 0.4296220283906277,
+      "Sell": 0.2568838720711476
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 504,
+      "Hold": 315,
+      "Sell": 490
+     },
+     "true_counts": {
+      "Buy": 395,
+      "Hold": 560,
+      "Sell": 354
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7149,
+     "test_rows": 1309,
+     "test_start": "2023-04-03",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.4456427004041678,
+     "chance": 0.33281123934657564,
+     "train_class_shares": {
+      "Buy": 0.3108127010770737,
+      "Hold": 0.4297104490138481,
+      "Sell": 0.2594768499090782
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 525,
+      "Hold": 338,
+      "Sell": 446
+     },
+     "true_counts": {
+      "Buy": 408,
+      "Hold": 574,
+      "Sell": 327
+     }
+    }
+   ]
+  },
+  {
+   "arm": "D_CENTRED_SMA200",
+   "horizon_days": 1,
+   "changes": "dist_sma200 centred.",
+   "n_rows": 8472,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.34815375034554163,
+   "macro_f1_sd": 0.03972063285811871,
+   "chance": 0.33210668034727947,
+   "lift": 0.016047069998262165,
+   "ci_lo": -0.017199793208912417,
+   "ci_hi": 0.03718700806938218,
+   "threshold": 0.03,
+   "verdict": "PASS",
+   "per_fold_f1": [
+    0.37233480860315243,
+    0.34865032969742477,
+    0.37084908348237394,
+    0.360897933391879,
+    0.36718256880667854,
+    0.26900777809174115
+   ],
+   "per_fold_baseline": [
+    0.3303245694350813,
+    0.3326722182200534,
+    0.3322292271221025,
+    0.3310339158265716,
+    0.3335689121332924,
+    0.33281123934657564
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1110,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.37233480860315243,
+     "chance": 0.3303245694350813,
+     "train_class_shares": {
+      "Buy": 0.28378378378378377,
+      "Hold": 0.4720720720720721,
+      "Sell": 0.24414414414414415
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 408,
+      "Hold": 499,
+      "Sell": 215
+     },
+     "true_counts": {
+      "Buy": 402,
+      "Hold": 455,
+      "Sell": 265
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2238,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.34865032969742477,
+     "chance": 0.3326722182200534,
+     "train_class_shares": {
+      "Buy": 0.3185880250223414,
+      "Hold": 0.43967828418230565,
+      "Sell": 0.241733690795353
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 299,
+      "Hold": 476,
+      "Sell": 347
+     },
+     "true_counts": {
+      "Buy": 342,
+      "Hold": 534,
+      "Sell": 246
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3342,
+     "test_rows": 1179,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-05",
+     "macro_f1": 0.37084908348237394,
+     "chance": 0.3322292271221025,
+     "train_class_shares": {
+      "Buy": 0.31388390185517656,
+      "Hold": 0.4521244763614602,
+      "Sell": 0.23399162178336325
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 361,
+      "Hold": 527,
+      "Sell": 291
+     },
+     "true_counts": {
+      "Buy": 371,
+      "Hold": 496,
+      "Sell": 312
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4531,
+     "test_rows": 1309,
+     "test_start": "2021-10-06",
+     "test_end": "2022-07-05",
+     "macro_f1": 0.360897933391879,
+     "chance": 0.3310339158265716,
+     "train_class_shares": {
+      "Buy": 0.3140587066872655,
+      "Hold": 0.4433899801368351,
+      "Sell": 0.24255131317589937
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 345,
+      "Hold": 402,
+      "Sell": 562
+     },
+     "true_counts": {
+      "Buy": 403,
+      "Hold": 502,
+      "Sell": 404
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5847,
+     "test_rows": 1309,
+     "test_start": "2022-07-06",
+     "test_end": "2023-03-31",
+     "macro_f1": 0.36718256880667854,
+     "chance": 0.3335689121332924,
+     "train_class_shares": {
+      "Buy": 0.3134940995382247,
+      "Hold": 0.4296220283906277,
+      "Sell": 0.2568838720711476
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 517,
+      "Hold": 439,
+      "Sell": 353
+     },
+     "true_counts": {
+      "Buy": 395,
+      "Hold": 560,
+      "Sell": 354
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7149,
+     "test_rows": 1309,
+     "test_start": "2023-04-03",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.26900777809174115,
+     "chance": 0.33281123934657564,
+     "train_class_shares": {
+      "Buy": 0.3108127010770737,
+      "Hold": 0.4297104490138481,
+      "Sell": 0.2594768499090782
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 154,
+      "Hold": 212,
+      "Sell": 943
+     },
+     "true_counts": {
+      "Buy": 408,
+      "Hold": 574,
+      "Sell": 327
+     }
+    }
+   ]
+  },
+  {
+   "arm": "E_SAMEBAR_TEXT",
+   "horizon_days": 1,
+   "changes": "Calendar-date news bucket.",
+   "n_rows": 8472,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.32506300781150504,
+   "macro_f1_sd": 0.01573516677118995,
+   "chance": 0.33210668034727947,
+   "lift": -0.007043672535774426,
+   "ci_lo": -0.018379530084045276,
+   "ci_hi": 0.004341210828568508,
+   "threshold": 0.03,
+   "verdict": "PASS",
+   "per_fold_f1": [
+    0.30454587997658394,
+    0.3210085127430647,
+    0.3454627304844478,
+    0.33991577254651545,
+    0.32702983780447,
+    0.3124153133139482
+   ],
+   "per_fold_baseline": [
+    0.3303245694350813,
+    0.3326722182200534,
+    0.3322292271221025,
+    0.3310339158265716,
+    0.3335689121332924,
+    0.33281123934657564
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1110,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.30454587997658394,
+     "chance": 0.3303245694350813,
+     "train_class_shares": {
+      "Buy": 0.28378378378378377,
+      "Hold": 0.4720720720720721,
+      "Sell": 0.24414414414414415
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 229,
+      "Hold": 507,
+      "Sell": 386
+     },
+     "true_counts": {
+      "Buy": 402,
+      "Hold": 455,
+      "Sell": 265
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2238,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.3210085127430647,
+     "chance": 0.3326722182200534,
+     "train_class_shares": {
+      "Buy": 0.3185880250223414,
+      "Hold": 0.43967828418230565,
+      "Sell": 0.241733690795353
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 295,
+      "Hold": 354,
+      "Sell": 473
+     },
+     "true_counts": {
+      "Buy": 342,
+      "Hold": 534,
+      "Sell": 246
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3342,
+     "test_rows": 1179,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-05",
+     "macro_f1": 0.3454627304844478,
+     "chance": 0.3322292271221025,
+     "train_class_shares": {
+      "Buy": 0.31388390185517656,
+      "Hold": 0.4521244763614602,
+      "Sell": 0.23399162178336325
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 372,
+      "Hold": 618,
+      "Sell": 189
+     },
+     "true_counts": {
+      "Buy": 371,
+      "Hold": 496,
+      "Sell": 312
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4531,
+     "test_rows": 1309,
+     "test_start": "2021-10-06",
+     "test_end": "2022-07-05",
+     "macro_f1": 0.33991577254651545,
+     "chance": 0.3310339158265716,
+     "train_class_shares": {
+      "Buy": 0.3140587066872655,
+      "Hold": 0.4433899801368351,
+      "Sell": 0.24255131317589937
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 475,
+      "Hold": 485,
+      "Sell": 349
+     },
+     "true_counts": {
+      "Buy": 403,
+      "Hold": 502,
+      "Sell": 404
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5847,
+     "test_rows": 1309,
+     "test_start": "2022-07-06",
+     "test_end": "2023-03-31",
+     "macro_f1": 0.32702983780447,
+     "chance": 0.3335689121332924,
+     "train_class_shares": {
+      "Buy": 0.3134940995382247,
+      "Hold": 0.4296220283906277,
+      "Sell": 0.2568838720711476
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 334,
+      "Hold": 455,
+      "Sell": 520
+     },
+     "true_counts": {
+      "Buy": 395,
+      "Hold": 560,
+      "Sell": 354
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7149,
+     "test_rows": 1309,
+     "test_start": "2023-04-03",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.3124153133139482,
+     "chance": 0.33281123934657564,
+     "train_class_shares": {
+      "Buy": 0.3108127010770737,
+      "Hold": 0.4297104490138481,
+      "Sell": 0.2594768499090782
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 271,
+      "Hold": 353,
+      "Sell": 685
+     },
+     "true_counts": {
+      "Buy": 408,
+      "Hold": 574,
+      "Sell": 327
+     }
+    }
+   ]
+  },
+  {
+   "arm": "PERMUTED_LABELS",
+   "horizon_days": 1,
+   "changes": "Training labels shuffled within each fold (negative control).",
+   "n_rows": 8472,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.32417340783612786,
+   "macro_f1_sd": 0.01379158076784054,
+   "chance": 0.33210668034727947,
+   "lift": -0.007933272511151612,
+   "ci_lo": -0.017832754347047657,
+   "ci_hi": 0.0013484172376976762,
+   "threshold": 0.03,
+   "verdict": "PASS",
+   "per_fold_f1": [
+    0.3241571287102663,
+    0.3046169687279872,
+    0.3223550338750065,
+    0.3154650955245908,
+    0.3434925164752129,
+    0.33495370370370364
+   ],
+   "per_fold_baseline": [
+    0.3303245694350813,
+    0.3326722182200534,
+    0.3322292271221025,
+    0.3310339158265716,
+    0.3335689121332924,
+    0.33281123934657564
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1110,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.3241571287102663,
+     "chance": 0.3303245694350813,
+     "train_class_shares": {
+      "Buy": 0.28378378378378377,
+      "Hold": 0.4720720720720721,
+      "Sell": 0.24414414414414415
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 185,
+      "Hold": 694,
+      "Sell": 243
+     },
+     "true_counts": {
+      "Buy": 402,
+      "Hold": 455,
+      "Sell": 265
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2238,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.3046169687279872,
+     "chance": 0.3326722182200534,
+     "train_class_shares": {
+      "Buy": 0.3185880250223414,
+      "Hold": 0.43967828418230565,
+      "Sell": 0.241733690795353
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 417,
+      "Hold": 458,
+      "Sell": 247
+     },
+     "true_counts": {
+      "Buy": 342,
+      "Hold": 534,
+      "Sell": 246
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3342,
+     "test_rows": 1179,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-05",
+     "macro_f1": 0.3223550338750065,
+     "chance": 0.3322292271221025,
+     "train_class_shares": {
+      "Buy": 0.31388390185517656,
+      "Hold": 0.4521244763614602,
+      "Sell": 0.23399162178336325
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 374,
+      "Hold": 475,
+      "Sell": 330
+     },
+     "true_counts": {
+      "Buy": 371,
+      "Hold": 496,
+      "Sell": 312
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4531,
+     "test_rows": 1309,
+     "test_start": "2021-10-06",
+     "test_end": "2022-07-05",
+     "macro_f1": 0.3154650955245908,
+     "chance": 0.3310339158265716,
+     "train_class_shares": {
+      "Buy": 0.3140587066872655,
+      "Hold": 0.4433899801368351,
+      "Sell": 0.24255131317589937
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 447,
+      "Hold": 653,
+      "Sell": 209
+     },
+     "true_counts": {
+      "Buy": 403,
+      "Hold": 502,
+      "Sell": 404
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5847,
+     "test_rows": 1309,
+     "test_start": "2022-07-06",
+     "test_end": "2023-03-31",
+     "macro_f1": 0.3434925164752129,
+     "chance": 0.3335689121332924,
+     "train_class_shares": {
+      "Buy": 0.3134940995382247,
+      "Hold": 0.4296220283906277,
+      "Sell": 0.2568838720711476
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 325,
+      "Hold": 569,
+      "Sell": 415
+     },
+     "true_counts": {
+      "Buy": 395,
+      "Hold": 560,
+      "Sell": 354
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7149,
+     "test_rows": 1309,
+     "test_start": "2023-04-03",
+     "test_end": "2023-12-28",
+     "macro_f1": 0.33495370370370364,
+     "chance": 0.33281123934657564,
+     "train_class_shares": {
+      "Buy": 0.3108127010770737,
+      "Hold": 0.4297104490138481,
+      "Sell": 0.2594768499090782
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 357,
+      "Hold": 514,
+      "Sell": 438
+     },
+     "true_counts": {
+      "Buy": 408,
+      "Hold": 574,
+      "Sell": 327
+     }
+    }
+   ]
+  },
+  {
+   "arm": "A_CLEAN",
+   "horizon_days": 5,
+   "changes": "Nothing. Correct throughout.",
+   "n_rows": 8444,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.31518766212955396,
+   "macro_f1_sd": 0.015537687339204615,
+   "chance": 0.33078570755891906,
+   "lift": -0.015598045429365104,
+   "ci_lo": -0.02898361850505286,
+   "ci_hi": -0.003553550300992553,
+   "threshold": 0.03,
+   "verdict": "BELOW_CHANCE",
+   "per_fold_f1": [
+    0.311340684639605,
+    0.3193014776340233,
+    0.31729530597395456,
+    0.33423511630379527,
+    0.32148667031287254,
+    0.28746671791307327
+   ],
+   "per_fold_baseline": [
+    0.32979799022313977,
+    0.3318891226081656,
+    0.3321874676954659,
+    0.326450055184269,
+    0.33235092911567427,
+    0.3320386805267996
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1092,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.311340684639605,
+     "chance": 0.32979799022313977,
+     "train_class_shares": {
+      "Buy": 0.44871794871794873,
+      "Hold": 0.19963369963369965,
+      "Sell": 0.3516483516483517
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 330,
+      "Hold": 118,
+      "Sell": 674
+     },
+     "true_counts": {
+      "Buy": 611,
+      "Hold": 200,
+      "Sell": 311
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2214,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.3193014776340233,
+     "chance": 0.3318891226081656,
+     "train_class_shares": {
+      "Buy": 0.49096657633243,
+      "Hold": 0.1915085817524842,
+      "Sell": 0.31752484191508584
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 366,
+      "Hold": 176,
+      "Sell": 580
+     },
+     "true_counts": {
+      "Buy": 558,
+      "Hold": 250,
+      "Sell": 314
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3336,
+     "test_rows": 1172,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-04",
+     "macro_f1": 0.31729530597395456,
+     "chance": 0.3321874676954659,
+     "train_class_shares": {
+      "Buy": 0.49670263788968827,
+      "Hold": 0.20173860911270983,
+      "Sell": 0.30155875299760193
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 496,
+      "Hold": 276,
+      "Sell": 400
+     },
+     "true_counts": {
+      "Buy": 545,
+      "Hold": 227,
+      "Sell": 400
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4503,
+     "test_rows": 1302,
+     "test_start": "2021-10-05",
+     "test_end": "2022-06-30",
+     "macro_f1": 0.33423511630379527,
+     "chance": 0.326450055184269,
+     "train_class_shares": {
+      "Buy": 0.4885631801021541,
+      "Hold": 0.19853431045969352,
+      "Sell": 0.31290250943815234
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 624,
+      "Hold": 197,
+      "Sell": 481
+     },
+     "true_counts": {
+      "Buy": 494,
+      "Hold": 235,
+      "Sell": 573
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5805,
+     "test_rows": 1302,
+     "test_start": "2022-07-01",
+     "test_end": "2023-03-28",
+     "macro_f1": 0.32148667031287254,
+     "chance": 0.33235092911567427,
+     "train_class_shares": {
+      "Buy": 0.46373815676141256,
+      "Hold": 0.19552110249784668,
+      "Sell": 0.34074074074074073
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 383,
+      "Hold": 346,
+      "Sell": 573
+     },
+     "true_counts": {
+      "Buy": 590,
+      "Hold": 221,
+      "Sell": 491
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7107,
+     "test_rows": 1302,
+     "test_start": "2023-03-29",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.28746671791307327,
+     "chance": 0.3320386805267996,
+     "train_class_shares": {
+      "Buy": 0.46095398902490503,
+      "Hold": 0.19037568594343604,
+      "Sell": 0.3486703250316589
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 230,
+      "Hold": 224,
+      "Sell": 848
+     },
+     "true_counts": {
+      "Buy": 640,
+      "Hold": 229,
+      "Sell": 433
+     }
+    }
+   ]
+  },
+  {
+   "arm": "B_SHUFFLED",
+   "horizon_days": 5,
+   "changes": "Shuffled K-fold instead of walk-forward.",
+   "n_rows": 8444,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.40395084363482053,
+   "macro_f1_sd": 0.00859608594182161,
+   "chance": 0.3334468287946874,
+   "lift": 0.07050401484013313,
+   "ci_lo": 0.06372031121252862,
+   "ci_hi": 0.07685184374628695,
+   "threshold": 0.03,
+   "verdict": "LEAK",
+   "per_fold_f1": [
+    0.408438024590356,
+    0.40485232160598555,
+    0.408573395784611,
+    0.41455633301024025,
+    0.3946787004596335,
+    0.3926062863580971
+   ],
+   "per_fold_baseline": [
+    0.33281693276814406,
+    0.33385948311838876,
+    0.33310989757650716,
+    0.3327712651343876,
+    0.3337902799717643,
+    0.33433311419893247
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 7036,
+     "test_rows": 1408,
+     "test_start": "2018-10-17",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.408438024590356,
+     "chance": 0.33281693276814406,
+     "train_class_shares": {
+      "Buy": 0.4664582148948266,
+      "Hold": 0.1901648664013644,
+      "Sell": 0.343376918703809
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 566,
+      "Hold": 344,
+      "Sell": 498
+     },
+     "true_counts": {
+      "Buy": 658,
+      "Hold": 252,
+      "Sell": 498
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 7036,
+     "test_rows": 1408,
+     "test_start": "2018-10-16",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.40485232160598555,
+     "chance": 0.33385948311838876,
+     "train_class_shares": {
+      "Buy": 0.4687322342239909,
+      "Hold": 0.1874644684479818,
+      "Sell": 0.3438032973280273
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 548,
+      "Hold": 315,
+      "Sell": 545
+     },
+     "true_counts": {
+      "Buy": 642,
+      "Hold": 271,
+      "Sell": 495
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 7037,
+     "test_rows": 1407,
+     "test_start": "2018-10-18",
+     "test_end": "2023-12-18",
+     "macro_f1": 0.408573395784611,
+     "chance": 0.33310989757650716,
+     "train_class_shares": {
+      "Buy": 0.46255506607929514,
+      "Hold": 0.18999573681966747,
+      "Sell": 0.3474491971010374
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 525,
+      "Hold": 367,
+      "Sell": 515
+     },
+     "true_counts": {
+      "Buy": 685,
+      "Hold": 253,
+      "Sell": 469
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 7037,
+     "test_rows": 1407,
+     "test_start": "2018-10-17",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.41455633301024025,
+     "chance": 0.3327712651343876,
+     "train_class_shares": {
+      "Buy": 0.4686656245559187,
+      "Hold": 0.18729572260906635,
+      "Sell": 0.34403865283501495
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 513,
+      "Hold": 374,
+      "Sell": 520
+     },
+     "true_counts": {
+      "Buy": 642,
+      "Hold": 272,
+      "Sell": 493
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 7037,
+     "test_rows": 1407,
+     "test_start": "2018-10-16",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.3946787004596335,
+     "chance": 0.3337902799717643,
+     "train_class_shares": {
+      "Buy": 0.4669603524229075,
+      "Hold": 0.1871536165979821,
+      "Sell": 0.3458860309791104
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 534,
+      "Hold": 367,
+      "Sell": 506
+     },
+     "true_counts": {
+      "Buy": 654,
+      "Hold": 273,
+      "Sell": 480
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7037,
+     "test_rows": 1407,
+     "test_start": "2018-10-16",
+     "test_end": "2023-12-20",
+     "macro_f1": 0.3926062863580971,
+     "chance": 0.33433311419893247,
+     "train_class_shares": {
+      "Buy": 0.46624982236748613,
+      "Hold": 0.18772204064231918,
+      "Sell": 0.3460281369901947
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 540,
+      "Hold": 396,
+      "Sell": 471
+     },
+     "true_counts": {
+      "Buy": 659,
+      "Hold": 269,
+      "Sell": 479
+     }
+    }
+   ]
+  },
+  {
+   "arm": "C_NOPURGE",
+   "horizon_days": 5,
+   "changes": "Purge and embargo removed.",
+   "n_rows": 8444,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.31510213308021434,
+   "macro_f1_sd": 0.020139936993392882,
+   "chance": 0.3307842950740783,
+   "lift": -0.015682161993863963,
+   "ci_lo": -0.03051381087635695,
+   "ci_hi": 0.0005824246956970444,
+   "threshold": 0.03,
+   "verdict": "PASS",
+   "per_fold_f1": [
+    0.30083433203502113,
+    0.32938707682488794,
+    0.301032389274805,
+    0.34218280026170517,
+    0.325970131964167,
+    0.29120606812069966
+   ],
+   "per_fold_baseline": [
+    0.32977545967073685,
+    0.3319320190369636,
+    0.33218207911530767,
+    0.32639458288032985,
+    0.33233033902888753,
+    0.3320912907122445
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1122,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.30083433203502113,
+     "chance": 0.32977545967073685,
+     "train_class_shares": {
+      "Buy": 0.4474153297682709,
+      "Hold": 0.20320855614973263,
+      "Sell": 0.3493761140819964
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 301,
+      "Hold": 140,
+      "Sell": 681
+     },
+     "true_counts": {
+      "Buy": 611,
+      "Hold": 200,
+      "Sell": 311
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2244,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.32938707682488794,
+     "chance": 0.3319320190369636,
+     "train_class_shares": {
+      "Buy": 0.4959893048128342,
+      "Hold": 0.19073083778966132,
+      "Sell": 0.31327985739750447
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 420,
+      "Hold": 157,
+      "Sell": 545
+     },
+     "true_counts": {
+      "Buy": 558,
+      "Hold": 250,
+      "Sell": 314
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3366,
+     "test_rows": 1172,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-04",
+     "macro_f1": 0.301032389274805,
+     "chance": 0.33218207911530767,
+     "train_class_shares": {
+      "Buy": 0.4964349376114082,
+      "Hold": 0.2014260249554367,
+      "Sell": 0.30213903743315507
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 497,
+      "Hold": 274,
+      "Sell": 401
+     },
+     "true_counts": {
+      "Buy": 545,
+      "Hold": 227,
+      "Sell": 400
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4538,
+     "test_rows": 1302,
+     "test_start": "2021-10-05",
+     "test_end": "2022-06-30",
+     "macro_f1": 0.34218280026170517,
+     "chance": 0.32639458288032985,
+     "train_class_shares": {
+      "Buy": 0.4883208461877479,
+      "Hold": 0.1994270603790216,
+      "Sell": 0.3122520934332305
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 625,
+      "Hold": 217,
+      "Sell": 460
+     },
+     "true_counts": {
+      "Buy": 494,
+      "Hold": 235,
+      "Sell": 573
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5840,
+     "test_rows": 1302,
+     "test_start": "2022-07-01",
+     "test_end": "2023-03-28",
+     "macro_f1": 0.325970131964167,
+     "chance": 0.33233033902888753,
+     "train_class_shares": {
+      "Buy": 0.464041095890411,
+      "Hold": 0.1952054794520548,
+      "Sell": 0.3407534246575342
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 394,
+      "Hold": 341,
+      "Sell": 567
+     },
+     "true_counts": {
+      "Buy": 590,
+      "Hold": 221,
+      "Sell": 491
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7142,
+     "test_rows": 1302,
+     "test_start": "2023-03-29",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.29120606812069966,
+     "chance": 0.3320912907122445,
+     "train_class_shares": {
+      "Buy": 0.46205544665359843,
+      "Hold": 0.19056286754410529,
+      "Sell": 0.3473816858022963
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 245,
+      "Hold": 206,
+      "Sell": 851
+     },
+     "true_counts": {
+      "Buy": 640,
+      "Hold": 229,
+      "Sell": 433
+     }
+    }
+   ]
+  },
+  {
+   "arm": "D_CENTRED",
+   "horizon_days": 5,
+   "changes": "bollinger_pos with a centred window (the canary).",
+   "n_rows": 8444,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.5856210529416416,
+   "macro_f1_sd": 0.02130215131340522,
+   "chance": 0.33078570755891906,
+   "lift": 0.2548353453827225,
+   "ci_lo": 0.23983341705634273,
+   "ci_hi": 0.2698107606800145,
+   "threshold": 0.03,
+   "verdict": "LEAK",
+   "per_fold_f1": [
+    0.6011652006067277,
+    0.5687468280577684,
+    0.6132168003265946,
+    0.5683175312151983,
+    0.5990487903885419,
+    0.5632311670550184
+   ],
+   "per_fold_baseline": [
+    0.32979799022313977,
+    0.3318891226081656,
+    0.3321874676954659,
+    0.326450055184269,
+    0.33235092911567427,
+    0.3320386805267996
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1092,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.6011652006067277,
+     "chance": 0.32979799022313977,
+     "train_class_shares": {
+      "Buy": 0.44871794871794873,
+      "Hold": 0.19963369963369965,
+      "Sell": 0.3516483516483517
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 640,
+      "Hold": 138,
+      "Sell": 344
+     },
+     "true_counts": {
+      "Buy": 611,
+      "Hold": 200,
+      "Sell": 311
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2214,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.5687468280577684,
+     "chance": 0.3318891226081656,
+     "train_class_shares": {
+      "Buy": 0.49096657633243,
+      "Hold": 0.1915085817524842,
+      "Sell": 0.31752484191508584
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 652,
+      "Hold": 165,
+      "Sell": 305
+     },
+     "true_counts": {
+      "Buy": 558,
+      "Hold": 250,
+      "Sell": 314
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3336,
+     "test_rows": 1172,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-04",
+     "macro_f1": 0.6132168003265946,
+     "chance": 0.3321874676954659,
+     "train_class_shares": {
+      "Buy": 0.49670263788968827,
+      "Hold": 0.20173860911270983,
+      "Sell": 0.30155875299760193
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 534,
+      "Hold": 241,
+      "Sell": 397
+     },
+     "true_counts": {
+      "Buy": 545,
+      "Hold": 227,
+      "Sell": 400
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4503,
+     "test_rows": 1302,
+     "test_start": "2021-10-05",
+     "test_end": "2022-06-30",
+     "macro_f1": 0.5683175312151983,
+     "chance": 0.326450055184269,
+     "train_class_shares": {
+      "Buy": 0.4885631801021541,
+      "Hold": 0.19853431045969352,
+      "Sell": 0.31290250943815234
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 479,
+      "Hold": 297,
+      "Sell": 526
+     },
+     "true_counts": {
+      "Buy": 494,
+      "Hold": 235,
+      "Sell": 573
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5805,
+     "test_rows": 1302,
+     "test_start": "2022-07-01",
+     "test_end": "2023-03-28",
+     "macro_f1": 0.5990487903885419,
+     "chance": 0.33235092911567427,
+     "train_class_shares": {
+      "Buy": 0.46373815676141256,
+      "Hold": 0.19552110249784668,
+      "Sell": 0.34074074074074073
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 515,
+      "Hold": 290,
+      "Sell": 497
+     },
+     "true_counts": {
+      "Buy": 590,
+      "Hold": 221,
+      "Sell": 491
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7107,
+     "test_rows": 1302,
+     "test_start": "2023-03-29",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.5632311670550184,
+     "chance": 0.3320386805267996,
+     "train_class_shares": {
+      "Buy": 0.46095398902490503,
+      "Hold": 0.19037568594343604,
+      "Sell": 0.3486703250316589
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 553,
+      "Hold": 294,
+      "Sell": 455
+     },
+     "true_counts": {
+      "Buy": 640,
+      "Hold": 229,
+      "Sell": 433
+     }
+    }
+   ]
+  },
+  {
+   "arm": "D_CENTRED_SMA200",
+   "horizon_days": 5,
+   "changes": "dist_sma200 centred.",
+   "n_rows": 8444,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.3720657531600163,
+   "macro_f1_sd": 0.04751315213948374,
+   "chance": 0.33078570755891906,
+   "lift": 0.041280045601097215,
+   "ci_lo": 0.0014072788974973567,
+   "ci_hi": 0.06795672948682417,
+   "threshold": 0.03,
+   "verdict": "LEAK",
+   "per_fold_f1": [
+    0.38863600769140144,
+    0.3811030015968111,
+    0.3804475893963171,
+    0.3875923705118754,
+    0.41584246294080507,
+    0.27877308682288787
+   ],
+   "per_fold_baseline": [
+    0.32979799022313977,
+    0.3318891226081656,
+    0.3321874676954659,
+    0.326450055184269,
+    0.33235092911567427,
+    0.3320386805267996
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1092,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.38863600769140144,
+     "chance": 0.32979799022313977,
+     "train_class_shares": {
+      "Buy": 0.44871794871794873,
+      "Hold": 0.19963369963369965,
+      "Sell": 0.3516483516483517
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 654,
+      "Hold": 206,
+      "Sell": 262
+     },
+     "true_counts": {
+      "Buy": 611,
+      "Hold": 200,
+      "Sell": 311
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2214,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.3811030015968111,
+     "chance": 0.3318891226081656,
+     "train_class_shares": {
+      "Buy": 0.49096657633243,
+      "Hold": 0.1915085817524842,
+      "Sell": 0.31752484191508584
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 465,
+      "Hold": 222,
+      "Sell": 435
+     },
+     "true_counts": {
+      "Buy": 558,
+      "Hold": 250,
+      "Sell": 314
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3336,
+     "test_rows": 1172,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-04",
+     "macro_f1": 0.3804475893963171,
+     "chance": 0.3321874676954659,
+     "train_class_shares": {
+      "Buy": 0.49670263788968827,
+      "Hold": 0.20173860911270983,
+      "Sell": 0.30155875299760193
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 490,
+      "Hold": 262,
+      "Sell": 420
+     },
+     "true_counts": {
+      "Buy": 545,
+      "Hold": 227,
+      "Sell": 400
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4503,
+     "test_rows": 1302,
+     "test_start": "2021-10-05",
+     "test_end": "2022-06-30",
+     "macro_f1": 0.3875923705118754,
+     "chance": 0.326450055184269,
+     "train_class_shares": {
+      "Buy": 0.4885631801021541,
+      "Hold": 0.19853431045969352,
+      "Sell": 0.31290250943815234
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 383,
+      "Hold": 158,
+      "Sell": 761
+     },
+     "true_counts": {
+      "Buy": 494,
+      "Hold": 235,
+      "Sell": 573
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5805,
+     "test_rows": 1302,
+     "test_start": "2022-07-01",
+     "test_end": "2023-03-28",
+     "macro_f1": 0.41584246294080507,
+     "chance": 0.33235092911567427,
+     "train_class_shares": {
+      "Buy": 0.46373815676141256,
+      "Hold": 0.19552110249784668,
+      "Sell": 0.34074074074074073
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 553,
+      "Hold": 331,
+      "Sell": 418
+     },
+     "true_counts": {
+      "Buy": 590,
+      "Hold": 221,
+      "Sell": 491
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7107,
+     "test_rows": 1302,
+     "test_start": "2023-03-29",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.27877308682288787,
+     "chance": 0.3320386805267996,
+     "train_class_shares": {
+      "Buy": 0.46095398902490503,
+      "Hold": 0.19037568594343604,
+      "Sell": 0.3486703250316589
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 159,
+      "Hold": 125,
+      "Sell": 1018
+     },
+     "true_counts": {
+      "Buy": 640,
+      "Hold": 229,
+      "Sell": 433
+     }
+    }
+   ]
+  },
+  {
+   "arm": "E_SAMEBAR_TEXT",
+   "horizon_days": 5,
+   "changes": "Calendar-date news bucket.",
+   "n_rows": 8444,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.31002401352036496,
+   "macro_f1_sd": 0.015081422261776431,
+   "chance": 0.33078570755891906,
+   "lift": -0.0207616940385541,
+   "ci_lo": -0.033172824298746,
+   "ci_hi": -0.009676111139023558,
+   "threshold": 0.03,
+   "verdict": "BELOW_CHANCE",
+   "per_fold_f1": [
+    0.3127233422597486,
+    0.3263435223306152,
+    0.3048944700142551,
+    0.324018612090124,
+    0.3073229969883149,
+    0.28484113743913175
+   ],
+   "per_fold_baseline": [
+    0.32979799022313977,
+    0.3318891226081656,
+    0.3321874676954659,
+    0.326450055184269,
+    0.33235092911567427,
+    0.3320386805267996
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1092,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.3127233422597486,
+     "chance": 0.32979799022313977,
+     "train_class_shares": {
+      "Buy": 0.44871794871794873,
+      "Hold": 0.19963369963369965,
+      "Sell": 0.3516483516483517
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 338,
+      "Hold": 118,
+      "Sell": 666
+     },
+     "true_counts": {
+      "Buy": 611,
+      "Hold": 200,
+      "Sell": 311
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2214,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.3263435223306152,
+     "chance": 0.3318891226081656,
+     "train_class_shares": {
+      "Buy": 0.49096657633243,
+      "Hold": 0.1915085817524842,
+      "Sell": 0.31752484191508584
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 371,
+      "Hold": 169,
+      "Sell": 582
+     },
+     "true_counts": {
+      "Buy": 558,
+      "Hold": 250,
+      "Sell": 314
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3336,
+     "test_rows": 1172,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-04",
+     "macro_f1": 0.3048944700142551,
+     "chance": 0.3321874676954659,
+     "train_class_shares": {
+      "Buy": 0.49670263788968827,
+      "Hold": 0.20173860911270983,
+      "Sell": 0.30155875299760193
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 476,
+      "Hold": 332,
+      "Sell": 364
+     },
+     "true_counts": {
+      "Buy": 545,
+      "Hold": 227,
+      "Sell": 400
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4503,
+     "test_rows": 1302,
+     "test_start": "2021-10-05",
+     "test_end": "2022-06-30",
+     "macro_f1": 0.324018612090124,
+     "chance": 0.326450055184269,
+     "train_class_shares": {
+      "Buy": 0.4885631801021541,
+      "Hold": 0.19853431045969352,
+      "Sell": 0.31290250943815234
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 604,
+      "Hold": 236,
+      "Sell": 462
+     },
+     "true_counts": {
+      "Buy": 494,
+      "Hold": 235,
+      "Sell": 573
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5805,
+     "test_rows": 1302,
+     "test_start": "2022-07-01",
+     "test_end": "2023-03-28",
+     "macro_f1": 0.3073229969883149,
+     "chance": 0.33235092911567427,
+     "train_class_shares": {
+      "Buy": 0.46373815676141256,
+      "Hold": 0.19552110249784668,
+      "Sell": 0.34074074074074073
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 357,
+      "Hold": 356,
+      "Sell": 589
+     },
+     "true_counts": {
+      "Buy": 590,
+      "Hold": 221,
+      "Sell": 491
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7107,
+     "test_rows": 1302,
+     "test_start": "2023-03-29",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.28484113743913175,
+     "chance": 0.3320386805267996,
+     "train_class_shares": {
+      "Buy": 0.46095398902490503,
+      "Hold": 0.19037568594343604,
+      "Sell": 0.3486703250316589
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 219,
+      "Hold": 241,
+      "Sell": 842
+     },
+     "true_counts": {
+      "Buy": 640,
+      "Hold": 229,
+      "Sell": 433
+     }
+    }
+   ]
+  },
+  {
+   "arm": "PERMUTED_LABELS",
+   "horizon_days": 5,
+   "changes": "Training labels shuffled within each fold (negative control).",
+   "n_rows": 8444,
+   "n_companies": 7,
+   "n_folds": 6,
+   "macro_f1": 0.3269524114011268,
+   "macro_f1_sd": 0.0215787350098718,
+   "chance": 0.33078570755891906,
+   "lift": -0.0038332961577922653,
+   "ci_lo": -0.01901208663499468,
+   "ci_hi": 0.01260880055505953,
+   "threshold": 0.03,
+   "verdict": "PASS",
+   "per_fold_f1": [
+    0.34800216017843555,
+    0.3576731299773577,
+    0.30894991048832304,
+    0.32822504536870256,
+    0.3085039207840905,
+    0.31036030160985123
+   ],
+   "per_fold_baseline": [
+    0.32979799022313977,
+    0.3318891226081656,
+    0.3321874676954659,
+    0.326450055184269,
+    0.33235092911567427,
+    0.3320386805267996
+   ],
+   "folds": [
+    {
+     "fold": 0,
+     "train_rows": 1092,
+     "test_rows": 1122,
+     "test_start": "2019-07-17",
+     "test_end": "2020-04-13",
+     "macro_f1": 0.34800216017843555,
+     "chance": 0.32979799022313977,
+     "train_class_shares": {
+      "Buy": 0.44871794871794873,
+      "Hold": 0.19963369963369965,
+      "Sell": 0.3516483516483517
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 490,
+      "Hold": 239,
+      "Sell": 393
+     },
+     "true_counts": {
+      "Buy": 611,
+      "Hold": 200,
+      "Sell": 311
+     }
+    },
+    {
+     "fold": 1,
+     "train_rows": 2214,
+     "test_rows": 1122,
+     "test_start": "2020-04-14",
+     "test_end": "2021-01-07",
+     "macro_f1": 0.3576731299773577,
+     "chance": 0.3318891226081656,
+     "train_class_shares": {
+      "Buy": 0.49096657633243,
+      "Hold": 0.1915085817524842,
+      "Sell": 0.31752484191508584
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 545,
+      "Hold": 174,
+      "Sell": 403
+     },
+     "true_counts": {
+      "Buy": 558,
+      "Hold": 250,
+      "Sell": 314
+     }
+    },
+    {
+     "fold": 2,
+     "train_rows": 3336,
+     "test_rows": 1172,
+     "test_start": "2021-01-08",
+     "test_end": "2021-10-04",
+     "macro_f1": 0.30894991048832304,
+     "chance": 0.3321874676954659,
+     "train_class_shares": {
+      "Buy": 0.49670263788968827,
+      "Hold": 0.20173860911270983,
+      "Sell": 0.30155875299760193
+     },
+     "scaling_fallback": [
+      "PLTR"
+     ],
+     "predicted_counts": {
+      "Buy": 530,
+      "Hold": 251,
+      "Sell": 391
+     },
+     "true_counts": {
+      "Buy": 545,
+      "Hold": 227,
+      "Sell": 400
+     }
+    },
+    {
+     "fold": 3,
+     "train_rows": 4503,
+     "test_rows": 1302,
+     "test_start": "2021-10-05",
+     "test_end": "2022-06-30",
+     "macro_f1": 0.32822504536870256,
+     "chance": 0.326450055184269,
+     "train_class_shares": {
+      "Buy": 0.4885631801021541,
+      "Hold": 0.19853431045969352,
+      "Sell": 0.31290250943815234
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 524,
+      "Hold": 352,
+      "Sell": 426
+     },
+     "true_counts": {
+      "Buy": 494,
+      "Hold": 235,
+      "Sell": 573
+     }
+    },
+    {
+     "fold": 4,
+     "train_rows": 5805,
+     "test_rows": 1302,
+     "test_start": "2022-07-01",
+     "test_end": "2023-03-28",
+     "macro_f1": 0.3085039207840905,
+     "chance": 0.33235092911567427,
+     "train_class_shares": {
+      "Buy": 0.46373815676141256,
+      "Hold": 0.19552110249784668,
+      "Sell": 0.34074074074074073
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 416,
+      "Hold": 365,
+      "Sell": 521
+     },
+     "true_counts": {
+      "Buy": 590,
+      "Hold": 221,
+      "Sell": 491
+     }
+    },
+    {
+     "fold": 5,
+     "train_rows": 7107,
+     "test_rows": 1302,
+     "test_start": "2023-03-29",
+     "test_end": "2023-12-21",
+     "macro_f1": 0.31036030160985123,
+     "chance": 0.3320386805267996,
+     "train_class_shares": {
+      "Buy": 0.46095398902490503,
+      "Hold": 0.19037568594343604,
+      "Sell": 0.3486703250316589
+     },
+     "scaling_fallback": [],
+     "predicted_counts": {
+      "Buy": 519,
+      "Hold": 384,
+      "Sell": 399
+     },
+     "true_counts": {
+      "Buy": 640,
+      "Hold": 229,
+      "Sell": 433
+     }
+    }
+   ]
+  }
+ ]
+}

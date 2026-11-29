@@ -1,0 +1,336 @@
+{
+ "schema": "investify-nfr-preview-v1",
+ "label": "Development-laptop preview, not the target environment. Iteration 3 (FYP-2 mid) measures these NFRs in the deployed environment.",
+ "created_utc": "2026-11-29T13:22:32.514732+00:00",
+ "started_utc": "2026-11-29T13:22:13.773355+00:00",
+ "targets_from_the_proposal": {
+  "decision_path": "under 800 ms p95",
+  "cpu_treeshap": "under 50 ms",
+  "explanation_including_verification": "under 5 seconds",
+  "source": "docs/REQUIREMENTS.md (original NFR bounds)"
+ },
+ "comparison_with_targets": [
+  {
+   "nfr": "decision path under 800 ms p95",
+   "target": 800.0,
+   "unit": "ms",
+   "measured": 0.9744,
+   "measured_what": "GET /api/record p95 over HTTP (API key)",
+   "meets_on_this_laptop": true,
+   "note": "The current service serves recorded decisions, so this route reads a recorded decision and renders its template; it runs no model or TreeSHAP at request time."
+  },
+  {
+   "nfr": "decision path under 800 ms p95 (composed estimate for a live decision)",
+   "target": 800.0,
+   "unit": "ms",
+   "measured": 12.2,
+   "measured_what": "sum of p95 values: GET /api/record + one-row model prediction + one-row engine TreeSHAP + POST /api/verify; a sum of p95 values is an upper estimate, not a measured end-to-end request",
+   "meets_on_this_laptop": true,
+   "note": "Feature building from live data is not included; the live decision path is measured in Iteration 3."
+  },
+  {
+   "nfr": "CPU TreeSHAP under 50 ms",
+   "target": 50.0,
+   "unit": "ms",
+   "measured": 3.7537,
+   "measured_what": "engine TreeSHAP path, one decision row, p95",
+   "meets_on_this_laptop": true,
+   "also": {
+    "xgboost_pred_contribs_p95_ms": 7.0458,
+    "worst_single_decision_ms": 64.9721
+   }
+  },
+  {
+   "nfr": "explanation including verification under 5 seconds",
+   "target": 5.0,
+   "unit": "s",
+   "measured": 0.00158,
+   "measured_what": "slowest single template or guided explanation built and verified in-process, over 372 recorded decisions each",
+   "meets_on_this_laptop": true,
+   "also": {
+    "post_api_verify_p95_ms": 1.9493
+   },
+   "note": "Template path only. The bound is for the prompted Phi-3-mini explainer, whose generation time Iteration 3 measures with the explainer in the deployed environment."
+  }
+ ],
+ "machine": {
+  "platform": "Windows-10-10.0.26200-SP0",
+  "machine": "AMD64",
+  "logical_cores": 12,
+  "ram_bytes": 17102684160,
+  "ram_gib": 15.9,
+  "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+  "os": {
+   "name": "Windows 11 Pro",
+   "display_version": "25H2",
+   "build": "10.0.26200.9457"
+  },
+  "physical_cores": 6,
+  "max_clock_mhz": 3600
+ },
+ "code": {
+  "commit": "4b9fbd8513573b76c61968558b47bd4e11b983f3",
+  "branch": "iteration2",
+  "tracked_changes_in_code": [
+   " M code/app/presenter_data.py",
+   " M code/app/presenter_style.py",
+   " M code/src/investify/explain/verifier.py",
+   " M code/tests/test_mideval_verifier.py",
+   " M code/tests/test_service_security.py"
+  ],
+  "tool_sha256": "d56b327bc2d499fd50f111adaefa4cbaae8e6c42b2f50fe200ba0e46b176da2e"
+ },
+ "environments": {
+  "measuring_process": {
+   "python": "3.11.9",
+   "executable": "C:\\Users\\Habibi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
+  },
+  "service": {
+   "executable": "E:\\AI-Tools\\Temp\\investify-service-venv-20261115\\Scripts\\python.exe",
+   "python": "3.11.9",
+   "packages": {
+    "fastapi": "0.163.1",
+    "starlette": "1.10.0",
+    "uvicorn": "0.54.0",
+    "pydantic": "2.14.3",
+    "h11": "0.16.0",
+    "anyio": "4.16.0"
+   }
+  },
+  "science": {
+   "executable": "E:\\AI-Tools\\Temp\\investify-science-py311-20261012\\Scripts\\python.exe",
+   "python": "3.11.9",
+   "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "xgboost": "3.2.0",
+    "shap": "0.49.1",
+    "scikit-learn": "1.9.0"
+   }
+  }
+ },
+ "service_latency": {
+  "method": "real uvicorn server on 127.0.0.1 (python -m investify.service, production mode), sequential requests over one keep-alive connection with http.client from the same laptop",
+  "server": {
+   "command": "E:\\AI-Tools\\Temp\\investify-service-venv-20261115\\Scripts\\python.exe -m investify.service --host 127.0.0.1 --port 61198",
+   "startup_seconds_until_health_200": 1.05,
+   "settings": {
+    "INVESTIFY_ENV": "production",
+    "INVESTIFY_RATE_LIMIT_PER_MINUTE": "6000",
+    "INVESTIFY_RATE_LIMIT_BURST": "1000",
+    "credentials": "one API key and one Basic-auth user created for this run with investify.service.credentials (hash_api_key, hash_password); the server receives only the salted hashes; nothing is stored"
+   },
+   "log": "E:\\AI-Tools\\Temp\\investify-nfr-preview\\service.log"
+  },
+  "authentication_for_timed_routes": "X-API-Key (salted HMAC-SHA256 check per request); /health needs none",
+  "requests": {
+   "/health": "GET /health",
+   "/api/record": "GET one recorded decision, alternating corpora over all 372 sessions",
+   "/api/verify": "POST the session's own numeric template text and payload with strict_prose; every answer must accept it"
+  },
+  "cpu_load_percent": {
+   "before": 23,
+   "after": 28
+  },
+  "routes": {
+   "/health": {
+    "timed_requests": 300,
+    "warmup_requests": 20,
+    "distinct_requests": 1,
+    "latency": {
+     "unit": "ms",
+     "n": 300,
+     "p50": 0.4451,
+     "p95": 0.5803,
+     "p99": 0.7364,
+     "mean": 0.4667,
+     "min": 0.4205,
+     "max": 0.8769
+    },
+    "status_counts": {
+     "200": 300
+    },
+    "failed_checks": 0,
+    "failures": [],
+    "response_bytes_mean": 1242.0
+   },
+   "/api/record": {
+    "timed_requests": 300,
+    "warmup_requests": 20,
+    "distinct_requests": 300,
+    "latency": {
+     "unit": "ms",
+     "n": 300,
+     "p50": 0.7579,
+     "p95": 0.9744,
+     "p99": 1.0456,
+     "mean": 1.0681,
+     "min": 0.7019,
+     "max": 82.7375
+    },
+    "status_counts": {
+     "200": 300
+    },
+    "failed_checks": 0,
+    "failures": [],
+    "response_bytes_mean": 7555.0
+   },
+   "/api/verify": {
+    "timed_requests": 300,
+    "warmup_requests": 20,
+    "distinct_requests": 300,
+    "latency": {
+     "unit": "ms",
+     "n": 300,
+     "p50": 1.5779,
+     "p95": 1.9493,
+     "p99": 2.1461,
+     "mean": 1.6355,
+     "min": 1.3529,
+     "max": 2.4288
+    },
+    "status_counts": {
+     "200": 300
+    },
+    "failed_checks": 0,
+    "failures": [],
+    "response_bytes_mean": 30755.6
+   }
+  },
+  "client_reconnects": 0,
+  "basic_auth_sign_in": {
+   "first_request_ms_with_key_derivation": 373.2461,
+   "first_request_status": 200,
+   "cached_requests": {
+    "unit": "ms",
+    "n": 50,
+    "p50": 0.9025,
+    "p95": 1.0823,
+    "p99": 1.2666,
+    "mean": 0.9286,
+    "min": 0.8502,
+    "max": 1.3505
+   },
+   "cached_status_counts": {
+    "200": 50
+   }
+  }
+ },
+ "template_explanation": {
+  "records": 372,
+  "numeric_template": {
+   "what": "investify.explain.pipeline.emit(record): render the template, verify it, refuse to emit a failing one",
+   "verified": 372,
+   "per_explanation": {
+    "unit": "ms",
+    "n": 372,
+    "p50": 0.3355,
+    "p95": 0.4432,
+    "p99": 0.4999,
+    "mean": 0.3522,
+    "min": 0.3223,
+    "max": 0.665
+   }
+  },
+  "guided_explanation": {
+   "what": "LocalExplainer().explain(record) with no model configured, as /api/explain serves it: render the guided template and verify it",
+   "verified": 372,
+   "per_explanation": {
+    "unit": "ms",
+    "n": 372,
+    "p50": 1.0517,
+    "p95": 1.3285,
+    "p99": 1.528,
+    "mean": 1.097,
+    "min": 1.0156,
+    "max": 1.5798
+   }
+  }
+ },
+ "treeshap": {
+  "model": {
+   "source": "code\\artifacts\\scientific_runs\\alpaca_revision_conservative_20261012_run01\\recovery01\\engine_frozen_alpaca\\scientific_trace.json (evaluation_model)",
+   "format": "xgboost_booster_json",
+   "bytes": 1618930,
+   "sha256": "afcce3fc43dbdb5391f0adee89d00c9e0336147757617de26d39a7034542198c",
+   "boosted_rounds": 300,
+   "trees": 900,
+   "classes": 3,
+   "features": [
+    "rsi_14",
+    "macd_hist",
+    "dist_sma200",
+    "bollinger_pos",
+    "obv_slope",
+    "mean_polarity",
+    "mention_volume",
+    "mom_3d",
+    "mom_7d",
+    "volume_z",
+    "dispersion"
+   ],
+   "decision_rows": 186,
+   "load_seconds": 0.1593,
+   "replay_max_margin_difference": 0.0
+  },
+  "threads": {
+   "xgboost_n_jobs": 4,
+   "shap": "TreeExplainer default"
+  },
+  "passes_over_all_rows": 3,
+  "engine_shap_path": {
+   "what": "investify.engine.build_shap_explainer(model) once, then compute_shap_values(explainer, one_row, columns) per decision",
+   "explainer_construction_seconds": 0.1251,
+   "per_decision": {
+    "unit": "ms",
+    "n": 558,
+    "p50": 3.148,
+    "p95": 3.7537,
+    "p99": 4.2797,
+    "mean": 3.2558,
+    "min": 2.1871,
+    "max": 64.9721
+   },
+   "all_rows_in_one_call_ms_per_row": 0.3782
+  },
+  "xgboost_pred_contribs": {
+   "what": "Booster.predict(DMatrix(one_row), pred_contribs=True) per decision",
+   "per_decision": {
+    "unit": "ms",
+    "n": 558,
+    "p50": 6.1013,
+    "p95": 7.0458,
+    "p99": 7.7044,
+    "mean": 6.1814,
+    "min": 5.1111,
+    "max": 11.9373
+   }
+  },
+  "model_prediction": {
+   "what": "Booster.predict(DMatrix(one_row), output_margin=True) per decision",
+   "per_decision": {
+    "unit": "ms",
+    "n": 558,
+    "p50": 4.762,
+    "p95": 5.5226,
+    "p99": 6.1639,
+    "mean": 4.8508,
+    "min": 4.0943,
+    "max": 14.1372
+   }
+  },
+  "checks": {
+   "max_difference_shap_vs_xgboost_contributions": 0.0,
+   "max_additivity_error_contributions_plus_bias_vs_margin": 1.1920928955078125e-06
+  },
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "2.3.3",
+   "xgboost": "3.2.0",
+   "shap": "0.49.1"
+  },
+  "python": "3.11.9",
+  "measured": true
+ },
+ "scope": "Timings on the development laptop with the client on the same machine and other desktop programs running. They show headroom against the bounds, not the deployed service's performance, which Iteration 3 measures on the target VM."
+}
