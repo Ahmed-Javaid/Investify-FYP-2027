@@ -40,6 +40,7 @@ def git(*args) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rule-file", type=Path, required=True, help="the committed C3 rule file to follow")
     parser.add_argument("--audit-receipt", type=Path, required=True)
     parser.add_argument("--gate-b-receipt", type=Path, required=True)
     parser.add_argument("--reddit-snapshot", type=Path, required=True)
@@ -57,7 +58,9 @@ def main() -> int:
         raise ValueError("Use a new run id and a new receipt directly under evidence/")
     if git("status", "--porcelain", "--untracked-files=no", "--", "code/src", "code/scripts", "code/config"):
         raise ValueError("Commit the code and rules before a scientific run")
-    rule, c3_identity = load_committed(CODE / "config/protocols/c3_divergence_20261115_v1.yaml", REPOSITORY)
+    rule, c3_identity = load_committed(args.rule_file, REPOSITORY)
+    if rule.get("protocol") != "c3_divergence":
+        raise ValueError("Not a C3 rule file")
     _, gate_identity = load_committed(CODE / "config/protocols/gate_b_20261115_v1.yaml", REPOSITORY)
     audit_rule, _ = load_committed(CODE / "config/protocols/company_audit_20261115_v1.yaml", REPOSITORY)
     audit = json.loads(args.audit_receipt.read_text(encoding="utf-8"))
@@ -72,9 +75,13 @@ def main() -> int:
     calendar = NYSEActualCloseCalendar()
     clean = build_panel_matrices(prices, scored_news, cfg, calendar, variants=("A_CLEAN",))["A_CLEAN"]
 
-    posts = read_snapshot(args.reddit_snapshot)
+    snapshot_posts = read_snapshot(args.reddit_snapshot)
+    allowed = {name.lower() for name in rule["social_data"]["subreddits"]}
+    in_rule = snapshot_posts["subreddit"].str.lower().isin(allowed)
+    posts = snapshot_posts.loc[in_rule].reset_index(drop=True)
     matched = match_companies(posts, audit["admitted"])
-    print(f"posts {len(posts)}, company mentions {len(matched)}", flush=True)
+    print(f"posts {len(posts)} in the rule's subreddits ({int((~in_rule).sum())} others left out), "
+          f"company mentions {len(matched)}", flush=True)
     scorer = CardiffScorer(args.social_cache.resolve(), threads=args.threads)
     matched["polarity"] = scorer.score(matched["title"]).to_numpy()
     if matched["polarity"].isna().any():
@@ -123,7 +130,10 @@ def main() -> int:
     by_year = (matrix.loc[panel_row_mask(matrix, 5, cfg)].assign(year=lambda f: f["date"].dt.year)
                .groupby(["ticker", "year"])["social_polarity"].apply(lambda s: round(float(s.notna().mean()), 4)))
     social_summary = {
-        "posts_in_snapshot": int(len(posts)), "company_mentions": int(len(matched)),
+        "posts_in_snapshot": int(len(snapshot_posts)), "posts_in_rule_subreddits": int(len(posts)),
+        "posts_by_subreddit": dict(Counter(snapshot_posts["subreddit"])),
+        "posts_left_out_by_the_rule": int((~in_rule).sum()), "company_mentions": int(len(matched)),
+        "mentions_by_subreddit": dict(Counter(matched["subreddit"])),
         "mentions_by_company": dict(Counter(matched["ticker"])),
         "found_by": dict(Counter(posts["found_by"])),
         "test_row_coverage_by_horizon": coverage,
