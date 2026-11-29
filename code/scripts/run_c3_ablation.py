@@ -1,5 +1,5 @@
 """Run contribution C3, the news against social-media divergence ablation, exactly as
-code/config/protocols/c3_divergence_20261115_v1.yaml fixes it.
+the committed C3 rule file given with --rule-file fixes it.
 
 Inputs: the company-audit receipt, the Gate B run receipt (whose canary and permuted-label
 controls the decision rule needs), and the Reddit title snapshot. The four arms N, NS, NSD
