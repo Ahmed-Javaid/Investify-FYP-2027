@@ -1,25 +1,26 @@
 \chapter{Software Requirements}
 \section{User Interactions / Use Cases}
-The learner selects a historical case, inspects evidence, completes a risk profile and checks an explanation. The operator installs the viewer and inspects input failures. Research views expose source-bound studies. The current workflow is historical and educational; the final conversational service remains later scope.
+The learner selects a historical case, inspects evidence, completes a risk profile and checks an explanation. The operator installs the viewer and inspects input failures. Research views show the recorded studies and recompute their summary values from the saved files. The current workflow uses recorded past NVDA cases and is for education only. A service is planned for Iteration 2, and prompted language-model explanations that also answer follow-up questions for Iteration 3 (Chapter~\ref{chap:remaining}).
 \section{Use Case Diagram}
-Figure~\ref{fig:usecases} uses actors outside the system boundary, oval use cases and labelled include/extend relationships. Study preparation is an operator task, not an unimplemented student actor.
-\begin{figure}[htbp]\centering\input{figures/mideval_use_cases}\caption{Implemented learner/operator use cases.}\label{fig:usecases}\end{figure}
+Figure~\ref{fig:usecases} shows the seven use cases of Section~\ref{sec:detailed-use-cases} inside the system boundary and the three actors outside it. The learner starts UC-01, UC-02, UC-03, UC-05 and UC-06; the supervisor also inspects recorded studies (UC-06); and the operator or a group member installs and runs the demonstration (UC-07). Completing the risk profile always applies the confidence policy, shown as \guillemotleft include\guillemotright. Recovery with a checked fallback extends the explanation check only when the candidate is rejected, shown as \guillemotleft extend\guillemotright{} with its condition in the attached note.
+\begin{figure}[htbp]\centering\input{figures/mideval_use_cases}\caption{Unified Modeling Language (UML) use-case diagram of the implemented prototype.}\label{fig:usecases}\end{figure}
 \section{Detailed Use Cases}
+\label{sec:detailed-use-cases}
 \subsection{UC-01: Select a Historical Decision}
 \begin{description}
 \item[Actor] Learner.
 \item[Precondition] The viewer runs and a registered experiment exists.
 \item[Trigger] Select an experiment and session.
-\item[Main flow] The loader reads the declared artifact, validates schema and unique sessions, binds its digest and displays class/probabilities for the chosen case.
+\item[Main flow] The loader reads the experiment's recorded file, checks its structure and that each session appears once, records the file's SHA-256 checksum and displays the class and probabilities for the chosen case.
 \item[Exceptions] Missing, malformed or changed evidence produces an error without a substituted decision.
-\item[Postcondition] One source/date/digest identifies the active case; an obsolete explanation result is cleared.
+\item[Postcondition] The experiment, session date and file checksum identify the active case; any explanation result for an earlier case is cleared.
 \end{description}
 \subsection{UC-02: Inspect Technical and News Evidence}
 \begin{description}
 \item[Actor] Learner.
 \item[Precondition] A valid case is selected.
 \item[Trigger] Open Evidence and choose a family/feature.
-\item[Main flow] Display the recorded value, maintained meaning, raw-score contribution and selected-class direction; expose all eleven inputs in detail.
+\item[Main flow] Display each input's recorded value, its definition, its SHAP contribution to the chosen class's raw score and whether it supports or opposes that class; all eleven inputs can be inspected in detail.
 \item[Exceptions] A missing value remains explicitly missing; an absent social signal is not fabricated.
 \item[Postcondition] The learner can trace each displayed feature to the active record.
 \end{description}
@@ -30,82 +31,103 @@ Figure~\ref{fig:usecases} uses actors outside the system boundary, oval use case
 \item[Trigger] Submit five capacity and thirteen tolerance answers.
 \item[Main flow] Validate all choices, sum published tolerance weights, calculate capacity/caps and reconcile the more restrictive tier. Display the binding axis and allowance $R$.
 \item[Exceptions] Any unanswered/invalid choice withholds the result. Explicit fictional examples are labelled; Clear removes the profile.
-\item[Postcondition] A versioned profile is held only in the local session.
+\item[Postcondition] The profile, labelled with the version of its scoring rules, is held only in the browser session's memory.
 \end{description}
 \subsection{UC-04: Apply the Confidence Policy}
 \begin{description}
-\item[Actor] Learner.
+\item[Actor] Learner, through UC-03 (included).
 \item[Precondition] Valid case and complete profile.
 \item[Trigger] Apply/change the profile or selected case.
-\item[Main flow] Calculate $\tau(R)=0.80-0.30R$ and compare the recorded class confidence. Withhold a directional suggestion below the threshold; never reverse its market direction.
+\item[Main flow] Calculate the required confidence $\tau(R)=0.80-0.30R$, a design choice explained in Table~\ref{tab:constraints}, and compare the recorded class confidence. Withhold a directional suggestion below the threshold; never reverse its market direction.
 \item[Exceptions] Low allowance/confidence produces Observe; an existing Hold signal remains non-directional.
 \item[Postcondition] The profile outcome is displayed separately from unchanged model probabilities and SHAP.
 \end{description}
-\subsection{UC-05: Check an Explanation and Recover}
+\subsection{UC-05: Check an Explanation}
 \begin{description}
 \item[Actor] Learner.
 \item[Precondition] Valid selected record and current candidate text.
 \item[Trigger] Click Check explanation.
-\item[Main flow] Check visible and structured claims independently. If accepted, show the current candidate and report. If rejected, retain its failed report, render a deterministic fallback and check it independently.
+\item[Main flow] Check the claims in the visible text and in the JSON payload independently. If accepted, show the current candidate and its report.
+\item[Extension] Recover with a checked fallback, taken only when the candidate is rejected (extension point: verdict). Retain the failed report, render the deterministic fallback and check it independently.
 \item[Exceptions] Contradictory, missing, malformed or unsupported claims fail. A fallback/checker failure displays an error, not a successful output.
 \item[Postcondition] Only a result matching the current case/text is shown; edits invalidate it.
 \end{description}
 \subsection{UC-06: Inspect a Recorded Study}
 \begin{description}
 \item[Actor] Learner or supervisor.
-\item[Precondition] Retained study receipts and outputs are available.
+\item[Precondition] The recorded study files and outputs are available.
 \item[Trigger] Select leakage, sentiment or teacher study.
-\item[Main flow] Validate identities and coverage, recompute supported summary values and expose sample/scope limits.
-\item[Exceptions] Changed, incomplete or unavailable evidence withholds replacement scores.
+\item[Main flow] Check the study files for consistency and completeness, recompute the summary values they support and show the sample size and scope limits.
+\item[Exceptions] Changed, incomplete or missing study files produce an error and no substitute scores.
 \item[Postcondition] Recorded findings are displayed without running model inference.
 \end{description}
 \subsection{UC-07: Install and Run the Demo}
 \begin{description}
 \item[Actor] Operator or group member.
-\item[Precondition] Git/Python 3.11 and initial package access.
+\item[Precondition] Git, Python 3.11 and internet access for the first package installation.
 \item[Trigger] Follow the setup manual.
-\item[Main flow] Clone source, create an environment, install pinned viewer dependencies, restore the documented file line endings and start Streamlit on loopback.
+\item[Main flow] Clone source, create an environment, install pinned viewer dependencies, restore the documented file line endings and start Streamlit on the loopback address (127.0.0.1).
 \item[Exceptions] Missing runtime or occupied port produces an actionable setup error; existing processes are not stopped automatically.
 \item[Postcondition] The historical workflow runs without model downloads or brokerage credentials.
 \end{description}
 \section{Functional Requirements}
-The IDs preserve traceability while grouping the implementation by responsibility. Profile/calibration revisions are explicitly versioned; the earlier blend remains a historical comparator.
+Each requirement keeps a fixed identifier (ID) that Appendix~\ref{app:requirements} traces to code and tests; the tables group the requirements by responsibility, so the numbers are not in order. The profile scoring and the calibration each carry a version label. A separate comparison score blends the news and technical z-scores, weighted by the allowance; it never changes the decision (MID-FR-13).
+\keepspace{.3\textheight}
 \subsection{Data, Decision and Evidence}
-\begin{longtable}{p{0.15\textwidth}p{0.52\textwidth}p{0.22\textwidth}}
+\begin{longtable}{L{0.15\textwidth}L{0.52\textwidth}L{0.22\textwidth}}
 \caption{Data/decision functional requirements.}\label{tab:fr-data}\\\toprule ID & Requirement & Acceptance\\\midrule
-MID-FR-01 & Load saved cases; refuse invalid/unavailable records & No synthetic replacement class\\
+\endfirsthead
+\toprule ID & Requirement & Acceptance\\\midrule
+\endhead
+MID-FR-01 & Load saved cases; reject invalid or missing records & A rejected record shows an error, never a made-up class\\
 MID-FR-02 & Expose all technical/news values, meanings and attribution & Five technical and six news inputs inspectable\\
-MID-FR-07 & Refuse scientific reruns when structural input/runtime preflight fails & Failure state precedes execution\\
-MID-FR-19 & Apply one positive multiclass temperature using earlier outcomes only & Raw argmax preserved; low confidence disclosed\\
+MID-FR-07 & Refuse to rerun an experiment when the pre-run check of its input files or software environment fails & The failure is shown before anything runs\\
+MID-FR-19 & Apply one positive multiclass temperature fitted on earlier outcomes only & The model's top class is unchanged; low confidence is shown\\
 \bottomrule\end{longtable}
+\keepspace{.3\textheight}
 \subsection{Risk Profiling}
-\begin{longtable}{p{0.15\textwidth}p{0.52\textwidth}p{0.22\textwidth}}
+\begin{longtable}{L{0.15\textwidth}L{0.52\textwidth}L{0.22\textwidth}}
 \caption{Profile and policy functional requirements.}\label{tab:fr-risk}\\\toprule ID & Requirement & Acceptance\\\midrule
-MID-FR-12 & Require complete capacity/tolerance answers and expose restrictive reconciliation & No defaults; binding caps/tier displayed\\
-MID-FR-13 & Keep historical comparator scaling chronological & Earlier fit only; unsuitable historical sessions refused\\
+\endfirsthead
+\toprule ID & Requirement & Acceptance\\\midrule
+\endhead
+MID-FR-12 & Require complete capacity and tolerance answers and show that the more restrictive score sets the tier & No default answers; any active cap and the tier are displayed\\
+MID-FR-13 & Fit the comparison score's scaling on the earliest 80\% of sessions only & Only later sessions are scored; sessions in the fitting block or with a missing technical input are refused\\
 MID-FR-14 & Keep current risk policy independent of model direction/probabilities & Allowance changes confidence requirement, not Buy/Sell direction\\
 MID-FR-20 & Implement all thirteen published tolerance scoring items & Explicit choices; total 13--47; min/max tests pass\\
 \bottomrule\end{longtable}
+\keepspace{.3\textheight}
 \subsection{Explanation and Recovery}
-\begin{longtable}{p{0.15\textwidth}p{0.52\textwidth}p{0.22\textwidth}}
+\begin{longtable}{L{0.15\textwidth}L{0.52\textwidth}L{0.22\textwidth}}
 \caption{Explanation-verification functional requirements.}\label{tab:fr-explain}\\\toprule ID & Requirement & Acceptance\\\midrule
-MID-FR-03/04 & Check prose/JSON independently and reject contradictions/omissions & Correct payload cannot hide wrong prose\\
-MID-FR-05/06 & Retain failed report; reject unsupported strict-mode sentences & Candidate/fallback verdicts remain separate\\
-MID-FR-08 & Bound explicitly configured generator retries/timeouts & Failure is recorded; fallback labelled\\
-MID-FR-09/11 & Check maintained meanings, all-feature values/effects and raw-score scope & Both representations cover required facts\\
-MID-FR-10 & Preserve frozen selection and failed/raw attempts & No quality score without actual outputs\\
+\endfirsthead
+\toprule ID & Requirement & Acceptance\\\midrule
+\endhead
+MID-FR-03/04 & Check the prose and its JSON separately and reject contradictions or omissions & Correct JSON cannot hide wrong prose\\
+MID-FR-05/06 & Keep the failed report; in strict mode, reject any sentence the checker cannot parse & Candidate and fallback verdicts stay separate\\
+MID-FR-08 & Limit the explanation generator's retries and waiting time to configured values & A failure is recorded and the fallback is labelled\\
+MID-FR-09/11 & Check each feature's definition, every feature's value and SHAP effect, and that effects are stated on the chosen class's raw score & Prose and JSON both cover every required fact\\
+MID-FR-10 & Fix the evaluated cases in a saved plan and record every raw or failed generation attempt & A changed plan is refused before any request; no quality score without real outputs\\
 \bottomrule\end{longtable}
+\keepspace{.3\textheight}
 \subsection{Research Studies}
-\begin{longtable}{p{0.15\textwidth}p{0.52\textwidth}p{0.22\textwidth}}
+\begin{longtable}{L{0.15\textwidth}L{0.52\textwidth}L{0.22\textwidth}}
 \caption{Study provenance and comparison requirements.}\label{tab:fr-study}\\\toprule ID & Requirement & Acceptance\\\midrule
-MID-FR-15 & Validate post/reference provenance, exclusions and chronological plan & Declared reference method and fixed identities\\
-MID-FR-16/17 & Require complete matching original-classifier outputs and mappings & Partial failures withhold paired metrics\\
-MID-FR-18 & Preserve actual teacher prose, independent checking and grouped exports & Test dates excluded; student training separate\\
+\endfirsthead
+\toprule ID & Requirement & Acceptance\\\midrule
+\endhead
+MID-FR-15 & Check where each post and reference label came from, the excluded posts and the chronological split & Declared labelling method; references fixed before any model is scored\\
+MID-FR-16/17 & Require an output from both original classifiers for every held-out post, with declared label mappings & If any output is missing, no comparison score is given\\
+MID-FR-18 & Save the teacher's actual prose, check it independently and export training and validation examples grouped by date & Final test dates excluded; student training is a separate step\\
 \bottomrule\end{longtable}
 
+\keepspace{.3\textheight}
 \subsection{Transparency}
-\begin{longtable}{p{.15\textwidth}p{.48\textwidth}p{.26\textwidth}}
+\begin{longtable}{L{.15\textwidth}L{.48\textwidth}L{.26\textwidth}}
 \caption{User transparency requirements and acceptance tests.}\label{tab:transparency-fr}\\\toprule ID & Requirement & Acceptance test\\\midrule
+\endfirsthead
+\toprule ID & Requirement & Acceptance test\\\midrule
+\endhead
 MID-FR-21 & Onboarding states purpose, risks and that no trades are executed & Presenter test checks the first stage and the disclosure before Decision\\
 MID-FR-22 & Each result step shows advisory status, confidence, historical date/horizon and limits & Presenter test visits Decision, Evidence, Risk profile and Explanation check and checks captions\\
 MID-FR-23 & An abstaining case headlines Observe; explanations and fallback preserve the trusted policy outcome & Presenter and policy tests check diagnostic caption, wrong policy prose/JSON and checked recovery\\
@@ -114,23 +136,28 @@ MID-FR-23 & An abstaining case headlines Observe; explanations and fallback pres
 \subsection{Reliability}
 Invalid records, missing inputs and failed verification must produce explicit error states. Case, candidate and profile changes invalidate old results. No known contradictory candidate may be emitted as a verified result.
 \subsection{Usability}
-Each walkthrough step must state what the displayed value means and its limits. Questions begin unanswered, and fictional examples are labelled. Participant acceptance will measure completion, time and interpretation errors.
+Each walkthrough step must state what the displayed value means and its limits. Questions begin unanswered, and fictional examples are labelled. The participant acceptance sessions in Iteration 4 (FYP-2 final) will measure completion, time and interpretation errors.
+\keepspace{.3\textheight}
 \subsection{Performance}
-\begin{longtable}{p{.12\textwidth}p{.46\textwidth}p{.31\textwidth}}
-\caption{Preserved proposal NFR identifiers, targets and environments.}\label{tab:nfr-targets}\\\toprule ID & Target & Environment/status\\\midrule
-NFR-1 & Decision, attribution and checking below 800 ms p95 & Target VM, warm cache; unmeasured\\
-NFR-2 & Sentiment at least 150 documents/s & 16 GB-class GPU, fp16, 128 tokens; unmeasured\\
-NFR-3 & TreeSHAP below 50 ms per prediction & CPU; target measurement pending\\
-NFR-4 & Peak inference memory below 4 GB & Target VM; unmeasured\\
-NFR-5 & QLoRA at most four GPU-hours within 16 GB & Iteration 4; local 10,240 MiB GPU is a different budget, not evidence that this target was met\\
-NFR-6 & Explanation including verification below five seconds & Target VM CPU; prompted path unimplemented\\
-NFR-7 & Nightly full-universe ingest below 30 minutes & GPU plus local store; operational task pending\\
-NFR-8 & Purged walk-forward/search below 90 minutes & CPU; full target sweep pending\\
+\label{sec:nfr-environments}
+\begin{longtable}{L{.12\textwidth}L{.46\textwidth}L{.31\textwidth}}
+\caption{Proposal NFR identifiers, targets, environments and measurement plan.}\label{tab:nfr-targets}\\\toprule ID & Target & Environment/status\\\midrule
+\endfirsthead
+\toprule ID & Target & Environment/status\\\midrule
+\endhead
+NFR-1 & Decision, attribution and checking below 800 ms at the 95th percentile (p95) & Target virtual machine (VM), warm cache; measured in Iteration 3\\
+NFR-2 & Sentiment at least 150 documents/s & 16 GB-class graphics processing unit (GPU), 16-bit numbers (fp16), 128 tokens; measured in Iteration 3\\
+NFR-3 & TreeSHAP (exact SHAP for tree models) below 50 ms per prediction & Central processing unit (CPU); measured in Iteration 3\\
+NFR-4 & Peak inference memory below 4 GB & Target VM; measured in Iteration 3\\
+NFR-5 & QLoRA at most four GPU-hours within 16 GB & Measured in Iteration 4 on the GPU actually used; the local GPU has 10,240 MiB, so the risk register (Table~\ref{tab:risk-register}) plans a compatible run or a revised budget\\
+NFR-6 & Explanation including verification below five seconds & Target VM CPU; measured once the prompted explainer exists in Iteration 3\\
+NFR-7 & Nightly full-universe ingest below 30 minutes & GPU plus local store; measured in Iteration 3, after Iteration 2 adds companies\\
+NFR-8 & Purged walk-forward/search below 90 minutes & CPU; measured in Iteration 3 with the other NFRs\\
 \bottomrule\end{longtable}
-The scientific \nolinkurl{pyproject.toml} uses NumPy 1/pandas 2; the recorded viewer's pinned requirements use NumPy 2/pandas 3. They are separate environments. A short test run is not a benchmark of the specified NFR workload.
+The scientific environment (\nolinkurl{pyproject.toml}) uses NumPy 1 and pandas 2; the viewer's pinned requirements use NumPy 2 and pandas 3. Test-suite run times are not NFR measurements; the NFR workloads are measured in Iteration~3.
 \subsection{Security}
-Profile answers are local to the session; secrets and model caches are excluded from packaged source. Loopback is the default network binding. Production authentication, threat modelling and source-rights review are remaining service requirements.
+Profile answers are local to the session; secrets and model caches are excluded from packaged source. Loopback is the default network binding. Before the first deployment in Iteration 2, the team writes a threat model, adds access control to the service and checks each data source's licence terms (Chapter~\ref{chap:remaining}).
 \section{Acceptance Criteria}
-A correct supported explanation passes; wrong visible prose fails beside correct JSON; a rejected candidate retains its report and produces an independently checked fallback. Unanswered profiles withhold results. Profile changes preserve the model direction/probabilities and invalidate prior explanations. An unavailable study withholds replacement scores.
+A correct supported explanation passes; wrong visible prose fails beside correct JSON; a rejected candidate retains its report and produces an independently checked fallback. Unanswered profiles withhold results. Profile changes preserve the model direction/probabilities and invalidate prior explanations. A missing or changed study file shows an error and no substitute scores.
 \section{Requirements Traceability}
-Appendix B maps source functions and named tests to the Mid-1 IDs and maps the fifteen concept-reference FRs to the delivered slice. MID-FR-21--23 add observable transparency acceptance. Counts in Chapter 7 come from executed suites rather than from the number of requirement rows.
+Appendix~\ref{app:requirements} maps each Mid-1 ID to its source function and named test, and maps the proposal's fifteen functional requirements (FR-1 to FR-15) to the delivered slice. MID-FR-21--23 add observable transparency acceptance. Counts in Chapter 7 come from executed suites rather than from the number of requirement rows.

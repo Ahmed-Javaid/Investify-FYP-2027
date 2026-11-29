@@ -101,7 +101,8 @@ run live.** Model fitting, headline scoring and predictions were recorded offlin
 opening this demo does not call a language model or fetch current prices.
 
 The optional **Experiments** screens show separate leakage, social-model and
-teacher/student studies. FinBERT remains in the news core. CryptoBERT/Cardiff are
-social-text comparisons; student adaptation and whole-FYP integration remain
-later work. Use the [team guide](TEAM_GUIDE.md) for deeper questions and
+teacher/student studies. FinBERT scores the news features. CryptoBERT and Cardiff
+are compared on social posts, with Cardiff ahead; the social features join the
+model in Iteration 2, the prompted explainer in Iteration 3 and the QLoRA student
+in Iteration 4. Use the [team guide](TEAM_GUIDE.md) for deeper questions and
 member speaking assignments.

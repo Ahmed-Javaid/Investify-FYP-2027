@@ -1,0 +1,39 @@
+% Expanding walk-forward evaluation with purge and embargo (code/src/investify/harness/
+% splits.py, expanding_purged_walk_forward; code/config/spike.yaml: 6 folds, 5-day embargo).
+% Part (a): the data are cut into 7 equal blocks; fold k trains on blocks 0..k-1 and tests on
+% block k. Part (b): a close-up of one boundary with five-session labels; one session = 7.6 mm.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize]
+% ---- (a) the six folds
+\node[anchor=west,font=\sffamily\footnotesize\bfseries] at (0,10) {(a) Six expanding folds};
+\draw[-{Stealth[length=2mm]}] (31,5) -- (150,5) node[anchor=south east] {time: 2018 to 2023};
+\foreach \k in {1,...,6} {
+  \node[anchor=east] at (29,{-(\k-1)*6.5}) {fold \k};
+  \fill[invteal] (31,{-(\k-1)*6.5-2}) rectangle ({31+17*\k-1.8},{-(\k-1)*6.5+2});
+  \draw[fill=white] ({31+17*\k-1.8},{-(\k-1)*6.5-2}) rectangle ({31+17*\k},{-(\k-1)*6.5+2});
+  \fill[invbrick] ({31+17*\k},{-(\k-1)*6.5-2}) rectangle ({31+17*(\k+1)},{-(\k-1)*6.5+2});
+  \ifnum\k<6 \fill[black!10] ({31+17*(\k+1)},{-(\k-1)*6.5-2}) rectangle (150,{-(\k-1)*6.5+2});\fi}
+\fill[invteal] (31,-42) rectangle ++(5,3); \node[anchor=west] at (37,-40.5) {training rows};
+\draw[fill=white] (62,-42) rectangle ++(2,3); \node[anchor=west] at (65,-40.5) {purge and embargo gap};
+\fill[invbrick] (100,-42) rectangle ++(5,3); \node[anchor=west] at (106,-40.5) {test block};
+\fill[black!10] (124,-42) rectangle ++(5,3); \node[anchor=west] at (130,-40.5) {later rows};
+% ---- (b) close-up of one test boundary
+\node[anchor=west,font=\sffamily\footnotesize\bfseries] at (0,-50) {(b) Close-up of one boundary (five-session labels)};
+\foreach \i/\d in {0/Mon,1/Tue,2/Wed,3/Thu,4/Fri,5/Mon,6/Tue,7/Wed,8/Thu,9/Fri,10/Mon,11/Tue,12/Wed,13/Thu,14/Fri} {
+  \ifnum\i<10 \draw[fill=black!5] ({34+\i*7.6},-64) rectangle ++(7.6,5);
+  \else \draw[fill=invbrick!30] ({34+\i*7.6},-64) rectangle ++(7.6,5);\fi
+  \node at ({34+\i*7.6+3.8},-61.5) {\d};}
+\node[anchor=east,align=right] at (32,-61.5) {sessions};
+\node at (53,-56) {week 1}; \node at (91,-56) {week 2}; \node at (129,-56) {week 3: test block starts};
+\draw[invbrick,thick] (110,-58.5) -- (110,-101);
+% five-session label windows, one per training session from Thursday of week 1
+\foreach \i in {3,...,9} {
+  \pgfmathsetmacro{\yy}{-68.5-(\i-3)*4.3}
+  \ifnum\i<5 \draw[invteal,thick,-{Stealth[length=1.8mm]}] ({34+\i*7.6+3.8},\yy) -- ({34+(\i+5)*7.6+3.8},\yy);
+  \else \draw[invbrick,thick,-{Stealth[length=1.8mm]}] ({34+\i*7.6+3.8},\yy) -- ({34+(\i+5)*7.6+3.8},\yy);\fi
+  \fill ({34+\i*7.6+3.8},\yy) circle (.8);}
+\node[anchor=east,align=right] at (32,-81.4) {label windows\\(row date to\\label end)};
+\node[anchor=east,align=right,text=invteal] at (58,-70.6) {kept: the label\\ends before\\the test block};
+% purge and embargo brackets under the purged row dates
+\draw[decorate,decoration={brace,mirror,amplitude=1.5mm}] (72,-99) -- (110,-99) node[midway,below=1.8mm,align=center] {purged: the label ends on\\or after the test start};
+\draw[decorate,decoration={brace,mirror,amplitude=1.5mm}] (94.8,-109.5) -- (110,-109.5) node[midway,below=1.8mm,align=center] {embargo: rows dated within 5 calendar\\days before the test start};
+\end{tikzpicture}}

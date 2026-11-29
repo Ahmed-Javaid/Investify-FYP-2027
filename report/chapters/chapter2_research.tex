@@ -1,57 +1,64 @@
 \chapter{Research and Existing Solutions}
 \label{chap:research}
 \section{Research Method / Approach}
-We reviewed the approved proposal slides, panel action register, official mid-report template and rubric. We then read primary papers, original model cards and official product descriptions, and checked the saved scientific results and implementation. Product descriptions establish advertised features; they do not establish an independently audited evaluation protocol. The unsubmitted concept document is used as design reference rather than as an approved scope change.
+We reviewed the approved proposal slides, panel action register, official mid-report template and rubric. We then read primary papers, original model cards and official product descriptions, and checked the saved scientific results and implementation. Product pages show advertised features, not how a product was evaluated, so Table~\ref{tab:existing-solutions} compares products only on what their public pages state. The team's concept document (\nolinkurl{sources/Investify_Concept.docx}), which was not submitted for approval, serves only as a design reference and does not change the approved scope.
 \section{Existing Solutions / Products}
-Wealthfront uses a questionnaire to recommend an allocation\cite{wealthfront_product}. PortfolioPilot offers portfolio analysis and personalized recommendations\cite{portfoliopilot_product}. Danelfin exposes technical, fundamental and sentiment subscores\cite{danelfin_product}. Magnifi offers conversational investment research\cite{magnifi_product}. Bloomberg and LSEG Workspace combine professional market data and news\cite{bloomberg_product,lseg_product}. StockTwits and TradingView provide social discussion or market-charting tools\cite{stocktwits_product,tradingview_product}. These products address different user tasks; Investify evaluates an inspectable historical research path rather than trying to replace a terminal or a licensed adviser.
+Wealthfront uses a questionnaire to recommend an allocation\cite{wealthfront_product}. PortfolioPilot offers portfolio analysis and personalized recommendations\cite{portfoliopilot_product}. Danelfin exposes technical, fundamental and sentiment subscores\cite{danelfin_product}. Magnifi offers conversational investment research\cite{magnifi_product}. Bloomberg and the London Stock Exchange Group (LSEG) Workspace combine professional market data and news\cite{bloomberg_product,lseg_product}. StockTwits and TradingView provide social discussion or market-charting tools\cite{stocktwits_product,tradingview_product}. These products address different user tasks; Investify evaluates an inspectable historical research path rather than trying to replace a terminal or a licensed adviser.
 
-Ruan and Jiang combine FinBERT-enhanced sentiment, XGBoost and SHAP in a published prediction pipeline\cite{ruan_jiang_2025}. This is close technical prior work, so combining these libraries is not itself our contribution. Li et al. identify training-window information leakage in LLM financial agents\cite{profit_mirage_2025}. Zhang et al.'s 2026 preprint changes one decision-time convention at a time and finds that inflation depends on the fault\cite{alpha_disappears_2026}; it is not peer reviewed. These studies motivate controlled timing comparisons and a declared null-result path.
+Ruan and Jiang combine sentiment from FinBERT (a BERT language model trained on financial text, where BERT stands for Bidirectional Encoder Representations from Transformers), XGBoost and SHAP in a published prediction pipeline\cite{ruan_jiang_2025}. This is close technical prior work, so combining these libraries is not itself our contribution. Li et al. identify training-window information leakage in LLM financial agents\cite{profit_mirage_2025}. Zhang et al.'s 2026 preprint changes one decision-time convention at a time and finds that how much the scores are inflated depends on which convention is broken\cite{alpha_disappears_2026}; it is not peer reviewed. These studies motivate controlled timing comparisons and a plan, stated in advance, for reporting a model that does not beat its baselines.
+\keepspace{.3\textheight}
 \section{Comparison of Existing Solutions}
 \begingroup\small
-\begin{longtable}{p{.23\textwidth}p{.12\textwidth}p{.16\textwidth}p{.13\textwidth}p{.12\textwidth}p{.13\textwidth}}
+\begin{longtable}{L{.23\textwidth}L{.12\textwidth}L{.16\textwidth}L{.13\textwidth}L{.12\textwidth}L{.13\textwidth}}
 \caption{Comparison on the five proposal criteria.}\label{tab:existing-solutions}\\\toprule Solution & Risk profile & Formal + informal sentiment & Explainable predictions & Leakage-safe evaluation & Verified natural language\\\midrule
-Wealthfront & Risk quiz & Not specified & Allocation explanation & Not assessed & Not specified\\
-PortfolioPilot & Risk preferences & Not specified as paired features & Portfolio recommendations & Not assessed & Not specified\\
-Danelfin & Low-risk score; personal profile not established & Sentiment subscore; register separation unclear & Feature subscores & Not assessed & Not specified\\
-Magnifi & Personal help & Not specified & Research chat & Not assessed & Not specified\\
-Bloomberg / LSEG & Risk tools & News; other content varies & Analytics and research & Product-dependent; not assessed & Record-level guard not established\\
-StockTwits / TradingView & Not established here & Social discussion / charts and news & Signals and charts & User-script dependent & Not established here\\
-Published FinBERT + XGBoost + SHAP & Not central & News; no paired social experiment identified & SHAP attributions & Study-specific timing & No independent claim guard identified\\
+\endfirsthead
+\toprule Solution & Risk profile & Formal + informal sentiment & Explainable predictions & Leakage-safe evaluation & Verified natural language\\\midrule
+\endhead
+Wealthfront & Risk quiz & Not specified & Allocation explanation & Not specified & Not specified\\
+PortfolioPilot & Risk preferences & Not specified as paired features & Portfolio recommendations & Not specified & Not specified\\
+Danelfin & Low-risk score; personal profile not specified & Sentiment subscore; news and social split not specified & Feature subscores & Not specified & Not specified\\
+Magnifi & Personal help & Not specified & Research chat & Not specified & Not specified\\
+Bloomberg / LSEG & Risk tools & News; other content varies & Analytics and research & Varies by product; not specified & Checking of text against the data not specified\\
+StockTwits / TradingView & Not specified & Social discussion / charts and news & Signals and charts & Depends on user scripts & Not specified\\
+Published FinBERT + XGBoost + SHAP & Not central & News; no paired social experiment reported & SHAP attributions & Study-specific timing & No separate claim checker reported\\
 Manual workflow & User judgement & User-selected sources & User reasoning & User-dependent & No automatic checker\\
-Investify Mid-1 & Complete score + gate & News; social evaluated separately & All-feature SHAP context & Tested controls; Gate A partial & Template grammar + checked fallback\\
-Investify planned & Same profile design & Integrated divergence ablation & SHAP + LLM prose & Broader timing/parity validation & Constrained claims, Mid-2\\
+Investify Mid-1 & Complete score + confidence gate & News; social evaluated separately & SHAP for all 11 inputs & Tested controls; Gate A partly met & Checks the template's claims; checked fallback\\
+Investify planned & Same profile design & Divergence ablation, Iteration 2 & SHAP + LLM prose & More audited companies; live output matched to backtest & Checked LLM claims, Mid-2\\
 \bottomrule\end{longtable}
 \endgroup
-``Not specified'' means the inspected public source did not establish that criterion, not that the product lacks it. The manual row describes the workflow targeted by this project, not a measured user-study baseline.
+``Not specified'' means the public source we inspected does not state that criterion; it does not mean the product lacks it. The manual row describes the workflow targeted by this project, not a measured user-study baseline.
 \section{Limitations and Gaps}
-The relevant gap is the combination of time-aware evaluation and a checkable explanation. Showing an indicator, a proprietary score or fluent prose does not by itself show that the inputs were available at decision time or that each explanation claim matches the computation. Conversely, checking a claim does not establish a useful predictor. The current project limitations are consolidated in Section~\ref{sec:limitations}.
+The relevant gap is the combination of time-aware evaluation and a checkable explanation. Showing an indicator, a proprietary score or fluent prose does not by itself show that the inputs were available at decision time or that each explanation claim matches the computation. Conversely, a correct claim does not make the predictor useful. The current project limitations are consolidated in Section~\ref{sec:limitations}.
 \section{Proposed Solution}
-The learner receives the model's probabilities, full evidence and a separate risk-policy outcome. A deterministic verifier checks known claims and retains the reason for rejection before emitting a checked replacement. The planned LLM translates the same record into accessible prose. Its design and evaluation are in Section~\ref{sec:llm-design}.
+The learner receives the model's probabilities, full evidence and a separate risk-policy outcome. A deterministic verifier checks known claims and retains the reason for rejection before emitting a checked replacement. The LLM planned for Iteration 3 (Mid-2) will turn the same record into plain prose. Its design and evaluation are in Section~\ref{sec:llm-design}.
 \subsection{Contribution and Evaluation}
 \begin{enumerate}
-\item \textbf{C1: Leakage-audited point-in-time harness with a permanent canary.} Implemented timing, scaling and label-end checks; evaluated by unit tests and fixed leakage arms. The centred Bollinger fault fires. Broader historical availability and the full proposal Gate A remain partial.
-\item \textbf{C2: Deterministic claim verifier with retained rejection and checked fallback.} Implemented for the template grammar; evaluated using independent prose/JSON corruptions, omission tests and the live recovery path. Free-prose extraction is a Mid-2 deliverable.
-\item \textbf{C3: Cross-register divergence features with a pre-registered ablation.} Planned. Evaluate a news-only model against news/social and divergence variants using shared chronological folds and settings, with the protocol fixed before running the comparison.
+\item \textbf{C1: Leakage-audited point-in-time harness with a permanent canary.} Implemented: checks on news and price timing, on scaling fitted to training rows only, and on label end dates. Unit tests check these rules, and six fixed versions of the evaluation (arms) check the whole pipeline: the clean arm and five arms that each break one timing rule on purpose. The walk-forward split with its purge and embargo is drawn in Figure~\ref{fig:walkforward}. The centred-Bollinger canary, which uses future prices on purpose, is caught: it lifts macro-F1 by 0.2104 above random. Gate A is partly met: the clean arm is at chance at one session but below chance at five (lift $-0.0444$). News availability uses the later of each headline's creation and update times; Iteration 2 audits the timestamps of the added companies and repeats these checks (Chapter~\ref{chap:remaining}).
+\item \textbf{C2: Deterministic claim verifier that keeps its rejection report and shows a checked fallback.} Implemented for the fixed template sentences. Tests corrupt the text and its JavaScript Object Notation (JSON) data separately, delete required claims, and exercise the live recovery that rejects the text, keeps the rejection report and shows a checked replacement. Checking claims in free prose written by a language model is planned for Iteration 3 (Mid-2).
+\item \textbf{C3: Cross-register divergence features with a pre-registered ablation.} Planned for Iteration 2 (FYP-1 final, handbook week 15). Cross-register means across formal news and informal social posts. A news-only model will be compared with news/social and divergence variants on the same chronological folds and settings, with the test plan fixed before the comparison runs.
 \end{enumerate}
-As stated on proposal slide 8, no novelty is claimed in sentiment scoring, gradient boosting, SHAP-to-text or QLoRA, and no profit claim is made. The contributions concern controls and their evaluation, not the mere use of these components.
+As proposal slide 8 states, sentiment scoring, gradient boosting, SHAP-to-text and QLoRA are existing methods rather than our novelty, and the project does not promise profit. The contributions concern controls and their evaluation, not the mere use of these components.
 \section{Complex Computing Problem}
 The requirement is to justify a stock-research outcome using observations that arrive on different clocks, preserve the information available at decision time, reconcile capacity with tolerance and keep every displayed claim consistent with the underlying computation. These requirements conflict when a fluent explanation or a personalized response would otherwise hide weak evidence.
-\begin{longtable}{p{.26\textwidth}p{.63\textwidth}}
+\begin{longtable}{L{.26\textwidth}L{.63\textwidth}}
 \caption{Seoul Accord characteristics applied to the project.}\label{tab:ccp}\\\toprule Characteristic & Project evidence and boundary\\\midrule
+\endfirsthead
+\toprule Characteristic & Project evidence and boundary\\\midrule
+\endhead
 Conflicting requirements & Readability versus checkability; capacity versus tolerance; personalization versus privacy\\
 No obvious solution & Timing and vendor revisions require an explicit information-availability model, not just a random train/test split\\
 Depth of knowledge & Label overlap, calibration, attribution and claim verification require different mathematical models\\
 Unfamiliar issues & Retroactive price adjustment, early closes and revised publication times create silent evaluation faults\\
-Beyond routine practice & Team-built fault controls and record-based rejection tests complement libraries\\
-Diverse stakeholders & Learner, operator and supervisor have different criteria, but the current operating roles are modest\\
+Beyond routine practice & Team-built deliberate-fault checks, and tests that reject explanations contradicting the record, add to what the libraries provide\\
+Diverse stakeholders & Learner, operator and supervisor judge the system by different criteria; the access control written before the first deployment in Iteration 2 sets what each may do\\
 Significant consequences & Unfounded certainty may mislead a non-expert interpreting a stock signal\\
-Interdependence & Store, feature construction and evaluation are coupled; much of the pipeline is still sequential\\
+Interdependence & Store, feature construction and evaluation are coupled and run in sequence, so a timing fault in the store reaches every later result\\
 Ill-defined requirements & Whether short-horizon predictive information exists must be discovered rather than assumed\\
 \bottomrule\end{longtable}
-This is a requirement-level argument adapted from concept Section 5. It does not treat every characteristic as equally strong.
+This argument works at the level of requirements and is adapted from Section 5 of the team's concept document, a design reference. The rows on timing (no obvious solution, unfamiliar issues) and on team-built checks (beyond routine practice) apply most strongly, because they are where the project builds its own components, C1 and C2.
 \section{Technical Challenges}
-The main challenges are timestamp precision, available-label boundaries, calibration collapse, social-domain transfer and consistent text/JSON claims. XGBoost\cite{xgboost_2016} and SHAP\cite{shap_2017,treeshap_paper} supply algorithms; the project must control how their inputs, outputs and claims are evaluated. Purged evaluation is motivated by overlapping financial labels\cite{deprado_2018}.
+The main challenges are precise news timestamps, knowing which labels were already complete on each date, calibration that flattens every probability towards one-third, applying social-media models trained on other text to stock posts, and keeping the text and its JSON claims consistent. XGBoost\cite{xgboost_2016} and SHAP\cite{shap_2017,treeshap_paper} supply algorithms; the project must control how their inputs, outputs and claims are evaluated. Purged evaluation is motivated by overlapping financial labels\cite{deprado_2018}.
 \section{Research Findings and Design Decisions}
-The FNSPID precision audit led to a separate timestamped Alpaca/Benzinga experiment. Isotonic calibration collapsed the final classes; the subsequent bounded temperature fit produced near-uniform probabilities and motivated abstention. The full profile is used as a confidence gate rather than changing model direction. The social study motivates evaluating equity transfer before adding divergence. The current template verifier precedes any prompted LLM or QLoRA work\cite{qlora_2023,phi3_2024}.
+The timestamp audit of the Financial News and Stock Price Integration Dataset (FNSPID) found midnight-only timestamps on 99.78\% of the selected NVDA rows, so the study moved to timestamped Alpaca/Benzinga news. Isotonic calibration labelled all 186 final cases Buy; the temperature fit that followed reached its limit of 1,000 and made every probability close to one-third, so the prototype abstains and shows Observe. The full profile is used as a confidence gate rather than changing model direction. CryptoBERT's weak result on stock posts (macro-F1 0.2564) shows why a social model must be tested on stock posts before divergence is added. The template verifier comes first; the prompted LLM (Iteration 3) and QLoRA (Iteration 4) build on it\cite{qlora_2023,phi3_2024}.
 \input{chapters/market_background}
 \input{chapters/model_inventory}

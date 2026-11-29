@@ -1,0 +1,8 @@
+# Environment for tools/build_mid1_docx.py (Windows with Microsoft Word for the final layout).
+# pypandoc_binary bundles pandoc 3.9; keep this separate from the scientific and viewer environments.
+pypandoc_binary==1.17
+python-docx==1.2.0
+pymupdf==2.0
+pywin32==312
+pypdf==6.21.1
+pillow==13.0.0

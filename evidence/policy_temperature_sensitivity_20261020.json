@@ -1,0 +1,424 @@
+{
+  "schema": "investify-policy-temperature-sensitivity-v1",
+  "checked_utc": "2026-10-19T19:19:40.952812+00:00",
+  "tool_sha256": "1609cfea1c135c0d8f8d27aa672bbdf70e746622272ef196cdea7c71e63c51e9",
+  "calibration_source_sha256": "82350aa9ab3cee9900d50e7d6c5720f3ffa6c23622d6460c7f231d153a92a016",
+  "inputs_sha256": {
+    "code/artifacts/scientific_runs/alpaca_revision_conservative_20261012_run01/recovery01/engine_frozen_alpaca/scientific_trace.json": "009d3b40df86338d918d6546640c57e43fa13541d592e551a5b35fc55d25304e",
+    "code/artifacts/scientific_runs/temperature_calibration_20261013_run01/frozen/experiment.json": "44c33a65d2843a495be1dd7704775c5f889781e0c608efc9770019109751718e",
+    "code/artifacts/scientific_runs/temperature_calibration_20261013_run01/frozen/decision_records.json": "f2ae9e68a3441e9c0237efff39aceb0db0b87aab66c862a46479760fce98a965",
+    "code/artifacts/scientific_runs/alpaca_revision_conservative_20261012_run01/recovery01/engine_refit_alpaca/scientific_trace.json": "04c0f821432b5c80cfc957e115f6c06de31875159368db7ad1ef80a2c83b330e",
+    "code/artifacts/scientific_runs/temperature_calibration_20261013_run01/refit/experiment.json": "f7beae29283170b5bceafa25663d46d9cd4b6361834c81c090ec1a4d026d03ea",
+    "code/artifacts/scientific_runs/temperature_calibration_20261013_run01/refit/decision_records.json": "19825e7bcbe4cdf542847ab43a94b1039c9e4d14709ace956fac56011cc41436"
+  },
+  "classifier_training_executed": false,
+  "calibration_temperature_refit": true,
+  "evaluation_labels_used_for_fit": false,
+  "existing_artifacts_modified": false,
+  "part_a_temperature_upper_bound": {
+    "frozen": {
+      "recorded_temperature_reproduced": 999.9999999999998,
+      "by_upper_bound": [
+        {
+          "upper_bound": 10.0,
+          "fitted_temperature": 10.000000000000002,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.1038327405723638,
+          "evaluation_brier": 0.6708320906559394,
+          "evaluation_max_class_probability": 0.40699842336252545,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 100.0,
+          "fitted_temperature": 100.00000000000004,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.0989238399384258,
+          "evaluation_brier": 0.6669523901504274,
+          "evaluation_max_class_probability": 0.3404344689705934,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 1000.0,
+          "fitted_temperature": 999.9999999999998,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.0986413519031288,
+          "evaluation_brier": 0.6666939163264386,
+          "evaluation_max_class_probability": 0.3340403688245174,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 10000.0,
+          "fitted_temperature": 10000.00000000001,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.098615174088155,
+          "evaluation_brier": 0.6666693783957435,
+          "evaluation_max_class_probability": 0.3334040057170014,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 100000.0,
+          "fitted_temperature": 99999.99999996218,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.0986125770010953,
+          "evaluation_brier": 0.6666669377071958,
+          "evaluation_max_class_probability": 0.33334040025966516,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 1000000.0,
+          "fitted_temperature": 999999.9999999995,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.098612317499318,
+          "evaluation_brier": 0.6666666937693954,
+          "evaluation_max_class_probability": 0.3333340400228458,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        }
+      ],
+      "calibration_nll_by_temperature": {
+        "0.05": 15.589411459343046,
+        "0.5": 1.9037024318330333,
+        "1.0": 1.3503311924175998,
+        "2.0": 1.1715154728835357,
+        "5.0": 1.113765092484652,
+        "10.0": 1.1038327405723638,
+        "100.0": 1.0989238399384258,
+        "1000.0": 1.0986413519031288,
+        "10000.0": 1.098615174088155,
+        "1000000.0": 1.098612317499318
+      },
+      "uniform_forecast_nll": 1.0986122886681098
+    },
+    "refit": {
+      "recorded_temperature_reproduced": 999.9999999999998,
+      "by_upper_bound": [
+        {
+          "upper_bound": 10.0,
+          "fitted_temperature": 10.000000000000002,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.1038327405723638,
+          "evaluation_brier": 0.669576023783265,
+          "evaluation_max_class_probability": 0.3915721262764184,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 100.0,
+          "fitted_temperature": 100.00000000000004,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.0989238399384258,
+          "evaluation_brier": 0.6668439075275123,
+          "evaluation_max_class_probability": 0.3389779878284286,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 1000.0,
+          "fitted_temperature": 999.9999999999998,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.0986413519031288,
+          "evaluation_brier": 0.6666832376729079,
+          "evaluation_max_class_probability": 0.33389580019969445,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 10000.0,
+          "fitted_temperature": 10000.00000000001,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.098615174088155,
+          "evaluation_brier": 0.6666683122230077,
+          "evaluation_max_class_probability": 0.33338955984450996,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 100000.0,
+          "fitted_temperature": 99999.99999996218,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.0986125770010953,
+          "evaluation_brier": 0.6666668311068447,
+          "evaluation_max_class_probability": 0.33333895578250855,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        },
+        {
+          "upper_bound": 1000000.0,
+          "fitted_temperature": 999999.9999999995,
+          "optimum_at_upper_bound": true,
+          "calibration_nll": 1.098612317499318,
+          "evaluation_brier": 0.6666666831095298,
+          "evaluation_max_class_probability": 0.3333338955762313,
+          "raw_argmax_preserved_rows": 186,
+          "directional_suggestions_at_R_1": 0
+        }
+      ],
+      "calibration_nll_by_temperature": {
+        "0.05": 15.589411459343046,
+        "0.5": 1.9037024318330333,
+        "1.0": 1.3503311924175998,
+        "2.0": 1.1715154728835357,
+        "5.0": 1.113765092484652,
+        "10.0": 1.1038327405723638,
+        "100.0": 1.0989238399384258,
+        "1000.0": 1.0986413519031288,
+        "10000.0": 1.098615174088155,
+        "1000000.0": 1.098612317499318
+      },
+      "uniform_forecast_nll": 1.0986122886681098
+    }
+  },
+  "part_b_threshold_line": {
+    "recorded_temperature_decisions": 372,
+    "largest_recorded_class_probability": 0.3340403688245174,
+    "grid": [
+      {
+        "intercept": 0.6,
+        "slope": 0.1,
+        "lowest_threshold_at_R_1": 0.5,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.6,
+        "slope": 0.2,
+        "lowest_threshold_at_R_1": 0.4,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.6,
+        "slope": 0.3,
+        "lowest_threshold_at_R_1": 0.3,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 271
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.6,
+        "slope": 0.4,
+        "lowest_threshold_at_R_1": 0.2,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 271,
+          "1.0": 271
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.6,
+        "slope": 0.5,
+        "lowest_threshold_at_R_1": 0.1,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 271,
+          "1.0": 271
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.7,
+        "slope": 0.1,
+        "lowest_threshold_at_R_1": 0.6,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.7,
+        "slope": 0.2,
+        "lowest_threshold_at_R_1": 0.5,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.7,
+        "slope": 0.3,
+        "lowest_threshold_at_R_1": 0.4,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.7,
+        "slope": 0.4,
+        "lowest_threshold_at_R_1": 0.3,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 271
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.7,
+        "slope": 0.5,
+        "lowest_threshold_at_R_1": 0.2,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 271,
+          "1.0": 271
+        },
+        "controlled_070_fixture_needs_R_at_least": "any R > 0"
+      },
+      {
+        "intercept": 0.8,
+        "slope": 0.1,
+        "lowest_threshold_at_R_1": 0.7,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": "never"
+      },
+      {
+        "intercept": 0.8,
+        "slope": 0.2,
+        "lowest_threshold_at_R_1": 0.6,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": 0.5
+      },
+      {
+        "intercept": 0.8,
+        "slope": 0.3,
+        "lowest_threshold_at_R_1": 0.5,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": 0.3333
+      },
+      {
+        "intercept": 0.8,
+        "slope": 0.4,
+        "lowest_threshold_at_R_1": 0.4,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": 0.25
+      },
+      {
+        "intercept": 0.8,
+        "slope": 0.5,
+        "lowest_threshold_at_R_1": 0.3,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 271
+        },
+        "controlled_070_fixture_needs_R_at_least": 0.2
+      },
+      {
+        "intercept": 0.9,
+        "slope": 0.1,
+        "lowest_threshold_at_R_1": 0.8,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": "never"
+      },
+      {
+        "intercept": 0.9,
+        "slope": 0.2,
+        "lowest_threshold_at_R_1": 0.7,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": "never"
+      },
+      {
+        "intercept": 0.9,
+        "slope": 0.3,
+        "lowest_threshold_at_R_1": 0.6,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": 0.6667
+      },
+      {
+        "intercept": 0.9,
+        "slope": 0.4,
+        "lowest_threshold_at_R_1": 0.5,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": 0.5
+      },
+      {
+        "intercept": 0.9,
+        "slope": 0.5,
+        "lowest_threshold_at_R_1": 0.4,
+        "real_directional_suggestions_by_R": {
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "1.0": 0
+        },
+        "controlled_070_fixture_needs_R_at_least": 0.4
+      }
+    ]
+  },
+  "reading": "The calibration likelihood keeps improving as the temperature grows, so every bound is reached and probabilities move further towards one-third as the bound rises; no bound yields a usable confidence. No threshold line whose lowest value exceeds the largest recorded probability can show a direction.",
+  "scope": "Sensitivity of two fixed design choices on the retained NVDA run. It does not validate the threshold for real users."
+}

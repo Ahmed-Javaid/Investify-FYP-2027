@@ -1,10 +1,32 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rounded corners,text width=58mm,minimum height=20mm,align=center,font=\sffamily\footnotesize},d/.style={draw,diamond,aspect=2.6,align=center,font=\sffamily\scriptsize},>=Stealth]
-\node[b] (capacity) at (35,156){Five capacity answers\\Weighted capacity + protective caps};\node[b] (tolerance) at (115,156){Thirteen tolerance choices\\Published score $G=13..47$};
-\node[b] (reconcile) at (75,114){$T_r=(G-13)/34$, $R=\min(C,T_r)$\\More restrictive tier/axis binds};
-\node[b] (confidence) at (75,76){Read fixed model class/confidence\\Required confidence $\tau=0.80-0.30R$};
-\node[d] (gate) at (75,43){Directional and\\confidence sufficient?};
-\node[b] (allow) at (30,7){Retain model direction\\Never flip Buy/Sell};\node[b] (observe) at (120,7){Observe / non-directional Hold\\Weak evidence remains withheld};
-\draw[->](capacity.south)|-(reconcile.west);\draw[->](tolerance.south)|-(reconcile.east);\draw[->](reconcile)--(confidence);\draw[->](confidence)--(gate);
-\draw[->](gate.west)-|node[pos=.2,above]{yes}(allow.north);\draw[->](gate.east)-|node[pos=.2,above]{no}(observe.north);
-\node[font=\sffamily\scriptsize,align=center] at (75,-21){Model probabilities and raw-score attributions stay unchanged.\\Archived failed calibration is not eligible for a directional suggestion.};
+% UML activity diagram of score_profile and apply_risk_policy
+% (code/src/investify/risk_profile_gl.py). The three decisions follow the code order.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  act/.style={draw,rounded corners=2.5mm,align=center,inner sep=1.6mm,font=\sffamily\fontsize{9}{10.5}\selectfont},
+  dec/.style={draw,diamond,aspect=2.2,align=center,inner sep=.3mm,font=\sffamily\scriptsize},
+  outcome/.style={act,text width=38mm},
+  grd/.style={font=\sffamily\scriptsize,inner sep=.6mm},
+  fin/.style={circle,draw,minimum size=4.2mm,inner sep=0,path picture={\fill (path picture bounding box.center) circle (1.3mm);}},
+  flow/.style={-{Stealth[length=2mm]}}]
+\node[circle,fill,minimum size=3.6mm,inner sep=0] (start) at (48,0) {};
+\node[act,text width=82mm] (a1) at (48,-12) {Score capacity: five answers weighted 0.30, 0.30, 0.20, 0.10 and 0.10;\\a protective cap keeps the capacity score below 0.40};
+\node[act,text width=82mm] (a2) at (48,-28) {Score tolerance: 13 Grable--Lytton items give a total G from 13 to 47;\\tolerance score = (G -- 13) / 34};
+\node[act,text width=82mm] (a3) at (48,-44) {Risk allowance R = min(capacity score, tolerance score);\\the more restrictive tier is shown};
+\node[act,text width=82mm] (a4) at (48,-60) {Required confidence = 0.80 -- 0.30 R\\(80\% when R = 0, falling to 50\% when R = 1)};
+\node[dec] (d1) at (48,-78) {calibration\\eligible?};
+\node[dec] (d2) at (48,-97) {model class\\is Hold?};
+\node[dec] (d3) at (48,-119) {R > 0 and\\confidence reaches\\the requirement?};
+\node[outcome] (o1) at (113,-78) {Observe: failed isotonic calibration, no direction shown};
+\node[outcome] (o2) at (113,-97) {Hold: the model itself gives no direction};
+\node[outcome] (o3) at (113,-119) {Show the recorded Buy or Sell; the direction is never reversed};
+\node[outcome] (o4) at (48,-142) {Observe: no recommendation};
+\foreach \o in {o1,o2,o3,o4} \node[fin] (f\o) at ($(\o.east)+(6,0)$) {};
+\draw[flow] (start) -- (a1); \draw[flow] (a1) -- (a2); \draw[flow] (a2) -- (a3); \draw[flow] (a3) -- (a4); \draw[flow] (a4) -- (d1);
+\draw[flow] (d1) -- node[grd,above] {[no]} (o1);
+\draw[flow] (d1) -- node[grd,right] {[yes]} (d2);
+\draw[flow] (d2) -- node[grd,above] {[yes]} (o2);
+\draw[flow] (d2) -- node[grd,right] {[no]} (d3);
+\draw[flow] (d3) -- node[grd,above] {[yes]} (o3);
+\draw[flow] (d3) -- node[grd,right] {[no]} (o4);
+\foreach \o in {o1,o2,o3,o4} \draw[flow] (\o) -- (f\o);
+\node[font=\sffamily\scriptsize,align=center] at (75,-155) {The profile never changes the model's class probabilities or SHAP values;\\it only decides whether a direction is shown.};
 \end{tikzpicture}}

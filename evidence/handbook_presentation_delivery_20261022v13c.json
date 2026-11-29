@@ -1,0 +1,59 @@
+{
+  "schema": "investify-document-delivery-v3",
+  "checked_utc": "2026-10-22T17:06:59.449472+00:00",
+  "status": "compiled_and_layout_reviewed_submission_copy",
+  "output": "deliverables/Investify_FYP1_Mid_Presentation_v1_3_20261022.pdf",
+  "pdf_sha256": "bcb691b1f232ec0bcb8e1b8b7df9b08ba7980e130a936dca285f232146d1badf",
+  "pages": 15,
+  "empty_text_pages": [],
+  "outside_page_annotations": [],
+  "source_entry": "presentation/main.tex",
+  "compiled_source_files": {
+    "presentation/main.tex": "c64e2ce13ec71585f03cdcc20206621ed50b36d24de46b1342ebfb3f0f055ca8",
+    "report/submission_metadata.tex": "5847ae193a090d1a9f78897e3e9270fc5ed9e3cbd3ae2867a56f10f0aa31b170"
+  },
+  "source_inventory_scope": "Conservative inventory of authored source/assets, including auxiliary figures",
+  "compiler": {
+    "path": "E:/AI-Tools/Cache/tectonic-0.17.0/tectonic.exe",
+    "sha256": "99ffcfdbf1ebf8bdda9e791942e3d06aedb12463fddc33f07de6f5211c8bf08d",
+    "version": "0.17.0",
+    "engine": "Tectonic XeTeX"
+  },
+  "build_directory": "E:\\AI-Tools\\Temp\\investify-report-build-presentation-20261022v13c",
+  "compile_log_sha256": "1d8a1b7e5c071e1db7d83ee9d920e7d7e818aaa725b8eda2def8451456e2736e",
+  "render_directory": "E:\\AI-Tools\\Temp\\investify-render-20261022v13c-deck",
+  "rendered_pages": {
+    "page-01.png": "e53d101060953674ce7c0641c92ea8ad38f5fc173e89f4c10d4f20a9840dd598",
+    "page-02.png": "30862405118c72e15bc43d524d94178ef6196d967baecfa1f6a232b5b39b2859",
+    "page-03.png": "88d2a4dd6aeb45dcb0b6e8e31c0826480906e24c368d921e8c52f60e629bfab4",
+    "page-04.png": "5ce43eeb8abf029d3f84ec6a8e95efcd6f473ca9cbc4c059bd722b7f602777d4",
+    "page-05.png": "8d13be94cc4ce42032a34d10316ccf426d79be416184fe46e994183e2ac56482",
+    "page-06.png": "33a604c9d8869bd541d71a06e8e9590b2d1177856134b69374830838a4844639",
+    "page-07.png": "db9ea89c2735eaf8827445974a80622571c544df4bac843ddd590daf4faedd06",
+    "page-08.png": "655deab066fed55c788c13fb56ab7a519a7e0e72060c3b66ad34b82aa1b7d881",
+    "page-09.png": "b932f9dbe0a01cf89962fe652bc586f308013ab336a1d7839db91e7fb5f9a680",
+    "page-10.png": "0aa998327c2809e2114c138d9a2568ccc64d8c5d879c0a666ed11e5b4c6eef1f",
+    "page-11.png": "d066614349c0cb1c043afdb92c8c29a221f3ab2e5aea328f5bb8e796c2d74e9d",
+    "page-12.png": "53a56afb52482544c376b230680fb34e14abf94bda40e25bcac14f6887366327",
+    "page-13.png": "5b276f98654264b6a103f3ed15cda6d4bede9f057cedf8caa8b40df3464b144d",
+    "page-14.png": "d6b14e8f556632748f78dcbf31991035480a3a79000781b91dd519b50f9bfccf",
+    "page-15.png": "33c7e0977ddf4acd9174a6a3aaa9d62e4140c519529afa2b2e59cfe560e3a058"
+  },
+  "all_pages_visually_checked": true,
+  "visual_review_method": "Assistant inspected all numbered four-page QA sheets and inspected new screenshot/calibration pages at full size",
+  "overfull_boxes": 0,
+  "unresolved_citations": 0,
+  "human_review_or_institutional_approval": false,
+  "browser_ui_screenshots_included": false,
+  "pending": [
+    "physical projector review",
+    "genuine rehearsal",
+    "independent student code defence",
+    "printing/signatures and supervisor review"
+  ],
+  "previous_outputs_preserved": true,
+  "slides": 15,
+  "format_requested": "LaTeX/Beamer",
+  "editable_diagrams_and_charts": true,
+  "notes_embedded_in_tex": true
+}

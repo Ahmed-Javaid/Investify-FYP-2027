@@ -1,8 +1,49 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rounded corners,align=left,font=\sffamily\footnotesize,inner sep=2mm}]
-\draw[rounded corners](0,0)rectangle(150,114);\node[b,text width=140mm] at (75,105){Investify \quad Overview / Walkthrough / Experiments / Design};
-\node[b,text width=140mm] at (75,89){Case: NVDA / historical session / registered multiclass experiment};
-\node[b,text width=140mm] at (75,72){Decision $\rightarrow$ Evidence $\rightarrow$ Risk $\rightarrow$ Explanation check};
-\node[b,text width=62mm,minimum height=34mm] at (38,43){\textbf{Editable candidate}\\Recorded facts + current risk context\\Inject error / restore facts\\\fbox{Check explanation}};
-\node[b,text width=62mm,minimum height=34mm] at (112,43){\textbf{Checked output}\\Accepted or rejected candidate\\Separately checked fallback\\Current-identity claim report};
-\node[b,text width=140mm] at (75,10){Historical educational output; uncertainty and failure states remain visible.};
+% Low-fidelity wireframe of the current Explanation-check step, drawn from
+% code/app/presenter.py (explanation_view). Grey bars stand for text.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  t/.style={font=\sffamily\scriptsize,anchor=west,inner sep=0},
+  btn/.style={draw,rounded corners=1.2mm,font=\sffamily\scriptsize,inner sep=1.4mm},
+  bar/.style={fill=black!18,draw=none}]
+\newcommand{\textbars}[4]{% x, top y, width, number of lines
+  \foreach \i in {1,...,#4} {\fill[black!18] (#1,#2-\i*3.4+1.2) rectangle ++(#3-\i*2.3+2.3,-1.4);}}
+\newcommand{\expander}[3]{% x, y, label
+  \draw[rounded corners=1mm] (#1,#2+3) rectangle (#1+64,#2-3);
+  \fill (#1+3,#2+1.2) -- (#1+5,#2) -- (#1+3,#2-1.2) -- cycle;
+  \node[t] at (#1+7,#2) {#3};}
+% browser window and top navigation
+\draw[rounded corners=2mm] (0,0) rectangle (150,-120);
+\draw (0,-9) -- (150,-9);
+\node[t,font=\sffamily\footnotesize\bfseries] at (4,-4.5) {Investify};
+\node[t] at (52,-4.5) {Overview};
+\node[t,font=\sffamily\scriptsize\bfseries] at (72,-4.5) {Walkthrough};
+\draw[thick] (72,-7.6) -- (89,-7.6);
+\node[t] at (96,-4.5) {Experiments};
+\node[t] at (118,-4.5) {Design};
+% case selection and the case caption
+\expander{4}{-15}{Case selection (experiment, session)}
+\node[t,text=black!70] at (72,-15) {NVDA / 2023-12-21 / 5 trading sessions / frozen classifier};
+% walkthrough stage selector
+\foreach \x/\s/\on in {4/Onboarding/0, 30/Decision/0, 52/Evidence/0, 74/Risk profile/0, 101/Explanation check/1}{
+  \draw (\x+1.4,-24) circle (1.4); \ifnum\on=1 \fill (\x+1.4,-24) circle (.8);\fi
+  \node[t] at (\x+4,-24) {\s};}
+% step header, policy caption and the two buttons
+\node[t,font=\sffamily\footnotesize\bfseries] at (4,-32) {An explanation must match its evidence};
+\node[t,text=black!70] at (4,-38) {Profile outcome: Observe. The model class below is diagnostic; its probabilities are unchanged.};
+\node[btn,anchor=west] at (4,-46) {Inject wrong probability};
+\node[btn,anchor=west] at (78,-46) {Restore record facts};
+% left column: editable candidate
+\node[t,font=\sffamily\footnotesize\bfseries] at (4,-55) {Editable candidate};
+\draw (4,-59) rectangle (72,-92);
+\textbars{6}{-59}{62}{9}
+\node[t,text=black!70] at (4,-96) {The payload keeps the correct record facts.};
+\node[btn,anchor=west,fill=black!75,text=white] at (4,-104) {Check explanation};
+% right column: checked output
+\node[t,font=\sffamily\footnotesize\bfseries] at (78,-55) {Checked output};
+\draw[fill=black!10] (78,-59) rectangle (146,-65); \node[t] at (80,-62) {Candidate rejected};
+\draw[fill=black!4] (78,-67) rectangle (146,-73); \node[t] at (80,-70) {Verified fallback emitted};
+\textbars{78}{-75}{66}{5}
+\expander{78}{-96}{What the verifier checked}
+% footer captions
+\node[t,text=black!70] at (4,-112) {What this means / limits: strict checking covers the maintained claim patterns and record values only.};
+\node[t,text=black!70] at (4,-116.5) {Historical data date, horizon, calibrated confidence and educational status; no trades are executed.};
 \end{tikzpicture}}

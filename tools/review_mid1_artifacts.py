@@ -169,7 +169,7 @@ def main():
     p.add_argument('--run-id', required=True)
     p.add_argument('--visually-reviewed', action='store_true')
     p.add_argument('--visual-review-receipt', type=Path)
-    p.add_argument('--expected-slides', type=int, default=14)
+    p.add_argument('--expected-slides', type=int, default=15)
     args = parser.parse_args()
     if args.command == 'montage':
         montage(args.source, args.output)

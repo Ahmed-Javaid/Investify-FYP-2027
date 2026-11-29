@@ -1,0 +1,26 @@
+% Planned Mid-2 explanation loop (Section 5.4.1): the LLM writes prose plus a claims
+% payload from trusted inputs only; the same verifier checks it; retries are bounded and
+% the checked template is the fallback. Dashed boxes are planned, solid boxes exist today.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  box/.style={draw,align=center,text width=30mm,minimum height=13mm,inner sep=1.2mm,font=\sffamily\scriptsize},
+  plan/.style={box,dashed},
+  dec/.style={draw,diamond,aspect=2,align=center,inner sep=.2mm,font=\sffamily\scriptsize},
+  grd/.style={font=\sffamily\scriptsize,inner sep=.6mm},
+  flow/.style={-{Stealth[length=2mm]}}]
+\node[box,text width=36mm] (in) at (20,0) {Trusted inputs: decision record, 11 values and meanings, SHAP effects, policy outcome};
+\node[plan] (llm) at (66,0) {Prompted LLM\\(Phi-3-mini, planned)};
+\node[plan] (out) at (112,0) {Prose plus a claims payload tied to prose spans};
+\node[box] (ver) at (112,-25) {Verifier: numbers, directions, ranks, names and policy};
+\node[dec] (ok) at (66,-25) {all claims\\pass?};
+\node[box] (show) at (66,-50) {Show the prose and its claim report};
+\node[dec] (again) at (20,-25) {attempts\\left?};
+\node[box] (tpl) at (20,-50) {Deterministic template, checked by the same verifier};
+\node[box,text width=36mm] (fb) at (20,-72) {Show the checked fallback beside the kept rejection report};
+\draw[flow] (in) -- (llm); \draw[flow] (llm) -- (out); \draw[flow] (out) -- (ver); \draw[flow] (ver) -- (ok);
+\draw[flow] (ok) -- node[grd,right] {[yes]} (show);
+\draw[flow] (ok) -- node[grd,above] {[no]} (again);
+\draw[flow] (again) -- node[grd,left] {[yes]} (in.south |- 0,-8) node[grd,right,pos=.5,align=left] {retry with\\the error list};
+\draw[flow] (again) -- node[grd,right] {[no]} (tpl);
+\draw[flow] (tpl) -- (fb);
+\node[font=\sffamily\scriptsize,align=left,anchor=north west,text width=60mm] at (80,-60) {Solid boxes exist today; dashed boxes are planned for Mid-2 (Iteration 3). The LLM may not choose a class, change the policy outcome or add a fact that is not in the record.};
+\end{tikzpicture}}

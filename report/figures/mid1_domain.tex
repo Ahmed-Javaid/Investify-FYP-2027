@@ -1,15 +1,57 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rectangle,text width=58mm,align=left,inner sep=2mm,font=\sffamily\footnotesize},>=Stealth]
-\node[b] (collection) at (34,159){\textbf{CaseCollection}\\\rule{56mm}{0.2pt}\\source : string\\sha256 : digest\\records : map[session,record]\\\rule{56mm}{0.2pt}\\identity(session)};
-\node[b] (record) at (116,159){\textbf{DecisionRecord}\\\rule{56mm}{0.2pt}\\ticker, session, horizon\\decision, probabilities\\feature\_vector, shap\_values\\base\_value, raw\_output\\model\_version, data\_hashes\\\rule{56mm}{0.2pt}\\from\_dict() / confidence};
-\node[b] (feature) at (116,90){\textbf{FeatureContribution}\\\rule{56mm}{0.2pt}\\name, value : feature facts\\shap\_value : float\\rank : integer\\direction : enum\\\rule{56mm}{0.2pt}\\\_\_post\_init\_\_()};
-\node[b] (profile) at (34,90){\textbf{InvestorProfile}\\\rule{56mm}{0.2pt}\\capacity\_score : float\\tolerance\_raw : 13..47\\tolerance\_score, tier\\score, binding\_axis, caps\\\rule{56mm}{0.2pt}\\score\_profile() / to\_dict()};
-\node[b] (candidate) at (34,22){\textbf{Explanation}\\\rule{56mm}{0.2pt}\\text : string\\payload : optional map\\case/profile identity : UI binding\\\rule{56mm}{0.2pt}\\\textit{Data transfer object}};
-\node[b] (report) at (116,22){\textbf{VerificationReport}\\\rule{56mm}{0.2pt}\\passed : boolean\\claims, failed\_metrics\\numeric / directional / recall\\unverifiable\_rate\\\rule{56mm}{0.2pt}\\as\_table()};
-\draw[Diamond-](collection.east)--node[above,font=\scriptsize]{1\quad 1..*}node[below,font=\scriptsize]{indexes}(record.west);
-\draw[Diamond-](record.south)--node[right,font=\scriptsize]{1 contains 0..5 top-k}(feature.north);
-\draw[->,dashed](profile.east)--(80,90)--(80,132)--(record.south west);\node[font=\scriptsize,fill=white,inner sep=.5mm] at (62,129){reads confidence};
-\draw[->,dashed](profile.south)--node[left,font=\scriptsize]{UI risk context}(candidate.north);
-\draw[->](candidate.east)--node[above,font=\scriptsize]{1 checked by 1}node[below,font=\scriptsize]{latest attempt}(report.west);
-\draw[->,dashed](record.east)--(153,159)--(153,22)--(report.east);\node[font=\scriptsize,rotate=90,fill=white] at (153,69){source facts};
-\draw[->,dashed](record.west)--(75,159)--(75,54)--(34,54)--node[left,font=\scriptsize]{case binding}(candidate.north);
+% UML class diagram. Class, attribute and operation names are copied from the code:
+% CaseCollection (code/app/presenter_data.py), DecisionRecord and FeatureContribution
+% (code/src/investify/decision_record.py), InvestorProfile (risk_profile_gl.py),
+% Explanation (explain/template.py), Claim and VerificationResult (explain/verifier.py),
+% EmittedExplanation (explain/pipeline.py). "/" marks a derived (computed) attribute.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  cls/.style={draw,rectangle split,rectangle split parts=3,rectangle split part align={center,left,left},
+    inner xsep=1.4mm,inner ysep=1mm,font=\sffamily\scriptsize,anchor=north},
+  cls2/.style={cls,rectangle split parts=2},
+  lbl/.style={font=\sffamily\scriptsize,inner sep=.5mm},
+  comp/.style={{Diamond[length=3.2mm,width=2.2mm]}-},
+  nav/.style={-{Straight Barb[length=2mm,width=2.4mm]}},
+  dep/.style={dashed,-{Straight Barb[length=2mm,width=2.4mm]}}]
+\newcommand{\cname}[1]{{\footnotesize\bfseries #1}}
+% ---- upper band
+\node[cls,text width=30mm] (cc) at (16.5,0) {\cname{CaseCollection}
+  \nodepart{second}source: str\\sha256: str\\provenance: dict
+  \nodepart{third}identity(session): str};
+\node[cls,text width=37mm] (dr) at (73,0) {\cname{DecisionRecord}
+  \nodepart{second}ticker: str\\session\_date: str\\horizon\_days: int\\decision: str\\probabilities: dict\\feature\_vector: dict\\shap\_values: dict\\base\_value: float\\raw\_model\_output: float\\risk\_tier: str\\model\_version: str\\data\_hashes: dict\\seed: int\\created\_utc: str\\non\_advice\_notice: str\\/confidence: float\\/feature\_names: tuple
+  \nodepart{third}\underline{from\_dict(payload)}\\to\_dict(): dict};
+\node[cls,text width=34mm] (fc) at (131.6,0) {\cname{FeatureContribution}
+  \nodepart{second}name: str\\value: float \textbar{} None\\shap\_value: float\\rank: int\\direction: str
+  \nodepart{third}\_\_post\_init\_\_()};
+\node[cls,text width=30mm] (ip) at (16.5,-36) {\cname{InvestorProfile}
+  \nodepart{second}capacity\_raw: float\\capacity\_score: float\\tolerance\_raw: int\\tolerance\_score: float\\tolerance\_band: str\\capacity\_tier: str\\tolerance\_tier: str\\tier: str\\score: float\\binding\_axis: str\\matched\_caps: tuple\\version: str
+  \nodepart{third}to\_dict(): dict};
+% ---- lower band
+\node[cls2,text width=37mm] (ee) at (76,-98) {\cname{EmittedExplanation}
+  \nodepart{second}replaced\_by\_template: bool\\/text: str};
+\node[cls2,text width=27mm] (ex) at (15,-101) {\cname{Explanation}
+  \nodepart{second}text: str\\payload: dict \textbar{} None};
+\node[cls,text width=39mm] (vr) at (76,-134) {\cname{VerificationResult}
+  \nodepart{second}numeric\_fidelity: float\\directional\_consistency: float\\claim\_recall: float\\unverifiable\_rate: float\\passed: bool\\failed\_metrics: tuple
+  \nodepart{third}as\_table(): list};
+\node[cls2,text width=30mm] (cl) at (133.6,-134) {\cname{Claim}
+  \nodepart{second}kind: str\\subject: str \textbar{} None\\claimed: object\\actual: object\\verdict: str\\reason: str\\span: str};
+% ---- compositions (filled diamond at the whole)
+\draw[comp] (cc.east |- 0,-14) -- (dr.west |- 0,-14)
+  node[lbl,pos=.24,above] {1} node[lbl,pos=.86,above] {1..*} node[lbl,pos=.68,below] {records};
+\draw[comp] (dr.east |- 0,-14) -- (fc.west |- 0,-14)
+  node[lbl,pos=.24,above] {1} node[lbl,pos=.86,above] {0..5} node[lbl,pos=.74,below] {top\_k};
+\draw[comp] (vr.east |- 0,-145) -- (cl.west |- 0,-145)
+  node[lbl,pos=.24,above] {1} node[lbl,pos=.86,above] {0..*} node[lbl,pos=.72,below] {claims};
+% ---- navigable associations from the emitted result
+\draw[nav] (ee.west |- 0,-103) -- (ex.east |- 0,-103)
+  node[lbl,pos=.8,above] {1} node[lbl,pos=.4,above] {explanation};
+\draw[nav] (ee.west |- 0,-110) -- (ex.east |- 0,-110)
+  node[lbl,pos=.78,above] {0..1} node[lbl,pos=.5,below] {rejected\_candidate};
+\draw[nav] (66,0 |- ee.south) -- (66,0 |- vr.north)
+  node[lbl,pos=.8,left=.6mm] {1} node[lbl,pos=.4,left] {verification};
+\draw[nav] (86,0 |- ee.south) -- (86,0 |- vr.north)
+  node[lbl,pos=.8,right=.6mm] {0..1} node[lbl,pos=.4,right] {rejected\_verification};
+% ---- dependencies
+\draw[dep] (ip.east |- 0,-52) -- (dr.west |- 0,-52) node[lbl,midway,above] {\guillemotleft use\guillemotright};
+\draw[dep] (76,0 |- ee.north) -- (76,0 |- dr.south) node[lbl,midway,right] {\guillemotleft use\guillemotright\ checked against};
 \end{tikzpicture}}

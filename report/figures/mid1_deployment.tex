@@ -1,9 +1,38 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rounded corners,text width=62mm,minimum height=27mm,align=center,font=\sffamily\footnotesize},>=Stealth]
-\node[b] (browser) at (75,146){\textless\textless device\textgreater\textgreater\\Browser on project/groupmate laptop};
-\node[b] (server) at (75,96){\textless\textless execution environment\textgreater\textgreater\\Python 3.11 / Streamlit, loopback 8507\\Presenter + core context/profile/verifier};
-\node[b] (files) at (33,40){\textless\textless artifact\textgreater\textgreater\\Recorded cases, traces and study receipts};\node[b] (memory) at (117,40){\textless\textless session state\textgreater\textgreater\\Profile, candidate and current result};
-\draw[->](browser)--node[right,font=\scriptsize]{HTTP / WebSocket}(server);
-\draw[->](server.south)-|node[pos=.25,above,font=\scriptsize]{core reads}(files.north);\draw[->](server.south)-|node[pos=.25,above,font=\scriptsize]{local state}(memory.north);
-\node[draw,dashed,text width=137mm,align=center,font=\sffamily\footnotesize,inner sep=3mm] (ci) at (75,-5){GitHub Actions: Windows/Ubuntu checks $\rightarrow$ verified downloadable source/PDF artifact. Production hosting and trained-student serving are later deployment targets.};
-\draw[->,dashed](ci.north west)--node[left,font=\scriptsize]{clone / extract}(files.south west);
+% UML deployment diagram of the Mid-1 prototype. Nodes are 3D boxes; the laptop is the
+% only runtime device. The scientific environment ran before the demonstration, and
+% CI produces downloadable evidence only (it deploys nothing to the laptop).
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  box/.style={draw,fill=white,align=center,font=\sffamily\scriptsize,inner sep=1.2mm},
+  body/.style={font=\sffamily\scriptsize,align=left,anchor=north west,inner sep=1mm},
+  lbl/.style={font=\sffamily\scriptsize,inner sep=.6mm,align=center},
+  flow/.style={-{Stealth[length=2mm]}},
+  dep/.style={dashed,-{Straight Barb[length=2mm,width=2.4mm]}}]
+\newcommand{\nodecube}[4]{% x1,y1 (top left) and x2,y2 (bottom right) of the front face
+  \draw (#1,#2) rectangle (#3,#4);
+  \draw (#1,#2) -- ++(3,3) -- (#3+3,#2+3) -- (#3,#2);
+  \draw (#3+3,#2+3) -- (#3+3,#4+3) -- (#3,#4);}
+\newcommand{\stereo}[1]{\guillemotleft#1\guillemotright}
+\newcommand{\nodetitle}[1]{{\footnotesize\bfseries #1}}
+% ---- the presentation laptop: the only device used at run time
+\nodecube{0}{0}{92}{-100}
+\node[body] at (0,0) {\nodetitle{\stereo{device} Presentation laptop (Windows)}};
+\node[box,text width=80mm] (browser) at (46,-14) {\stereo{execution environment} Web browser\\opens http://127.0.0.1:8507};
+\node[box,text width=80mm,minimum height=37mm,anchor=north] (env) at (46,-29) {};
+\node[font=\sffamily\scriptsize,align=center,anchor=north] at (env.north) {\stereo{execution environment} Python 3.11 viewer environment\\Streamlit, NumPy 2 and pandas 3\\(pinned in requirements-demo-runtime.txt)\\server bound to 127.0.0.1, port 8507 (loopback only)};
+\node[box,text width=33mm] (ui) at (24,-56) {\stereo{component} Presenter UI\\code/app/presenter.py};
+\node[box,text width=33mm] (core) at (68,-56) {\stereo{component} Core modules\\context, risk profile, template, verifier};
+\draw[flow] (ui) -- (core);
+\node[box,text width=33mm,minimum height=15mm] (session) at (24,-84) {\stereo{session state}\\profile answers, candidate text and verdict (memory only)};
+\node[box,text width=33mm,minimum height=15mm] (files) at (68,-84) {\stereo{artifact}\\recorded experiments and study receipts (JSON, read-only)};
+\draw (browser) -- node[lbl,right] {HTTP and WebSocket\\on loopback port 8507} (browser |- env.north);
+\draw[dep] (ui |- env.south) -- node[lbl,left] {holds} (session);
+\draw[dep] (core |- env.south) -- node[lbl,right] {reads} (files);
+% ---- continuous integration: evidence only, nothing is deployed to the laptop
+\nodecube{104}{0}{147}{-44}
+\node[body,text width=41mm] at (104,0) {\nodetitle{\stereo{device}\\GitHub Actions runners}\\[1mm]Windows and Ubuntu jobs run the tests and guards.};
+\node[box,text width=35mm] (ci) at (125.5,-34) {\stereo{artifact} test evidence and source/PDF bundle (download only)};
+% ---- the offline scientific environment: used once, before the demonstration
+\nodecube{104}{-54}{147}{-100}
+\node[body,text width=41mm] at (104,-54) {\nodetitle{\stereo{execution environment}\\Offline scientific environment}\\[1mm]Python with NumPy 1, pandas 2, XGBoost, TreeSHAP and FinBERT. It ran the experiments before the demonstration and is not installed on the laptop.};
+\draw[dep] (125.5,-100) -- (125.5,-107) -- node[lbl,below] {wrote the recorded experiments once, before the demonstration (kept in Git)} (68,-107) -- (files.south);
 \end{tikzpicture}}
