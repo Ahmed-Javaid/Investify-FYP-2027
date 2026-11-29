@@ -22,12 +22,32 @@ from investify.explain.template import Explanation, render
 from investify.explain.verifier import VERIFIER_CONTRACT_VERSION
 from investify.risk_comparator import build_comparator
 from investify.risk_profile import CAPACITY_OPTIONS, CAPACITY_WEIGHTS, TOLERANCE_QUESTIONS, PROFILE_VERSION, score_profile
+from investify.risk_profile_gl import apply_risk_policy
 
 ROOT = Path(__file__).resolve().parents[2]
+# The Mid-1 temperature records come first, so the page opens on the main case
+# of the report; the September isotonic records stay as the archived comparison.
+# The temperature files are served copies (investify.served_records): the same
+# decisions and numbers as the run's records, without its local provenance.
 CORPORA = {
+    "temperature_frozen": ("Alpaca, multiclass calibration (frozen)", "decision_records_temperature_frozen.json"),
+    "temperature_refit": ("Alpaca, multiclass calibration (refit)", "decision_records_temperature_refit.json"),
     "alpaca": ("Alpaca / Benzinga", "decision_records_alpaca.json"),
     "fnspid": ("FNSPID", "decision_records.json"),
 }
+# Only temperature-calibrated records may ever show a direction; the archived
+# isotonic records are a diagnosed calibration failure (report Section 6).
+POLICY_ELIGIBLE = frozenset({"temperature_frozen", "temperature_refit"})
+
+
+class _BoundaryProfile:
+    """The weakest and strongest allowances, to state the policy's range."""
+
+    def __init__(self, score: float):
+        self.score = score
+
+    def to_dict(self) -> dict:
+        return {"score": self.score}
 MAX_REQUEST_BYTES = 128 * 1024
 
 
@@ -62,7 +82,9 @@ class DemoCatalog:
         return {
             "corpora": {
                 key: {"label": CORPORA[key][0], "sessions": sorted(records),
-                      "decision_counts": dict(Counter(r.decision for r in records.values()))}
+                      "decision_counts": dict(Counter(r.decision for r in records.values())),
+                      "decisions": {date: records[date].decision for date in sorted(records)},
+                      "policy_eligible": key in POLICY_ELIGIBLE}
                 for key, records in self.records.items()
             },
             "unavailable": self.errors,
@@ -86,11 +108,31 @@ class DemoCatalog:
             raise ValueError("No recorded decision for this session") from None
 
 
+def policy_view(record: DecisionRecord, corpus: str) -> dict:
+    """What the confidence policy shows for the strongest and weakest allowances.
+
+    The required confidence falls as the allowance rises, so the strongest
+    allowance (R = 1) is the most permissive case: if it still shows Observe or
+    Hold, every profile does. No profile changes the model's numbers.
+    """
+    eligible = corpus in POLICY_ELIGIBLE
+    boldest = apply_risk_policy(record, _BoundaryProfile(1.0), eligible_model=eligible)
+    cautious = apply_risk_policy(record, _BoundaryProfile(0.0), eligible_model=eligible)
+    every_profile = boldest["profile_action"] in {"Observe", "Hold"}
+    return {"eligible": eligible, "confidence": record.confidence, "model_class": record.decision,
+            "required_boldest": boldest["minimum_confidence"],
+            "required_most_cautious": cautious["minimum_confidence"],
+            "action_boldest": boldest["profile_action"],
+            "action_every_profile": boldest["profile_action"] if every_profile else None,
+            "reason": boldest["reason"]}
+
+
 def record_view(catalog: DemoCatalog, corpus: str, session: str) -> dict:
     record = catalog.get(corpus, session)
     template = render(record)
     return {"context": build_context(record, corpus=CORPORA[corpus][0]),
-            "template": {"text": template.text, "payload": template.payload}}
+            "template": {"text": template.text, "payload": template.payload},
+            "policy": policy_view(record, corpus)}
 
 
 def risk_view(catalog: DemoCatalog, request: dict) -> dict:
@@ -98,11 +140,17 @@ def risk_view(catalog: DemoCatalog, request: dict) -> dict:
         raise ValueError('Select a corpus/session and supply exactly capacity and tolerance answers')
     if not isinstance(request['corpus'], str) or not isinstance(request['session'], str):
         raise ValueError('Corpus and session must be text')
-    catalog.get(request['corpus'], request['session'])
+    record = catalog.get(request['corpus'], request['session'])
     profile = score_profile(request['capacity'], request['tolerance'])
     if request['corpus'] not in catalog.comparators:
         raise ValueError('The separate comparator for this corpus is unavailable')
-    return catalog.comparators[request['corpus']].score(request['session'], profile)
+    result = catalog.comparators[request['corpus']].score(request['session'], profile)
+    # The confidence policy for this profile: it sets the bar, never the model's numbers.
+    policy = apply_risk_policy(record, profile, eligible_model=request['corpus'] in POLICY_ELIGIBLE)
+    result['policy'] = {'action': policy['profile_action'], 'required': policy['minimum_confidence'],
+                        'confidence': policy['model_confidence'], 'allowance': policy['risk_allowance'],
+                        'reason': policy['reason']}
+    return result
 
 
 def _report(result) -> dict:

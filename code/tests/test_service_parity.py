@@ -123,9 +123,33 @@ class ServiceParityTests(unittest.TestCase):
                 yield corpus, session
 
     def test_the_recorded_catalog_is_complete(self):
+        # Four corpora of 186 sessions: the Mid-1 temperature records (frozen,
+        # refit) and the archived September records (Alpaca, FNSPID).
         self.assertEqual(set(self.catalog.records), set(CORPORA))
-        self.assertEqual(sum(len(rows) for rows in self.catalog.records.values()), 372)
+        self.assertEqual(sum(len(rows) for rows in self.catalog.records.values()), 744)
         self.assertEqual(self.catalog.errors, {})
+
+    def test_served_temperature_records_are_exact_copies_of_the_run(self):
+        from investify.served_records import SERVED_SOURCES, encode, served_copy
+
+        for served, source in SERVED_SOURCES.items():
+            with self.subTest(served=served):
+                original = json.loads((ROOT / "artifacts" / source).read_text(encoding="utf-8"))
+                committed = (ROOT / "artifacts" / served).read_text(encoding="utf-8")
+                self.assertEqual(committed.replace("\r\n", "\n"), encode(served_copy(original)))
+                kept = json.loads(committed)["decision_records"]
+                for before, after in zip(original["decision_records"], kept, strict=True):
+                    for key in ("session_date", "decision", "probabilities", "feature_vector", "shap_values",
+                                "base_value", "raw_model_output", "top_k"):
+                        self.assertEqual(before[key], after[key], (served, before["session_date"], key))
+
+    def test_the_policy_never_shows_a_direction_on_these_records(self):
+        for corpus, session in self.sample():
+            with self.subTest(corpus=corpus, session=session):
+                policy = record_view(self.catalog, corpus, session)["policy"]
+                self.assertEqual(policy["eligible"], corpus.startswith("temperature_"))
+                self.assertEqual((policy["required_boldest"], policy["required_most_cautious"]), (0.5, 0.8))
+                self.assertIn(policy["action_every_profile"], {"Observe", "Hold"})
 
     def test_page_script_health_and_metadata_routes_match_byte_for_byte(self):
         for path in ("/", "/static/demo_state.js", "/health", "/api/catalog", "/api/profile-contract",

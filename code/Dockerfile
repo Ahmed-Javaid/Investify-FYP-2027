@@ -29,15 +29,19 @@ RUN python -m pip install --no-cache-dir --root-user-action=ignore --require-has
 
 WORKDIR /app/code
 # The service reads only these files: DemoCatalog loads artifacts/<corpus file>
-# for both corpora, the page routes read app/, and /health hashes the sources.
+# for the four corpora, the page routes read app/, and /health hashes the sources.
 COPY src/investify/__init__.py src/investify/decision_record.py src/investify/demo_server.py \
-     src/investify/risk_comparator.py src/investify/risk_profile.py src/investify/
+     src/investify/risk_comparator.py src/investify/risk_profile.py src/investify/risk_profile_gl.py \
+     src/investify/
 COPY src/investify/explain/__init__.py src/investify/explain/context.py src/investify/explain/local_llm.py \
      src/investify/explain/pipeline.py src/investify/explain/template.py src/investify/explain/verifier.py \
      src/investify/explain/
 COPY src/investify/service/ src/investify/service/
 COPY app/mideval_demo.html app/demo_state.js app/
-COPY artifacts/decision_records.json artifacts/decision_records_alpaca.json artifacts/
+# The Mid-1 temperature records (served copies, the page's main case) and the
+# archived September records.
+COPY artifacts/decision_records_temperature_frozen.json artifacts/decision_records_temperature_refit.json \
+     artifacts/decision_records.json artifacts/decision_records_alpaca.json artifacts/
 # Compile as root so the unprivileged user never needs to write bytecode.
 RUN python -m compileall -q /app/code/src
 

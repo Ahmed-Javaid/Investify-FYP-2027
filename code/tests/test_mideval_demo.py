@@ -46,7 +46,7 @@ class MidEvalDemoTests(unittest.TestCase):
     def test_live_catalog_and_page_serve_both_corpora(self):
         status, data = self.request('GET', '/health')
         self.assertEqual(status, 200)
-        self.assertEqual(json.loads(data)['records'], 372)
+        self.assertEqual(json.loads(data)['records'], 744)
         status, data = self.request('GET', '/')
         self.assertEqual(status, 200)
         self.assertIn(b'Candidate explanation', data)
@@ -88,7 +88,8 @@ class MidEvalDemoTests(unittest.TestCase):
         with patch.object(Path, 'read_text', side_effect=FileNotFoundError('missing fixture input')):
             catalog = DemoCatalog()
         self.assertFalse(catalog.records)
-        self.assertEqual(set(catalog.summary()['unavailable']), {'alpaca', 'fnspid'})
+        self.assertEqual(set(catalog.summary()['unavailable']),
+                         {'temperature_frozen', 'temperature_refit', 'alpaca', 'fnspid'})
         with self.assertRaisesRegex(ValueError, 'unavailable'):
             catalog.get('alpaca', '2023-01-01')
 

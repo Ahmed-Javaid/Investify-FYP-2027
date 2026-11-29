@@ -426,7 +426,7 @@ class StartupTests(unittest.TestCase):
         finally:
             process.terminate()
             _, stderr = process.communicate(timeout=30)
-        self.assertIn("service ready: environment=production records=372", stderr)
+        self.assertIn("service ready: environment=production records=744", stderr)
         self.assertIn("GET /api/catalog 200", stderr)
         self.assertNotIn(API_KEY, stderr)
 

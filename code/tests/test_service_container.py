@@ -138,7 +138,7 @@ class DockerfileTests(unittest.TestCase):
         for path in copied:
             self.assertTrue((ROOT / path).is_file(), path)
             self.assertRegex(path, r"^(requirements-service\.txt|src/investify/[a-z_/]+\.py|app/[a-z_.]+"
-                                   r"|artifacts/decision_records(_alpaca)?\.json)$")
+                                   r"|artifacts/decision_records(_alpaca|_temperature_frozen|_temperature_refit)?\.json)$")
 
     @unittest.skipIf(fastapi is None, "FastAPI is not installed (requirements-service.txt)")
     def test_every_investify_module_the_service_imports_is_copied(self):
