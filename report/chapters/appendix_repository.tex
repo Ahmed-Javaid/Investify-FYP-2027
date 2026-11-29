@@ -15,6 +15,13 @@ Open \url{http://127.0.0.1:8507} and keep the server terminal open. The research
 The leakage and engine study of 12 October 2026 is stored in \nolinkurl{code/artifacts/scientific_runs/alpaca_revision_conservative_20261012_run01}, and the temperature-calibration experiment of 13 October in \nolinkurl{code/artifacts/scientific_runs/temperature_calibration_20261013_run01}. The viewer and the CI re-read and check these saved results; downloading the news and prices again or re-running the publishers' sentiment models needs the separate scientific environment, the raw inputs and the model weights. The social-study plan, its reference labels, the model checkpoints and their outputs are stored unchanged, and new work is saved as new, dated runs.
 
 Iteration 2 adds the seven-company Gate~B run in \nolinkurl{code/artifacts/scientific_runs/panel7_actualclose_divadj_20261115_run01} and the C3 run in \nolinkurl{code/artifacts/scientific_runs/c3_reddit3_20261129_run01}, with their receipts \nolinkurl{evidence/panel_gate_b_20261115_run01.json} and \nolinkurl{evidence/c3_divergence_20261129_run01.json}. The company download and audit receipts are \nolinkurl{evidence/company_download_20261115.json} and \nolinkurl{evidence/company_audit_20261115.json}, the Reddit download receipt is \nolinkurl{evidence/reddit_download_20261129.json}, and the rule files are in \nolinkurl{code/config/protocols/}. The raw provider pages and Reddit posts stay Git-ignored because of their terms; the download scripts acquire them again, and the receipts record each page's fingerprint, so a new download can be compared with the original.
+
+The reproduction check (Section~\ref{sec:repro-check}) re-ran the company audit, Gate~B and C3 from these saved inputs under new run names, and all 4,334 compared values matched the committed receipts and result files exactly (\nolinkurl{evidence/reproduction_iteration2_20261129.json}, commit \texttt{bda36c6}). To repeat it, run these two commands from the repository root with a tag that no earlier run has used, because the runners refuse to overwrite existing outputs:
+\begin{quote}\small\begin{verbatim}
+py -3.11 tools/reproduce_iteration2.py run --tag <new_tag>
+py -3.11 tools/reproduce_iteration2.py compare --tag <new_tag>
+\end{verbatim}\end{quote}
+The first command runs the experiment scripts in the scientific environment and needs the saved downloads and the FinBERT and Cardiff score caches on the same machine; the receipt names each of these inputs with its checksum. The second writes a new comparison receipt under \nolinkurl{evidence/}.
 \section{Local CI Commands}
 From \nolinkurl{code/}, choose new output directories:
 \begin{quote}\small\begin{verbatim}

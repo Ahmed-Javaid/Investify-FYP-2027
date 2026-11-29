@@ -10,12 +10,12 @@ the root README short and update the existing guides.
 ## Current state
 
 <!-- MID1_BROWSER_CHECKPOINT_START -->
-The **v1.3 delivery** (22 October 2026, run `20261022v13c`) completes the supervisor's Mid-1 review items on top of v1.2 (see [below](#completeness-sweep-22-october-2026)): progress evidence in Appendix F, the commit history, the fifteen-slide allocation and the completeness sweep. Current report: 134 pages; Word copy: 113 pages; deck: 15 slides, 660 planned seconds. The application code is unchanged since v1.1, so its code evidence still applies: both local CI jobs pass with 183 portable tests, 7 guards and UI scopes 24/19/4; the 23 requirements have 29 passing selected anchors; 9 delivery guards pass. v1.3 is on branch `mid1-supervisor-items` of the team repository and goes to main through a pull request, whose Actions run checks it. Older hosted runs certify their own earlier snapshots.
-[Selected delivery](../deliverables/current_delivery.json) · [Local evidence receipt](../evidence/mid1_v11_20261014_final_evidence_run01/job_receipt.json) · [UI receipt](../evidence/mid1_v11_20261014_final_ui_run01/job_receipt.json).
+The current work is **report v2.0 and its deck for the FYP-1 Final Evaluation** (Iteration 2) on branch `iteration2` of the team repository; the cover reads "FYP-1 Final Evaluation" and "Submission date: December 2026". The deck has 14 frames: a 390-second talk at 130 seconds per member, then a 210-second live demonstration at 70 seconds per member. Local checks on `iteration2` pass: 185 portable tests (183 before the D7 fix), 7 CI-runner guards, UI suites 24/19/4, 9 delivery guards, 34 panel and canary tests and 70 service tests. Defect D7, a percentage with hundreds of digits that the verifier read as infinity, is fixed in Iteration 2 (commit `239fade`): a non-finite claimed number is now an invalid claim instead of a crash. `tools/reproduce_iteration2.py` re-ran the audit, Gate B and C3 and matched all 4,334 compared values exactly (commit `bda36c6`). The previous published delivery is **v1.3** for Mid-1 (22 October 2026, run `20261022v13c`, described [below](#v13-delivery-22-october-2026)): a 134-page report, a 113-page Word copy and a 15-slide deck of 660 planned seconds.
+Mid-1 records: [selected delivery](../deliverables/current_delivery.json) · [local evidence receipt](../evidence/mid1_v11_20261014_final_evidence_run01/job_receipt.json) · [UI receipt](../evidence/mid1_v11_20261014_final_ui_run01/job_receipt.json).
 <!-- MID1_BROWSER_CHECKPOINT_END -->
 
 - Repository: `E:\Uni_Stuff\FYP\Investify`; remote `original` is the team repository, https://github.com/Schwifty101/investify, and remote `origin` is Ahmed Javaid's development repository, https://github.com/Ahmed-Javaid/Investify-FYP-2027, whose history was merged into the team repository on 19 October 2026. Code commands run from `code`.
-- Current reviewed report: 134 pages, with a 113-page Word copy; presentation: 15 slides. [Delivery configuration](../deliverables/current_delivery.json) selects current review/custody receipts.
+- [Delivery configuration](../deliverables/current_delivery.json) selects the reviewed receipts of the published revision, `mid1-v1.3`.
 - Editable entries: [report/main.tex](../report/main.tex), [presentation/main.tex](../presentation/main.tex). Removing unused assets did not alter PDF bytes or actual compiler inputs.
 - Demo URL: http://127.0.0.1:8507 while the server runs. Check health before claiming it is running; launch with [start_guided_demo.ps1](../tools/start_guided_demo.ps1).
 - The compact groupmate ZIP contains report, slides, rubric, demonstration handout and preparation/technical guides. Members obtain source from GitHub.
@@ -35,15 +35,19 @@ teacher packet to replay. Current assistant is teacher; original Phi-3-mini is
 the untrained planned student; Mistral is fallback. New experiments need separate
 identities.
 
-The remaining whole-FYP work follows report Chapter 9: Iteration 2 (FYP-1 final)
-adds audited companies, the divergence ablation, the service with its first
-deployment and the Gate B re-evaluation; Iteration 3 (FYP-2 mid) adds the prompted
-explainer, the NFR, parity and degraded-operation tests and human labels;
-Iteration 4 (FYP-2 final) adds the QLoRA comparison, the full evaluation and the
-acceptance sessions. Rehearsal, projector checks, signatures and supervisor
+The remaining whole-FYP work follows report Chapter 10. Iteration 2 (FYP-1 final)
+delivered the seven audited companies, the C3 divergence ablation (no measurable
+value), the service with its access control and container, the Gate B
+re-evaluation (not passed) and the D7 verifier fix; the report's deployment
+section records the first deployment. Iteration 3 (FYP-2 mid) adds the prompted
+explainer, the NFR, parity and degraded-operation tests, human labels, the
+four-subreddit C3 rerun and the staleness gate; a laptop preview of the speed
+targets was taken early, on 29 November 2026. Iteration 4 (FYP-2 final) adds the
+QLoRA comparison, the full evaluation and the acceptance sessions. Rehearsal, projector checks, signatures and supervisor
 review are team tasks outside the technical completion percentage.
 
-Confirmed metadata: FYP-1 Mid-Evaluation, Fall 2026; submission date October 2026;
+Confirmed metadata: v2.0 is for the FYP-1 Final Evaluation, Fall 2026, submission
+date December 2026 (v1.3 was for the FYP-1 Mid-Evaluation, October 2026);
 session 2023–2027 (confirmed by the user on 22 October 2026);
 Ahmed Javaid 22I-2530, Rafay Ul Haq 22I-2520, Soban Ahmad 22I-2460; equal delivered
 contributions confirmed by the user; supervisor Mr. Irfan Ullah; no co-supervisor;

@@ -84,7 +84,14 @@ verification <5 seconds; nightly ingest <30 minutes; walk-forward/search <90
 minutes. The local GPU has 10,240 MiB, so the risk register plans a compatible
 QLoRA run or a revised budget. The adapter's timeout and retry limits are in
 place; the five-second whole-request target is measured with the prompted
-explainer.
+explainer. An early [preview](../evidence/nfr_preview_20261129.json) on the
+development laptop (AMD Ryzen 5 3600 with 6 cores and 12 threads, 16 GiB,
+Windows 11), which is not the target environment, gave p95 0.58 ms for
+`/health`, 0.97 ms for `/api/record` and 1.95 ms for `/api/verify` (300 requests
+each, uvicorn in production mode), 1.33 ms for a template explanation with its
+check, 3.75 ms per decision for TreeSHAP on the Mid-1 frozen classifier and
+12.2 ms for the steps of a live decision added up, without building features
+from live data; Iteration 3 still measures the deployed environment.
 
 ## Proposal feedback
 
@@ -108,8 +115,8 @@ Approved with Minor Modifications. The exact feedback is kept in the
 | Checkpoint (handbook week) | Commitment | Current position |
 | --- | --- | --- |
 | Mid-1, week 8 (proposal week 7) | Data/calendar/features, social selection, baseline/leakage and thin UI. | Delivered: NVDA prices and news with two calendars, eleven features, the Cardiff/CryptoBERT comparison, the leakage harness and canary, and the walkthrough viewer; the engine, calibration diagnosis, SHAP and claim checker were also built early (report Chapters 6, 8 and 9). |
-| Final-1, week 15, about 23-29 November 2026 (proposal week 12) | Engine/calibration/SHAP, divergence, service and deployment. | Delivered (report v2.0, Iteration 2): all six candidate companies and NVDA admitted by the audit; Gate B re-evaluated on the seven-company panel and not passed (XGBoost 0.3152 against 0.3308 random and 0.2883 linear); C3 run under rule version 2 with no measurable value; the FastAPI service with access control, threat model, terms table, container and Azure VM files (70 service tests), with its first deployment in the report's deployment section; the leakage-canary CI job; the actual-close cutoff, dividend adjustment and plain-language risk questions. |
-| Mid-2, spring week 8 (proposal week 18) | Prompted explainer/data, measured NFRs, parity/degraded operation and acceptance preparation. | Iteration 3: the verifier, template and fallback path already run; this iteration adds the prompted Phi-3-mini explainer with free-prose checking (Gate C), the NFR, parity and fault-injection tests on the deployed service, human labels with Cohen's kappa for the benchmark and Reddit titles, the r/wallstreetbets download with the C3 rerun under rule version 1, the verifier's non-finite-number fix, the staleness gate and the acceptance-study preparation. |
+| Final-1, week 15, about 23-29 November 2026 (proposal week 12) | Engine/calibration/SHAP, divergence, service and deployment. | Delivered (report v2.0, Iteration 2): all six candidate companies and NVDA admitted by the audit; Gate B re-evaluated on the seven-company panel and not passed (XGBoost 0.3152 against 0.3308 random and 0.2883 linear); C3 run under rule version 2 with no measurable value; the FastAPI service with access control, threat model, terms table, container and Azure VM files (70 service tests), with its first deployment in the report's deployment section; the verifier fix for defect D7 (a claimed number that is not finite is now an invalid claim, commit 239fade); the leakage-canary CI job; the actual-close cutoff, dividend adjustment and plain-language risk questions. |
+| Mid-2, spring week 8 (proposal week 18) | Prompted explainer/data, measured NFRs, parity/degraded operation and acceptance preparation. | Iteration 3: the verifier, template and fallback path already run; this iteration adds the prompted Phi-3-mini explainer with free-prose checking (Gate C), the NFR, parity and fault-injection tests on the deployed service, human labels with Cohen's kappa for the benchmark and Reddit titles, the r/wallstreetbets download with the C3 rerun under rule version 1, the staleness gate and the acceptance-study preparation. |
 | Final-2, spring week 15 (proposal week 24) | QLoRA comparison, broad evaluation, participant sessions, external installation. | Iteration 4: the QLoRA comparison, the full evaluation and horizon sweep, the crypto harness test, sessions with 6-8 participants and a finance-faculty reviewer, and an installation by someone outside the team. |
 
 The committee describes Mid-1 around week eight: supervisor-only, formative,

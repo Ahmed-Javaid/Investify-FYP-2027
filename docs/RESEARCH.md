@@ -239,8 +239,8 @@ corporate actions passed the audit above. Iteration 4 reports quiet and volatile
 periods separately; until a gate passes, the project makes no broad timing or
 prediction claim. The rest of the whole-FYP work is scheduled: the prompted
 explainer, the NFR, parity and fault-injection tests in the deployed environment,
-human labels, the four-subreddit C3 rerun, the verifier's non-finite-number fix, the
-staleness gate and acceptance preparation in Iteration 3; student adaptation, the
+human labels, the four-subreddit C3 rerun, the staleness gate and acceptance
+preparation in Iteration 3; student adaptation, the
 full evaluation and horizon sweep, the crypto harness test, participant acceptance
 and an outside installation in Iteration 4. The thirteen risk questions were
 rewritten in plain words in Iteration 2, with weights, options and amounts

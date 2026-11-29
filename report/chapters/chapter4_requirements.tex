@@ -193,16 +193,18 @@ Each walkthrough step must state what the displayed value means and its limits. 
 \endfirsthead
 \toprule ID & Target & Environment/status\\\midrule
 \endhead
-NFR-1 & Decision, attribution and checking below 800 ms at the 95th percentile (p95) & Target VM (the Azure Standard\_B1s of Section~\ref{sec:it2-service}), warm cache; measured in Iteration 3\\
+NFR-1 & Decision, attribution and checking below 800 ms at the 95th percentile (p95) & The deployed service, warm cache; measured in Iteration 3. Laptop preview: the p95 times of a live decision's steps add up to 12.2 ms\\
 NFR-2 & Sentiment at least 150 documents/s & 16 GB-class graphics processing unit (GPU), 16-bit numbers (fp16), 128 tokens; measured in Iteration 3\\
-NFR-3 & TreeSHAP (exact SHAP for tree models) below 50 ms per prediction & Central processing unit (CPU); measured in Iteration 3\\
-NFR-4 & Peak inference memory below 4 GB & Target VM; measured in Iteration 3\\
+NFR-3 & TreeSHAP (exact SHAP for tree models) below 50 ms per prediction & Central processing unit (CPU); measured in Iteration 3. Laptop preview: p95 3.75 ms per decision\\
+NFR-4 & Peak inference memory below 4 GB & The deployed environment; measured in Iteration 3\\
 NFR-5 & QLoRA at most four GPU-hours within 16 GB & Measured in Iteration 4 on the GPU actually used; the local GPU has 10,240 MiB, so the risk register (Table~\ref{tab:risk-register}) plans a compatible run or a revised budget\\
-NFR-6 & Explanation including verification below five seconds & Target VM CPU; measured once the prompted explainer exists in Iteration 3\\
+NFR-6 & Explanation including verification below five seconds & The deployed environment's CPU; measured once the prompted explainer exists in Iteration 3. Laptop preview of the template explainer: p95 1.33 ms\\
 NFR-7 & Nightly full-universe ingest below 30 minutes & GPU plus local store; measured in Iteration 3, when the universe holds the seven companies that Iteration 2 admitted\\
 NFR-8 & Purged walk-forward/search below 90 minutes & CPU; measured in Iteration 3 with the other NFRs\\
 \bottomrule\end{longtable}
 The scientific environment (\nolinkurl{pyproject.toml}) uses NumPy 1 and pandas 2; the viewer's pinned requirements use NumPy 2 and pandas 3. Test-suite run times are not NFR measurements; the NFR workloads are measured in Iteration~3.
+
+The laptop preview (\nolinkurl{evidence/nfr_preview_20261129.json}, commit \texttt{bda36c6}) is an early Iteration~3 measurement taken on the development laptop, which is not the target environment: an AMD Ryzen 5 3600 processor with 6 cores and 12 threads, 16 gibibytes (GiB) of memory and Windows 11. The service ran on the Uvicorn server in production mode and answered 300 timed requests on each route. The median (p50) and p95 were 0.45 and 0.58 ms for \texttt{/health}, 0.76 and 0.97 ms for \texttt{/api/record}, and 1.58 and 1.95 ms for \texttt{/api/verify}. TreeSHAP on the Mid-1 frozen classifier took 3.15 and 3.75 ms per decision. The 12.2 ms for NFR-1 adds up the p95 times of reading a decision record, the model's prediction, TreeSHAP and the check; it leaves out building features from live data. The template explanation with its check, as the service builds it today, took 1.33 ms at p95; NFR-6 is set for the prompted explainer. The rows therefore stay scheduled, and Iteration~3 measures them in the deployed environment.
 \subsection{Security}
 Profile answers are local to the session; secrets and model caches are excluded from packaged source. Loopback is the default network binding of the viewer and of the service when it runs outside its container. For the research service, Iteration 2 wrote a STRIDE threat model (spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege), added access control and checked each data and model source's terms before the deployment files were written (Section~\ref{sec:it2-service}). Table~\ref{tab:nfr-it2-security} lists the resulting security requirements; each names the tests that check it in Appendix~\ref{app:requirements}.
 \keepspace{.3\textheight}

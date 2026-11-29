@@ -40,7 +40,7 @@ duplicate-run cancellation and fourteen-day retention are configured.
 
 | Stage | Scope |
 | --- | --- |
-| Portable, both platforms | 183 portable tests, seven metadata/source guards, 372 archived records, 228 comparator probes, preview/plan-only and 62 real HTTP checks. |
+| Portable, both platforms | 185 portable tests, seven metadata/source guards, 372 archived records, 228 comparator probes, preview/plan-only and 62 real HTTP checks. |
 | UI, both platforms | Ruff plus 24 legacy, 19 presenter and four selector tests: 47 UI tests. |
 | Delivery | Nine guards; four same-commit passing receipts; source/log identities; reviewed PDF packaging and isolated extraction verification. |
 
@@ -133,7 +133,7 @@ and scientific run files must remain unchanged; new receipts get fresh identitie
 
 ## Research service and first deployment
 
-Iteration 2 puts the recorded demo behind an authenticated FastAPI service, packages it as a container image and prepares its first deployment on an Azure for Students Ubuntu VM. The service, its access control, the image, a workflow that builds and runs the image, and the deployment scripts are built and tested; the steps that need the team's Azure account and VM are listed in the [deployment guide](../deploy/azure-vm/README.md).
+Iteration 2 puts the recorded demo behind an authenticated FastAPI service, packages it as a container image and prepares its first deployment, which the report's deployment section records. The service, its access control, the image, a workflow that builds and runs the image, and the deployment scripts for an Azure for Students Ubuntu VM are built and tested; the steps that need an Azure account and a VM are listed in the [deployment guide](../deploy/azure-vm/README.md).
 
 ### Service
 
@@ -141,7 +141,7 @@ The [service package](../code/src/investify/service/) serves the routes of [demo
 
 Nothing is trained or fetched at serving time. No local LLM is configured, so `/api/explain` returns the verified deterministic explanation; the prompted explainer arrives in Iteration 3. Strict Pydantic request models (exact types, unknown fields refused) sit in front of the views. The differences from the standard-library server all concern requests the page never sends: unknown body fields get 400 (that server ignored them), a body over 64 KiB gets 413 (it allowed 128 KiB), a body sent without a length is read up to the same limit (it refused one), a JSON body nested too deeply gets 400 and a body that stops arriving gets 408 instead of a dropped connection, a wrong method gets 405, and body type errors are worded by the request model.
 
-The parity work found one defect in the existing verifier: a percentage written with hundreds of digits is read as infinity, which `json.dumps(allow_nan=False)` cannot encode. The standard-library server then drops the connection; the service answers 500 and logs only the exception type, as `test_an_unencodable_verifier_result_answers_500` records. The fix, reporting a non-finite claimed number as an invalid claim in [verifier.py](../code/src/investify/explain/verifier.py), is an Iteration 2 change to that module, separate from the service.
+The parity work found one defect in the existing verifier, D7: a percentage written with hundreds of digits was read as infinity, which `json.dumps(allow_nan=False)` cannot encode, so the standard-library server dropped the connection and the service answered 500. Commit 239fade fixed it in [verifier.py](../code/src/investify/explain/verifier.py), separately from the service: a claim whose number is not finite is now an invalid claim with the reason "claimed number is not finite", and an over-long integer, such as a rank past `int()`'s 4,300-digit limit, takes the same path. The claim kind is kept, so the verdict and the metrics for every finite input are unchanged. The service now answers a normal 200 rejection and shows the verified template fallback, as `test_a_percentage_beyond_the_float_range_is_a_normal_rejection` checks; two portable tests in [test_mideval_verifier.py](../code/tests/test_mideval_verifier.py) cover every displayed number field. All 744 recorded explanations and the 62 live HTTP checks still pass.
 
 From `code`, in a Python 3.11 environment kept apart from the scientific and viewer environments:
 
@@ -154,7 +154,7 @@ python -m investify.service --port 8000                   # then open http://127
 python -B -m unittest discover -s tests -p "test_service_*.py" -v
 ```
 
-The 70 service tests passed on 15 November 2026. Without FastAPI the 38 standard-library tests run and the other 32 skip, so the existing evidence job is unaffected. [requirements-service.txt](../code/requirements-service.txt) pins 17 releases, three of them test-only, with the SHA-256 of every file PyPI publishes for each; the set resolves on Windows and on Linux x86-64 and arm64. The [image workflow](../.github/workflows/service-image.yml) runs these tests, builds the image from the [Dockerfile](../code/Dockerfile) and [.dockerignore](../code/.dockerignore), and runs the [compose stack](../deploy/azure-vm/compose.yaml) with Caddy on `localhost`; it pushes nothing.
+The 70 service tests passed on 15 November 2026 and again on 29 November 2026, after the D7 fix. Without FastAPI the 38 standard-library tests run and the other 32 skip, so the existing evidence job is unaffected. [requirements-service.txt](../code/requirements-service.txt) pins 17 releases, three of them test-only, with the SHA-256 of every file PyPI publishes for each; the set resolves on Windows and on Linux x86-64 and arm64. The [image workflow](../.github/workflows/service-image.yml) runs these tests, builds the image from the [Dockerfile](../code/Dockerfile) and [.dockerignore](../code/.dockerignore), and runs the [compose stack](../deploy/azure-vm/compose.yaml) with Caddy on `localhost`; it pushes nothing.
 
 ### Access control
 
