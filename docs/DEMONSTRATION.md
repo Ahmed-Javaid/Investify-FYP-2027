@@ -23,10 +23,13 @@ play the backup video described in the
 3. A terminal shows the finished canary run from the team guide: three passed
    tests.
 4. A private browser window is ready for the research service, signed out: the
-   deployed address from the report's first-deployment section, or the local
-   service at **http://127.0.0.1:8000/**. The member who created the
-   demonstration account types its password; no password appears on screen or
-   in any file.
+   deployed address, **https://investify-mim7.onrender.com**, or the local
+   service at **http://127.0.0.1:8000/**. After any rehearsal, close every
+   private window, which clears the session cookie, and open a new one.
+   Render's free instance sleeps after 15 minutes without requests, and the
+   next request wakes it in about a minute, so open its `/health` just before
+   the talk begins. The member who created the demonstration account types its
+   password; no password appears on screen or in any file.
 5. The backup video is open in a player, paused at the start.
 
 ## 1. Rafay Ul Haq, 70 seconds: the decision, its evidence and the risk profile
@@ -121,29 +124,29 @@ play the backup video described in the
    +0.0137. The mutation test replaces the centred feature by the trailing one
    and shows that the check then fails, so a quiet detector breaks the
    build."**
-3. Switch to the private window and open the service address. The browser asks
-   for a username and password:
-   - click **Cancel**: the page answers `{"error": "Authentication required"}`
-     with status 401;
-   - reload, type the demonstration username with a wrong password, then click
-     **Cancel** when the prompt returns: 401 again. This is the third case
-     beyond the happy path.
+3. Switch to the private window and open the service address. The service
+   sends the browser to its sign-in page, **Sign in to the research service**,
+   a page without any script. Type the demonstration username with a wrong
+   password and click **Sign in**: the page answers **That username and
+   password do not match.** with status 401, and nothing else opens. This is
+   the third case beyond the happy path.
 4. Open `/health`: it answers without a sign-in, with `"ready": true`, the
-   number of recorded sessions and the source hashes. Go back, reload and sign
-   in with the right password (typed by the member who created the account):
-   the research page **Evidence behind a decision** loads.
+   number of recorded sessions and the source hashes. Go back to the sign-in
+   page and sign in with the right password (typed by the member who created
+   the account): the research page **Evidence behind a decision** loads.
 
-   Say: **"Every route except /health needs a sign-in. Passwords are stored only
-   as salted hashes in environment variables, ten failed sign-ins in a minute
-   lock the client out with status 429, and no response contains a price,
-   volume, headline, post or tweet."**
+   Say: **"Browsers sign in on this page, scripts with a password or a key, and
+   nothing but /health and this page opens without one. Passwords are stored
+   only as salted hashes, ten failed sign-ins in a minute lock the client out
+   with status 429, and no response contains a price, volume, headline, post or
+   tweet."**
 
 ## Beyond the happy path
 
 | Case | What to do | What the panel sees |
 | --- | --- | --- |
 | Tampered explanation | Explanation check: **Inject wrong probability**, then **Check explanation** | **Candidate rejected**; the checked fallback restores 33.34% and still says Observe |
-| Wrong password | Service prompt: the demonstration username with a wrong password | Status 401, `{"error": "Authentication required"}`; nothing else is reachable |
+| Wrong password | Sign-in page: the demonstration username with a wrong password | Status 401 and **That username and password do not match.**; nothing else is reachable |
 | Confidence below the threshold | Risk profile: **Cautious example**, then **Higher-tolerance example** | Required confidence 80% and 50% against 33.34%: Observe for both |
 | Defect D7, if the panel asks | Explanation check: replace the confidence in the editable candidate with a percentage of several hundred digits, then **Check explanation** | Rejected as an invalid claim, with the checked fallback; fixed in Iteration 2, commit `239fade` |
 
@@ -185,8 +188,8 @@ ineligible for directional suggestions.
 
 - **The viewer does not answer:** restart it with the team guide's command, or
   run `powershell -File tools\start_guided_demo.ps1` on the project laptop.
-- **The deployed address does not load:** switch to the local service at
-  http://127.0.0.1:8000/ prepared before the talk.
+- **The deployed address does not load within a minute:** switch to the local
+  service at http://127.0.0.1:8000/ prepared before the talk.
 - **The canary terminal was closed:** show the job in the workflow file and
   re-run the test with the team guide's command after the questions, if the
   panel asks.

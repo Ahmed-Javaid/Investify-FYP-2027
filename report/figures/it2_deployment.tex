@@ -1,7 +1,8 @@
 % UML deployment diagram (Iteration 2). Nodes are 3D boxes. The presentation laptop runs the
-% Streamlit viewer on loopback only. The research service runs in Docker on the Azure VM
-% behind Caddy, which alone is reachable from users' browsers. GitHub holds the team
-% repository, from which deploy.sh builds the image on the VM, and runs the two CI workflows.
+% Streamlit viewer on loopback only. The research service runs on Render: Render's edge ends
+% HTTPS and forwards to the service container, which Render builds from code/Dockerfile at a
+% pushed commit. GitHub holds the team repository and runs the two CI workflows; the image
+% workflow also runs the self-hosting stack of deploy/azure-vm (service behind Caddy).
 % The offline scientific environment wrote the recorded experiments and receipts to Git.
 \fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
   box/.style={draw,fill=white,align=center,font=\sffamily\scriptsize,inner sep=1.2mm},
@@ -23,28 +24,26 @@
 \draw[dep] (viewer.south) -- node[lbl,right] {reads} (files.north);
 % ---- the browser of a signed-in user
 \nodecube{0}{-58}{50}{-80}
-\node[body,text width=48mm] at (0,-58) {\nodetitle{\stereo{device} Browser of a signed-in user}\\[.8mm]the team, the supervisor or an evaluator; signs in at the browser's prompt (HTTP Basic)};
-% ---- the Azure VM: Docker Compose with Caddy in front of the service
+\node[body,text width=48mm] at (0,-58) {\nodetitle{\stereo{device} Browser of a signed-in user}\\[.8mm]the team, the supervisor or an evaluator; signs in on the service's sign-in page and keeps an 8-hour session cookie};
+% ---- Render: the edge in front of the service container
 \nodecube{70}{0}{147}{-94}
-\node[body,text width=75mm] at (70,0) {\nodetitle{\stereo{device} Azure for Students VM:\\Ubuntu 24.04, Standard\_B1s}\\[.6mm]Inbound: port 22 from one address (SSH key only); ports 80 and 443 from anywhere};
-\draw (73,-18) rectangle (144,-79);
-\node[body] at (73,-18) {\stereo{execution environment} Docker Engine with Compose};
-\node[box,text width=64mm,anchor=north] (svc) at (108.5,-24) {\stereo{container} service: investify-service:git-\textless{}commit\textgreater{}, built from python:3.11-slim\\FastAPI research service; user 10001, read-only file system, all capabilities dropped, 384 MiB; port 8000 on the internal network only, no internet access\\\stereo{artifact} two decision-record files and the demonstration page};
-\node[box,text width=64mm,anchor=north] (cad) at (108.5,-61) {\stereo{container} caddy: caddy:2.11.9-alpine\\publishes ports 80 and 443; automatic HTTPS certificate, HTTP redirected, HSTS for a year; 256 MiB};
-\draw (svc.south) -- node[lbl,right] {HTTP on the internal\\network, port 8000} (cad.north);
-\node[box,text width=64mm,anchor=north] (deploy) at (108.5,-82) {\stereo{artifact} deploy/azure-vm: compose.yaml, Caddyfile, deploy.sh, rollback.sh and .env (salted hashes only)};
-% browser to Caddy
-\draw (53,-68) -- node[lbl,above,pos=.3] {HTTPS,\\port 443} (cad.west |- 0,-68);
+\node[body,text width=75mm] at (70,0) {\nodetitle{\stereo{device} Render free web service:\\investify-mim7.onrender.com}\\[.6mm]0.1 CPU share, 512 MB; sleeps after 15 minutes without requests};
+\node[box,text width=64mm,anchor=north] (svc) at (108.5,-20) {\stereo{container} service, built by Render from code/Dockerfile (python:3.11-slim) at a pushed commit\\FastAPI research service: sign-in page, session cookie, HSTS; non-root user 10001; port 8000\\\stereo{artifact} two decision-record files and the demonstration page};
+\node[box,text width=64mm,anchor=north] (edge) at (108.5,-58) {\stereo{execution environment} Render edge\\HTTPS on port 443 with a certificate Render manages; plain HTTP redirected; requests forwarded inside Render};
+\draw (svc.south) -- node[lbl,right] {HTTP inside Render,\\port 8000} (edge.north);
+\node[box,text width=64mm,anchor=north] (settings) at (108.5,-79.5) {\stereo{artifact} render.yaml settings; the credential's salted hash is set in Render's dashboard only};
+% browser to the edge
+\draw (53,-68) -- node[lbl,above,pos=.3] {HTTPS,\\port 443} (edge.west |- 0,-68);
 % ---- GitHub: the team repository and the CI runners
 \nodecube{70}{-104}{147}{-152}
 \node[body,text width=60mm] at (70,-104) {\nodetitle{\stereo{device} GitHub}};
-\node[box,text width=64mm,anchor=north] (repo) at (108.5,-110) {\stereo{artifact} team repository Schwifty101/investify: code, rule files, recorded experiments and receipts};
+\node[box,text width=64mm,anchor=north] (repo) at (108.5,-110) {\stereo{artifact} team repository Schwifty101/investify, branch iteration2: code, rule files, recorded experiments and receipts};
 \node[box,text width=64mm,anchor=north] (wf1) at (108.5,-122) {\stereo{execution environment} workflow MidEval evidence checks: evidence, streamlit-ui and leakage-canary, each on Ubuntu and Windows, then delivery};
-\node[box,text width=64mm,anchor=north] (wf2) at ($(wf1.south)+(0,-2.5)$) {\stereo{execution environment} workflow Service image: service-tests, then image (build, smoke test, Caddy stack on localhost); pushes nothing};
-\draw[flow] (repo.north -| 140,0) -- (deploy.south -| 140,0);
-\node[lbl,anchor=east] at (138.5,-97.5) {deploy.sh builds the image on the VM from one commit};
+\node[box,text width=64mm,anchor=north] (wf2) at ($(wf1.south)+(0,-2.5)$) {\stereo{execution environment} workflow Service image: service-tests, then image (build, smoke test, and the self-hosting stack of deploy/azure-vm behind Caddy); pushes nothing};
+\draw[flow] (repo.north -| 140,0) -- (settings.south -| 140,0);
+\node[lbl,anchor=east] at (138.5,-97.5) {Render builds each pushed commit that changes code/};
 % ---- the offline scientific environment
 \nodecube{0}{-104}{50}{-152}
-\node[body,text width=48mm] at (0,-104) {\nodetitle{\stereo{execution environment}\\Offline scientific environment}\\[1mm]Python with NumPy 1, pandas 2, XGBoost, TreeSHAP and FinBERT. It ran the Mid-1 NVDA experiments and the Iteration 2 panel runs (investify.panel: company audit, Gate B and C3). It is installed on neither the laptop nor the VM.};
+\node[body,text width=48mm] at (0,-104) {\nodetitle{\stereo{execution environment}\\Offline scientific environment}\\[1mm]Python with NumPy 1, pandas 2, XGBoost, TreeSHAP and FinBERT. It ran the Mid-1 NVDA experiments and the Iteration 2 panel runs (investify.panel: company audit, Gate B and C3). It is installed on neither the laptop nor Render.};
 \draw[flow] (53,-116) -- node[lbl,below] {commits\\to Git} (repo.west |- 0,-116);
 \end{tikzpicture}}

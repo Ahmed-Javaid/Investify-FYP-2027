@@ -1,7 +1,7 @@
 % Architecture in two lanes (Iteration 2). Upper lane: the offline scientific environment,
 % with the Iteration 2 research package investify.panel above the Mid-1 NVDA study whose
 % code it reuses. Lower lane: what runs for a user, the Streamlit viewer on the laptop and
-% the FastAPI research service behind Caddy on the Azure VM, both over the same core
+% the FastAPI research service on Render behind Render's HTTPS edge, both over the same core
 % modules. The dashed box is the planned LLM explanation layer (Iteration 3).
 \fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
   box/.style={draw,fill=white,align=center,text width=24mm,minimum height=12mm,inner sep=1mm,font=\sffamily\scriptsize},
@@ -17,7 +17,7 @@
 \draw[fill=black!4,draw=black!50] (0,0) rectangle (150,-63);
 \node[lane] at (0,0) {Offline scientific environment (runs before any demonstration)};
 \draw[draw=black!50] (0,-68) rectangle (150,-141);
-\node[lane] at (0,-68) {Runtime: the Streamlit viewer on the laptop and the research service on the Azure VM};
+\node[lane] at (0,-68) {Runtime: the Streamlit viewer on the laptop and the research service on Render};
 % Iteration 2 research package
 \node[tab] at (.8,-10) {package investify.panel (Iteration 2)};
 \draw (.8,-10) rectangle (149.2,-32);
@@ -45,8 +45,8 @@
 \node[box] (tpl) at (74,-101) {Current explanation: deterministic template};
 \node[box] (ver) at (44,-101) {Verifier and checked fallback};
 \node[side] (ui) at (12,-85) {Streamlit viewer on the laptop (127.0.0.1)};
-\node[side] (svc) at (12,-110) {FastAPI research service: sign-in, limits, security headers};
-\node[side] (cad) at (12,-132) {Caddy: HTTPS for the user's browser};
+\node[side] (svc) at (12,-110) {FastAPI research service: sign-in page, limits, security headers};
+\node[side] (cad) at (12,-132) {Render's edge: HTTPS for the user's browser};
 \node[box] (pol) at (74,-126) {The viewer's risk profile and confidence policy};
 \draw[flow] (b5) -- node[lbl,right] {read-only} (load);
 \draw[flow] (load) -- (ctx); \draw[flow] (ctx) -- (tpl); \draw[flow] (tpl) -- (ver);
