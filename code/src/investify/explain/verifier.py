@@ -11,6 +11,9 @@ Six checks, numbered to match the brief:
                                the optional structured payload. A correct
                                payload cannot excuse contradictory prose
                                or supply facts omitted from the display.
+                               A number written with more digits than a
+                               float holds is an incorrect claim, never an
+                               error (`NON_FINITE_CLAIM`).
   2. Tolerance matching     -- probabilities within `PROB_TOLERANCE`
                                (0.5 percentage points); SHAP magnitudes
                                within `SHAP_EPSILON`.
@@ -88,6 +91,13 @@ UNVERIFIABLE = "unverifiable"
 
 # Claim kinds that feed numeric_fidelity (check 2 + the numeric half of check 4).
 _NUMERIC_KINDS = frozenset({"confidence", "probability", "shap_magnitude", "rank", "feature_value", "family_magnitude"})
+
+# Displayed digits beyond the float range parse as +/-inf, and a whole number
+# longer than Python's integer-conversion limit is read as inf too. No recorded
+# value is infinite, and json.dumps(allow_nan=False) cannot encode one, so such
+# a claim is verdicted incorrect with this marker in place of the number.
+NON_FINITE_CLAIM = "not a finite number"
+NON_FINITE_REASON = "claimed number is not finite"
 
 
 @dataclass(frozen=True)
@@ -178,6 +188,14 @@ def _value_claim(value: str) -> float | None:
     return None if value == "missing" else float(value)
 
 
+def _whole(digits: str) -> int | float:
+    """A displayed whole number; one too long for int() to convert is read as inf."""
+    try:
+        return int(digits)
+    except ValueError:  # more digits than sys.get_int_max_str_digits() allows
+        return float("inf")
+
+
 def _lines(text: str) -> list[str]:
     return [line.strip() for line in text.split("\n") if line.strip()]
 
@@ -224,7 +242,7 @@ def _match_known_line(line: str, record: DecisionRecord) -> list[_RawClaim] | No
         claimed = {
             "ticker": m.group("ticker"),
             "session_date": m.group("session_date"),
-            "horizon": int(m.group("horizon")),
+            "horizon": _whole(m.group("horizon")),
             "decision": m.group("decision"),
         }
         return [_RawClaim(kind="decision", subject=None, claimed=claimed, span=line)]
@@ -258,10 +276,10 @@ def _match_known_line(line: str, record: DecisionRecord) -> list[_RawClaim] | No
         return [
             _RawClaim(kind="feature_value", subject=name, claimed=_value_claim(m.group("value")), span=line),
             _RawClaim(kind="feature_target", subject=name,
-                      claimed={"decision": m.group("decision"), "top_k_count": int(m.group("n"))}, span=line),
+                      claimed={"decision": m.group("decision"), "top_k_count": _whole(m.group("n"))}, span=line),
             _RawClaim(kind="shap_direction", subject=name, claimed=m.group("direction"), span=line),
             _RawClaim(kind="shap_magnitude", subject=name, claimed=float(m.group("shap")), span=line),
-            _RawClaim(kind="rank", subject=name, claimed=int(m.group("rank")), span=line),
+            _RawClaim(kind="rank", subject=name, claimed=_whole(m.group("rank")), span=line),
         ]
 
     return None
@@ -411,6 +429,19 @@ def _vague_claims(text: str, record: DecisionRecord) -> list[_RawClaim]:
 
 
 # --- verdicting --------------------------------------------------------------
+
+
+def _non_finite(value: object) -> bool:
+    if isinstance(value, dict):
+        return any(_non_finite(item) for item in value.values())
+    return isinstance(value, float) and not isfinite(value)
+
+
+def _finite_or_marker(value: object) -> object:
+    """`value` with every non-finite number replaced by NON_FINITE_CLAIM."""
+    if isinstance(value, dict):
+        return {key: _finite_or_marker(item) for key, item in value.items()}
+    return NON_FINITE_CLAIM if _non_finite(value) else value
 
 
 def _verify_decision(raw: _RawClaim, record: DecisionRecord) -> Claim:
@@ -591,6 +622,9 @@ def _verify_feature_claim(raw: _RawClaim, record: DecisionRecord) -> Claim:
 
 
 def _verify(raw: _RawClaim, record: DecisionRecord, policy_action: str | None = None) -> Claim:
+    if _non_finite(raw.claimed):
+        return Claim(raw.kind, raw.subject, _finite_or_marker(raw.claimed), None,
+                     VERIFIABLE_INCORRECT, NON_FINITE_REASON, raw.span)
     if raw.kind == "policy_outcome":
         correct = policy_action is not None and raw.claimed == policy_action
         return Claim(raw.kind, None, raw.claimed, policy_action,

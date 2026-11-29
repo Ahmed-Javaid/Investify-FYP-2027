@@ -30,6 +30,7 @@ except (ModuleNotFoundError, RuntimeError):  # the standard-library CI job has n
 
 from investify.demo_server import DemoCatalog  # noqa: E402
 from investify.explain.local_llm import LocalExplainer  # noqa: E402
+from investify.explain.verifier import NON_FINITE_CLAIM, NON_FINITE_REASON  # noqa: E402
 from investify.service.credentials import CredentialStore, hash_api_key, hash_password  # noqa: E402
 from investify.service.settings import ConfigurationError, ServiceSettings  # noqa: E402
 
@@ -316,17 +317,24 @@ class LoggingAndFailureTests(unittest.TestCase):
         self.assertIn("unhandled RuntimeError", text)
         self.assertNotIn("DETAIL-MARKER", text)
 
-    def test_an_unencodable_verifier_result_answers_500(self):
-        # The existing verifier parses a 400-digit percentage as infinity, which
-        # json.dumps(allow_nan=False) cannot encode; the standard-library server
-        # drops the connection, the service answers 500 and logs the type only.
+    def test_a_percentage_beyond_the_float_range_is_a_normal_rejection(self):
+        # Defect D7, fixed in the verifier: a 400-digit percentage parsed as infinity,
+        # which json.dumps(allow_nan=False) could not encode, so this route answered 500
+        # and the standard-library server dropped the connection. It is now an incorrect
+        # claim, and the verified template is shown instead.
         session = shared("catalog").summary()["corpora"]["alpaca"]["sessions"][-1]
         text = "Calibrated confidence in this decision: " + "9" * 400 + ".0%."
         with captured_logs() as records, make_client() as client:
             response = client.post("/api/verify", headers=KEY,
                                    json={"corpus": "alpaca", "session": session, "text": text})
-        self.assertEqual(response.status_code, 500)
-        self.assertIn("unhandled ValueError", log_text(records))
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertTrue(body["replaced_by_template"])
+        self.assertFalse(body["candidate"]["passed"])
+        self.assertTrue(body["emitted"]["passed"])
+        rejected = [claim for claim in body["candidate"]["claims"] if claim["reason"] == NON_FINITE_REASON]
+        self.assertEqual([(claim["kind"], claim["claimed"]) for claim in rejected], [("confidence", NON_FINITE_CLAIM)])
+        self.assertNotIn("unhandled", log_text(records))
 
 
 @SKIP
