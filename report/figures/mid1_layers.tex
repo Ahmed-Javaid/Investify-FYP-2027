@@ -3,10 +3,10 @@
   layer/.style={draw,align=center,text width=140mm,minimum height=17mm,inner sep=1.5mm,font=\sffamily\scriptsize},
   lbl/.style={font=\sffamily\scriptsize,inner sep=.8mm},
   flow/.style={-{Stealth[length=2mm]}}]
-\node[layer] (ui) at (75,0) {{\footnotesize\bfseries Presentation}\\Overview, walkthrough steps (Onboarding, Decision, Evidence, Risk profile, Explanation check), Experiments, Design};
+\node[layer] (ui) at (75,0) {{\footnotesize\bfseries Presentation}\\Overview, walkthrough steps (Onboarding, Decision, Evidence, Risk profile, Explanation check), Research findings, Mid-1 studies, Design};
 \node[layer] (app) at (75,-27) {{\footnotesize\bfseries Application}\\case selection, current-state ownership (case, profile, candidate, verdict), confidence policy and explanation emission};
 \node[layer] (dom) at (75,-54) {{\footnotesize\bfseries Domain}\\validated decision records, feature meanings, capacity and tolerance scoring, claim checking};
-\node[layer] (dat) at (75,-81) {{\footnotesize\bfseries Artifacts and runtime}\\recorded JSON experiments and study receipts (read-only) and Streamlit session memory};
+\node[layer] (dat) at (75,-81) {{\footnotesize\bfseries Artifacts and runtime}\\recorded JSON experiments, study and Iteration 2 receipts and daily price bars (read-only) and Streamlit session memory};
 \draw[flow] (ui) -- node[lbl,right] {user action} (app);
 \draw[flow] (app) -- node[lbl,right] {validated call} (dom);
 \draw[flow] (dom) -- node[lbl,right] {read with byte-identity checks} (dat);

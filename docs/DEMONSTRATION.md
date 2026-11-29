@@ -31,19 +31,21 @@ play the backup video described in the
 
 ## 1. Rafay Ul Haq, 70 seconds: the decision, its evidence and the risk profile
 
-1. On **Overview**, click **Open the decision walkthrough**. The case caption
-   reads **NVDA / 2023-12-21 / 5 trading sessions** with the frozen multiclass
-   calibration. If it shows another case, choose this one in the case selector
-   (**Change the recorded case**). On **Onboarding**, say that Investify is
-   educational, that losses are possible and that no trades are executed, then
-   click **Next**.
+1. On **Overview**, click **Open the decision walkthrough**. The case bar
+   reads **NVDA · 21 Dec 2023 · 5-session horizon · Alpaca, multiclass
+   calibration (frozen)**, with the policy chip **Observe**. If it shows another
+   case, choose this one under **Change the recorded case**. On **Onboarding**,
+   say that Investify is educational, that losses are possible and that no
+   trades are executed, then click **Next**.
 2. On **Decision**, point at the policy outcome, **No recommendation
    (Observe)**, and at the confidence gauge: the calibrated probability of the
    recorded class is **33.3%** (33.34% in the record), far below the
    confidence that a profile requires.
-3. Point at the candlestick chart: NVDA's daily bars up to 21 December 2023,
-   with the 20-day Bollinger band and the 200-day average. The decision day is
-   marked; the sessions that the label looks ahead to are not shown.
+3. Point at the candlestick chart: NVDA's daily bars and volume for the 60
+   sessions up to 21 December 2023. The decision day is shaded; the amber band
+   marks the five sessions that the label looks ahead to, and no price is shown
+   there. The 20-day Bollinger band and the 200-day average are switches on the
+   Evidence step.
 
    Say: **"This is NVDA's recorded decision for 21 December 2023, looking five
    trading sessions ahead. The chart is historical context, not a forecast, and

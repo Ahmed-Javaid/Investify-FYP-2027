@@ -41,7 +41,7 @@ duplicate-run cancellation and fourteen-day retention are configured.
 | Stage | Scope |
 | --- | --- |
 | Portable, both platforms | 185 portable tests, seven metadata/source guards, 372 archived records, 228 comparator probes, preview/plan-only and 62 real HTTP checks. |
-| UI, both platforms | Ruff plus 24 legacy, 19 presenter and four selector tests: 47 UI tests. |
+| UI, both platforms | Ruff plus 24 legacy, 30 presenter and four selector tests: 58 UI tests. |
 | Delivery | Nine guards; four same-commit passing receipts; source/log identities; reviewed PDF packaging and isolated extraction verification. |
 
 Retained [hosted success](https://github.com/Ahmed-Javaid/Investify-FYP-2027/actions/runs/38426650755)

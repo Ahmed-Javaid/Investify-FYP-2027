@@ -1,0 +1,333 @@
+{
+ "schema": "investify-presenter-capture-v1",
+ "label": "Screenshots of the Streamlit presenter for the FYP-1 final report. Recorded historical case only; opening the views runs no model and downloads nothing.",
+ "created_utc": "2026-11-29T14:14:13.615872+00:00",
+ "captured_on": "2026-11-29",
+ "capture_window_utc": {
+  "first_png": "2026-11-29T13:55:56.665928+00:00",
+  "last_png": "2026-11-29T13:56:38.962031+00:00"
+ },
+ "case": {
+  "ticker": "NVDA",
+  "session": "2023-12-21",
+  "horizon_sessions": 5,
+  "source": "Alpaca, multiclass calibration (frozen)",
+  "profile_in_step_4": "Fictional example: cautious"
+ },
+ "app": {
+  "address": "http://127.0.0.1:8517",
+  "bound_to": "127.0.0.1 only",
+  "entry": "code/app/streamlit_app.py",
+  "command": "python -B -m streamlit run app/streamlit_app.py --server.address=127.0.0.1 --server.port=8517 --theme.base=light --server.headless=true --browser.gatherUsageStats=false --server.runOnSave=false",
+  "working_directory": "code",
+  "python_environment": "E:\\AI-Tools\\Temp\\investify-ui-py311 (Python 3.11)",
+  "packages": {
+   "streamlit": "1.63.0",
+   "altair": "6.2.2",
+   "pandas": "3.0.6",
+   "pyarrow": "25.0.1"
+  },
+  "restarted_before_capture": true,
+  "stopped_after_capture": true
+ },
+ "browser": {
+  "driver": "Playwright for Python 1.62.0 (E:\\AI-Tools\\Work\\investify-browser-tools)",
+  "engine": "installed Microsoft Edge, headless, fresh temporary profile",
+  "version": "158.0.4370.45",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "device_scale_factor": 1,
+  "reduced_motion": "reduce",
+  "why_reduced_motion": "animations are switched off so every card is captured at its end state; a separate run with motion on showed the same end state"
+ },
+ "method": {
+  "script": {
+   "path": "E:\\AI-Tools\\Temp\\investify-ui-overhaul-20261129\\shoot.py",
+   "sha256": "6933898bb58e41d3d51c9986c48211f8a07f8a08608ac43f9ea09ee8e68375cc",
+   "kept_in_repository": false,
+   "note": "Scratch tool for this capture; tools/review_presenter_browser.py was not used because it expects the Mid-1 labels and writes into evidence/."
+  },
+  "each_capture": "move the pointer to the corner; wait until no element is stale, every chart has drawn and fonts have loaded; grow the viewport to the content height; screenshot the main block container (1200 px wide at a 1440-px viewport)",
+  "steps": [
+   "wait for /_stcore/health to answer 200",
+   "Overview: wait for \"Open the decision walkthrough\", capture 01",
+   "click \"Open the decision walkthrough\"; wait for the heading \"Purpose and limits\"; capture 02",
+   "click \"Next\"; wait for \"Recorded decision\"; click the helper question \"Why is it Observe?\"; wait for the answer; capture 03",
+   "click the helper question \"Which inputs mattered most?\"; capture 04",
+   "click \"Next\"; wait for \"Evidence behind the decision\" (both overlays on by default); capture 05",
+   "click \"Next\"; wait for \"Risk capacity and tolerance\"; click \"Cautious example\"; capture 06",
+   "click \"Next\"; wait for \"An explanation must match its evidence\"; click \"Inject wrong probability\", then \"Check explanation\"; wait for \"Candidate rejected\"; capture 07",
+   "click \"See the research findings\"; wait for \"What Iteration 2 found\" (Company audit tab); capture 08",
+   "choose the \"Gate B\" tab; wait for its heading; capture 09",
+   "choose the \"C3 divergence\" tab; wait for its heading; capture 10",
+   "the same run also captured Mid-1 studies and Design; those two images are not part of this set"
+  ],
+  "report_crops": "report/chapters/chapter7_ui_manual.tex shows parts of 02, 03, 04, 05, 06, 07 and 09 with trim and clip in \\includegraphics; the PNG files are unchanged"
+ },
+ "checks_during_capture": {
+  "page_errors": 0,
+  "console_errors_or_warnings": 0,
+  "views_with_horizontal_overflow": 0,
+  "capture_report_sha256": "4259c4ecb7276daf18a643c149e96f189bf2e0d9197f1409e2fd24bc91f9d5e1"
+ },
+ "screenshots": [
+  {
+   "file": "report/figures/presenter_final1_20261129/01-overview.png",
+   "sha256": "fed6ad05f593df61203ba9d740e41b5a20c553b8c59f5d2566f4de215d84ba92",
+   "bytes": 151136,
+   "width_px": 1200,
+   "height_px": 1072,
+   "shows": "Overview: header, system flow and the three Iteration 2 result tiles",
+   "captured_utc": "2026-11-29T13:55:56.665928+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/02-walkthrough-onboarding.png",
+   "sha256": "1a37e18008e39d1edc074bccec92bc186f1813c1fa6dd10558ffe3376a1b7e45",
+   "bytes": 137659,
+   "width_px": 1200,
+   "height_px": 942,
+   "shows": "Walkthrough step 1, Onboarding: purpose, risk-of-loss warning and the four step cards",
+   "captured_utc": "2026-11-29T13:56:00.239746+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/03-walkthrough-decision.png",
+   "sha256": "38e7e1c73b6c12f1fd67b9797da9f06c7dda6ba368159f849cb810f788ffaa6f",
+   "bytes": 269585,
+   "width_px": 1200,
+   "height_px": 2083,
+   "shows": "Step 2, Decision: outcome card, confidence gauge, 60-session candlestick and the answer to \"Why is it Observe?\"",
+   "captured_utc": "2026-11-29T13:56:08.226051+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/04-walkthrough-decision-helper.png",
+   "sha256": "79e8ebb52d9962a2427ac057c3db6eeb9b308bdd42f9d68bf65f60b85c0212a5",
+   "bytes": 298669,
+   "width_px": 1200,
+   "height_px": 2216,
+   "shows": "Step 2, Decision: the answer to \"Which inputs mattered most?\"",
+   "captured_utc": "2026-11-29T13:56:12.435964+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/05-walkthrough-evidence.png",
+   "sha256": "50bf450ee2a26b4952b84f4323ecdb326eed12774198a687eb76dd058a748c3b",
+   "bytes": 259939,
+   "width_px": 1200,
+   "height_px": 2471,
+   "shows": "Step 3, Evidence: candlestick with the 20-day Bollinger band and 200-day average, contribution chart, one input",
+   "captured_utc": "2026-11-29T13:56:17.765900+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/06-walkthrough-risk-profile.png",
+   "sha256": "5c4070fbfde16d4dd622c80169d5cdb81a0a62d92e0450c2760c7b0ac017a795",
+   "bytes": 161687,
+   "width_px": 1200,
+   "height_px": 1340,
+   "shows": "Step 4, Risk profile: cautious example, R = 0.000, gauge marker at 80.0%",
+   "captured_utc": "2026-11-29T13:56:22.988886+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/07-walkthrough-explanation-check.png",
+   "sha256": "2d63bc7bd88aa35698cfbac1c4c64397431f48eb247392602d1d78345ed0ada1",
+   "bytes": 301787,
+   "width_px": 1200,
+   "height_px": 1713,
+   "shows": "Step 5, Explanation check: injected 1.00% rejected and the checked fallback shown",
+   "captured_utc": "2026-11-29T13:56:28.157981+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/08-findings-company-audit.png",
+   "sha256": "37a641921d497ce74691a277ed0b32182047ab3d4f5b2a1380b83e19a6951a34",
+   "bytes": 172146,
+   "width_px": 1200,
+   "height_px": 1255,
+   "shows": "Research findings, Company audit tab: 7 of 7 admitted and the coverage heatmap",
+   "captured_utc": "2026-11-29T13:56:31.787988+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/09-findings-gate-b.png",
+   "sha256": "5670a29f0a0e0b25ba673159126a89995b881645ad88f62000e8f5220aa65ecb",
+   "bytes": 237964,
+   "width_px": 1200,
+   "height_px": 1768,
+   "shows": "Research findings, Gate B tab: not passed; B1 to B3, the B4 controls and per-block macro-F1",
+   "captured_utc": "2026-11-29T13:56:35.421055+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  },
+  {
+   "file": "report/figures/presenter_final1_20261129/10-findings-c3.png",
+   "sha256": "a94a5ee1e134c557420989ae5fe2f7065296c997c63ce4c0624a2d4971beeccb",
+   "bytes": 200781,
+   "width_px": 1200,
+   "height_px": 1351,
+   "shows": "Research findings, C3 divergence tab: no measurable value; four arms against N",
+   "captured_utc": "2026-11-29T13:56:38.962031+00:00",
+   "equals_raw_capture": true,
+   "equals_commit_blob": true
+  }
+ ],
+ "source_identity": {
+  "commit": "cec8d15edaf215df552852183925e8679714ecc3",
+  "question": "Do the code/app files at this commit match the files the app ran from during the capture?",
+  "method": "every file under code/app and code/.streamlit at the commit is hashed from Git and from disk; the disk file must equal the commit blob and must not have been modified after the capture started",
+  "code_app_files_checked": 26,
+  "code_app_match": true,
+  "code_src_files_changed_between_03467b4_and_commit": [],
+  "files": {
+   "code/app/assets/components.svg": {
+    "sha256_at_commit": "f7476c66b15d64b1510503a606cc72cf526ea8d90f0a8bd9b796b6d98392e79d",
+    "sha256_on_disk": "f7476c66b15d64b1510503a606cc72cf526ea8d90f0a8bd9b796b6d98392e79d",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/assets/dataflow.svg": {
+    "sha256_at_commit": "ea24ff99dc2972dbe4e764da234c07591a60b72b37b904c075cc919cff36e2ee",
+    "sha256_on_disk": "ea24ff99dc2972dbe4e764da234c07591a60b72b37b904c075cc919cff36e2ee",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/assets/deployment.svg": {
+    "sha256_at_commit": "8928ce24ca0e15ab7d6af8ca6202c5dba500b5665b4a7c9741e97affa34af3d7",
+    "sha256_on_disk": "8928ce24ca0e15ab7d6af8ca6202c5dba500b5665b4a7c9741e97affa34af3d7",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/assets/domain.svg": {
+    "sha256_at_commit": "7f9b4581f9a1569d342830e99aa948c44fd61373c5c55abe7e97d0c6a717c22c",
+    "sha256_on_disk": "7f9b4581f9a1569d342830e99aa948c44fd61373c5c55abe7e97d0c6a717c22c",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/assets/equity_domain.svg": {
+    "sha256_at_commit": "2fca512cd1c2ef742a6a25c16eddeaa72ce56a493940b31aeb40e51d9d71c831",
+    "sha256_on_disk": "2fca512cd1c2ef742a6a25c16eddeaa72ce56a493940b31aeb40e51d9d71c831",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/assets/layers.svg": {
+    "sha256_at_commit": "7afe3acba501d92ea835e74b976e0abd693b42ecd3c5a5c4a9d08e1d302d79ac",
+    "sha256_on_disk": "7afe3acba501d92ea835e74b976e0abd693b42ecd3c5a5c4a9d08e1d302d79ac",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/assets/pipeline.svg": {
+    "sha256_at_commit": "38c6614f937ac83b193b426731298c51a040f7121a488ad2f4dc8d4e65f69435",
+    "sha256_on_disk": "38c6614f937ac83b193b426731298c51a040f7121a488ad2f4dc8d4e65f69435",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/assets/schema.svg": {
+    "sha256_at_commit": "aa04a9a995e1ef5090aa33e83d0348e00d5ae82576b6a7b90fe67f8d25d39769",
+    "sha256_on_disk": "aa04a9a995e1ef5090aa33e83d0348e00d5ae82576b6a7b90fe67f8d25d39769",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/assets/state.svg": {
+    "sha256_at_commit": "00b0f1b0f58629d1f59d4535fba28bc4f5f98d0ef0fe6d1d0c644513b4e92a21",
+    "sha256_on_disk": "00b0f1b0f58629d1f59d4535fba28bc4f5f98d0ef0fe6d1d0c644513b4e92a21",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/demo_flow.py": {
+    "sha256_at_commit": "6e5af2cb0d1e1db0a6b630bfa5ec64044b55d7d2ca4ad3d79f9c666057f52301",
+    "sha256_on_disk": "6e5af2cb0d1e1db0a6b630bfa5ec64044b55d7d2ca4ad3d79f9c666057f52301",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/demo_state.js": {
+    "sha256_at_commit": "82d17d26fc8b9a2bb2b9f33e73488a26e7086cf9afc555cd9475543e4dffa150",
+    "sha256_on_disk": "82d17d26fc8b9a2bb2b9f33e73488a26e7086cf9afc555cd9475543e4dffa150",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/legacy_streamlit_app.py": {
+    "sha256_at_commit": "4e056a190036fe77f4fe05a8e81f25146462e11d757e5a6520ac369631362380",
+    "sha256_on_disk": "4e056a190036fe77f4fe05a8e81f25146462e11d757e5a6520ac369631362380",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/mideval_demo.html": {
+    "sha256_at_commit": "ab7026370423efaea53e11dbec42396408dc30e84fe89b50aae1826bf10e2a04",
+    "sha256_on_disk": "ab7026370423efaea53e11dbec42396408dc30e84fe89b50aae1826bf10e2a04",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/presenter.py": {
+    "sha256_at_commit": "c8a0beed1145d64caf7eab074e1dbd0ae291dbceabedf29f983c2945ad54f36e",
+    "sha256_on_disk": "c8a0beed1145d64caf7eab074e1dbd0ae291dbceabedf29f983c2945ad54f36e",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/presenter_charts.py": {
+    "sha256_at_commit": "128c53195d999667c61335f52e05380be463c9744b6aab45bd14257ae5445bd4",
+    "sha256_on_disk": "128c53195d999667c61335f52e05380be463c9744b6aab45bd14257ae5445bd4",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/presenter_data.py": {
+    "sha256_at_commit": "7c656ddeaee9980556b02ac2c05a9f5e3d9e775d4f5e80055261514118e1bb1b",
+    "sha256_on_disk": "7c656ddeaee9980556b02ac2c05a9f5e3d9e775d4f5e80055261514118e1bb1b",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/presenter_style.py": {
+    "sha256_at_commit": "601b39d10965ab11dad15e09d30712ff28f25646135575d3529dfe111c1158c2",
+    "sha256_on_disk": "601b39d10965ab11dad15e09d30712ff28f25646135575d3529dfe111c1158c2",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/risk_profile_form.py": {
+    "sha256_at_commit": "bdc4284cbf8c0765578153d4cd5fcc8f416db0c07644d554101b1e5d1862c71b",
+    "sha256_on_disk": "bdc4284cbf8c0765578153d4cd5fcc8f416db0c07644d554101b1e5d1862c71b",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/risk_quiz.py": {
+    "sha256_at_commit": "6f838ab5eeaf70c792b40e58abd35dc3890c2747f5dccf248dd47cfd973b34e1",
+    "sha256_on_disk": "6f838ab5eeaf70c792b40e58abd35dc3890c2747f5dccf248dd47cfd973b34e1",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/streamlit_app.py": {
+    "sha256_at_commit": "c1fa25614ffb35e735b3c98ebf462632a9ae63650bcfa2fd0b8555b5e854d459",
+    "sha256_on_disk": "c1fa25614ffb35e735b3c98ebf462632a9ae63650bcfa2fd0b8555b5e854d459",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/tabs/__init__.py": {
+    "sha256_at_commit": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256_on_disk": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/tabs/decision.py": {
+    "sha256_at_commit": "2092f1db48ef7a5da4d5ec8f5fa118eb96299fb97022fa6179102a784c6c5746",
+    "sha256_on_disk": "2092f1db48ef7a5da4d5ec8f5fa118eb96299fb97022fa6179102a784c6c5746",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/tabs/leakage_lab.py": {
+    "sha256_at_commit": "4fe58d05ba3e188e769b910648491815959b9e84bdcdcf8b1ae5ac49899b4f34",
+    "sha256_on_disk": "4fe58d05ba3e188e769b910648491815959b9e84bdcdcf8b1ae5ac49899b4f34",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/tabs/social_study.py": {
+    "sha256_at_commit": "d9d6f6cecca54102edc459738e6ddc229941b78d4a033db51dac70023176cd7f",
+    "sha256_on_disk": "d9d6f6cecca54102edc459738e6ddc229941b78d4a033db51dac70023176cd7f",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/tabs/teacher_study.py": {
+    "sha256_at_commit": "798be34417a4a6db83e13da0621a1d1106028583a9bf9e3f36c3203a408c9c7a",
+    "sha256_on_disk": "798be34417a4a6db83e13da0621a1d1106028583a9bf9e3f36c3203a408c9c7a",
+    "unchanged_since_before_capture": true
+   },
+   "code/app/theme.py": {
+    "sha256_at_commit": "a8c8a685b1349f9af0eb90f34d141e58155492c640d4259e0cc9d4c98d029a7d",
+    "sha256_on_disk": "a8c8a685b1349f9af0eb90f34d141e58155492c640d4259e0cc9d4c98d029a7d",
+    "unchanged_since_before_capture": true
+   },
+   "code/.streamlit/config.toml": {
+    "sha256_at_commit": "a64ce425289de7ae3a8e3387112e67207562120842d762e1e6de88847af7963e",
+    "sha256_on_disk": "a64ce425289de7ae3a8e3387112e67207562120842d762e1e6de88847af7963e",
+    "unchanged_since_before_capture": true
+   }
+  }
+ },
+ "scope": "Interface screenshots only. They show recorded research results and give no investment advice; they are not evidence of market performance or of user understanding."
+}
