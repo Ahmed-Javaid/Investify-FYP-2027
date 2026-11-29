@@ -506,9 +506,9 @@ design decision in it.
 
 - What did each rule fix before any data or result, and how do the commit times
   prove the order?
-- Which parts did Claude Code and Codex write, and how does each owner check
-  them? (Form 13, first row: tests, rule files committed first, receipts, CI
-  and the reproduction check.)
+- How was AI assistance used? Claude was used for AI-assisted workflows,
+  under the team's direction (Form 13). Every result is checked by tests, rule
+  files committed first, receipts, CI and the reproduction check.
 - Which results run live in the demonstration, and which were recorded before
   it?
 - Which baselines and controls judge every new experiment in FYP-2?
