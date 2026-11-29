@@ -1,0 +1,25 @@
+\subsection{C3 Results}
+\label{sec:c3-results}
+The ablation ran on 29 November 2026 as run \nolinkurl{c3_reddit3_20261129_run01}, under rule version~2 (commit \texttt{919d939}, fixed at 16:49 the same day) and with the code of commit \texttt{3abe24a}. It used the seven-company panel of the Gate~B run: the same 8,444 rows at the five-session horizon, the same six folds, the same per-company scaling and the same fixed XGBoost settings. After repeated posts were removed, the three subreddits held 664,748 posts: 287,326 from r/stocks, 238,910 from r/investing and 138,512 from r/StockMarket. The matching rule finds 26,812 company mentions in these titles, counting a title once for each company it names: TSLA 10,048, AAPL 5,810, MSFT 2,850, META 2,487, NVDA 2,108, AMD 1,828 and PLTR 1,681. Cardiff scored the 22,353 distinct titles behind those mentions; their polarity averages 0.055, and 13.2\% of them are clearly positive (above 0.5) and 11.1\% clearly negative (below $-0.5$). Because each row takes the previous session's social values within a seven-day look-back, 94.8\% of the test rows carry a social value, far above the 20\% the rule requires before C3 counts as testable.
+
+Table~\ref{tab:c3-results} gives the four arms. The news-only arm~N reproduces the clean arm of the Gate~B run exactly (0.3152 at five sessions and 0.3428 at one session), which confirms that both runs saw the same rows and folds.
+
+\begingroup\small
+\begin{longtable}{L{0.10\textwidth}L{0.34\textwidth}L{0.12\textwidth}L{0.12\textwidth}L{0.20\textwidth}}
+\caption{C3 arms: macro-F1 at one and five sessions, and each arm's difference from the news-only arm at five sessions with its 95\% fold-bootstrap interval.}\label{tab:c3-results}\\\toprule
+Arm & Features & 1 session & 5 sessions & Difference from N, 5 sessions\\\midrule
+\endfirsthead
+\toprule
+Arm & Features & 1 session & 5 sessions & Difference from N, 5 sessions\\\midrule
+\endhead
+N & The eleven news and technical features & 0.3428 & 0.3152 & Reference arm\\
+NS & N plus social polarity, social volume z-score and three-session social momentum & 0.3298 & 0.3131 & -0.0021 [-0.0125, +0.0079]\\
+NSD & NS plus news minus social polarity (the primary test) & 0.3304 & 0.3096 & -0.0055 [-0.0136, +0.0024]\\
+NDT & N plus news polarity against the five-session price trend & 0.3346 & 0.3072 & -0.0080 [-0.0127, -0.0033]\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The primary test compares NSD with N at five sessions. Adding the social features and their disagreement with the news changes macro-F1 by $-0.0055$, and the 95\% interval runs from $-0.0136$ to $+0.0024$. The rule counts C3 as adding value only if that interval lies wholly above zero, so the outcome is \textbf{no measurable value on this data}. The secondary comparisons point the same way. The divergence term adds nothing over the social features alone ($-0.0034$, interval $-0.0105$ to $+0.0035$), and the news-against-trend feature is slightly worse than news only ($-0.0080$, interval $-0.0127$ to $-0.0033$). At one session the social features lower macro-F1 by $0.0131$ (interval $-0.0211$ to $-0.0059$): with no real signal, extra noisy inputs give the model more to overfit. Calibration does not change either: the temperature-calibrated Brier score stays at about 0.666 for every arm, the value of a forecast that gives each class one third. The checks that make the null result trustworthy still hold, because the canary fires and both permuted-label controls stay at chance in the same data (Section~\ref{sec:gate-b-panel}).
+
+C3 therefore stands as a pre-registered null result: news and social discussion were scored separately, their disagreement was tested under a rule fixed before the result, and on 2018--2023 data for seven large companies it does not help predict the volatility-scaled five-session move. Following the rule's serving clause, the divergence features stay out of the served engine. Iteration~3 reruns C3 under rule version~1, with r/wallstreetbets added once its download is complete, as a separate run, and adds human labels for Reddit titles to check how well Cardiff reads them (Chapter~\ref{chap:remaining}).

@@ -1,6 +1,6 @@
 \chapter{Detailed Requirements Traceability}
 \label{app:requirements}
-Table~\ref{tab:traceability} maps each Mid-1 requirement to the function that implements it and to a named regression test. It shows where each requirement is built and tested. It does not measure scientific quality, which Chapter~\ref{chap:testing} reports, or participant acceptance, which is planned for Iteration 4 (Chapter~\ref{chap:remaining}).
+Table~\ref{tab:traceability} maps each Mid-1 requirement to the function that implements it and to a named regression test, and Table~\ref{tab:traceability-it2} does the same for the Iteration 2 requirements. They show where each requirement is built and tested. They do not measure scientific quality, which Chapter~\ref{chap:testing} reports, or participant acceptance, which is planned for Iteration 4 (Chapter~\ref{chap:remaining}).
 \begingroup\small
 \begin{longtable}{L{0.13\textwidth}L{0.39\textwidth}L{0.37\textwidth}}
 \caption{Functional requirement, implementation and regression traceability.}\label{tab:traceability}\\
@@ -30,31 +30,64 @@ MID-FR-19 & \nolinkurl{fit_temperature; softmax_temperature} & \nolinkurl{test_c
 MID-FR-20 & \nolinkurl{score_profile} & \nolinkurl{test_thirteen_published_item_scores_have_exact_minimum_and_maximum}\\
 \bottomrule\end{longtable}
 \endgroup
-The machine-readable matrix is \nolinkurl{code/docs/requirements_traceability_v2.json}.
+The machine-readable matrix of the Mid-1 IDs is \nolinkurl{code/docs/requirements_traceability_v2.json}.
+
+\keepspace{.3\textheight}
+\section{Iteration 2 Requirements}
+Every Iteration 2 requirement is implemented and passes its named tests: the 34 panel and canary tests and the 70 service tests (Chapter~\ref{chap:testing}). The status column names the related work that later iterations finish. Paths in the implementation column are relative to \nolinkurl{code/src/investify/} unless they start with \nolinkurl{code/}, \nolinkurl{deploy/} or \nolinkurl{.github/}.
+\begingroup\small
+\begin{longtable}{L{0.12\textwidth}L{0.25\textwidth}L{0.36\textwidth}L{0.17\textwidth}}
+\caption{Iteration 2 requirement, implementation, test and status traceability.}\label{tab:traceability-it2}\\
+\toprule ID & Implementation & Named checks & Status\\\midrule
+\endfirsthead
+\toprule ID & Implementation & Named checks & Status\\\midrule
+\endhead
+IT2-FR-01 & \nolinkurl{NYSEActualCloseCalendar.session_for} (\nolinkurl{panel/calendar.py}) & \nolinkurl{test_half_day_afternoon_maps_to_the_next_session; test_half_day_morning_and_the_exact_close; test_study_window_has_twelve_early_closes_all_at_1300; test_normal_sessions_still_close_at_1600} & Implemented; also runs in the CI canary job\\
+IT2-FR-02 & \nolinkurl{label_changes} (\nolinkurl{panel/audit.py}); adjusted bars in \nolinkurl{load_audited_inputs} & \nolinkurl{test_dividend_label_changes_are_counted} & Implemented\\
+IT2-FR-03 & \nolinkurl{audit_company}, \nolinkurl{split_dates} (\nolinkurl{panel/audit.py}); \nolinkurl{read_pages}, \nolinkurl{news_frame} (\nolinkurl{panel/data.py}) & \nolinkurl{test_audit_flags_a_missing_session_midnight_rows_and_thin_years; test_split_dates_come_from_the_vendor_factor_and_are_checked; test_pages_with_a_changed_payload_are_refused; test_news_counts_duplicates_untagged_and_the_later_time} & Implemented; all seven companies admitted\\
+IT2-FR-04 & \nolinkurl{panel_purged_walk_forward} (\nolinkurl{panel/splits.py}) & \nolinkurl{test_panel_folds_keep_each_date_whole_and_purge_label_overlap; test_one_company_reproduces_the_mid1_splitter} & Implemented\\
+IT2-FR-05 & \nolinkurl{scale_per_company} (\nolinkurl{panel/harness.py}) & \nolinkurl{test_scaling_is_per_company_with_a_pooled_fallback} & Implemented\\
+IT2-FR-06 & \nolinkurl{PANEL_ARMS}, \nolinkurl{run_panel_arm} (\nolinkurl{panel/harness.py}) & \nolinkurl{test_canary_leaks_and_the_controls_do_not_on_a_market_with_no_signal} & Implemented\\
+IT2-FR-07 & \nolinkurl{evaluate}, \nolinkurl{calibration_by_fold} (\nolinkurl{panel/gate_b.py}); \nolinkurl{fit_temperature} (\nolinkurl{panel/calibration.py}) & \nolinkurl{test_gate_b_is_not_passed_without_signal_and_reports_every_part; test_panel_temperature_matches_the_frozen_fit_and_accepts_shared_dates} & Implemented; Gate B not passed on the panel\\
+IT2-FR-08 & Job \texttt{leakage-canary} in \nolinkurl{.github/workflows/mideval-evidence.yml}; \nolinkurl{assert_canary_fires} & \nolinkurl{test_canary_fires_and_the_clean_arm_does_not; test_the_check_fails_when_the_leak_is_removed; test_the_synthetic_market_is_large_enough_and_fixed} & Implemented; hosted runs in Section~\ref{sec:it2-deployment}\\
+IT2-FR-09 & \nolinkurl{match_companies}, \nolinkurl{social_session_features}, \nolinkurl{add_c3_features} (\nolinkurl{panel/social.py}) & \nolinkurl{test_matching_rule; test_snapshot_reader_deduplicates_posts_found_twice; test_social_features_use_only_the_prior_session_and_divergence_formulas} & Implemented; the four-subreddit rerun under rule version~1 is in Iteration 3\\
+IT2-FR-10 & \nolinkurl{create_app} (\nolinkurl{service/app.py}) over \nolinkurl{record_view}, \nolinkurl{verify_view}, \nolinkurl{explain_view} and \nolinkurl{risk_view} & \nolinkurl{test_record_view_for_every_recorded_session; test_explain_view_for_every_recorded_session; test_verify_view_for_clean_and_corrupted_explanations; test_page_script_health_and_metadata_routes_match_byte_for_byte} & Implemented; the verifier's non-finite-number fix is in Iteration 3\\
+IT2-FR-11 & The copy list of \nolinkurl{code/Dockerfile} and \nolinkurl{code/.dockerignore} & \nolinkurl{test_only_identifiers_dates_hashes_and_the_notice_are_text; test_the_real_context_is_only_the_copied_files; test_the_image_copies_exactly_the_files_the_service_reads} & Implemented\\
+IT2-NFR-01 & \nolinkurl{ServiceGuard} (\nolinkurl{service/middleware.py}); \nolinkurl{Authenticator} (\nolinkurl{service/credentials.py}) & \nolinkurl{test_health_is_open_and_every_other_route_needs_credentials; test_wrong_or_malformed_credentials_are_refused; test_basic_credentials_open_the_page_and_api_and_keys_open_the_api} & Implemented\\
+IT2-NFR-02 & \nolinkurl{hash_password}, \nolinkurl{hash_api_key}, \nolinkurl{CredentialStore.from_environment} (\nolinkurl{service/credentials.py}) & \nolinkurl{test_hash_round_trip_uses_a_fresh_salt_and_the_owasp_iteration_count; test_api_keys_compare_every_entry_in_constant_time; test_unknown_users_cost_one_key_derivation_like_known_users} & Implemented\\
+IT2-NFR-03 & \nolinkurl{ServiceSettings} (\nolinkurl{service/settings.py}); \nolinkurl{main} (\nolinkurl{service/__main__.py}) & \nolinkurl{test_production_is_the_default_and_refuses_to_start_without_credentials; test_create_app_refuses_production_without_credentials; test_entry_point_exits_before_binding_without_credentials} & Implemented\\
+IT2-NFR-04 & \nolinkurl{TokenBucketLimiter}, \nolinkurl{client_key} (\nolinkurl{service/ratelimit.py}) & \nolinkurl{test_requests_past_the_rate_limit_get_429_with_retry_after; test_failed_sign_ins_lock_out_only_the_failing_client; test_burst_then_refill_at_the_configured_rate} & Implemented\\
+IT2-NFR-05 & \nolinkurl{read_json_body}, \nolinkurl{validate_request} (\nolinkurl{service/app.py}) & \nolinkurl{test_body_size_and_content_type_limits; test_deeply_nested_json_is_refused_instead_of_failing; test_unknown_fields_are_refused_with_the_field_named} & Implemented\\
+IT2-NFR-06 & \nolinkurl{SECURITY_HEADERS} (\nolinkurl{service/middleware.py}); \nolinkurl{page_policy} (\nolinkurl{service/app.py}) & \nolinkurl{test_security_headers_are_on_every_response; test_page_policy_allows_exactly_the_page_scripts; test_production_disables_documentation_routes} & Implemented\\
+IT2-NFR-07 & The request log of \nolinkurl{ServiceGuard} (\nolinkurl{service/middleware.py}) & \nolinkurl{test_logs_hold_no_bodies_query_values_or_credentials; test_unexpected_errors_answer_500_without_details} & Implemented\\
+IT2-NFR-08 & \nolinkurl{code/Dockerfile}; \nolinkurl{deploy/azure-vm/compose.yaml}; \nolinkurl{.github/workflows/service-image.yml} & \nolinkurl{test_base_image_user_port_health_and_command; test_secrets_raw_data_caches_and_weights_never_enter_the_context; test_compose_isolates_the_service_behind_caddy; test_the_image_workflow_never_pushes} & Implemented; the first deployment is in Section~\ref{sec:it2-deployment}\\
+\bottomrule\end{longtable}
+\endgroup
 
 \section{Transparency Acceptance Tests}
 MID-FR-21 uses \nolinkurl{test_onboarding_precedes_the_decision_and_discloses_purpose_risks_and_status}. MID-FR-22 uses \nolinkurl{test_each_walkthrough_step_has_advisory_date_horizon_and_limits}. MID-FR-23 uses \nolinkurl{test_walkthrough_renders_only_the_selected_step}, \nolinkurl{test_abstaining_explanation_and_fallback_keep_policy_outcome}, and independent prose/payload policy tests.
 \keepspace{.3\textheight}
-\section{Proposal FR-1--FR-15 to Mid-1 Mapping}
+\section{Proposal FR-1--FR-15 Mapping}
+Table~\ref{tab:proposal-fr-mapping} maps the proposal's fifteen functional requirements to the Mid-1 and Iteration 2 IDs. Each row states what is implemented now and, for any part still to come, the iteration that delivers it.
 \begingroup\small
-\begin{longtable}{L{.08\textwidth}L{.32\textwidth}L{.22\textwidth}L{.27\textwidth}}
-\caption{Proposal requirements FR-1 to FR-15: Mid-1 mapping, status and remaining work.}\label{tab:proposal-fr-mapping}\\\toprule ID & Proposal requirement & Mid-1 mapping & Status / remaining work\\\midrule
+\begin{longtable}{L{.08\textwidth}L{.24\textwidth}L{.21\textwidth}L{.37\textwidth}}
+\caption{Proposal requirements FR-1 to FR-15: Mid-1 and Iteration 2 mapping, status and remaining work.}\label{tab:proposal-fr-mapping}\\\toprule ID & Proposal requirement & Mapping & Status / remaining work\\\midrule
 \endfirsthead
-\toprule ID & Proposal requirement & Mid-1 mapping & Status / remaining work\\\midrule
+\toprule ID & Proposal requirement & Mapping & Status / remaining work\\\midrule
 \endhead
-FR-1 & Append-only dual timestamps/dedup & MID-FR-01, 07; store/ingest tests & Partial: code and tests exist; vendor times may differ from first publication, so news counts from its later creation or update time; Iteration 2 audits added companies\\
-FR-2 & Session and continuous-window mapping & MID-FR-07; calendar tests & Partial: both calendars are implemented and unit-tested; the 24-hour calendar is tested on five crypto assets, using prices only, in Iteration 4\\
-FR-3 & Strict backward as-of join and controls & MID-FR-07; causality/split controls & Partial: Gate A partly met (Section~\ref{sec:gates}); every new experiment repeats the controls (Chapter~\ref{chap:remaining})\\
-FR-4 & Training-fold normalization & MID-FR-13; scientific scaling & Implemented in the engine and, separately, in the comparison score\\
-FR-5 & Calibrated five-session decision & MID-FR-01, 19 & Partial: class and probabilities exist; calibration gives no usable confidence, so real cases show Observe; Gate B is re-evaluated in Iteration 2\\
+FR-1 & Append-only dual timestamps/dedup & MID-FR-01, 07; IT2-FR-03; store/ingest tests & Implemented for the saved data: each download is a new dated snapshot whose pages keep their checksums, duplicates are counted and removed, and news counts from the later of its creation and update times; the six added companies passed the audit in Iteration 2. The nightly ingest is timed in Iteration 3 (NFR-7)\\
+FR-2 & Session and continuous-window mapping & MID-FR-07; IT2-FR-01; calendar tests & Partial: both calendars are implemented and unit-tested, and the session calendar cuts news off at each session's actual close; the 24-hour calendar is tested on five crypto assets, using prices only, in Iteration 4\\
+FR-3 & Strict backward as-of join and controls & MID-FR-07; IT2-FR-04, 06; causality/split controls & Partial: on the seven-company panel both permuted-label controls pass and the canary is caught, but the 5-session clean arm still scores below chance (lift $-0.0156$, Section~\ref{sec:it2-panel}); every later experiment repeats the controls, up to the full evaluation of Iteration 4 (Chapter~\ref{chap:remaining})\\
+FR-4 & Training-fold normalization & MID-FR-13; IT2-FR-05; scientific scaling & Implemented in the engine, separately in the comparison score, and per company on the panel\\
+FR-5 & Calibrated five-session decision & MID-FR-01, 19; IT2-FR-07 & Partial: class and probabilities exist; Gate B, re-evaluated on the seven-company panel, is not passed (Section~\ref{sec:gate-b-panel}), so real cases show Observe; the full evaluation and horizon sweep follow in Iteration 4\\
 FR-6 & Additive TreeSHAP & MID-FR-02; XGBoost recomputation and additivity check & Implemented on the saved decision records\\
-FR-7 & Restrictive capacity/tolerance tier & MID-FR-12, 20 & Implemented: scores the published Grable--Lytton scale, which its authors validated on a different population; Iteration 2 reviews the question wording\\
+FR-7 & Restrictive capacity/tolerance tier & MID-FR-12, 20 & Implemented: scores the published Grable--Lytton scale, which its authors validated on a different population; the thirteen questions were rewritten in plain words in Iteration 2 with unchanged scoring (Section~\ref{sec:it2-risk-wording}); participants test the wording in the Iteration 4 acceptance sessions\\
 FR-8 & Verified explanations over 200 cases & MID-FR-03--05, 23 & Partial: all 744 template explanations of the temperature records pass the checker; the 200-case study of generated explanations follows the prompted explainer in Iteration 3\\
 FR-9 & Per-claim score/report & MID-FR-03--05 & Implemented for supported claims\\
-FR-10 & Controls on every evaluation and CI & MID-FR-07; leakage canary tests & Partial: CI runs the software tests but not the full experiments; every new experiment repeats the timing and canary controls, and Iteration 2 adds the canary test to CI so the build fails if it stops firing (Chapter~\ref{chap:remaining})\\
-FR-11 & Live/backtest parity with a pinned clock & Not part of Mid-1 & Planned: parity test of the service in Iteration 3\\
-FR-12 & Feed/history degraded state & MID-FR-01, 07, 11 & Partial: invalid or missing saved inputs are refused; fault injection and degraded operation are Iteration 3\\
-FR-13 & Persist model version, data hash and timestamps & MID-FR-01, 11, 18, 19 & Implemented: saved records name their model and data versions, and recomputing them reproduces the saved scores; the Iteration 2 service must also store them\\
-FR-14 & Notice/horizon on every response & MID-FR-21--23 & Implemented in the current walkthrough; the Iteration 2 service must also show them\\
-FR-15 & Install by a person outside team & Setup and extraction checks & Partial: CI unpacks and checks the source bundle in a clean folder; installation by someone outside the team is planned for Iteration 4\\
+FR-10 & Controls on every evaluation and CI & MID-FR-07; IT2-FR-06, 08; leakage canary tests & Implemented: the CI job \texttt{leakage-canary} fails the build if the canary stops firing, and every experiment repeats the timing and canary controls on its own data and records them in its receipt\\
+FR-11 & Live/backtest parity with a pinned clock & IT2-FR-10 (service and demonstration parity) & Partial: the service answers exactly as the demonstration server for all 372 recorded sessions; live-versus-backtest parity with a pinned clock is tested in Iteration 3\\
+FR-12 & Feed/history degraded state & MID-FR-01, 07, 11; IT2-NFR-07 & Partial: invalid or missing saved inputs are refused, and the service answers unexpected errors without details; fault injection and degraded operation are Iteration 3\\
+FR-13 & Persist model version, data hash and timestamps & MID-FR-01, 11, 18, 19; IT2-FR-10 & Implemented: saved records name their model and data versions, and recomputing them reproduces the saved scores; the service serves those records unchanged, its \texttt{/health} route reports the SHA-256 of the demonstration source files, and every Iteration 2 receipt records its rule files' checksums and commits\\
+FR-14 & Notice/horizon on every response & MID-FR-21--23; IT2-FR-10 & Implemented: the walkthrough shows them, and the service's record responses carry the horizon and the advisory notice, byte-identical to the demonstration server\\
+FR-15 & Install by a person outside team & Setup and extraction checks; IT2-NFR-08 & Partial: CI unpacks and checks the source bundle in a clean folder, and the image workflow builds and runs the service container from a clean checkout; installation by someone outside the team is planned for Iteration 4\\
 \bottomrule\end{longtable}\endgroup

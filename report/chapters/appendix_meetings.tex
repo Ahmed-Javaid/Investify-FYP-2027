@@ -1,8 +1,8 @@
 \chapter{Meeting and Progress Evidence}
 \label{app:meetings}
-This appendix gives evidence of the project's progress that a reader can check: each milestone with the commit, pull request, automated check or result file behind it (Table~\ref{tab:progress}), and the action taken on each point of the supervisor's review in October 2026 (Table~\ref{tab:review-actions}). The group meets the supervisor weekly, as the FYP Handbook requires. Further meeting records are with the supervisor, who keeps the group's meeting and attendance record on the FYP Tracking/Monitoring Form (FYP Handbook, p.~24).
+This appendix gives evidence of the project's progress that a reader can check: each milestone with the commit, pull request, automated check or result file behind it (Table~\ref{tab:progress}), and the action taken on each point of the supervisor's review in October 2026, kept as the record of that review (Table~\ref{tab:review-actions}). The group meets the supervisor weekly, as the FYP Handbook requires. Further meeting records are with the supervisor, who keeps the group's meeting and attendance record on the FYP Tracking/Monitoring Form (FYP Handbook, p.~24).
 \section{Progress Milestones}
-Dates are Pakistan time. A run number identifies one execution of the automated checks on GitHub Actions and can be opened from the Actions page of the repository where it ran. Runs from 19 October 2026 onwards ran on the team repository; the earlier runs and pull request~\#1 ran on Ahmed Javaid's development repository (\url{https://github.com/Ahmed-Javaid/Investify-FYP-2027}), whose history was merged into the team repository on 19 October. Folders are under \nolinkurl{code/artifacts/} unless they begin with \nolinkurl{evidence/}.
+Dates and commit times are Pakistan time, as Git records them. A run number identifies one execution of the automated checks on GitHub Actions and can be opened from the Actions page of the repository where it ran. Runs from 19 October 2026 onwards ran on the team repository; the earlier runs and pull request~\#1 ran on Ahmed Javaid's development repository (\url{https://github.com/Ahmed-Javaid/Investify-FYP-2027}), whose history was merged into the team repository on 19 October. Folders are under \nolinkurl{code/artifacts/} unless they begin with \nolinkurl{evidence/}.
 \begingroup\small
 \begin{longtable}{L{.13\textwidth}L{.47\textwidth}L{.30\textwidth}}
 \caption{Dated progress milestones and the evidence behind each.}\label{tab:progress}\\\toprule Date & Milestone & Evidence\\\midrule
@@ -20,6 +20,17 @@ Dates are Pakistan time. A run number identifies one execution of the automated 
 20 Oct 2026 & The supervisor's review answered in v1.2 (Table~\ref{tab:review-actions}), including a new sensitivity check of the temperature limit and the required-confidence line & Commits \texttt{372c015} and \texttt{37ec3ca}; \nolinkurl{evidence/policy_temperature_sensitivity_20261020.json}\\
 20 Oct 2026 & Proposal-defence and mid-evaluation material added to main; all five checks passed & Commits \texttt{690a1df}, \texttt{3e40d14}; run 39369668831\\
 22 Oct 2026 & Report and slides v1.3: progress evidence in this appendix, the commit history (Section~\ref{sec:commit-evidence}) and the fifteen-slide allocation, with every open item given the iteration that completes it & Branch \texttt{mid1-supervisor-items}; \nolinkurl{evidence/handbook_report_delivery_20261022v13c.json}\\
+15 Nov 2026, 16:39 & Iteration 2 rules fixed before any Iteration 2 data or result: the company audit, Gate~B and the first C3 rule, with four subreddits & Commit \texttt{e9d4a33}; \nolinkurl{code/config/protocols/}\\
+15 Nov 2026 & News cut off at each session's actual close; the canary test added to CI as the job \texttt{leakage-canary}; downloaders for the companies and the Reddit titles; the company audit code & Commits \texttt{7927930}, \texttt{85c21c4}, \texttt{7e42d30}, \texttt{3ebce6a}\\
+15 Nov 2026, 16:58 & Three Gate~B details settled before any panel result: the PLTR scaling fallback, the panel temperature fit and the permutation seed & Commit \texttt{a3221b4}\\
+15 Nov 2026 & Panel harness, permuted-label controls and Gate~B code; Reddit downloader fixes; C3 features and runners & Commits \texttt{d693842}; \texttt{296bb4f}, \texttt{f3886e4}; \texttt{8992161}, \texttt{28d14f2}, \texttt{d4d50bc}\\
+15 Nov 2026 & Company download and audit: all seven companies admitted; the runners' input window fixed before any result & Commits \texttt{df89fec}, \texttt{78fee2a}; \nolinkurl{evidence/company_audit_20261115.json}\\
+15 Nov 2026 & Risk questions rewritten in plain words; the FastAPI service, its access control, the container and the deployment files & Commits \texttt{4b132ae}, \texttt{0a16d28}; \nolinkurl{evidence/risk_wording_review_20261115.json}\\
+15 Nov 2026, 18:13 & Gate~B run on the seven-company panel: not passed & Commit \texttt{f4e70ac}; \nolinkurl{evidence/panel_gate_b_20261115_run01.json}; \nolinkurl{scientific_runs/panel7_actualclose_divadj_20261115_run01/}\\
+15 Nov 2026 & Deployment template renamed and the CI checkout inventory refreshed & Commit \texttt{aff3c71}\\
+29 Nov 2026, 16:49 & C3 rule version 2, without r/wallstreetbets, fixed before any Reddit title was scored & Commit \texttt{919d939}\\
+29 Nov 2026 & C3 runner and the Reddit download receipt; the C3 run: no measurable value & Commits \texttt{56f626a}, \texttt{3abe24a}, \texttt{acccd60}; \nolinkurl{evidence/reddit_download_20261129.json}; \nolinkurl{scientific_runs/c3_reddit3_20261129_run01/}\\
+Dec 2026 & Report and slides v2.0 for the FYP-1 final, with the pushed branch and its hosted checks & Branch \texttt{iteration2}; Section~\ref{sec:it2-deployment}\\
 \bottomrule\end{longtable}\endgroup
 \clearpage
 \section{Actions from the Supervisor's Review}
@@ -30,12 +41,12 @@ Dates are Pakistan time. A run number identifies one execution of the automated 
 \toprule Review point & Action taken & Where\\\midrule
 \endhead
 Recheck the diagrams & Diagrams redrawn in standard notation to match the code (UML for the use case, class, sequence, activity, state and deployment diagrams), and every figure referred to in the text & Chapters~4 to~6; Appendix~\ref{app:diagrams}\\
-Evaluation matrix and its slide & For every metric, including the leakage checks: the target, the value achieved and whether it is met & Table~\ref{tab:metrics-matrix}; slide~8\\
-What a user can and cannot do & A table of what the prototype lets a user do, and each limit with its reason & Table~\ref{tab:user-scope}; slide~14\\
+Evaluation matrix and its slide & For every metric, including the leakage checks: the target, the value achieved and whether it is met & Table~\ref{tab:metrics-matrix}; slide~8 of the Mid-1 deck\\
+What a user can and cannot do & A table of what the prototype lets a user do, and each limit with its reason & Table~\ref{tab:user-scope}; slide~14 of the Mid-1 deck\\
 Objective model restraints & Each constraint with its evidence and why it matters, and a sensitivity check of the temperature limit and the required-confidence line & Table~\ref{tab:constraints}; Section~\ref{sec:sensitivity}\\
-More graphics than text & Charts of the results, a walk-forward diagram and a timeline added; slide~10 shows the leakage results as a chart & List of Figures\\
+More graphics than text & Charts of the results, a walk-forward diagram and a timeline added; slide~10 of the Mid-1 deck shows the leakage results as a chart & List of Figures\\
 Clear terms & A glossary, a complete list of abbreviations, and acronyms spelled out where they first appear & Glossary; List of Abbreviations\\
 Overview of the report & The whole report rewritten in plain wording & Whole report\\
-Work division and commit history & Each member's responsibilities, contribution and commit evidence & Chapter~8\\
+Work division and commit history & Each member's responsibilities, contribution and commit evidence & Chapter~\ref{chap:development}\\
 Meeting form & Progress evidence in this appendix; further meeting records are with the supervisor & This appendix\\
 \bottomrule\end{longtable}\endgroup

@@ -93,23 +93,23 @@ Approved with Minor Modifications. The exact feedback is kept in the
 
 | ID | Request | Current response and next step |
 | --- | --- | --- |
-| PF-01 | Contribution clarity | Partial: C1 (leakage harness), C2 (claim verifier) and C3 (divergence study) are separated from imported components; the closest-work comparison and evaluation status are in report Section 2.5. Next: C3 runs in Iteration 2 (FYP-1 final). |
+| PF-01 | Contribution clarity | Closed: C1 (leakage harness), C2 (claim verifier) and C3 (divergence study) are separated from imported components; the closest-work comparison and evaluation status are in report Section 2.5. C3 ran in Iteration 2 under rules fixed before its data and is reported as a null result: no measurable value (NSD minus N -0.0055, interval [-0.0136, +0.0024]). The four-subreddit rerun follows in Iteration 3. |
 | PF-02 | LLM benefit | Partial: inputs/outputs, permitted claims, illustrative example and comparison plan are defined. Next: the prompted LLM at Mid-2 (Iteration 3); its benefit to users and QLoRA in Iteration 4. |
-| PF-03 | Technical/sentiment explanation | Partial: all eleven values, definitions and contributions are shown and checked; conflicts and missing social data are explained. Next: social divergence features in Iteration 2, free-prose checking in Iteration 3. |
+| PF-03 | Technical/sentiment explanation | Closed: all eleven values, definitions and contributions are shown and checked; conflicts and missing social data are explained; the C3 social and divergence features are defined and tested (12 tests), with a coverage rule for missing social values. Free-prose checking of the prompted explainer follows in Iteration 3. |
 | PF-04 | Refined problem | Closed: retail workflow, confidence, records, leakage and unchecked fluent text are described in report Section 1.2. |
 | PF-05 | Model clarity | Closed: FinBERT for news, Cardiff and CryptoBERT compared for social posts, the assistant teacher, the Phi-3-mini student and the Mistral fallback, with exact versions and licences in the report's model inventory. |
-| PF-06 | Metrics | Partial: each metric's definition, threshold and evaluation set is stated, measured or scheduled. Next: explanation and NFR measurements in Iteration 3, the full evaluation in Iteration 4. |
+| PF-06 | Metrics | Partial: each metric's definition, threshold and evaluation set is stated, measured or scheduled; Gate B's four conditions are measured on seven companies (not passed). Next: explanation and NFR measurements in Iteration 3, the full evaluation in Iteration 4. |
 | PF-07 | Improved PoC | Closed: full profile, independent checks, rejection of six kinds of deliberate error, checked recovery and stale-state reset are demonstrated. |
-| PF-08 | Transparency | Partial: onboarding, per-step status/date/confidence/limits and the Observe headline are in place. Next: user comprehension is measured in the Iteration 4 acceptance sessions. |
+| PF-08 | Transparency | Partial: onboarding, per-step status/date/confidence/limits and the Observe headline are in place, and the thirteen risk questions were rewritten in plain words in Iteration 2 (presenter UI 19/19, legacy UI 24/24). Next: user comprehension is measured in the Iteration 4 acceptance sessions. |
 | PF-09 | Market understanding | Closed: price formation/drivers, eleven formulas, news absorption, regimes and corporate actions connect to design in the market-background section. |
 
 ## Iterations and committee requirements
 
 | Checkpoint (handbook week) | Commitment | Current position |
 | --- | --- | --- |
-| Mid-1, week 8 (proposal week 7) | Data/calendar/features, social selection, baseline/leakage and thin UI. | Delivered: NVDA prices and news with two calendars, eleven features, the Cardiff/CryptoBERT comparison, the leakage harness and canary, and the walkthrough viewer; the engine, calibration diagnosis, SHAP and claim checker were also built early (report Chapters 6 to 8). |
-| Final-1, week 15, about 23-29 November 2026 (proposal week 12) | Engine/calibration/SHAP, divergence, service and deployment. | Iteration 2: audited companies, the divergence ablation (C3), the FastAPI service and first deployment, the canary test in CI and the Gate B re-evaluation. |
-| Mid-2, spring week 8 (proposal week 18) | Prompted explainer/data, measured NFRs, parity/degraded operation and acceptance preparation. | Iteration 3: the verifier, template and fallback path already run; this iteration adds the prompted Phi-3-mini explainer with free-prose checking, the NFR, parity and fault-injection tests, human labels and the acceptance-study preparation. |
+| Mid-1, week 8 (proposal week 7) | Data/calendar/features, social selection, baseline/leakage and thin UI. | Delivered: NVDA prices and news with two calendars, eleven features, the Cardiff/CryptoBERT comparison, the leakage harness and canary, and the walkthrough viewer; the engine, calibration diagnosis, SHAP and claim checker were also built early (report Chapters 6, 8 and 9). |
+| Final-1, week 15, about 23-29 November 2026 (proposal week 12) | Engine/calibration/SHAP, divergence, service and deployment. | Delivered (report v2.0, Iteration 2): all six candidate companies and NVDA admitted by the audit; Gate B re-evaluated on the seven-company panel and not passed (XGBoost 0.3152 against 0.3308 random and 0.2883 linear); C3 run under rule version 2 with no measurable value; the FastAPI service with access control, threat model, terms table, container and Azure VM files (70 service tests), with its first deployment in the report's deployment section; the leakage-canary CI job; the actual-close cutoff, dividend adjustment and plain-language risk questions. |
+| Mid-2, spring week 8 (proposal week 18) | Prompted explainer/data, measured NFRs, parity/degraded operation and acceptance preparation. | Iteration 3: the verifier, template and fallback path already run; this iteration adds the prompted Phi-3-mini explainer with free-prose checking (Gate C), the NFR, parity and fault-injection tests on the deployed service, human labels with Cohen's kappa for the benchmark and Reddit titles, the r/wallstreetbets download with the C3 rerun under rule version 1, the verifier's non-finite-number fix, the staleness gate and the acceptance-study preparation. |
 | Final-2, spring week 15 (proposal week 24) | QLoRA comparison, broad evaluation, participant sessions, external installation. | Iteration 4: the QLoRA comparison, the full evaluation and horizon sweep, the crypto harness test, sessions with 6-8 participants and a finance-faculty reviewer, and an installation by someone outside the team. |
 
 The committee describes Mid-1 around week eight: supervisor-only, formative,
@@ -117,6 +117,15 @@ The committee describes Mid-1 around week eight: supervisor-only, formative,
 proposal actions 10, iteration progress 10, demo 25, requirements 10, design 15,
 repository/member evidence 10, tests 10, presentation/ownership 10. Report review
 is separate; no fixed whole-FYP implementation percentage is set for Mid-1.
+
+The FYP-1 final is an integration readiness gate. Form 5 marks the report: report
+matches system 5, requirements and traceability 15, design artefacts 20,
+implementation and reproducibility 20, testing evidence 20 (inputs, expected and
+actual results, bugs and fixes, edge cases), R&D continuation and FYP-2 evaluation
+plan 10, and tool and GenAI disclosure 10. The Final-1 gate also asks for a test,
+deployment, rollback and handover plan with defect severity definitions and release
+criteria, and a timeline revised against actual progress; report Chapter 10 holds
+both, with the FYP-2 evaluation plan, and report Chapter 8 the test evidence.
 
 The [rubric](../sources/Mid_Eval/FYP-1-Mid-Assessment-Guidelines-and-Rubrics.pdf)
 and [handbook](../sources/BS-FYP-Handbook-2026_DRAFT.pdf) require appropriate

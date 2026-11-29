@@ -1,0 +1,41 @@
+% UML use-case diagram (Iteration 2). Oval titles match Section 4.3 (UC-01 to UC-09).
+% UC-08 and UC-09 are the research service's use cases added in Iteration 2.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,
+  uc/.style={draw,ellipse,align=center,inner sep=.3mm,minimum height=13mm,text width=31mm,font=\sffamily\fontsize{9}{10.5}\selectfont},
+  lbl/.style={font=\sffamily\scriptsize},
+  who/.style={font=\sffamily\footnotesize,align=center},
+  actor/.pic={\draw (0,5.8) circle (1.9); \draw (0,3.9)--(0,-1.6) (-4,1.9)--(4,1.9) (0,-1.6)--(-3.4,-6.8) (0,-1.6)--(3.4,-6.8);}]
+% system boundary
+\draw[rounded corners=2mm] (21,-12) rectangle (134,135);
+\node[font=\sffamily\footnotesize\bfseries] at (77.5,130) {Investify prototype: NVDA viewer and research service};
+% learner use cases, left column
+\node[uc] (u1) at (50,116) {\textbf{UC-01}\\Select a historical decision};
+\node[uc] (u2) at (50,98) {\textbf{UC-02}\\Inspect technical and news evidence};
+\node[uc] (u3) at (50,80) {\textbf{UC-03}\\Complete the risk profile};
+\node[uc] (u5) at (50,62) {\textbf{UC-05}\\Check an explanation};
+\node[uc] (u6) at (50,40) {\textbf{UC-06}\\Inspect a recorded study};
+% included, extending, service and operator use cases, right column
+\node[uc] (u8) at (110,116) {\textbf{UC-08}\\Use the research service};
+\node[uc] (u4) at (110,80) {\textbf{UC-04}\\Apply the confidence policy};
+\node[uc] (ux) at (110,62) {\textbf{Extension of UC-05}\\Recover with a checked fallback};
+\node[uc] (u7) at (110,20) {\textbf{UC-07}\\Install and run the demo};
+\node[uc] (u9) at (110,2) {\textbf{UC-09}\\Deploy or roll back the service};
+% actors outside the boundary
+\pic at (8,86) {actor}; \node[who] at (8,97.5) {Learner};
+\pic at (8,30) {actor}; \node[who] at (8,19.5) {Supervisor};
+\pic at (143,112) {actor}; \node[who,font=\sffamily\scriptsize] at (143,99.5) {Signed-in\\user};
+\pic at (143,14) {actor}; \node[who,font=\sffamily\scriptsize] at (143,1.5) {Operator or\\group member};
+% associations: straight lines, each crossing the boundary once
+\foreach \u in {u1,u2,u3,u5,u6} \draw (12,86) -- (\u.west);
+\draw (12,30) -- (u6.west);
+\draw (139,114) -- (u8.east);
+\draw (139,16) -- (u7.east);
+\draw (139,12) -- (u9.east);
+% include and extend
+\draw[->,dashed] (u3.east) -- node[above,lbl] {\guillemotleft include\guillemotright} (u4.west);
+\draw[->,dashed] (ux.west) -- node[above,lbl] {\guillemotleft extend\guillemotright} (u5.east);
+\node[lbl,align=left,inner sep=1.5mm,inner xsep=2.8mm] (cond) at (110,45) {Condition: candidate rejected\\Extension point: verdict};
+\draw (cond.south west) -- (cond.north west) -- ($(cond.north east)+(-2,0)$) -- ($(cond.north east)+(0,-2)$) -- (cond.south east) -- cycle;
+\draw ($(cond.north east)+(-2,0)$) |- ($(cond.north east)+(0,-2)$);
+\draw[dashed] (cond.west) -| ($(ux.west)!.5!(u5.east)$);
+\end{tikzpicture}}

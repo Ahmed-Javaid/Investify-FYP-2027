@@ -1,7 +1,7 @@
 \chapter{Repository and Contribution Evidence}
 \label{app:repository}
 \section{Repository, Commit and CI Evidence}
-Repository: \url{https://github.com/Schwifty101/investify}, the team repository. Its automated checks run on every push to the main branch and on every pull request.
+Repository: \url{https://github.com/Schwifty101/investify}, the team repository. Its automated checks run on every push to the main branch and on every pull request: since Iteration 2, three test jobs on Ubuntu and on Windows (six checks) and then the delivery job, beside the service-image workflow. Section~\ref{sec:it2-deployment} gives the hosted checks of the Iteration 2 branch.
 \input{publication_evidence}
 \section{Demo Setup}
 Use Git and Python 3.11. Create a separate Python environment for the viewer, which only displays saved results, and install \nolinkurl{code/requirements-demo-runtime.txt}; do not install the scientific \nolinkurl{pyproject.toml} into it. From the repository root, run \nolinkurl{tools/restore_ci_checkout.py}, which puts back line endings that Git may change on checkout so that every reviewed file matches the fingerprint (hash) recorded for it, then enter this command on one line:
@@ -10,9 +10,11 @@ python -m streamlit run code/app/streamlit_app.py
  --server.address=127.0.0.1 --server.port=8507
  --theme.base=light --server.headless=true
 \end{verbatim}\end{quote}
-Open \url{http://127.0.0.1:8507} and keep the server terminal open. On the team's prepared demonstration laptop, \nolinkurl{tools/start_guided_demo.ps1} runs the same command. On another machine, run the command above, or give the script a prepared Python 3.11 with its \texttt{-PythonExe} option. If the port is occupied, choose another port; do not stop an unrelated process. The demonstration handout (\nolinkurl{docs/DEMONSTRATION.md}) lists every click, and the team guide (\nolinkurl{docs/TEAM_GUIDE.md}) covers setup.
+Open \url{http://127.0.0.1:8507} and keep the server terminal open. The research service of Iteration 2 needs its own Python 3.11 environment with \nolinkurl{code/requirements-service.txt}; \nolinkurl{docs/ENGINEERING.md} gives its commands and \nolinkurl{deploy/azure-vm/README.md} the steps for the virtual machine. On the team's prepared demonstration laptop, \nolinkurl{tools/start_guided_demo.ps1} runs the same command. On another machine, run the command above, or give the script a prepared Python 3.11 with its \texttt{-PythonExe} option. If the port is occupied, choose another port; do not stop an unrelated process. The demonstration handout (\nolinkurl{docs/DEMONSTRATION.md}) lists every click, and the team guide (\nolinkurl{docs/TEAM_GUIDE.md}) covers setup.
 \section{Scientific Reproduction}
 The leakage and engine study of 12 October 2026 is stored in \nolinkurl{code/artifacts/scientific_runs/alpaca_revision_conservative_20261012_run01}, and the temperature-calibration experiment of 13 October in \nolinkurl{code/artifacts/scientific_runs/temperature_calibration_20261013_run01}. The viewer and the CI re-read and check these saved results; downloading the news and prices again or re-running the publishers' sentiment models needs the separate scientific environment, the raw inputs and the model weights. The social-study plan, its reference labels, the model checkpoints and their outputs are stored unchanged, and new work is saved as new, dated runs.
+
+Iteration 2 adds the seven-company Gate~B run in \nolinkurl{code/artifacts/scientific_runs/panel7_actualclose_divadj_20261115_run01} and the C3 run in \nolinkurl{code/artifacts/scientific_runs/c3_reddit3_20261129_run01}, with their receipts \nolinkurl{evidence/panel_gate_b_20261115_run01.json} and \nolinkurl{evidence/c3_divergence_20261129_run01.json}. The company download and audit receipts are \nolinkurl{evidence/company_download_20261115.json} and \nolinkurl{evidence/company_audit_20261115.json}, the Reddit download receipt is \nolinkurl{evidence/reddit_download_20261129.json}, and the rule files are in \nolinkurl{code/config/protocols/}. The raw provider pages and Reddit posts stay Git-ignored because of their terms; the download scripts acquire them again, and the receipts record each page's fingerprint, so a new download can be compared with the original.
 \section{Local CI Commands}
 From \nolinkurl{code/}, choose new output directories:
 \begin{quote}\small\begin{verbatim}
@@ -20,8 +22,14 @@ python -B scripts/run_mid1_ci.py --job evidence
  --output ../evidence/NEW_evidence
 python -B scripts/run_mid1_ci.py --job streamlit-ui
  --output ../evidence/NEW_ui
+python -B -m pytest tests/test_ci_leak_canary.py
+ tests/test_panel_calendar.py tests/test_panel_audit.py
+ tests/test_panel_harness.py tests/test_panel_social.py
+ -v -p no:cacheprovider
+python -B -m unittest discover -s tests
+ -p "test_service_*.py" -v
 \end{verbatim}\end{quote}
-Each command is one line. Run the two local jobs one after the other, because each temporarily rewrites the shared file that records the source version (\nolinkurl{code/source_revision.json}) and then restores it. On GitHub Actions, each Windows and Ubuntu job runs in its own fresh copy of the repository. The fifth job, delivery, runs only when all four checks have passed on the same commit.
+Each command is one line. Run the two local jobs one after the other, because each temporarily rewrites the shared file that records the source version (\nolinkurl{code/source_revision.json}) and then restores it. The third command runs the 34 panel and canary tests with the pinned harness runtime (\nolinkurl{code/requirements-canary.txt}); the hosted \texttt{leakage-canary} job runs its first two files. The fourth runs the 70 service tests, of which 32 skip when FastAPI is not installed. On GitHub Actions, each Windows and Ubuntu job runs in its own fresh copy of the repository, and the delivery job runs only when all six test checks have passed on the same commit.
 \clearpage
 \keepspace{.3\textheight}
 \section{Document Control and Disclosures}
@@ -32,10 +40,10 @@ Each command is one line. Run the two local jobs one after the other, because ea
 \toprule Field & Value\\\midrule
 \endhead
 Project & Investify, F26-003\\
-Assessment & FYP-1 Mid-Evaluation, Fall 2026\\
+Assessment & FYP-1 Final Evaluation, Fall 2026\\
 Submission date & \submissiondate\\
 Batch/session & \batchsession\\
-Version & 1.3\\
+Version & 2.0\\
 Authors & Ahmed Javaid, Rafay Ul Haq, Soban Ahmad\\
 Supervisor & Mr. Irfan Ullah; no co-supervisor\\
 Source authority & Official F26 template and rubric, and the approved proposal slides; the project's concept document is reference material only\\

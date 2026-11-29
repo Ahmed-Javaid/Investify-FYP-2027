@@ -1,0 +1,297 @@
+% Iteration 2 chapter (FYP-1 final). Written by the report agent from the shared facts file.
+\chapter{Iteration 2: Design and Implementation}
+\label{chap:iteration2}
+Iteration 2 ends at the FYP-1 final evaluation, the last review of the first half of the final-year project (FYP). It widens the Mid-1 study of one company, NVIDIA (NVDA), to a panel of seven companies, re-evaluates Gate B on that panel, runs contribution C3 (the news and social divergence ablation) and puts the recorded demonstration behind an authenticated research service. Every rule that decides a result was committed to Git before that result existed, and the first rules before any Iteration 2 data was downloaded. The Mid-1 results (Section~\ref{sec:gates}) stay as they were recorded; this chapter says ``at Mid-1'' wherever it compares with them.
+
+\section{Iteration Objectives and Outcome}
+\label{sec:it2-overview}
+Six items were approved for Iteration 2. Table~\ref{tab:it2-items} gives each item, its outcome now and the files that hold its evidence. The six candidate companies are Apple (AAPL), Tesla (TSLA), Microsoft (MSFT), Meta Platforms (META), Advanced Micro Devices (AMD) and Palantir (PLTR). Continuous integration (CI) means the automated builds and tests that GitHub runs on the team's changes.
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.24\textwidth}L{.34\textwidth}L{.23\textwidth}L{.09\textwidth}}
+\caption{The six approved Iteration 2 items, their outcome and their evidence.}\label{tab:it2-items}\\\toprule Item & Outcome & Evidence & Section\\\midrule
+\endfirsthead
+\toprule Item & Outcome & Evidence & Section\\\midrule
+\endhead
+1. More companies whose news passes NVDA's timestamp audit & Done: all six candidates passed the audit and joined NVDA in a seven-company panel & \nolinkurl{evidence/company_audit_20261115.json}; rule \nolinkurl{company_audit_20261115_v1.yaml} & \ref{sec:it2-audit}\\
+2. News against social divergence ablation with a test plan fixed before it runs (C3) & Done: rule version~1 fixed on 15 November at 16:39; version~2 (three subreddits) fixed on 29 November at 16:49, before any title was scored. The run under version~2 found no measurable value (Section~\ref{sec:c3-results}) & \nolinkurl{c3_divergence_20261115_v1.yaml}, \nolinkurl{c3_divergence_20261129_v2.yaml}, \nolinkurl{evidence/reddit_download_20261129.json} & \ref{sec:c3}\\
+3. FastAPI service in a container and a first deployment, after a threat model, access control and a terms check & Service, access control, threat model, terms table, container and Azure virtual machine (VM) files done; the 70 service tests pass. Section~\ref{sec:it2-deployment} records the deployment & \nolinkurl{code/src/investify/service/}, \nolinkurl{code/Dockerfile}, \nolinkurl{deploy/azure-vm/} & \ref{sec:it2-service}\\
+4. Canary test in CI, so the build fails if the canary stops firing & Done: a new job, \texttt{leakage-canary}, runs on Ubuntu and Windows, and the delivery job waits for it & \nolinkurl{code/tests/test_ci_leak_canary.py}, \nolinkurl{code/requirements-canary.txt} & \ref{sec:it2-ci-canary}\\
+5. Re-evaluate Gate B & Done: Gate B is \textbf{not passed} & \nolinkurl{evidence/panel_gate_b_20261115_run01.json} & \ref{sec:gate-b-panel}\\
+6. News cutoff at each session's actual close, cash-dividend adjustment settled, risk-question wording reviewed & All three done & \nolinkurl{code/src/investify/panel/calendar.py}; the audit receipt; \nolinkurl{evidence/risk_wording_review_20261115.json} & \ref{sec:it2-data-rules}, \ref{sec:it2-risk-wording}\\
+\bottomrule\end{longtable}\endgroup
+The proposal's split of work assigns the items. Ahmed Javaid owns timing, the harness, CI and deployment: the data rules, the company audit, the panel harness, the CI canary job, the container and the deployment. Rafay Ul Haq owns the risk profile, sentiment and the interface: the risk-question rewrite, the C3 Reddit data and divergence features, and the FastAPI service with its access control. Soban Ahmad owns the engine, calibration, SHapley Additive exPlanations (SHAP) and the verifier: Gate B, with the engine, temperature calibration on the panel and the permuted-label controls in the Gate B rule. The rest of the chapter follows the order of the work: the rules first, then the data, the audit, the harness and Gate B, then C3, the service, the CI canary and the risk questions.
+
+\section{Rules Fixed Before Results}
+\label{sec:it2-rules}
+Iteration 2 wrote its deciding rules into files before it downloaded any data, and changed one of them later only through a new version committed before any result. The three rules, for the company audit, Gate B and C3 (the last in two versions), sit in \nolinkurl{code/config/protocols/}, and their Git commit times prove the order (Table~\ref{tab:it2-rules}). A rule file changes only through a new version that states its reason; the earlier version stays as written. Each runner loads a rule file only when its bytes match the committed version. The run's receipt then records the file's SHA-256 checksum (a 256-bit Secure Hash Algorithm fingerprint), the commit that fixed it and that commit's time (\texttt{load\_committed} in \nolinkurl{investify/panel/protocols.py}). A reader can therefore check from Git history that every rule existed before the result it decides.
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.29\textwidth}L{.19\textwidth}L{.42\textwidth}}
+\caption{Rule files fixed before data and results, with their commits (times in Pakistan time, +05:00).}\label{tab:it2-rules}\\\toprule Rule file & Commit and time & What it fixes\\\midrule
+\endfirsthead
+\toprule Rule file & Commit and time & What it fixes\\\midrule
+\endhead
+\nolinkurl{company_audit_20261115_v1.yaml} & \texttt{e9d4a33}, 15 Nov 2026, 16:39 & The news and price data rules and the six admission checks with their thresholds; fixed before any company data was downloaded\\
+\nolinkurl{gate_b_20261115_v1.yaml} & \texttt{e9d4a33}, 15 Nov 2026, 16:39 & The panel, folds, scaling, fixed model, baselines and calibration, the four pass conditions and what may not change after a result; fixed before any panel result\\
+Gate B amendments, same file & \texttt{a3221b4}, 15 Nov 2026, 16:58 & The PLTR scaling fallback, the panel temperature fit and the permutation seed; added before any panel headline was scored or any model trained\\
+\nolinkurl{c3_divergence_20261115_v1.yaml} & \texttt{e9d4a33}, 15 Nov 2026, 16:39 & Four subreddits (stocks, investing, StockMarket and wallstreetbets), the social features, the four arms, the primary test and the decision rules\\
+\nolinkurl{c3_divergence_20261129_v2.yaml} & \texttt{919d939}, 29 Nov 2026, 16:49 & Version~1 without r/wallstreetbets, for the reason in Section~\ref{sec:c3}; committed before any title was scored\\
+\bottomrule\end{longtable}\endgroup
+The three Gate B amendments came from writing the panel code. A company with fewer than 20 training rows in a fold uses the scaler fitted on all companies. The panel's temperature fit keeps the Mid-1 objective, its bounds of 0.05 to 1000 and its 120-step search, but accepts several companies on one date. The permuted-label arms use a fixed random seed. Git history holds the file both before and after the amendments.
+
+\subsection{Why Gate B's Wording Was Made Exact}
+The proposal states Gate B in one sentence: the learned engine beats the linear baseline on macro-F1 and is better calibrated, out of sample under purged walk-forward evaluation, with both controls still at chance. Three phrases in it could be read in more than one way once a result was known, so the rule file fixes their meaning first.
+
+\textbf{Calibration is compared with the class-frequency forecast.} The proposal's linear baseline is a fixed rule, $C=0.5S+0.5T$, where $S$ is the scaled news polarity and $T$ the mean of the five scaled technical indicators. It outputs a class, not probabilities, so there is nothing to calibrate against. The rule compares the calibrated model with the class-frequency forecast instead: every test row gets the training fold's class shares as its probabilities. This is the simplest honest forecast that uses only training information. A model whose probabilities cannot beat it adds no usable confidence.
+
+\textbf{The negative controls are permuted-label arms.} The proposal asks the engine to win ``with both controls still at chance''. The clean arm is the engine itself, so it cannot also be a control that must sit at chance. The rule names two permuted-label arms, at 1 and 5 sessions, as the negative controls. Their training labels are shuffled within each training fold, so no real link between the inputs and the labels is left to learn, and the model must then score at chance on the real test labels. A permuted arm that scores above chance would show that something other than the labels carries information, for example a fault in the folds or the scaling. The rule then stops the run from counting as evidence until the cause is found and written up.
+
+\textbf{``Beats'' means a 95\% interval above zero.} A higher average is not enough. On NVDA at Mid-1, the six-fold average was uncertain by about $\pm0.02$ (fold standard deviation 0.0537), and XGBoost led the linear rule by only $+0.0047$. A lead that small cannot be told apart from noise. The rule therefore requires the 95\% interval of the fold-level difference to lie above zero. The interval comes from a bootstrap over the folds with 10,000 resamples and seed 42.
+
+The rule also lists what may not change after a result: the XGBoost settings, features, folds, embargo, label thresholds, horizons, seeds and calibration bounds. No company, fold or row may be dropped. A bug found after a run is fixed, the run is repeated under a new identity, and both runs are reported.
+
+\section{Data Rules}
+\label{sec:it2-data-rules}
+Item 6 settled two data rules that Mid-1 had left open, and Iteration 2 applies both to all seven companies. Table~\ref{tab:data-rule-effects} counts their effect on each company.
+
+\textbf{News cutoff at the actual close.} Until Mid-1 a headline counted toward a session if its event time fell before 16:00 New York time on a trading day, even on days when the New York Stock Exchange (NYSE) closed early. The new calendar, \texttt{NYSEActualCloseCalendar} in \nolinkurl{investify/panel/calendar.py} (rule \texttt{nyse-actual-close-v1}), uses each session's actual close from the NYSE schedule \cite{nyse_calendar}. A headline before the close belongs to that session. A headline at or after the close, or on a non-trading day, belongs to the next session. Twelve of the 1,509 NYSE sessions in 2018--2023 closed at 13:00. On 29 November 2019, the day after Thanksgiving, a headline at 14:30 now counts toward the next session, where the Mid-1 rule kept it on the half day (\nolinkurl{test_half_day_afternoon_maps_to_the_next_session}). The cutoff moves 34 headlines in total across the seven companies. The Mid-1 calendar module is unchanged, because the recorded Mid-1 experiment's source identity includes it; the new calendar extends it inside the panel package.
+
+\textbf{Split and cash-dividend adjustment.} Labels and technical indicators now use closes adjusted for both splits and cash dividends (the vendor's \texttt{adjustment=all}). A cash dividend lowers the share price without any loss to the holder, so a series without the adjustment can turn a dividend day into a false fall. The split-only series is kept for comparison, and the audit counts the labels that change between the two series for every company and both horizons. Labels change only for NVDA, AAPL and MSFT, and never by more than 10 for any company and horizon. The adjustment factors are the vendor's current ones on the download date, 15 November 2026.
+
+\textbf{Revision timing.} A headline's event time stays the later of its creation and update times, as at Mid-1, because the vendor keeps its current copy of each headline rather than an archive. NVDA has 4,009 headlines updated after creation, and 51 of them fall in a later session than their creation time alone would give.
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.30\textwidth}L{.22\textwidth}L{.18\textwidth}L{.20\textwidth}}
+\caption{Effect of the two data rules on each company: headlines moved by the actual-close cutoff, and labels changed by the cash-dividend adjustment.}\label{tab:data-rule-effects}\\\toprule Company & Headlines moved by the cutoff & Changed 1-session labels & Changed 5-session labels\\\midrule
+\endfirsthead
+\toprule Company & Headlines moved by the cutoff & Changed 1-session labels & Changed 5-session labels\\\midrule
+\endhead
+NVDA & 2 & 7 & 2 of 1,484\\
+AAPL & 5 & 10 & 6 of 1,484\\
+TSLA & 12 & 0 & 0\\
+MSFT & 5 & 3 & 8 of 1,484\\
+META & 5 & 0 & 0\\
+AMD & 2 & 0 & 0\\
+PLTR & 3 & 0 & 0 of 793\\
+All seven & 34 & & \\
+\bottomrule\end{longtable}\endgroup
+
+\section{Company Audit}
+\label{sec:it2-audit}
+The company audit (\nolinkurl{investify/panel/audit.py}) decides which companies join the panel. A company joins only if its news timestamps, price sessions and news coverage pass the same checks that NVDA passed. The download of 15 November 2026 took each candidate's headlines from the Alpaca news application programming interface (API), version v1beta1, whose content comes from Benzinga \cite{alpaca_news}. Its daily bars came from the Securities Information Processor (SIP) feed in raw, split-only and split- and dividend-adjusted form. Only headlines were downloaded, never article bodies, as for NVDA. NVDA keeps the news snapshot of 12 October 2026 that Mid-1 used. Every saved provider page is read back only after its SHA-256 checksum matches (\nolinkurl{test_pages_with_a_changed_payload_are_refused}). META traded as FB until 8 June 2022, so its news is matched on both symbols. PLTR's window starts on 30 September 2020, its first trading session after its direct listing.
+
+Table~\ref{tab:audit-checks} lists the checks. Six of them decide admission; two are reported without a threshold.
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.30\textwidth}L{.38\textwidth}L{.22\textwidth}}
+\caption{Company audit checks and thresholds, fixed in the audit rule file before any download.}\label{tab:audit-checks}\\\toprule Check & What is measured & Pass if\\\midrule
+\endfirsthead
+\toprule Check & What is measured & Pass if\\\midrule
+\endhead
+T1 midnight-only times & Share of kept headlines whose event time is exactly midnight in New York or in Coordinated Universal Time & Under 1\%\\
+T2 window and duplicates & Headlines outside the window and repeated article identifiers, removed and counted & Reported only\\
+T3 symbol tags & Share of kept articles whose symbol list holds the company's symbol & 100\%\\
+P1 price sessions & Daily bars against the NYSE schedule between the first and last bar & 0 missing and 0 extra sessions\\
+P2 split sanity & Close-to-close move of the split-adjusted series on each split date the vendor lists & Under 30\% in size\\
+C1 yearly coverage & Share of sessions with at least one headline, in each calendar year & At least 50\% in every year\\
+C2 longest gap & Longest run of sessions with no headline & 20 sessions or fewer\\
+R1 revisions & Headlines updated after creation, and how many move to a later session & Reported only\\
+\bottomrule\end{longtable}\endgroup
+A midnight-only time is the problem that ruled out FNSPID in the September 2026 proof of concept (Table~\ref{tab:data-interval}): it cannot show whether a headline appeared before or after a session. Table~\ref{tab:company-audit} gives each company's audit numbers. Every company had 0 midnight-only rows, 100\% symbol tags and 0 missing or extra sessions, so all six candidates were admitted and none was excluded. The tightest results are still clear of their thresholds: NVDA's lowest yearly coverage is 58.3\% (2019) against the 50\% floor, AMD's longest gap is 10 sessions against the limit of 20, and the largest split-date move is TSLA's $+12.6\%$ on 31 August 2020 against the 30\% limit. The split check matters because a split that the vendor's adjustment missed would show as a large false jump on its date.
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.13\textwidth}L{.11\textwidth}L{.09\textwidth}L{.09\textwidth}L{.15\textwidth}L{.09\textwidth}L{.21\textwidth}}
+\caption{Company audit results (receipt \nolinkurl{evidence/company_audit_20261115.json}). The window is 2 January 2018 to 29 December 2023, and 30 September 2020 to 29 December 2023 for PLTR; the longest gap is counted in sessions. All seven companies were admitted.}\label{tab:company-audit}\\\toprule Company & Headlines kept & Sessions in window & Sessions with news & Lowest yearly coverage & Longest gap & Split dates (split-adjusted move)\\\midrule
+\endfirsthead
+\toprule Company & Headlines kept & Sessions in window & Sessions with news & Lowest yearly coverage & Longest gap & Split dates (split-adjusted move)\\\midrule
+\endhead
+NVDA & 6,768 & 1,509 & 1,213 & 58.3\% (2019) & 7 & 20 Jul 2021 ($-0.9\%$)\\
+AAPL & 17,628 & 1,509 & 1,493 & 96.8\% (2018) & 2 & 31 Aug 2020 ($+3.4\%$)\\
+TSLA & 23,409 & 1,509 & 1,487 & 95.2\% (2018) & 2 & 31 Aug 2020 ($+12.6\%$), 25 Aug 2022 ($-0.3\%$)\\
+MSFT & 9,254 & 1,509 & 1,375 & 74.9\% (2018) & 4 & None\\
+META (FB until 8 Jun 2022) & 11,341 & 1,509 & 1,470 & 93.6\% (2018) & 2 & None\\
+AMD & 4,751 & 1,509 & 1,244 & 65.5\% (2019) & 10 & None\\
+PLTR (listed 30 Sep 2020) & 1,885 & 818 & 609 & 61.4\% (2022) & 8 & None\\
+\bottomrule\end{longtable}\endgroup
+
+\section{Multi-Company Harness}
+\label{sec:it2-panel}
+The panel harness (\nolinkurl{investify/panel/harness.py}) pools the seven admitted companies and runs every arm of the Mid-1 leakage harness on them, plus a new negative control. Each company's feature matrix is built with the unchanged Mid-1 code (\texttt{build\_arm\_matrix}) under the actual-close calendar, so the eleven inputs mean exactly what they meant at Mid-1. The new code lives in its own package, \texttt{investify.panel}, so that the modules named in the recorded Mid-1 experiment's source identity stay byte-identical (Figure~\ref{fig:panel-components}).
+
+\textbf{Rows and inputs.} A row is one company on one session where all five technical indicators and the label exist, and every arm uses the same rows. The panel has 8,444 rows at 5 sessions and 8,472 at 1 session. FinBERT, at revision 0bc2ac1, scored 55,218 unique headlines; NVDA's 5,748 were reused from the October cache. The labels are the Mid-1 volatility-scaled forward returns with thresholds of $-0.5$ and $0.5$, at horizons of 1 and 5 sessions, and 5 sessions is the primary horizon. The XGBoost settings are fixed: 300 trees, depth 4, learning rate 0.05 and seed 42, with balanced class weights and no tuning of any kind.
+
+\textbf{Date-block folds.} At Mid-1 the folds cut one company's rows into seven equal blocks. A panel has several rows on each date, so the panel splitter (\texttt{panel\_purged\_walk\_forward} in \nolinkurl{investify/panel/splits.py}) cuts the unique session dates into seven equal blocks instead. All companies' rows for a date then fall in the same block, and no date is split between training and testing. The first block only trains. Each later block is one test fold that trains on all earlier rows, minus the rows whose label ends on or after the test block's first date (the purge) and the rows within five calendar days before it (the embargo), as at Mid-1 (Section~\ref{sec:temporal-controls}). With one company the splitter reproduces the Mid-1 splitter exactly (\nolinkurl{test_one_company_reproduces_the_mid1_splitter}). That test caught a defect before commit: the first version returned empty test blocks, because pandas' \texttt{unique()} returns Timestamps. Table~\ref{tab:panel-folds} lists the six test blocks at 5 sessions. The rule file numbers them fold 0 to fold 5, and this chapter keeps that numbering.
+
+\textbf{Per-company scaling.} Two inputs, the moving average convergence divergence (MACD) histogram and the on-balance volume (OBV) slope, are measured in each company's own price and volume units. Scaling is therefore fitted inside each training fold, separately for each company. A company with fewer than 20 training rows in a fold uses the scaler fitted on all companies' training rows instead (\nolinkurl{test_scaling_is_per_company_with_a_pooled_fallback}). At 5 sessions this fallback applies once, to PLTR in fold 2: PLTR's first rows with a 200-session average date from July 2021, inside that test block, where PLTR has no training rows.
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.12\textwidth}L{.34\textwidth}L{.14\textwidth}L{.30\textwidth}}
+\caption{The six date-block test folds of the seven-company panel at the 5-session horizon.}\label{tab:panel-folds}\\\toprule Fold & Test block & Test rows & Note\\\midrule
+\endfirsthead
+\toprule Fold & Test block & Test rows & Note\\\midrule
+\endhead
+0 & 17 Jul 2019 -- 13 Apr 2020 & 1,122 & No earlier block, so not scored for calibration\\
+1 & 14 Apr 2020 -- 7 Jan 2021 & 1,122 & \\
+2 & 8 Jan 2021 -- 4 Oct 2021 & 1,172 & PLTR used the pooled scaler\\
+3 & 5 Oct 2021 -- 30 Jun 2022 & 1,302 & \\
+4 & 1 Jul 2022 -- 28 Mar 2023 & 1,302 & \\
+5 & 29 Mar 2023 -- 21 Dec 2023 & 1,302 & \\
+\bottomrule\end{longtable}\endgroup
+\textbf{Arms and permuted-label controls.} The harness runs seven arms on the same rows, folds, scaling and model settings (Table~\ref{tab:panel-arms}). Six repeat the Mid-1 arms: the clean arm, shuffled K-fold, no purge, the centred Bollinger canary, the centred 200-session average and same-bar text; Section~\ref{sec:temporal-controls} explains each. The seventh is new: the permuted-label negative control. It shuffles all of a fold's training labels together, across companies, with NumPy's random generator (seed 42) created once per arm and horizon. The pass rule is the Mid-1 rule: an arm passes when its lift over the stratified-random guesser is within $\pm0.03$ and its 95\% interval contains zero. A positive failure is a leak and a negative one is below chance.
+
+Before any result, the runner checks its inputs against the audit's counts. That check found one AAPL New-Year headline missing: the loader's news window started on 2 January instead of the rule's 1 January. The fix, in commit \texttt{78fee2a}, came before any result.
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.15\textwidth}L{.22\textwidth}L{.265\textwidth}L{.265\textwidth}}
+\caption{All seven harness arms on the seven-company panel: lift over the stratified-random guesser with its 95\% interval, and the verdict, at both horizons.}\label{tab:panel-arms}\\\toprule Arm & What changes & 1 session & 5 sessions\\\midrule
+\endfirsthead
+\toprule Arm & What changes & 1 session & 5 sessions\\\midrule
+\endhead
+Clean & Nothing & 0.3428 against 0.3321: $+0.0107$ [$-0.0003$, $+0.0216$], PASS & 0.3152 against 0.3308: $-0.0156$ [$-0.0290$, $-0.0036$], BELOW CHANCE\\
+Shuffled K-fold & Shuffled K-fold instead of walk-forward & $+0.0328$ [$+0.0248$, $+0.0409$], LEAK & $+0.0705$ [$+0.0637$, $+0.0769$], LEAK\\
+No purge & Purge and embargo removed & $+0.0098$ [$-0.0046$, $+0.0254$], PASS & $-0.0157$ [$-0.0305$, $+0.0006$], PASS\\
+Centred Bollinger (canary) & Bollinger position over a centred window & $+0.1155$ [$+0.1065$, $+0.1259$], LEAK & $+0.2548$ [$+0.2398$, $+0.2698$], LEAK\\
+Centred SMA200 & Distance from the 200-session simple moving average (SMA200), centred & $+0.0160$ [$-0.0172$, $+0.0372$], PASS & $+0.0413$ [$+0.0014$, $+0.0680$], LEAK\\
+Same-bar text & News bucketed by calendar date & $-0.0070$ [$-0.0184$, $+0.0043$], PASS & $-0.0208$ [$-0.0332$, $-0.0097$], BELOW CHANCE\\
+Permuted labels (negative control) & Training labels shuffled within each fold & $-0.0079$ [$-0.0178$, $+0.0013$], PASS & $-0.0038$ [$-0.0190$, $+0.0126$], PASS\\
+\bottomrule\end{longtable}\endgroup
+The deliberate leaks behave as they should: the canary and shuffled K-fold fail upwards at both horizons. Both permuted-label controls pass, so the harness itself shows no leak on the panel. The centred SMA200 arm also fails upwards at 5 sessions, which it did not do for NVDA alone at Mid-1 ($+0.0046$); it uses future prices by design, so this is a caught leak, not a fault. Removing the purge changes almost nothing ($-0.0157$ against $-0.0156$), because only the rows just before each test block carry outcomes from inside it. The clean and same-bar arms score below chance at 5 sessions. A score below chance is not a leak: leaked information raises the score, as the canary shows.
+
+\section{Gate B on the Seven-Company Panel}
+\label{sec:gate-b-panel}
+Gate B was re-evaluated under \nolinkurl{gate_b_20261115_v1.yaml} in run \nolinkurl{panel7_actualclose_divadj_20261115_run01}, recorded in commit \texttt{f4e70ac} at 18:13 on 15 November 2026. Its receipt, \nolinkurl{evidence/panel_gate_b_20261115_run01.json}, names both rule files with their SHA-256 checksums and commits, the code commit that ran and every package version. Macro-F1 is the average of the F1 scores of Buy, Hold and Sell, so a model that ignores one class scores poorly even when it is often right. The Brier score is the mean squared error of the three class probabilities; lower is better. All four conditions are tested at the 5-session horizon, and all must hold (Table~\ref{tab:gate-b-panel}).
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.38\textwidth}L{.22\textwidth}L{.20\textwidth}L{.08\textwidth}}
+\caption{Gate B conditions at the 5-session horizon on the seven-company panel.}\label{tab:gate-b-panel}\\\toprule Condition & Value & 95\% interval & Met\\\midrule
+\endfirsthead
+\toprule Condition & Value & 95\% interval & Met\\\midrule
+\endhead
+B1: XGBoost minus linear rule, macro-F1 (0.3152 $-$ 0.2883) & $+0.0269$ & [$+0.0093$, $+0.0448$] & Yes\\
+B2: XGBoost minus stratified random, macro-F1 (0.3152 $-$ 0.3308) & $-0.0156$ & [$-0.0290$, $-0.0036$] & No\\
+B3: class-frequency Brier minus temperature-calibrated Brier (folds 1--5) & $-0.0342$ & [$-0.0437$, $-0.0226$] & No\\
+B4: permuted labels PASS at 1 and 5 sessions; canary LEAK & Lifts $-0.0079$ and $-0.0038$; canary $+0.2548$ & Canary [$+0.2398$, $+0.2698$] & Yes\\
+\bottomrule\end{longtable}\endgroup
+\textbf{Gate B is not passed.} B1 holds, but only because the linear rule (0.2883) is itself below chance (0.3308): XGBoost (0.3152) beats the rule and still loses to the stratified-random guesser, so B2 fails. B3 fails because the temperature-calibrated probabilities score worse than the class-frequency forecast. B4 holds: both permuted-label controls pass and the canary leaks. The checks therefore work, and the shortfall lies in the signal, not in the harness.
+
+Figure~\ref{fig:gate-b-folds} shows the six folds behind B1 and B2. The stratified-random guesser stays between 0.3265 and 0.3324 in every fold. XGBoost is above it only in fold 3 (0.3342 against 0.3265) and below it in the other five. The linear rule is below the guesser in every fold and drops to 0.2540 in fold 2 and 0.2445 in fold 5. XGBoost leads the linear rule in five folds; in fold 0 the rule is higher (0.3193 against 0.3113).
+\begin{figure}[htbp]\centering\input{figures/it2_chart_gate_b_folds}\caption{Macro-F1 in each of the six date-block test folds of the seven-company panel at the 5-session horizon, for XGBoost, the linear rule and the stratified-random guesser, with the six-fold means.}\label{fig:gate-b-folds}\end{figure}
+
+\textbf{Calibration.} Temperature calibration divides the model's raw scores by one number, the temperature, before they become probabilities; a temperature above 1 flattens them towards one-third each. For each fold $k$ from 1 to 5, the temperature is fitted on fold $k-1$'s out-of-sample scores whose outcomes were known before fold $k$ starts. Fold 0 has no earlier block, so it is not scored for calibration. The fitted temperatures for folds 1 to 5 are 10.70, 7.64, 3.87, 15.38 and 1000; fold 5's sits at the upper bound. Calibrated Brier is about 0.664--0.669, close to the $2/3$ of a forecast that gives each class one-third (Section~\ref{sec:gates}), against 0.618--0.658 for the class-frequency forecast. The class-frequency forecast does better because it keeps the uneven mix of Buy, Hold and Sell from the training fold, which flat probabilities lose. The mean top probability is 0.33--0.39, below the 50\% that the confidence policy requires even at the highest allowance, so the policy still shows Observe on every case.
+
+\textbf{The 2023 block.} Fold 5 (29 March to 21 December 2023) is the weakest fold for both models: XGBoost scores 0.2875 and the linear rule 0.2445. In that block the model predicted Sell 848 times against 433 true Sells: it over-predicted Sell in a rising year.
+
+\textbf{The 1-session horizon} is reported and decides nothing. XGBoost scores 0.3428, the linear rule 0.3176 and the random guesser 0.3321. The lift over chance is $+0.0107$ [$-0.0003$, $+0.0216$], so the clean arm sits at chance at this horizon, as it did for NVDA at Mid-1. XGBoost leads the linear rule by $+0.0252$ [$+0.0120$, $+0.0397$], and calibration again loses to the class-frequency forecast, by $-0.0142$ [$-0.0242$, $-0.0048$].
+
+\textbf{Comparison with Mid-1.} At Mid-1, on NVDA alone, the clean 5-session result was 0.2843 against 0.3287 for random, a lift of $-0.0444$; the linear rule scored 0.2796 and the canary gave $+0.2104$. On the seven-company panel the clean arm is closer to chance, with a lift of $-0.0156$; the linear rule scores 0.2883 and the canary $+0.2548$. The panel has more rows and stricter data rules, and its clean result moved towards chance, but at 5 sessions it still does not reach it.
+
+\textbf{Conclusion.} Gate B is not passed on the seven-company panel, as it was not passed on NVDA at Mid-1. The rule fixed the consequence before the run: every number is reported, Gate B is recorded as not passed, and the confidence policy keeps showing Observe when confidence is low. This is the proposal's null-result path. The project claims no useful prediction; the leakage harness and the claim checker (C1 and C2) remain its demonstrated contributions, and C3 is tested in Section~\ref{sec:c3}. The rule forbids changing the XGBoost settings, features, folds, embargo, label thresholds, horizons, seeds or calibration bounds after a result, so no tuned rerun follows. The full evaluation and horizon sweep of Iteration 4 reports quiet and volatile periods separately (Chapter~\ref{chap:remaining}).
+
+\section{Contribution C3: News and Social Divergence}
+\label{sec:c3}
+Contribution C3 asks whether disagreement between formal news and informal social discussion helps the model predict the next move. The proposal requires the test to be declared before its result is seen, so that a null finding is reported rather than dropped. Rafay Ul Haq owns C3, and Soban Ahmad reviews it.
+
+\subsection{Protocol}
+The rule file fixes four arms. All of them use the same rows, folds, per-company scaling, XGBoost settings and seed as the Gate B run:
+\begin{description}
+\item[N] the current 11 features;
+\item[NS] N plus three social features: \texttt{social\_polarity}, the mean polarity of the matching titles of the session; \texttt{social\_volume\_z}, their count as a z-score against the trailing 20 sessions; and \texttt{social\_mom\_3d}, the 3-session momentum of the social polarity;
+\item[NSD] NS plus \texttt{div\_news\_social}, news polarity minus social polarity;
+\item[NDT] N plus \texttt{div\_news\_tech}, news polarity minus $\tanh\bigl(r_5/(\sigma_{20}\sqrt{5})\bigr)$, where $r_5$ is the 5-session return to the row's own close and $\sigma_{20}$ the standard deviation of the last 20 daily returns.
+\end{description}
+A missing social value stays missing for XGBoost's own handling, and no row is dropped.
+
+The primary test is NSD minus N at 5 sessions: the mean of the six per-fold macro-F1 differences, with a fold bootstrap of 10,000 resamples (seed 42) for its 95\% interval. C3 adds value only if that interval lies above zero while the canary is LEAK and both permuted-label controls PASS. Otherwise the result is ``no measurable value'', reported with its numbers. If fewer than 20\% of the panel's test rows have a social value, the result is ``not testable on this data'' instead of a null result. The other comparisons (NS against N, NSD against NS and NDT against N), the 1-session horizon, the calibrated Brier scores and the social coverage are reported but decide nothing. Under the rule's serving clause, the divergence features join the served engine only if the primary test adds value.
+
+\subsection{Reddit Data and Its Terms}
+The social data are Reddit post titles only, from the Arctic Shift archive \cite{arctic_shift}. A Reddit title cannot be edited after posting, so the title read today is the title that was visible then. Scores, upvotes and comment counts are never used as features, because the archive fills them in after posting and they would carry later information. A title mentions a company when it contains the ticker as a separate upper-case word, optionally after a dollar sign, or one of the company's names in any case. ``META'' counts only in upper case; ``Meta'' in mixed case does not. One title can count for several companies. Each title is scored with the Cardiff twitter-roberta-base-sentiment-latest model at revision 3216a57, the Mid-1 selection \cite{twitter_sentiment_card}, and its polarity is $P(\text{positive})-P(\text{negative})$. Titles map to sessions with the same actual-close rule as the news, and each row joins only the prior session's social values, exactly as the news features are joined.
+
+Arctic Shift states no licence of its own, so Reddit's terms govern the posts. Reddit's own terms pages refused automated reading with a Hypertext Transfer Protocol (HTTP) 403 response, and the terms table records that (Section~\ref{sec:it2-service}). The posts are used for non-commercial academic research only: the raw posts stay on the team's machine and are Git-ignored, and only per-session aggregates are used. The research service serves none of them.
+
+\subsection{Rule Version 2 and the Download}
+Rule version~1 named four subreddits. The archive's title search on r/wallstreetbets kept timing out: only the NVDA term finished (5,857 posts), plus part of the Nvidia term (1,112 posts in about five hours). The other 12 company terms were not started when the download stopped on 16 November, and at that pace they would not have finished before the FYP-1 final. Rule version~2 (commit \texttt{919d939}, 29 November 2026 at 16:49) removes r/wallstreetbets and changes nothing else. It was decided from the download's completion state alone, before any title was scored and before any social feature, coverage figure or model result existed. Version~1 stays as written. Its four-subreddit design is rerun in Iteration 3 as its own run, once the r/wallstreetbets download completes.
+
+The other three subreddits were listed in full with no gaps. Their title searches also kept timing out, and the rule allows a full listing, filtered locally, for these three only: r/stocks gave 296,194 posts, r/investing 245,284 and r/StockMarket 139,876. With the posts that the earlier title searches returned, the receipt counts 688,607 posts received before duplicates are removed (\nolinkurl{evidence/reddit_download_20261129.json}).
+
+The receipt also records the earlier download attempts. The first run's probe sent \texttt{limit=auto} together with a title search, which the archive refuses (HTTP 400, bad request). The downloader read that refusal as ``title search unavailable'' and so chose listing for the wrong reason. That run was stopped, its folder was set aside and the probe was fixed (commit \texttt{296bb4f}). The second run was paused on 15 November, after yearly title searches on r/stocks timed out, and resumed with the rule's switch to listing (commit \texttt{f3886e4}). It stopped on 16 November when its session ended, during the r/wallstreetbets title search. Section~\ref{sec:c3-results} reports the ablation run under rule version~2 on the three listed subreddits.
+\input{chapters/iteration2_c3_results}
+
+\section{Research Service}
+\label{sec:it2-service}
+The research service puts the recorded demonstration behind sign-in, so that the team, the supervisor and evaluators can use it over the internet. It is a FastAPI application \cite{fastapi_docs} in \nolinkurl{code/src/investify/service/}, packaged as a container image with deployment files for an Azure VM. Rafay Ul Haq owns the service and its access control, and Ahmed Javaid owns the container and the deployment. The approved item asked for a threat model, access control and a terms check before the first deployment; this section describes all three, and Section~\ref{sec:it2-deployment} records the deployment.
+
+\subsection{Same Routes, Same Output}
+The service exposes the routes of the standard-library demonstration server by calling that server's own functions: \texttt{GET /}, \texttt{/static/demo\_state.js}, \texttt{/health}, \texttt{/api/catalog}, \texttt{/api/profile-contract}, \texttt{/api/explainer-status} and \texttt{/api/record}, and \texttt{POST /api/verify}, \texttt{/api/explain} and \texttt{/api/risk-comparator}. Each route calls the existing view (\texttt{record\_view}, \texttt{verify\_view}, \texttt{explain\_view} or \texttt{risk\_view} over the same \texttt{DemoCatalog}) and encodes the result with the same JavaScript Object Notation (JSON) call, so the demonstration page runs unchanged. The parity tests compare bytes. Responses are identical for all 372 recorded sessions (\nolinkurl{test_record_view_for_every_recorded_session}, \nolinkurl{test_explain_view_for_every_recorded_session}), and clean and deliberately corrupted explanations get the same verdicts through both servers (\nolinkurl{test_verify_view_for_clean_and_corrupted_explanations}). Nothing is trained, fetched or generated at serving time. No local language model is configured, so \texttt{/api/explain} returns the verified deterministic explanation; the prompted explainer follows in Iteration 3.
+
+The parity work found one defect in the existing explanation verifier: a percentage written with hundreds of digits parses as infinity. The service then answers with an error, while the standard-library server drops the connection. The verifier fix is scheduled for Iteration 3.
+
+\subsection{Access Control}
+\begin{itemize}
+\item Every route except \texttt{/health} needs HTTP Basic credentials, which the browser asks for in its own sign-in prompt, or an \texttt{X-API-Key} header for scripts. There are no default credentials. Authentication runs before routing, so a caller without credentials cannot tell which routes exist.
+\item Secrets come only from environment variables, and only as salted hashes. Passwords use PBKDF2-SHA256 (Password-Based Key Derivation Function 2 with SHA-256) with 600,000 iterations, the work factor that the Open Worldwide Application Security Project (OWASP) recommends \cite{owasp_password_storage}. Every comparison runs in constant time, and an unknown name costs the same work as a wrong password.
+\item Production refuses to start without credentials: the process stops before it opens a port.
+\item Each client address may send 60 requests in a burst, refilled at 120 a minute. After ten failed sign-ins in a minute, the client gets HTTP 429 (too many requests) before its next attempt is checked.
+\item Request bodies must be JSON and at most 64 KiB; others are refused.
+\item Every response carries security headers: no caching (\texttt{no-store}), no content-type guessing (\texttt{nosniff}) and a content security policy that forbids framing by other sites (\texttt{frame-ancestors 'none'}) and allows only the page's own scripts.
+\item The interactive API documentation exists only in development, behind sign-in.
+\item Each request writes one log line: method, path, status, duration, client address and the signed-in name. Logs never hold request bodies (which carry the risk-profile answers), query strings or credentials.
+\end{itemize}
+
+\subsection{Threat Model}
+The threat model follows STRIDE \cite{shostack_2014,microsoft_stride}, whose six letters name the threat types: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. A request flows from the browser to Caddy, the web server that provides Hypertext Transfer Protocol Secure (HTTPS), then to the service and its recorded files. The trust boundaries are the internet and Caddy (only ports 80 and 443 are open), Caddy and the service (an internal Docker network on which the service publishes no port and has no internet access), and the service and its files (inside the image, on a read-only file system). The full model in \nolinkurl{docs/ENGINEERING.md} gives every threat its mitigation and the test that covers it. Table~\ref{tab:threat-model-summary} summarises it with one or two threats per letter; ``image workflow'' means \nolinkurl{.github/workflows/service-image.yml}.
+\keepspace{.3\textheight}
+\begingroup\small
+\begin{longtable}{L{.13\textwidth}L{.20\textwidth}L{.28\textwidth}L{.29\textwidth}}
+\caption{Summary of the STRIDE threat model of the research service, with the test that covers each threat.}\label{tab:threat-model-summary}\\\toprule Type & Threat & Mitigation & Covered by\\\midrule
+\endfirsthead
+\toprule Type & Threat & Mitigation & Covered by\\\midrule
+\endhead
+Spoofing & A stranger uses the service or guesses a password & Credentials on every route except \texttt{/health}; salted 600,000-iteration hashes; ten failed sign-ins a minute, then 429 & \nolinkurl{test_health_is_open_and_every_other_route_needs_credentials}; \nolinkurl{test_failed_sign_ins_lock_out_only_the_failing_client}\\
+Spoofing & The service runs with no or default credentials & No defaults exist; production stops before it opens a port & \nolinkurl{test_production_is_the_default_and_refuses_to_start_without_credentials}; \nolinkurl{test_entry_point_exits_before_binding_without_credentials}\\
+Tampering & Credentials or answers read or altered in transit & HTTPS from Caddy with an automatic certificate \cite{caddy_https}; HTTP redirected; HTTP Strict Transport Security (HSTS) for a year & Image workflow: Caddy stack step (HTTPS, redirect, HSTS header)\\
+Tampering & Served records or code changed on the VM & Image built from one Git commit; root-owned files on a read-only file system; the service runs as user 10001; \texttt{/health} reports the SHA-256 of the demonstration source files & \nolinkurl{test_the_image_copies_exactly_the_files_the_service_reads}; image workflow (user, contents, write refused)\\
+Repudiation & A request cannot be traced to a user & One log line per request with the signed-in name and client address & \nolinkurl{test_logs_hold_no_bodies_query_values_or_credentials}, which also requires the line\\
+Information disclosure & Profile answers or credentials reach the logs & Bodies, query strings, headers and attempted usernames are never logged; errors are logged by type and line only & \nolinkurl{test_logs_hold_no_bodies_query_values_or_credentials}; \nolinkurl{test_unexpected_errors_answer_500_without_details}\\
+Information disclosure & Licensed source content leaves the service & Only derived numbers for the 372 recorded sessions; no price, volume, headline, post or tweet in the files the service reads & \nolinkurl{test_only_identifiers_dates_hashes_and_the_notice_are_text}; \nolinkurl{test_the_real_context_is_only_the_copied_files}\\
+Denial of service & Request floods & Per-client token buckets: 60 requests at once, refilled at 120 a minute & \nolinkurl{test_requests_past_the_rate_limit_get_429_with_retry_after}; \nolinkurl{test_burst_then_refill_at_the_configured_rate}\\
+Denial of service & Large or deeply nested bodies; one container exhausting the VM & JSON bodies of at most 64 KiB; deep nesting refused; memory caps of 384 MiB (service) and 256 MiB (Caddy) & \nolinkurl{test_body_size_and_content_type_limits}; \nolinkurl{test_deeply_nested_json_is_refused_instead_of_failing}; image workflow (the Caddy stack starts with these caps)\\
+Elevation of privilege & A flaw in the service gives code execution & Non-root user 10001, all Linux capabilities dropped, no new privileges, read-only file system, no internet access & Image workflow: Caddy stack step (user, internet access refused, write refused)\\
+Elevation of privilege & A tampered dependency or base image & Exact releases with SHA-256 hashes (\texttt{--require-hashes}); official base images; every pull request builds and checks the image & Image workflow: its \texttt{service-tests} and \texttt{image} jobs\\
+\bottomrule\end{longtable}\endgroup
+
+\subsection{Data Terms and What the Service Exposes}
+The terms of every data and model source were read and tabled in \nolinkurl{docs/ENGINEERING.md} (section ``Data and model terms''): Alpaca market data; Yahoo Finance through yfinance; Benzinga news through Alpaca; FNSPID; Reddit through Arctic Shift; the StockNet tweets; FinBERT (CC BY-NC-SA 4.0); Cardiff (CC BY 4.0); CryptoBERT (MIT); the Grable--Lytton items; and the libraries. Benzinga's and Reddit's own terms pages could not be fetched automatically (HTTP 403), and the table says so. No response contains a price, volume, headline, post or tweet: the service serves only derived numbers for the recorded sessions. Every route except \texttt{/health} stays behind sign-in, because those numbers derive from sources whose terms allow private research use but not public display.
+
+\subsection{Container and Deployment Files}
+The image (\nolinkurl{code/Dockerfile}) starts from \texttt{python:3.11-slim} and installs hash-pinned dependencies (\texttt{--require-hashes}). It holds only the service package, the demonstration modules it imports, the page and the two recorded decision files. It runs as the non-root user 10001 on a read-only file system with all capabilities dropped. The image workflow builds and smoke-tests the image and the Caddy stack on GitHub's runners and pushes nothing. Docker is not installed on the development laptop, so the image is first built in that workflow.
+
+The deployment files sit in \nolinkurl{deploy/azure-vm/}. Docker Compose runs two containers. Caddy obtains and renews the certificate for automatic HTTPS, redirects HTTP to HTTPS and sets HSTS for a year. The service publishes no port and has no internet access. Memory caps are 384 MiB for the service and 256 MiB for Caddy. \texttt{deploy.sh} builds the image on the VM from one commit, starts it, and returns to the previous tag when a release is unhealthy; \texttt{rollback.sh} returns to the tag that ran before; \texttt{example.env} lists the setting names only. The target is an Azure for Students VM running Ubuntu 24.04 (size Standard\_B1s), reached by Secure Shell (SSH) with a key only, with port 22 open from one address and ports 80 and 443 open to all. Figure~\ref{fig:deployment} draws this design. Section~\ref{sec:it2-deployment} records the first deployment on that VM and the hosted CI runs of Iteration 2.
+\input{chapters/iteration2_deployment}
+
+\section{Leakage Canary in Continuous Integration}
+\label{sec:it2-ci-canary}
+At Mid-1 the canary ran only inside the experiments, because the full canary test needs the Git-ignored NVDA data store and licensed news, which GitHub's runners do not have. Iteration 2 adds a job, \texttt{leakage-canary}, to the workflow \nolinkurl{.github/workflows/mideval-evidence.yml}, so the build fails if the canary stops firing. The job installs a pinned harness runtime without model weights (\nolinkurl{code/requirements-canary.txt}) and runs \nolinkurl{test_ci_leak_canary.py}, with the actual-close calendar tests, on Ubuntu and on Windows. The delivery job waits for it.
+
+The test drives the real harness code (\texttt{build\_arm\_matrix}, \texttt{clean\_row\_mask} and \texttt{run\_arm}, with the fixed \nolinkurl{config/spike.yaml} settings) over a seeded synthetic market: a random-walk price series on real NYSE sessions, with headline polarities that are pure noise. Such a market has nothing to predict, so a clean arm must not show a leak, and an arm that sees future prices must. On this market the centred arm gives $+0.2439$ [$+0.2142$, $+0.2704$], LEAK, and the clean arm $+0.0137$ [$-0.0123$, $+0.0410$], PASS. A mutation test replaces the centred feature with the trailing one and confirms that the check then fails, so the test cannot pass by accident.
+
+The CI now has three test jobs (evidence, streamlit-ui and leakage-canary), each on Ubuntu and on Windows, which makes six checks, followed by one delivery job. A separate workflow, the image workflow, runs on pull requests (Section~\ref{sec:it2-service}). Section~\ref{sec:it2-deployment} gives the hosted runs. Every real experiment still repeats the canary on its own data and records it in its receipt, as the Gate B run did ($+0.2548$ at 5 sessions).
+
+\section{Risk-Question Wording}
+\label{sec:it2-risk-wording}
+At Mid-1 the thirteen Grable--Lytton tolerance items \cite{grable_lytton_1999} were shown as terse stems such as ``Game-show choice?''. Iteration 2 rewrote them as complete plain-language questions in the project's own words (commit \texttt{4b132ae}) and reviewed them against the published items \cite{grable_retrospective_2015} on 15 November 2026. No run of more than five words is shared with the source. The weights, the number and order of the options, and every amount are unchanged; this was checked against the published scoring key. Where the old wording had dropped part of a published scenario, the scenario was restored, for example the saved-for holiday in item~3. Table~\ref{tab:risk-wording} shows three items before and after.
+\keepspace{.25\textheight}
+\begingroup\small
+\begin{longtable}{L{.17\textwidth}L{.27\textwidth}L{.46\textwidth}}
+\caption{Three tolerance items before and after the rewrite; scoring is unchanged.}\label{tab:risk-wording}\\\toprule Item & At Mid-1 & Iteration 2\\\midrule
+\endfirsthead
+\toprule Item & At Mid-1 & Iteration 2\\\midrule
+\endhead
+1, question & Friend's risk description? & How would your closest friend describe you when it comes to taking risks?\\
+2, question & Game-show choice? & On a TV game show, you can pick one of these options. Which do you take?\\
+8, first option & +200/0 & Best: gain \$200; worst: lose nothing\\
+\bottomrule\end{longtable}\endgroup
+The review record is \nolinkurl{evidence/risk_wording_review_20261115.json}. The interface tests pass: the presenter user-interface (UI) tests 19 of 19 and the legacy UI tests 24 of 24. The wording was also checked in the browser at 800~px and 375~px widths. The research service's page uses the separate three-question prototype in \nolinkurl{risk_profile.py} and does not serve these thirteen items. How users read the new wording is tested with participants in the Iteration 4 acceptance sessions.
+
+\section{Iteration Outcome}
+Iteration 2 widened the study from NVDA to seven audited companies under stricter data rules and fixed every deciding rule in Git before its data. Gate B was re-evaluated and is not passed, so the confidence policy keeps showing Observe. C3, run under its fixed rule, found no measurable value on this data (Section~\ref{sec:c3-results}), so the divergence features stay out of the served engine. The research service, with its access control, threat model, terms check, container and deployment files, is built and tested, and Section~\ref{sec:it2-deployment} records the first deployment. The canary now fails the build if it stops firing, and the risk questions read as plain language. Iteration 3 adds the prompted Phi-3-mini explainer with free-prose claim checking (Gate C), measures the eight non-functional requirements (NFRs) in the deployed environment, tests live-versus-backtest parity and degraded operation, adds human labels for the social benchmark, reruns C3 under rule version~1 and fixes the verifier's non-finite-number defect (Chapter~\ref{chap:remaining}).

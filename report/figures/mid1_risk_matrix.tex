@@ -1,4 +1,4 @@
-% Likelihood-impact matrix of the nine risks in Table tab:risk-register. Numbers follow
+% Likelihood-impact matrix of the ten risks in Table tab:risk-register. Numbers follow
 % the order of the table rows. Planning judgements, not measured frequencies.
 \fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize,
   dot/.style={circle,draw,fill=white,inner sep=0,minimum size=5mm,font=\sffamily\scriptsize\bfseries}]
@@ -16,10 +16,10 @@
 \node[dot] at (26.5,45) {1}; \node[dot] at (33,45) {3}; \node[dot] at (39.5,45) {7}; \node[dot] at (33,38.5) {8};
 % high likelihood, high impact: 2 engine fails baselines
 \node[dot] at (55,45) {2};
-% high likelihood, medium impact: 4 data year, 9 local GPU
-\node[dot] at (51.5,27) {4}; \node[dot] at (58.5,27) {9};
+% high likelihood, medium impact: 4 data year, 9 local GPU, 10 archive API too slow
+\node[dot] at (51.5,30.5) {4}; \node[dot] at (58.5,30.5) {9}; \node[dot] at (55,23.5) {10};
 % medium likelihood, medium impact: 5 social transfer, 6 comparison saturates
 \node[dot] at (29.5,27) {5}; \node[dot] at (36.5,27) {6};
 % legend
-\node[anchor=north west,align=left,text width=52mm] at (72,54) {1 silent temporal leakage\\2 engine fails its baselines\\3 a control shows apparent signal\\4 history differs from the deployment year\\5 social model fails on stock-market posts\\6 checker hides a weak explainer\\7 deployment delayed\\8 members' parts fail to fit together\\9 local GPU below the training budget};
+\node[anchor=north west,align=left,text width=52mm] at (72,54) {1 silent temporal leakage\\2 engine fails its baselines\\3 a control shows apparent signal\\4 history differs from the deployment year\\5 social model fails on stock-market posts\\6 checker hides a weak explainer\\7 deployment delayed\\8 members' parts fail to fit together\\9 local GPU below the training budget\\10 free archive API too slow};
 \end{tikzpicture}}

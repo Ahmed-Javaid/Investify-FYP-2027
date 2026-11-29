@@ -1,6 +1,6 @@
 \chapter{Detailed Test Cases}
 \label{app:tests}
-The table covers real recorded cases and prepared test inputs (fixtures), which the note below the table identifies; each case names its input, expected result and observed result.
+The table covers real recorded cases and prepared test inputs (fixtures), which the note below the table identifies; each case names its input, expected result and observed result. TC-01 to TC-24 are the Mid-1 cases. TC-25 to TC-54 come from the Iteration 2 test files named in the group headings, with the owner of each part. All of them pass; TC-52 passes by recording the current behaviour of an open defect, as its row states.
 \begingroup\small
 \begin{longtable}{L{0.10\textwidth}L{0.21\textwidth}L{0.23\textwidth}L{0.22\textwidth}L{0.15\textwidth}}
 \caption{Individual input, expected-result and actual-result test cases.}\label{tab:individual-tests}\\
@@ -8,9 +8,10 @@ The table covers real recorded cases and prepared test inputs (fixtures), which 
 \endfirsthead
 \toprule ID / case & Purpose & Input & Expected & Actual\\\midrule
 \endhead
+\multicolumn{5}{L{0.93\textwidth}}{\textit{Mid-1 cases}}\\*
 TC-01 & Valid NVDA case & Record of 2023-12-21 from the frozen classifier & Record matches its source and date; nothing substituted & Loaded; probabilities sum to 1\\
 TC-02 & Malformed input & Missing/invalid record & Error and no invented class & Error/refusal regression passed\\
-TC-03 & Displayed probability corruption & 1.00\% prose beside correct JSON & Reject candidate; checked fallback & Rejected; fallback accepted\\
+TC-03 & Displayed probability corruption & 1.00\% prose beside correct JavaScript Object Notation (JSON) & Reject candidate; checked fallback & Rejected; fallback accepted\\
 TC-04 & Structured contradiction & Correct prose, incorrect JSON claim & Independent payload rejection & Rejected in verifier regression\\
 TC-05 & Empty/omitted display claim & Missing decision or notice & No acceptance from payload alone & Rejected: text lacks a required claim\\
 TC-06 & Unsupported strict sentence & Unparsed market prose & Strict rejection & Rejected; clean template accepted\\
@@ -32,6 +33,43 @@ TC-21 & Incomplete study output & A model's rows failed or are missing & No pair
 TC-22 & CryptoBERT test sentences & Five hand-written crypto sentences & Outputs vary; raw outputs kept & Both directions; neutral sentence read as negative\\
 TC-23 & Delivery check & Test-job record (receipt) that failed, is out of date or is for another commit & Do not deliver & All nine delivery tests passed\\
 TC-24 & Changed file in a fresh checkout & File differs by more than line endings & Refuse to restore it & Changed content and outside path refused\\
+\multicolumn{5}{L{0.93\textwidth}}{\textit{Iteration 2: actual-close calendar}: \nolinkurl{code/tests/test_panel_calendar.py}; Ahmed Javaid}\\*
+TC-25 & Half-day afternoon headline & 14:30 New York time on 29 November 2019, a half day that closed at 13:00 & The next session; the Mid-1 calendar kept it on the half day & Next session; Mid-1 calendar: 29 November\\
+TC-26 & Exact close second & 12:59:59 and 13:00:00 on the same half day & 12:59:59 stays on the half day; 13:00:00 moves to the next session & Both as expected\\
+TC-27 & Early closes in the study window & New York Stock Exchange (NYSE) calendar for 2018--2023 & 12 early closes, all at 13:00, including 29 November 2019 & 12, all at 13:00\\
+TC-28 & Normal sessions, holidays and clock changes & Every March 2021 session at five times from 09:30 to 23:59:59; Christmas 2019; a Saturday; winter and summer afternoons given in Coordinated Universal Time (UTC) & The same session as the Mid-1 calendar in every case & Identical in every case\\
+TC-29 & Invalid timestamps & A time with no time zone, a missing time, a time in 1999 and a holiday's close & Refused with an error; no session guessed & All four refused\\
+\multicolumn{5}{L{0.93\textwidth}}{\textit{Iteration 2: continuous-integration (CI) leakage canary}: \nolinkurl{code/tests/test_ci_leak_canary.py}; Ahmed Javaid}\\*
+TC-30 & Canary on a market with no signal & Seeded random walk on the NYSE sessions of 2016--2021, with 0--5 noise headlines a session & Centred arm LEAK, lift above 0.03 and interval above zero; clean arm not LEAK; gap above 0.10 & Centred $+0.2439$, [$+0.2142$, $+0.2704$], LEAK; clean $+0.0137$, PASS\\
+TC-31 & Mutation: leak removed & The centred Bollinger feature replaced by the trailing one & The same canary assertion fails, so the check is able to fail & Assertion failed, as required\\
+\multicolumn{5}{L{0.93\textwidth}}{\textit{Iteration 2: company audit}: \nolinkurl{code/tests/test_panel_audit.py}; Ahmed Javaid}\\*
+TC-32 & Tampered provider page & A saved news page whose text changed after its fingerprint (hash) was recorded & Refused at the hash check & Refused\\
+TC-33 & Duplicate, untagged and revised headlines & One headline sent twice, one tagged only for another company, one from 2017, one updated after creation & The first three counted and dropped; event time is the later update time & 1 duplicate, 1 untagged and 1 outside the window; update time used\\
+TC-34 & Missing session and thin news & One company-year with one price session removed, one midnight-only headline and news on every third session & Not admitted: missing session, midnight-only row and coverage below 50\% fail; longest-gap check passes & Not admitted; exactly those three checks failed\\
+TC-35 & Split date and dividend labels & Raw closes of 400, then 100, against flat split-adjusted closes; a 3\% dividend factor before the 61st session & Split found on the sixth session; at least one five-session label changes & Split date found; labels changed\\
+\multicolumn{5}{L{0.93\textwidth}}{\textit{Iteration 2: panel harness}: \nolinkurl{code/tests/test_panel_harness.py}; Ahmed Javaid; temperature fit and Gate~B, Soban Ahmad}\\*
+TC-36 & One company through the panel splitter & Single-company session dates of 2017--2021, six folds, five-day embargo & The same training and test rows as the Mid-1 splitter, fold for fold & Identical; this test caught defect D4\\
+TC-37 & Whole dates, purge and embargo & Synthetic three-company panel & Each test date's rows all in one block; training labels end before the block; reversed dates refused & As expected\\
+TC-38 & Late-listed company & Company CCC, listed in June 2019 like PLTR, with 5 training rows in a fold & CCC uses the scaler fitted on all companies; the other two keep their own & Pooled scaler for CCC only\\
+TC-39 & Panel temperature fit & 60 sets of model scores; the same data with two companies a date; an evaluation start before the outcomes are known & Same temperature as the Mid-1 fit; 120 rows fitted; refused & As expected\\
+TC-40 & Gate~B on a market with no signal & Three synthetic companies with no signal & Canary LEAK; clean and permuted arms not LEAK; Gate~B not passed; fold 1--5 temperatures within 0.05--1000 & As expected\\
+\multicolumn{5}{L{0.93\textwidth}}{\textit{Iteration 2: C3 social features}: \nolinkurl{code/tests/test_panel_social.py}; Rafay Ul Haq}\\*
+TC-41 & Ticker case and company names & ``Bought \$AMD and \$nvda calls''; ``Meta discussion thread for the week''; ``FB earnings beat'' & AMD only; no company; META & All 10 test titles as expected\\
+TC-42 & Look-alike tickers and removed posts & ``SNVDA and NVDAX are not tickers here''; ``[deleted]'' & No company matched & No match\\
+TC-43 & Prior-session join and divergence & Two posts on one session with tone $0.8$ and $-0.4$ & No social value on that session; 0.2 on the next; both divergence features by their formulas & As expected\\
+TC-44 & Post found twice & The same post from a title search and from the full listing & Kept once, marked as found by title search & Kept once\\
+\multicolumn{5}{L{0.93\textwidth}}{\textit{Iteration 2: research service and access control}: \nolinkurl{test_service_credentials.py}, \nolinkurl{test_service_security.py}, \nolinkurl{test_service_parity.py}; Rafay Ul Haq}\\*
+TC-45 & No credentials & All 14 requests to routes other than \nolinkurl{/health}, by GET, POST or OPTIONS, without credentials; then \nolinkurl{/health} & 401 ``Authentication required'' with the browser's sign-in prompt; \nolinkurl{/health} answers 200 & 401 on all 14; health 200\\
+TC-46 & Wrong or malformed credentials & Wrong password; unknown user; altered or short key; malformed Basic header; a Bearer token; Basic and key together & 401 every time & All refused\\
+TC-47 & Past the rate limit & Limit of 1 a minute with a burst of 3; four requests from one address, then one from another & Fourth request 429 with a wait of 1--60 seconds; the other address 200 & As expected\\
+TC-48 & Repeated failed sign-ins & Three wrong keys under a limit of 3 failures a minute, then the right key & 429 ``failed sign-in'' for that address only & As expected\\
+TC-49 & Oversized and malformed bodies & 64 kibibytes (KiB) plus one byte; a 65 KiB stream; an empty body; plain text; JSON nested 30,000 deep; exactly 64 KiB & 413, 413, 413, 415 and 400; exactly 64 KiB accepted & As expected\\
+TC-50 & Production start-up & No credential variables, production by default; then production with one application programming interface (API) key & Exit status 2 before opening a port; with a key it serves, and \nolinkurl{/docs} answers 404 & As expected\\
+TC-51 & Logs & Requests carrying marked body text, a query value, a username, the password, the key and profile answers & None of them in the log; the request line and the user's name are & None logged\\
+TC-52 & Unencodable verifier result (open defect D7) & ``Calibrated confidence in this decision:'' followed by 400 nines and ``.0\%'' & Error answer 500 with only the error type logged, the current behaviour & 500; fix in Iteration 3\\
+TC-53 & Parity with the standard-library server & \nolinkurl{/api/record} and \nolinkurl{/api/explain} for all 372 recorded sessions; 11 explanation cases on 6 sessions; refused requests & Byte-identical responses from both servers & Identical\\
+\multicolumn{5}{L{0.93\textwidth}}{\textit{Iteration 2: container and deployment files}: \nolinkurl{code/tests/test_service_container.py}; Ahmed Javaid}\\*
+TC-54 & Container and deployment files & Dockerfile, \nolinkurl{.dockerignore}, compose file, Caddy file, scripts and image workflow, read as text & The \nolinkurl{python:3.11-slim} base image, user 10001 and a hash-pinned install; no secrets, raw data or weights in the build; the service publishes no port; the workflow pushes nothing & As expected\\
 \bottomrule\end{longtable}
 \endgroup
-TC-15, TC-19 and TC-20 use prepared inputs rather than real records; TC-22 checks the CryptoBERT model itself rather than project code.
+TC-15, TC-19 and TC-20 use prepared inputs rather than real records; TC-22 checks the CryptoBERT model itself rather than project code. TC-30 to TC-44 run the real panel code on markets, provider pages and posts built inside each test from a fixed seed, never on the licensed data. TC-45 to TC-53 call the service over the recorded catalog of 372 sessions, and TC-54 reads the container and deployment files. TC-52 records the open defect D7 of Table~\ref{tab:defect-log}; its expected result becomes a rejected claim when the Iteration 3 fix lands.

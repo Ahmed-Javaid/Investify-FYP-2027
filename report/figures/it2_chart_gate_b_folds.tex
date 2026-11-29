@@ -1,0 +1,35 @@
+% Macro-F1 in each of the six date-block test folds of the seven-company panel (five-session
+% labels) for XGBoost, the linear rule and the stratified-random guesser. Folds are numbered
+% 0 to 5 as in code/config/protocols/gate_b_20261115_v1.yaml.
+% Values: code/artifacts/scientific_runs/panel7_actualclose_divadj_20261115_run01/gate_b.json
+% (primary_5_session.per_fold), rounded to four decimals as in the report.
+% Vertical position y = (macro-F1 - 0.24) x 600 mm.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize]
+\newcommand{\tri}[3]{\fill[#3] (#1,#2+1.3) -- (#1-1.3,#2-1) -- (#1+1.3,#2-1) -- cycle;}
+\newcommand{\sq}[3]{\fill[#3] (#1-1.1,#2-1.1) rectangle (#1+1.1,#2+1.1);}
+% grid and axes (0.24 to 0.34)
+\foreach \y/\t in {0/0.24,12/0.26,24/0.28,36/0.30,48/0.32,60/0.34} {\draw[black!12] (0,\y) -- (130,\y); \node[anchor=east] at (-1,\y) {\t};}
+\draw (0,0) -- (0,64); \draw (0,0) -- (130,0);
+\node[rotate=90] at (-10,32) {macro-F1 (higher is better)};
+\foreach \i/\a/\b in {0/Jul 2019/Apr 2020,1/Apr 2020/Jan 2021,2/Jan 2021/Oct 2021,3/Oct 2021/Jun 2022,4/Jul 2022/Mar 2023,5/Mar 2023/Dec 2023}
+  \node[anchor=north,align=center] at ({12+\i*18},-1) {fold \i\\\a--\\\b};
+\node[anchor=north,font=\sffamily\scriptsize\bfseries] at (120,-1) {mean};
+\draw[black!30] (109,0) -- (109,64);
+% stratified random (grey triangles, dashed)
+\draw[invgrey,dashed,thick] (12,53.88) -- (30,55.14) -- (48,55.32) -- (66,51.90) -- (84,55.44) -- (102,55.20);
+\foreach \x/\y in {12/53.88,30/55.14,48/55.32,66/51.90,84/55.44,102/55.20} \tri{\x}{\y}{invgrey};
+% linear rule (brick squares)
+\draw[invbrick,thick] (12,47.58) -- (30,32.22) -- (48,8.40) -- (66,40.26) -- (84,42.66) -- (102,2.70);
+\foreach \x/\y in {12/47.58,30/32.22,48/8.40,66/40.26,84/42.66,102/2.70} \sq{\x}{\y}{invbrick};
+% XGBoost (teal circles)
+\draw[invteal,thick] (12,42.78) -- (30,47.58) -- (48,46.38) -- (66,56.52) -- (84,48.90) -- (102,28.50);
+\foreach \x/\y in {12/42.78,30/47.58,48/46.38,66/56.52,84/48.90,102/28.50} \fill[invteal] (\x,\y) circle (1.3);
+% six-fold means
+\fill[invteal] (115,45.12) circle (1.3);
+\sq{120}{28.98}{invbrick}
+\tri{125}{54.48}{invgrey}
+% legend above the plot
+\fill[invteal] (2,70) circle (1.3); \node[anchor=west] at (4.5,70) {XGBoost (mean 0.3152)};
+\sq{42}{70}{invbrick} \node[anchor=west] at (44.5,70) {linear rule (0.2883)};
+\tri{80}{70}{invgrey} \node[anchor=west] at (82.5,70) {stratified random (0.3308)};
+\end{tikzpicture}}

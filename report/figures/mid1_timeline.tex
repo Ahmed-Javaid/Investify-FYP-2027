@@ -2,45 +2,52 @@
 % FYP-1 proposal week 4, mid week 8, poster week 13, final week 15; FYP-2 mid week 8,
 % job fair weeks 12-14, final week 15, report hand-in before week 18.
 % One week = 2.9 mm; FYP-1 week 1 starts at x = 40, FYP-2 week 1 at x = 90.
+% Revised at the FYP-1 final (report v2.0): Iteration 2 delivered; the work it hands to
+% Iteration 3 (r/wallstreetbets download with the four-subreddit C3 rerun, verifier fix D7)
+% is drawn as its own carried-over bar.
 \fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize]
 \newcommand{\wk}[2]{(#1==1 ? 40+(#2-1)*2.9 : 90+(#2-1)*2.9)}
-\newcommand{\task}[6]{% y, label, semester, first week, last week, done(1)/planned(0)
+\newcommand{\task}[6]{% y, label, semester, first week, last week, done(1)/planned(0)/carried over(2)
   \node[anchor=east,align=right] at (38,#1) {#2};
   \ifnum#6=1 \fill[invteal] ({\wk{#3}{#4}},#1-2) rectangle ({\wk{#3}{#5}+2.9},#1+2);
+  \else\ifnum#6=2 \fill[invbrick!20] ({\wk{#3}{#4}},#1-2) rectangle ({\wk{#3}{#5}+2.9},#1+2);
+        \draw[invbrick] ({\wk{#3}{#4}},#1-2) rectangle ({\wk{#3}{#5}+2.9},#1+2);
   \else \fill[invteal!25] ({\wk{#3}{#4}},#1-2) rectangle ({\wk{#3}{#5}+2.9},#1+2);
-        \draw[invteal] ({\wk{#3}{#4}},#1-2) rectangle ({\wk{#3}{#5}+2.9},#1+2);\fi}
+        \draw[invteal] ({\wk{#3}{#4}},#1-2) rectangle ({\wk{#3}{#5}+2.9},#1+2);\fi\fi}
 \newcommand{\mile}[5]{% y, semester, week, label, below(0)/above(1)
   \fill[black] ({\wk{#2}{#3}+1.45},#1+2.2) -- ++(1.6,-1.6) -- ++(-1.6,-1.6) -- ++(-1.6,1.6) -- cycle;
-  \ifnum#5=0 \node[anchor=north,inner sep=.6mm] at ({\wk{#2}{#3}+1.45},#1-2.2) {#4};
-  \else \node[anchor=south,inner sep=.6mm] at ({\wk{#2}{#3}+1.45},#1+2.2) {#4};\fi}
+  \ifnum#5=0 \node[anchor=north,inner sep=.6mm,fill=white] at ({\wk{#2}{#3}+1.45},#1-2.2) {#4};
+  \else \node[anchor=south,inner sep=.6mm,fill=white] at ({\wk{#2}{#3}+1.45},#1+2.2) {#4};\fi}
 % week grid and headings
-\foreach \w in {1,...,17} \draw[black!10] ({\wk{1}{\w}},-60) -- ({\wk{1}{\w}},5);
-\foreach \w in {1,...,18} \draw[black!10] ({\wk{2}{\w}},-60) -- ({\wk{2}{\w}},5);
+\foreach \w in {1,...,17} \draw[black!10] ({\wk{1}{\w}},-70) -- ({\wk{1}{\w}},5);
+\foreach \w in {1,...,18} \draw[black!10] ({\wk{2}{\w}},-70) -- ({\wk{2}{\w}},5);
 \node[font=\sffamily\scriptsize\bfseries] at ({\wk{1}{9}},13) {FYP-1, Fall 2026};
 \node[font=\sffamily\scriptsize\bfseries] at ({\wk{2}{9}+1.45},13) {FYP-2, Spring 2027};
 \foreach \w in {1,4,8,12,16} \node at ({\wk{1}{\w}+1.45},8.5) {\w};
 \foreach \w in {1,4,8,12,17} \node at ({\wk{2}{\w}+1.45},8.5) {\w};
 \node[anchor=east] at (38,8.5) {handbook week};
+% this report: the FYP-1 final (drawn first, so bars and labels sit on top of it)
+\draw[invbrick,thick,dashed] ({\wk{1}{15}+1.45},-72) -- ({\wk{1}{15}+1.45},4);
+\node[text=invbrick,anchor=north,align=center] at ({\wk{1}{15}+1.45},-72) {this report\\(FYP-1 final)};
 % work packages and assessment weeks
 \task{0}{Proposal and\\proof of concept}{1}{1}{4}{1}
 \mile{0}{1}{4}{defence}{0}
-\task{-13}{Iteration 1: data, harness,\\viewer and Mid-1 report}{1}{5}{10}{1}
-\mile{-13}{1}{8}{Mid-1}{0}
-\task{-26}{Iteration 2: divergence study,\\service and deployment}{1}{11}{15}{0}
-\mile{-26}{1}{13}{poster}{1}
-\mile{-26}{1}{15}{final}{0}
-\task{-39}{Iteration 3: prompted explainer,\\claim checks, performance tests}{2}{1}{8}{0}
-\mile{-39}{2}{8}{mid}{0}
-\task{-52}{Iteration 4: QLoRA comparison,\\participant study, handover}{2}{9}{15}{0}
-\mile{-52}{2}{15}{final}{0}
-\mile{-52}{2}{17}{report}{1}
-\fill[black!18] ({\wk{2}{12}},-58.2) rectangle ({\wk{2}{14}+2.9},-60.2);
-\node[anchor=north] at ({\wk{2}{13}+1.45},-60.2) {job fair};
-% this report
-\draw[invbrick,thick,dashed] ({\wk{1}{10}+1.45},-62) -- ({\wk{1}{10}+1.45},4);
-\node[text=invbrick,anchor=north,align=center] at ({\wk{1}{10}+1.45},-62) {this report\\(about week 10)};
+\task{-12}{Iteration 1: data, harness,\\viewer and Mid-1 report}{1}{5}{10}{1}
+\mile{-12}{1}{8}{Mid-1}{0}
+\task{-24}{Iteration 2: companies, Gate B,\\C3, service and deployment}{1}{11}{15}{1}
+\mile{-24}{1}{13}{poster}{1}
+\mile{-24}{1}{15}{final}{0}
+\task{-36}{Carried over from Iteration 2:\\four-subreddit C3, verifier fix}{2}{1}{8}{2}
+\task{-48}{Iteration 3: prompted explainer,\\NFRs, parity, human labels}{2}{1}{8}{0}
+\mile{-48}{2}{8}{mid}{0}
+\task{-60}{Iteration 4: QLoRA, evaluation,\\acceptance sessions, handover}{2}{9}{15}{0}
+\mile{-60}{2}{15}{final}{0}
+\mile{-60}{2}{17}{report}{1}
+\fill[black!18] ({\wk{2}{12}},-67.2) rectangle ({\wk{2}{14}+2.9},-69.2);
+\node[anchor=north] at ({\wk{2}{13}+1.45},-69.2) {job fair};
 % legend
-\fill[invteal] (40,-76) rectangle ++(6,3); \node[anchor=west] at (47,-74.5) {delivered};
-\fill[invteal!25] (64,-76) rectangle ++(6,3); \draw[invteal] (64,-76) rectangle ++(6,3); \node[anchor=west] at (71,-74.5) {planned};
-\fill[black] (91.5,-72.9) -- ++(1.6,-1.6) -- ++(-1.6,-1.6) -- ++(-1.6,1.6) -- cycle; \node[anchor=west] at (94.5,-74.5) {handbook assessment week};
+\fill[invteal] (10,-86) rectangle ++(6,3); \node[anchor=west] at (17,-84.5) {delivered};
+\fill[invteal!25] (33,-86) rectangle ++(6,3); \draw[invteal] (33,-86) rectangle ++(6,3); \node[anchor=west] at (40,-84.5) {planned};
+\fill[invbrick!20] (55,-86) rectangle ++(6,3); \draw[invbrick] (55,-86) rectangle ++(6,3); \node[anchor=west] at (62,-84.5) {carried over};
+\fill[black] (84.5,-82.9) -- ++(1.6,-1.6) -- ++(-1.6,-1.6) -- ++(-1.6,1.6) -- cycle; \node[anchor=west] at (87.5,-84.5) {handbook assessment week};
 \end{tikzpicture}}
