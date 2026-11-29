@@ -6,7 +6,8 @@ the same history up to its merge into the team repository on 19 October 2026.
 
 | What you need | Open |
 | --- | --- |
-| Give the five-minute demonstration | [Demonstration handout](docs/DEMONSTRATION.md) |
+| Give the 210-second live demonstration after the 390-second talk | [Demonstration handout](docs/DEMONSTRATION.md) |
+| Use the deployed research service (sign-in needed) | https://investify-mim7.onrender.com, a Render web service whose settings are in [render.yaml](render.yaml) |
 | Prepare, run the demo, divide the talk and practise | [Team guide](docs/TEAM_GUIDE.md) |
 | Setup, implementation, tests, CI/CD and PDF builds | [Engineering](docs/ENGINEERING.md) |
 | Models, datasets, results and research limitations | [Research](docs/RESEARCH.md) |

@@ -1,4 +1,4 @@
-"""Package reviewed Mid-1 documents and practice guides; source comes from GitHub."""
+"""Package the reviewed FYP-1 Final documents and practice guides; source comes from GitHub."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -85,22 +85,25 @@ def main():
 
         text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', replace_link, raw.decode('utf-8'))
         contents[name] = text.encode('utf-8')
-    contents['READ_FIRST.txt'] = (f'''INVESTIFY MID-1 GROUPMATE PACK
+    contents['READ_FIRST.txt'] = (f'''INVESTIFY FYP-1 FINAL GROUPMATE PACK
 
-Extract this ZIP. Start with DEMONSTRATION.md for the five-minute click script.
+Extract this ZIP. Start with DEMONSTRATION.md for the 210-second live
+demonstration script, which follows the 390-second talk.
 TEAM_GUIDE.md has setup, the speaking schedule, your member section, code reading,
 questions and the team todo.
 
 Investify_Report.pdf: current {page_counts['report']}-page report.
 Investify_Presentation.pdf: current {page_counts['presentation']}-slide deck.
-Mid1_Rubric.pdf: official committee assessment criteria.
-technical/: implementation, research and requirements references.
+Mid1_Rubric.pdf: the committee's Mid-1 assessment criteria; TEAM_GUIDE.md maps
+the FYP-1 Final criteria (Forms 4 and 5) to the deck and the report.
+ENGINEERING.md, RESEARCH.md and REQUIREMENTS.md: implementation, research and
+requirements references.
 
 Source: https://github.com/Ahmed-Javaid/Investify-FYP-2027
 Clone/run instructions are in TEAM_GUIDE.md. No GPU/API keys/model downloads
 are needed for the recorded demo. Initial dependency installation needs internet.
 
-Submission date and batch/session are unconfirmed and remain blank in the PDFs.
+The report cover gives the session and the submission date.
 Predictions/studies are recorded; profile arithmetic and checking run live.
 The full FYP continues beyond this checkpoint. Print/sign after real review.
 manifest.json records hashes. Code, datasets, weights and old notes are excluded.

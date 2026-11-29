@@ -1,11 +1,21 @@
-# First deployment: Azure for Students VM
+# Self-hosting option: the research service on a VM
+
+The first deployment runs on Render, with the settings recorded in
+[render.yaml](../../render.yaml) at the repository root. The files in this
+folder are the self-hosting option, which the image workflow
+(`.github/workflows/service-image.yml`) tests by starting their stack on every
+pull request. They were written for an Azure for Students VM, which the team
+could not activate: Azure for Students did not accept the university email
+domain during student verification. Section 1 keeps those Azure steps.
 
 Two containers run from [compose.yaml](compose.yaml). `service` is the FastAPI
 research service. It is built on the VM from one Git commit, runs as a non-root
 user on a read-only file system and has no internet access. `caddy` serves
 HTTPS with a certificate it obtains and renews for the VM's Azure DNS name.
 Only ports 80 and 443 are reachable from the internet. Every page and API route
-except `/health` asks for a username and password. The design, threat model
+except `/health` and the sign-in page asks for a username and password:
+browsers enter them on the sign-in page, and scripts send HTTP Basic
+credentials or an API key. The design, threat model
 and data licences are in [Engineering: research service and first
 deployment](../../docs/ENGINEERING.md#research-service-and-first-deployment).
 
@@ -98,7 +108,7 @@ deployment in `deploy/azure-vm/.state/`. If the new service does not become
 healthy it switches back to the previous tag. It finishes by fetching
 `https://<INVESTIFY_DOMAIN>/health` through Caddy; on the first deployment the
 certificate can take a minute. Then open `https://<INVESTIFY_DOMAIN>/` and sign
-in at the browser's prompt.
+in on the sign-in page it opens.
 
 To add, remove or rotate a credential, edit `.env` and run `deploy.sh` again with
 the same commit; the container restarts with the new settings. Ubuntu installs

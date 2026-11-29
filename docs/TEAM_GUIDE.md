@@ -57,7 +57,7 @@ What Iteration 2 delivered, which every member should be able to state:
 | --- | --- | --- |
 | 1. More companies whose news passes NVDA's timestamp audit | All six candidates (AAPL, TSLA, MSFT, META, AMD, PLTR) admitted beside NVDA | Ahmed |
 | 2. News against social divergence (C3), test plan fixed first | Rule v1 fixed 15 Nov 16:39; rule v2 (three subreddits) 29 Nov 16:49, before any title was scored. No measurable value: NSD minus N at 5 sessions is −0.0055 (−0.0136 to +0.0024) | Rafay |
-| 3. Service in a container and a first deployment, after a threat model, access control and terms check | Service, access control, threat model, terms table, container and deployment files built; 70 service tests pass. The first deployment is on slide 12 | Rafay, Ahmed |
+| 3. Service in a container and a first deployment, after a threat model, access control and terms check | Service with a sign-in page, access control, threat model, terms table and container done; 85 service tests pass. The first deployment runs on Render at https://investify-mim7.onrender.com (slide 12) | Rafay, Ahmed |
 | 4. Canary test in continuous integration (CI), so the build fails if it stops firing | Job `leakage-canary` on Ubuntu and Windows; delivery waits for it | Ahmed |
 | 5. Re-evaluate Gate B | Not passed: B1 and B4 met, B2 and B3 not met | Soban |
 | 6. Actual-close cutoff, dividend adjustment, risk wording | All three done | Ahmed, Rafay |
@@ -77,7 +77,21 @@ Also part of Iteration 2, after its main runs:
   ([receipt](../evidence/nfr_preview_20261129.json)): service p95 of 0.97 ms
   for `/api/record` and 1.95 ms for `/api/verify`, and TreeSHAP p95 of 3.75 ms
   against the 50 ms target. It is a laptop preview; Iteration 3 measures the
-  deployed environment.
+  NFRs on the Render instance.
+- **Sign-in page** (commit `0d1d295`): a browser opening the service is sent to
+  `/login`, a page without any script. The right username and password set a
+  session cookie that names the user and its expiry, signed with HMAC-SHA256
+  under a random key that changes whenever the service restarts; it is HttpOnly
+  and SameSite=Strict, lasts eight hours and is Secure in production, and
+  `POST /logout` clears it. Scripts keep HTTP Basic or an `X-API-Key` header.
+  Production responses also carry HSTS for a year. Its 15 tests bring the
+  service tests to 85, all passing.
+- **First deployment on Render:** Azure for Students did not accept the
+  university email domain during student verification, so the service runs as
+  a Render free web service at https://investify-mim7.onrender.com, built from
+  `code/Dockerfile` on branch `iteration2` and rebuilt on each push that
+  changes `code/`; [render.yaml](../render.yaml) records its settings. The
+  report's first-deployment section gives the outside check.
 - **Tests:** the portable suite now holds 185 tests, all passing.
 
 Implemented and shown live: saved historical cases with a candlestick price
@@ -137,14 +151,17 @@ The run ends with three passed tests, among them
 
 ### 3. Research service (slide 14, Ahmed)
 
-Use the address of the first deployment, given in the report's first-deployment
-section (Chapter 7), in a private browser window. The member who created the
-demonstration account types its password; the password is never shown on
-screen or written into the repository, the slides or a chat.
+Use the first deployment, https://investify-mim7.onrender.com (the report's
+first-deployment section in Chapter 7), in a private browser window; it opens
+on the sign-in page. Render's free instance sleeps after 15 minutes without
+requests and the next request wakes it in about a minute, so open its `/health`
+just before the talk begins. The member who created the demonstration account
+types its password; the password is never shown on screen or written into the
+repository, the slides or a chat.
 
 Keep the local service ready as the alternative. Run it in development mode on
-127.0.0.1; in development every route except `/health` still needs the
-credentials created with `python -m investify.service.credentials`:
+127.0.0.1; in development every route except `/health` and the sign-in page
+still needs the credentials created with `python -m investify.service.credentials`:
 
 ```powershell
 py -3.11 -m venv ..\investify-service-env
@@ -218,9 +235,10 @@ The click script is [Demonstration](DEMONSTRATION.md); each member runs one
   no measurable value. If asked, the D7 case: a percentage with hundreds of
   digits is rejected as an invalid claim.
 - **Ahmed Javaid: the canary in CI and the service sign-in.** The
-  `leakage-canary` job and its run with the mutation test; the service
-  answering 401 without credentials and again with a wrong password; `/health`
-  open; then the signed-in research page.
+  `leakage-canary` job and its run with the mutation test; the service address
+  opening the sign-in page; a wrong password answered with "That username and
+  password do not match." (status 401); `/health` open; then the signed-in
+  research page.
 
 The three cases beyond the happy path are the tampered explanation (Soban), the
 wrong password (Ahmed) and the confidence below the profile's threshold
@@ -298,11 +316,15 @@ Be ready to explain:
 - the reproduction check: the audit, Gate B and C3 re-run from the frozen data
   matched all 4,334 compared receipt values exactly;
 - the container (python:3.11-slim, non-root user 10001, hash-pinned
-  dependencies), what `deploy.sh` does when a release is unhealthy (it returns
-  to the previous tag), and the first deployment as the report records it;
+  dependencies); the first deployment on Render as the report records it: a
+  release is a push to `iteration2`, which Render builds and deploys, and a
+  rollback is Render's rollback to a previous deploy (the free plan keeps the
+  two most recent) or a reverted commit; and the self-hosting option in
+  `deploy/azure-vm/`, whose `deploy.sh` returns to the previous tag when a
+  release is unhealthy;
 - the speed preview (service p95 0.97 ms and 1.95 ms; TreeSHAP p95 3.75 ms
   against 50 ms) and why it is only a laptop preview: Iteration 3 measures the
-  eight non-functional requirements (NFRs) in the deployed environment.
+  eight non-functional requirements (NFRs) on the Render instance.
 
 ## Rafay Ul Haq: risk profile, sentiment, C3 and the service
 
@@ -320,7 +342,8 @@ the [wording review](../evidence/risk_wording_review_20261115.json), the
 [research service section](ENGINEERING.md#research-service-and-first-deployment)
 with its threat model and terms table. Practise `test_panel_social.py` (12
 tests), `test_service_security.py`, `test_service_credentials.py`,
-`test_service_parity.py` and `test_presenter_ui.py`.
+`test_service_parity.py`, `test_service_signin.py` (15) and
+`test_presenter_ui.py`.
 
 Be ready to explain:
 
@@ -351,11 +374,16 @@ Be ready to explain:
   use is non-commercial academic research, raw posts stay local and Git-ignored,
   and only per-session aggregates are used;
 - the service: same routes and byte-identical responses for all 372 recorded
-  sessions; HTTP Basic or `X-API-Key` on every route except `/health`; salted
-  PBKDF2-SHA256 hashes with 600,000 iterations from environment variables only;
-  60 requests in a burst refilled at 120 a minute; ten failed sign-ins a minute,
-  then 429; JSON bodies of at most 64 KiB; logs without bodies, query strings or
-  credentials; no price, volume, headline, post or tweet in any response.
+  sessions; on every route except `/health` and the sign-in page, browsers use
+  the sign-in page and its session cookie (HMAC-SHA256-signed, HttpOnly,
+  SameSite=Strict, eight hours; `POST /logout` ends it) and scripts use HTTP
+  Basic or `X-API-Key`; a request that changes data on the strength of the
+  cookie must come from the service's own pages, else 403; salted PBKDF2-SHA256
+  hashes with 600,000 iterations from environment variables only; 60 requests
+  in a burst refilled at 120 a minute; ten failed sign-ins a minute, then 429;
+  JSON bodies of at most 64 KiB and sign-in forms of at most 2 KiB; HSTS in
+  production; logs without bodies, query strings or credentials; no price,
+  volume, headline, post or tweet in any response.
 
 ## Soban Ahmad: engine, calibration, Gate B and the verifier
 
@@ -434,11 +462,12 @@ design decision in it.
   values matched the receipts exactly.
 - **Requirements: what about speed and memory?** The laptop preview gives
   service p95 of 0.97 ms and 1.95 ms and TreeSHAP p95 of 3.75 ms against the
-  50 ms target; Iteration 3 measures the eight NFRs in the deployed
-  environment.
+  50 ms target; Iteration 3 measures the eight NFRs on the Render instance.
 - **Architecture: why is the host not the Azure VM that `deploy/azure-vm/`
-  targets?** Azure for Students refused the university email domain; the
-  report's first-deployment section records the host used.
+  targets?** Azure for Students refused the university email domain, so the
+  service runs on Render's free web service, built from the same Dockerfile;
+  the VM files stay the self-hosting option, and the image workflow runs their
+  stack on every pull request.
 - **Individual contribution:** the actual-close calendar, built in a new
   package so that the Mid-1 modules named in the recorded experiment stay
   byte-identical.
@@ -459,9 +488,9 @@ design decision in it.
   recorded sessions, and sign-in is checked before routing, so a caller without
   credentials cannot tell which routes exist.
 - **Code ownership: show the file and function.** The authentication and rate
-  limits in `service/middleware.py`, the password hashing in
-  `service/credentials.py`, the C3 features in `panel/social.py` and the
-  questions in `risk_profile_gl.py`.
+  limits in `service/middleware.py`, the sign-in page and session cookie in
+  `service/session.py`, the password hashing in `service/credentials.py`, the
+  C3 features in `panel/social.py` and the questions in `risk_profile_gl.py`.
 - **Tool/API/GenAI: what did the archive and the model do, and what is the
   fallback?** Arctic Shift supplied titles only; Cardiff revision 3216a57
   scored them; when title search timed out, the rule's listing fallback took
@@ -469,8 +498,9 @@ design decision in it.
 - **Testing: what metric proves usefulness?** For C3 none does: NSD minus N
   is −0.0055 with an interval from −0.0136 to +0.0024, so the divergence
   features stay out of the served engine.
-- **Security: what can someone without credentials reach?** Only `/health`;
-  after ten failed sign-ins in a minute the client gets 429.
+- **Security: what can someone without credentials reach?** Only `/health`
+  and the sign-in page; after ten failed sign-ins in a minute the client gets
+  429.
 - **Individual contribution:** the plain-language rewrite of the 13 tolerance
   questions, checked against the published key.
 
