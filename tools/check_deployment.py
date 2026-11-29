@@ -1,7 +1,8 @@
 """Check a deployed Investify research service from outside, without any credentials.
 
 It records what a stranger sees: the HTTPS certificate, the open /health route, that every
-protected route answers 401 with a sign-in challenge (also with a wrong password), that the
+protected route answers a script with 401 and a sign-in challenge (also with a wrong password
+or key), that a browser opening the page is sent to the scriptless /login page, that the
 security headers are present, that plain HTTP does not serve content, and the response times.
 Signed-in behaviour is covered by the service tests and checked by a team member in a browser;
 no password or key passes through this tool. The receipt goes directly under evidence/.
@@ -123,6 +124,17 @@ def main():
     status, headers, _, _ = fetch(base + '/api/catalog')
     checks['security_headers'] = {name: headers.get(name) for name in HEADERS}
 
+    # A browser opening the page is sent to the sign-in page, which must be served and scriptless.
+    html = {'Accept': 'text/html,application/xhtml+xml'}
+    status, headers, _, _ = fetch(base + '/', headers=html)
+    checks['browser_redirect'] = {'status': status, 'location': headers.get('location')}
+    status, headers, body, _ = fetch(base + '/login', headers=html)
+    page = body.decode('utf-8', 'replace')
+    checks['sign_in_page'] = {'status': status, 'has_form': '<form method="post" action="/login">' in page,
+                              'has_script': '<script' in page,
+                              'content_security_policy': headers.get('content-security-policy'),
+                              'strict_transport_security': headers.get('strict-transport-security')}
+
     try:
         status, headers, _, _ = fetch('http://' + parts.netloc + '/health', timeout=30)
         checks['plain_http'] = {'status': status, 'location': headers.get('location')}
@@ -130,14 +142,19 @@ def main():
         checks['plain_http'] = {'status': None, 'error': type(error).__name__}
 
     served = checks.get('served_sources')
+    sign_in = checks['sign_in_page']
     report['passed'] = bool(checks['health_first_request']['status'] == 200 and checks['health_first_request']['ready']
                             and checks['all_protected_routes_refused']
+                            and checks['browser_redirect'] == {'status': 303, 'location': '/login'}
+                            and sign_in['status'] == 200 and sign_in['has_form'] and not sign_in['has_script']
                             and (served is None or (served['files'] and not served['mismatched'])))
     output.write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
     print(json.dumps({'passed': report['passed'], 'health': checks['health_first_request'],
                       'refused': [(row['path'], row['status']) for row in refused],
                       'certificate': checks['certificate']['issuer'], 'served_sources': served,
-                      'security_headers': checks['security_headers'], 'plain_http': checks['plain_http']}, indent=1))
+                      'security_headers': checks['security_headers'], 'plain_http': checks['plain_http'],
+                      'browser_redirect': checks['browser_redirect'], 'sign_in_page': checks['sign_in_page']},
+                     indent=1))
     print('Receipt:', output)
     return 0 if report['passed'] else 1
 
