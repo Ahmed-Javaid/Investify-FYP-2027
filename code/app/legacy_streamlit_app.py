@@ -1,4 +1,4 @@
-"""Recorded research views with a guided, explicit-action mid-evaluation demo."""
+"""Archived Mid-1 tabbed views, kept as history and for regression checks; recorded evidence only."""
 import sys
 from pathlib import Path
 import streamlit as st
@@ -9,7 +9,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from app import demo_flow, theme
 from app.tabs import decision, leakage_lab, social_study, teacher_study
 from investify.decision_record import NON_ADVICE_NOTICE
-st.set_page_config(page_title='Investify | Mid evaluation', page_icon='I', layout='wide', initial_sidebar_state='collapsed')
+st.set_page_config(page_title='Investify | Archived Mid-1 views', page_icon='I', layout='wide', initial_sidebar_state='collapsed')
 CONFIG_PATH = REPO_ROOT / 'config/spike.yaml'
 @st.cache_data
 def load_config():
@@ -21,7 +21,7 @@ cfg = load_config()
 horizon = cfg['labels']['primary_horizon_days']
 theme.inject()
 st.title('Investify')
-st.caption(f"MID EVALUATION | {cfg['tickers'][0]} | {horizon}-session horizon | Recorded 2018-2023 research")
+st.caption(f"ARCHIVED MID-1 VIEWS | {cfg['tickers'][0]} | {horizon}-session horizon | Recorded 2018-2023 research")
 st.markdown(f'<div class="investify-banner"><strong>{horizon}-session horizon.</strong> '
             f'{NON_ADVICE_NOTICE} Results are historical experiments. Useful predictive performance is unproven.</div>', unsafe_allow_html=True)
 sections = st.tabs(demo_flow.SECTIONS, key='demo_section', on_change='rerun')
