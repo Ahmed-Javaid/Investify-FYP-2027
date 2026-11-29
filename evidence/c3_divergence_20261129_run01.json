@@ -1,0 +1,282 @@
+{
+ "schema": "investify-c3-divergence-v1",
+ "run_directory": "code\\artifacts\\scientific_runs\\c3_reddit3_20261129_run01",
+ "results_sha256": "0e79fcc05ad2fbe1b3b0de1eb9390e79903843c41dede9ef63603f35cbc866e2",
+ "provenance": {
+  "run_id": "c3_reddit3_20261129_run01",
+  "started_utc": "2026-11-29T11:50:32.401571+00:00",
+  "completed_utc": "2026-11-29T12:11:26.079067+00:00",
+  "code_commit": "3abe24a72eb7428c32ebe3c626fc49d50ad2f0bd",
+  "rule_files": {
+   "c3_divergence": {
+    "path": "code/config/protocols/c3_divergence_20261129_v2.yaml",
+    "sha256": "9724b3c910086dab2a78c552d7db54effc1a0eb56b3eacf99510bd4b69e3a70e",
+    "commit": "919d93977e2421a69b6a192d7dc34b1394b6854a",
+    "committed_at": "2026-11-29T16:49:19+05:00"
+   },
+   "gate_b": {
+    "path": "code/config/protocols/gate_b_20261115_v1.yaml",
+    "sha256": "a1a353b6f807efd6419dfb6fc79eaf04c1d5b8b58111ba52f73c0008c30737b8",
+    "commit": "a3221b4d0fc21adb294dd110407baa116cd99937",
+    "committed_at": "2026-11-15T16:58:46+05:00"
+   }
+  },
+  "gate_b_receipt": {
+   "path": "evidence\\panel_gate_b_20261115_run01.json",
+   "sha256": "d1fd2feceee23b93ae7eaba7c22fb492147dcf7ede02a66b2ecdf22c209ab65c"
+  },
+  "audit_receipt": {
+   "path": "evidence\\company_audit_20261115.json",
+   "sha256": "eacb8d6461a424f52d4379934aacf3b7244497d77ab6cb32f3a2375f861c1513"
+  },
+  "reddit_receipt": {
+   "path": "evidence\\reddit_download_20261129.json",
+   "sha256": "f93bd59f1d0afb4668bf03baadbd78afa620ac2029509b8e891067ae5dce1b73"
+  },
+  "reddit_snapshot": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\reddit_arcticshift_20261115T120738Z",
+  "inputs": {
+   "NVDA": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\alpaca_nvda_20261012T155013436Z",
+    "news_rows": 6768,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\NVDA\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "AAPL": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AAPL\\news",
+    "news_rows": 17628,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AAPL\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "TSLA": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\TSLA\\news",
+    "news_rows": 23409,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\TSLA\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "MSFT": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\MSFT\\news",
+    "news_rows": 9254,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\MSFT\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "META": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\META\\news",
+    "news_rows": 11341,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\META\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "AMD": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AMD\\news",
+    "news_rows": 4751,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AMD\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "PLTR": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\PLTR\\news",
+    "news_rows": 1885,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\PLTR\\prices\\all",
+    "price_rows": 818,
+    "price_adjustment": "all (split and cash dividend)"
+   }
+  },
+  "news_scoring": {
+   "cache": "E:\\AI-Tools\\Cache\\finbert_scores\\panel7_20261115_run01\\finbert_scores.parquet",
+   "cache_sha256": "2a293eded954988501d67b9dfb4b64d57d6e009532058bc5a3a53284336af7bf",
+   "seeded_from_october_cache": false,
+   "model_path": "E:\\AI-Tools\\Cache\\models\\ProsusAI_finbert_0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+   "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+   "unique_headlines": 55218,
+   "threads": 10
+  },
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "2.3.3",
+   "xgboost": "3.2.0",
+   "torch": "2.14.0",
+   "transformers": "5.17.0"
+  }
+ },
+ "outcome": "no_measurable_value",
+ "primary_test": {
+  "comparison": "NSD - N",
+  "horizon_days": 5,
+  "mean_difference": -0.005548590591648139,
+  "ci_lo": -0.013637723009248731,
+  "ci_hi": 0.0023614718383235997
+ },
+ "controls_from_gate_b_run": {
+  "permuted_1_session": {
+   "verdict": "PASS",
+   "lift": -0.007933272511151612,
+   "ci_lo": -0.017832754347047657,
+   "ci_hi": 0.0013484172376976762
+  },
+  "permuted_5_session": {
+   "verdict": "PASS",
+   "lift": -0.0038332961577922653,
+   "ci_lo": -0.01901208663499468,
+   "ci_hi": 0.01260880055505953
+  },
+  "canary_5_session": {
+   "verdict": "LEAK",
+   "lift": 0.2548353453827225,
+   "ci_lo": 0.23983341705634273,
+   "ci_hi": 0.2698107606800145
+  }
+ },
+ "secondary_tests": [
+  {
+   "comparison": "NS - N",
+   "horizon_days": 5,
+   "mean_difference": -0.002107608532573191,
+   "ci_lo": -0.012537555916083326,
+   "ci_hi": 0.00792847729806633
+  },
+  {
+   "comparison": "NSD - NS",
+   "horizon_days": 5,
+   "mean_difference": -0.0034409820590749485,
+   "ci_lo": -0.010457841406899435,
+   "ci_hi": 0.0034722154047969467
+  },
+  {
+   "comparison": "NDT - N",
+   "horizon_days": 5,
+   "mean_difference": -0.008023854166753117,
+   "ci_lo": -0.012709588879509293,
+   "ci_hi": -0.0033493393267748825
+  },
+  {
+   "comparison": "NSD - N",
+   "horizon_days": 1,
+   "mean_difference": -0.012405360297826342,
+   "ci_lo": -0.018596374598162862,
+   "ci_hi": -0.004349279414874961
+  },
+  {
+   "comparison": "NS - N",
+   "horizon_days": 1,
+   "mean_difference": -0.013069016948257331,
+   "ci_lo": -0.021109047968043314,
+   "ci_hi": -0.005945708590768077
+  },
+  {
+   "comparison": "NSD - NS",
+   "horizon_days": 1,
+   "mean_difference": 0.0006636566504309901,
+   "ci_lo": -0.007091606342514757,
+   "ci_hi": 0.00826309921744553
+  },
+  {
+   "comparison": "NDT - N",
+   "horizon_days": 1,
+   "mean_difference": -0.008182417757539945,
+   "ci_lo": -0.015202442374922761,
+   "ci_hi": -0.001092450712952997
+  }
+ ],
+ "social": {
+  "posts_in_snapshot": 669425,
+  "posts_in_rule_subreddits": 664748,
+  "posts_by_subreddit": {
+   "investing": 238910,
+   "stocks": 287326,
+   "StockMarket": 138512,
+   "wallstreetbets": 4677
+  },
+  "posts_left_out_by_the_rule": 4677,
+  "company_mentions": 26812,
+  "mentions_by_subreddit": {
+   "stocks": 14524,
+   "investing": 6634,
+   "StockMarket": 5654
+  },
+  "mentions_by_company": {
+   "NVDA": 2108,
+   "AAPL": 5810,
+   "TSLA": 10048,
+   "MSFT": 2850,
+   "META": 2487,
+   "AMD": 1828,
+   "PLTR": 1681
+  },
+  "found_by": {
+   "listing": 664564,
+   "title_search": 184
+  },
+  "test_row_coverage_by_horizon": {
+   "1": 0.9478281397544853,
+   "5": 0.9480104216011369
+  },
+  "coverage_by_company_and_year": {
+   "AAPL/2018": 1.0,
+   "AAPL/2019": 0.9921,
+   "AAPL/2020": 1.0,
+   "AAPL/2021": 1.0,
+   "AAPL/2022": 1.0,
+   "AAPL/2023": 1.0,
+   "AMD/2018": 0.8654,
+   "AMD/2019": 0.8611,
+   "AMD/2020": 0.9921,
+   "AMD/2021": 0.9405,
+   "AMD/2022": 0.9163,
+   "AMD/2023": 0.7837,
+   "META/2018": 0.9808,
+   "META/2019": 0.9881,
+   "META/2020": 1.0,
+   "META/2021": 0.996,
+   "META/2022": 0.9841,
+   "META/2023": 0.9306,
+   "MSFT/2018": 0.9038,
+   "MSFT/2019": 0.9563,
+   "MSFT/2020": 1.0,
+   "MSFT/2021": 0.996,
+   "MSFT/2022": 0.9841,
+   "MSFT/2023": 0.9714,
+   "NVDA/2018": 1.0,
+   "NVDA/2019": 0.8175,
+   "NVDA/2020": 0.9684,
+   "NVDA/2021": 0.9683,
+   "NVDA/2022": 0.9402,
+   "NVDA/2023": 0.9878,
+   "PLTR/2021": 0.8475,
+   "PLTR/2022": 0.6494,
+   "PLTR/2023": 0.7469,
+   "TSLA/2018": 1.0,
+   "TSLA/2019": 0.9921,
+   "TSLA/2020": 1.0,
+   "TSLA/2021": 1.0,
+   "TSLA/2022": 1.0,
+   "TSLA/2023": 1.0
+  },
+  "cardiff_revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+  "social_cache": "E:\\AI-Tools\\Cache\\cardiff_scores\\c3_20261129_run01\\cardiff_scores.parquet",
+  "social_cache_sha256": "8f94716a21f61dc0183a71becef57525eb9d6e4d982b06bdf0e066e950966e31"
+ },
+ "macro_f1": {
+  "N_1": 0.3428282827244475,
+  "NS_1": 0.3297592657761901,
+  "NSD_1": 0.3304229224266211,
+  "NDT_1": 0.33464586496690746,
+  "N_5": 0.31518766212955396,
+  "NS_5": 0.31308005359698077,
+  "NSD_5": 0.3096390715379058,
+  "NDT_5": 0.3071638079628009
+ },
+ "calibrated_brier": {
+  "N_1": 0.6667739864108724,
+  "NS_1": 0.6664327386191105,
+  "NSD_1": 0.6667578159035039,
+  "NDT_1": 0.6668355510593934,
+  "N_5": 0.6665356715807077,
+  "NS_5": 0.6660100129330809,
+  "NSD_5": 0.6661060702493915,
+  "NDT_5": 0.6665049468430272
+ }
+}
