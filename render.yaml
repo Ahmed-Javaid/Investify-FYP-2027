@@ -1,0 +1,28 @@
+# Render blueprint for Investify's research service: the first deployment (Iteration 2).
+# It records the settings of the web service created in Render's dashboard and builds
+# the same container as code/Dockerfile. Paths below are relative to rootDir (code/),
+# so only changes under code/ trigger a new deploy. The container listens on port 8000;
+# PORT tells Render to route there instead of its default 10000. Render ends HTTPS at
+# its own edge and forwards plain HTTP inside its network; the service keeps its own
+# sign-in, so every route except /health needs credentials. INVESTIFY_BASIC_AUTH_USERS
+# holds only a salted hash made with
+#   python -m investify.service.credentials new-user <name>
+# It is entered in the dashboard (sync: false) and never committed. The Azure VM files
+# in deploy/azure-vm stay for the VM-based measurements planned for Iteration 3.
+services:
+  - type: web
+    name: investify-f26003
+    runtime: docker
+    plan: free
+    branch: iteration2
+    rootDir: code
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: INVESTIFY_ENV
+        value: production
+      - key: PORT
+        value: "8000"
+      - key: INVESTIFY_BASIC_AUTH_USERS
+        sync: false
