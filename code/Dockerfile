@@ -33,7 +33,8 @@ WORKDIR /app/code
 COPY src/investify/__init__.py src/investify/decision_record.py src/investify/demo_server.py \
      src/investify/risk_comparator.py src/investify/risk_profile.py src/investify/risk_profile_gl.py \
      src/investify/
-COPY src/investify/explain/__init__.py src/investify/explain/context.py src/investify/explain/local_llm.py \
+COPY src/investify/explain/__init__.py src/investify/explain/context.py src/investify/explain/gemini.py \
+     src/investify/explain/local_llm.py \
      src/investify/explain/pipeline.py src/investify/explain/template.py src/investify/explain/verifier.py \
      src/investify/explain/
 COPY src/investify/service/ src/investify/service/

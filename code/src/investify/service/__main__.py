@@ -34,17 +34,19 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     logging.config.dictConfig(LOG_CONFIG)
 
+    from investify.explain.gemini import explainer_from_environ
     from investify.service.settings import ConfigurationError, ServiceSettings
     try:
         settings = ServiceSettings.from_environ()
-    except ConfigurationError as error:
+        explainer = explainer_from_environ()
+    except (ConfigurationError, ValueError) as error:
         print(f"Refusing to start: {error}", file=sys.stderr)
         return 2
 
     import uvicorn
 
     from investify.service.app import create_app
-    app = create_app(settings)
+    app = create_app(settings, explainer=explainer)
     uvicorn.run(app, host=args.host, port=args.port, http="h11", ws="none", log_config=LOG_CONFIG,
                 access_log=False, server_header=False, proxy_headers=False, limit_concurrency=64,
                 timeout_keep_alive=5, timeout_graceful_shutdown=10, h11_max_incomplete_event_size=16 * 1024)

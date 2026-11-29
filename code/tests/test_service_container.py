@@ -156,7 +156,8 @@ class DockerfileTests(unittest.TestCase):
         app_source = (ROOT / "src/investify/service/app.py").read_text(encoding="utf-8")
         block = re.search(r"HEALTH_SOURCES = \((.*?)\n\)", app_source, re.S).group(1)
         sources = set(re.findall(r'"([^"]+)"', block))
-        self.assertEqual(len(sources), 11)
+        # Eleven since the first deployment; the Gemini client and the risk policy since 29 November.
+        self.assertEqual(len(sources), 13)
         self.assertLessEqual(sources, copied_files())
 
 

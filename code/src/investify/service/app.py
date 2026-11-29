@@ -7,8 +7,10 @@ the same ``json.dumps`` call, so the existing page works unchanged. The
 deployment boundary (authentication, rate limits, security headers, logs) is
 ``middleware.ServiceGuard``; request models and body limits are here.
 
-Nothing is trained, fetched or generated at serving time. No local LLM is
-configured, so ``/api/explain`` returns the verified deterministic explanation.
+Nothing is trained or fetched at serving time. Unless the operator switches on
+the optional Gemini explainer (``investify.explain.gemini``), no language model
+is configured and ``/api/explain`` returns the verified deterministic
+explanation.
 
 Deliberate differences from the standard-library server, all on requests the
 page never sends: unknown body fields are refused (400; that server ignored
@@ -43,6 +45,7 @@ from starlette.responses import Response
 
 from investify import demo_server
 from investify.demo_server import DemoCatalog, explain_view, record_view, risk_view, verify_view
+from investify.explain.gemini import explainer_from_environ
 from investify.explain.local_llm import LocalExplainer
 from investify.service.middleware import ServiceGuard
 from investify.service.settings import ServiceSettings
@@ -59,8 +62,10 @@ OPENAPI_URL = "/openapi.json"
 HEALTH_SOURCES = (
     "src/investify/demo_server.py", "src/investify/explain/verifier.py",
     "src/investify/explain/pipeline.py", "app/mideval_demo.html",
-    "src/investify/explain/local_llm.py", "src/investify/explain/template.py",
+    "src/investify/explain/local_llm.py", "src/investify/explain/gemini.py",
+    "src/investify/explain/template.py",
     "src/investify/explain/context.py", "src/investify/risk_profile.py",
+    "src/investify/risk_profile_gl.py",
     "src/investify/risk_comparator.py", "src/investify/decision_record.py",
     "app/demo_state.js",
 )
@@ -185,7 +190,7 @@ def create_app(settings: ServiceSettings | None = None, *, catalog: DemoCatalog 
     """Build the service. Settings come from the environment unless given."""
     settings = ServiceSettings.from_environ() if settings is None else settings
     catalog = DemoCatalog() if catalog is None else catalog
-    explainer = LocalExplainer() if explainer is None else explainer
+    explainer = explainer_from_environ() if explainer is None else explainer
     root = demo_server.ROOT
     page_html = (root / "app/mideval_demo.html").read_bytes()
     state_js = (root / "app/demo_state.js").read_bytes()
@@ -259,13 +264,9 @@ def create_app(settings: ServiceSettings | None = None, *, catalog: DemoCatalog 
                                    "tolerance_questions": demo_server.TOLERANCE_QUESTIONS,
                                    "notice": PROFILE_NOTICE})
 
-    @app.get("/api/explainer-status", summary="Whether a local LLM is configured (never, in this service)")
+    @app.get("/api/explainer-status", summary="Whether a language model is configured, and which")
     async def explainer_status() -> Response:
-        config = explainer.config
-        return json_response(200, {"configured": config.model is not None, "model": config.model,
-                                   "base_url": config.base_url, "max_attempts": config.max_attempts,
-                                   "timeout_seconds": config.timeout_seconds,
-                                   "prompt_version": demo_server.PROMPT_VERSION})
+        return json_response(200, demo_server.explainer_status(explainer))
 
     @app.get("/api/record", summary="One recorded decision with its evidence and verified template",
              openapi_extra={"parameters": [

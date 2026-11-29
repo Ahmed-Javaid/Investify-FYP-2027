@@ -13,6 +13,7 @@
 !src/investify/risk_profile_gl.py
 !src/investify/explain/__init__.py
 !src/investify/explain/context.py
+!src/investify/explain/gemini.py
 !src/investify/explain/local_llm.py
 !src/investify/explain/pipeline.py
 !src/investify/explain/template.py

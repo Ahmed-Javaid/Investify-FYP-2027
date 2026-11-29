@@ -34,9 +34,11 @@ def run_checks(base_url: str) -> dict:
                                ROOT / 'src/investify/explain/pipeline.py',
                                ROOT / 'app/mideval_demo.html',
                                ROOT / 'src/investify/explain/local_llm.py',
+                               ROOT / 'src/investify/explain/gemini.py',
                                ROOT / 'src/investify/explain/template.py',
                                ROOT / 'src/investify/explain/context.py',
                                ROOT / 'src/investify/risk_profile.py',
+                               ROOT / 'src/investify/risk_profile_gl.py',
                                ROOT / 'src/investify/risk_comparator.py',
                                ROOT / 'src/investify/decision_record.py', ROOT / 'app/demo_state.js']}
     if runtime.get('source_sha256') != source_hashes:

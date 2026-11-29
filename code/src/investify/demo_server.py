@@ -180,6 +180,19 @@ def verify_view(catalog: DemoCatalog, request: dict) -> dict:
             "strict_prose": strict}
 
 
+def explainer_status(explainer: LocalExplainer) -> dict:
+    """What /api/explainer-status reports for either server; never the key."""
+    config = explainer.config
+    status = {"configured": config.model is not None, "model": config.model, "base_url": config.base_url,
+              "max_attempts": config.max_attempts, "timeout_seconds": config.timeout_seconds,
+              "prompt_version": PROMPT_VERSION}
+    provider = getattr(config, "provider", None)
+    if provider:
+        status["provider"] = provider
+        status["data_notice"] = config.data_notice
+    return status
+
+
 def explain_view(catalog: DemoCatalog, request: dict, explainer: LocalExplainer) -> dict:
     if (not isinstance(request, dict) or not isinstance(request.get("corpus"), str) or
             not isinstance(request.get("session"), str)):
@@ -207,8 +220,10 @@ def make_server(port: int = 8765, *, catalog: DemoCatalog | None = None,
     state_js = (ROOT / 'app/demo_state.js').read_bytes()
     sources = [Path(__file__), ROOT / "src/investify/explain/verifier.py",
                ROOT / "src/investify/explain/pipeline.py", ROOT / "app/mideval_demo.html",
-               ROOT / "src/investify/explain/local_llm.py", ROOT / "src/investify/explain/template.py",
+               ROOT / "src/investify/explain/local_llm.py", ROOT / "src/investify/explain/gemini.py",
+               ROOT / "src/investify/explain/template.py",
                ROOT / "src/investify/explain/context.py", ROOT / "src/investify/risk_profile.py",
+               ROOT / "src/investify/risk_profile_gl.py",
                ROOT / "src/investify/risk_comparator.py", ROOT / "src/investify/decision_record.py"]
     sources.append(ROOT / 'app/demo_state.js')
     source_hashes = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -250,12 +265,7 @@ def make_server(port: int = 8765, *, catalog: DemoCatalog | None = None,
                                     'capacity_weights': CAPACITY_WEIGHTS, 'tolerance_questions': TOLERANCE_QUESTIONS,
                                     'notice': 'Project prototype, not a validated risk instrument. No answers are defaulted.'})
             elif path.path == "/api/explainer-status":
-                self.send_json(200, {"configured": explainer.config.model is not None,
-                                    "model": explainer.config.model,
-                                    "base_url": explainer.config.base_url,
-                                    "max_attempts": explainer.config.max_attempts,
-                                    "timeout_seconds": explainer.config.timeout_seconds,
-                                    "prompt_version": PROMPT_VERSION})
+                self.send_json(200, explainer_status(explainer))
             elif path.path == "/api/record":
                 query = parse_qs(path.query)
                 try:
@@ -307,13 +317,19 @@ def main():
     parser.add_argument("--llm-base-url", default="http://127.0.0.1:1234/v1")
     parser.add_argument("--llm-timeout", type=float, default=20)
     args = parser.parse_args()
-    explainer = LocalExplainer(ExplainerConfig(model=args.llm_model, base_url=args.llm_base_url,
-                                             timeout_seconds=args.llm_timeout,
-                                             api_key=os.environ.get("INVESTIFY_LLM_API_KEY") or None))
+    if os.environ.get("INVESTIFY_EXPLAINER", "").strip():
+        # INVESTIFY_EXPLAINER=gemini with GEMINI_API_KEY, as for the service.
+        from investify.explain.gemini import explainer_from_environ
+        explainer = explainer_from_environ()
+    else:
+        explainer = LocalExplainer(ExplainerConfig(model=args.llm_model, base_url=args.llm_base_url,
+                                                 timeout_seconds=args.llm_timeout,
+                                                 api_key=os.environ.get("INVESTIFY_LLM_API_KEY") or None))
+    model = explainer.config.model
     with make_server(args.port, explainer=explainer) as server:
         print(f"Investify live verification demo: http://127.0.0.1:{server.server_port}", flush=True)
         print("Historical decisions; no retraining. LLM " +
-              (f"configured as {args.llm_model}" if args.llm_model else "unconfigured; verified guide available") +
+              (f"configured as {model}" if model else "unconfigured; verified guide available") +
               ". Ctrl+C stops the server.", flush=True)
         try:
             server.serve_forever()

@@ -10,6 +10,11 @@
 #   python -m investify.service.credentials new-user <name>
 # It is entered in the dashboard (sync: false) and never committed. The Compose and Caddy
 # files in deploy/azure-vm stay as the self-hosting option the image workflow tests.
+# The optional Gemini explainer stays off unless INVESTIFY_EXPLAINER=gemini and
+# GEMINI_API_KEY (made in Google AI Studio) are both set in the dashboard; it
+# sends only a recorded decision's derived numbers to Google's fixed endpoint.
+# INVESTIFY_GEMINI_MODEL may name another stable model; the default is
+# gemini-3.5-flash-lite.
 services:
   - type: web
     name: investify-f26003
@@ -26,4 +31,8 @@ services:
       - key: PORT
         value: "8000"
       - key: INVESTIFY_BASIC_AUTH_USERS
+        sync: false
+      - key: INVESTIFY_EXPLAINER
+        sync: false
+      - key: GEMINI_API_KEY
         sync: false
