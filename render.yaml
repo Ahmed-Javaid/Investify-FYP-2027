@@ -4,11 +4,12 @@
 # so only changes under code/ trigger a new deploy. The container listens on port 8000;
 # PORT tells Render to route there instead of its default 10000. Render ends HTTPS at
 # its own edge and forwards plain HTTP inside its network; the service keeps its own
-# sign-in, so every route except /health needs credentials. INVESTIFY_BASIC_AUTH_USERS
-# holds only a salted hash made with
+# sign-in (a sign-in page for browsers, Basic or an API key for scripts), so every route
+# except /health and /login needs credentials. INVESTIFY_BASIC_AUTH_USERS holds only a
+# salted hash made with
 #   python -m investify.service.credentials new-user <name>
-# It is entered in the dashboard (sync: false) and never committed. The Azure VM files
-# in deploy/azure-vm stay for the VM-based measurements planned for Iteration 3.
+# It is entered in the dashboard (sync: false) and never committed. The Compose and Caddy
+# files in deploy/azure-vm stay as the self-hosting option the image workflow tests.
 services:
   - type: web
     name: investify-f26003
