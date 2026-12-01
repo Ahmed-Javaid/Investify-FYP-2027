@@ -1,0 +1,101 @@
+# Gate B re-evaluation for Iteration 2 (FYP-1 final).
+#
+# Fixed on 15 November 2026, before any multi-company result existed. A change after the
+# first panel run needs a new version of this file that states the reason; this version
+# stays as written.
+protocol: gate_b
+version: 1
+fixed_on: "2026-11-15"
+owner: Soban Ahmad (engine and calibration)
+rule_in_the_proposal: >
+  "The learned engine beats the linear baseline on macro-F1 and is better calibrated, out of
+  sample under purged walk-forward CV, with both controls still at chance."
+
+clarifications_fixed_here:
+  linear_baseline_has_no_probabilities: >
+    The linear baseline (C = 0.5*S + 0.5*T, engine.linear_baseline_predict) outputs a class,
+    not probabilities. "Better calibrated" is therefore measured against the class-frequency
+    forecast: every test row gets the training fold's class shares as its probabilities.
+  negative_controls: >
+    The clean arm is the engine itself, so it cannot also be the control that must stay at
+    chance. The two negative controls are permuted-label arms at the 1- and 5-session
+    horizons: the training labels are shuffled within each training fold (seed 42), so no
+    real relation between features and labels can be learnt, and the model must then score
+    at chance on the real test labels.
+  beats_means_interval_above_zero: >
+    A higher average is not enough. On NVDA the six fold scores have a standard deviation of
+    0.0537, so a six-fold average is uncertain by about 0.02, and XGBoost's current lead over
+    the linear rule is +0.0047 (0.2843 against 0.2796). "Beats" means the 95% interval of the
+    fold-level difference lies above zero.
+
+data:
+  panel: "every company admitted by company_audit_20261115_v1, 2018-01-01 to 2023-12-31, under that file's data rules"
+  rows: "(company, session) rows where all five technical indicators and the label exist; the same rows for every arm"
+  features: [rsi_14, macd_hist, dist_sma200, bollinger_pos, obv_slope, mean_polarity, mention_volume, mom_3d, mom_7d, volume_z, dispersion]
+  labels: "volatility-scaled forward return with thresholds [-0.5, 0.5] (labels.compute_labels); horizons 1 and 5 sessions; 5 is the primary horizon"
+
+evaluation:
+  splits: >
+    Six expanding walk-forward folds over the unique session dates: the dates are cut into
+    seven equal blocks, the first used only for training, so all companies' rows for a date
+    fall in the same block. Training rows whose label end date is on or after the test
+    block's first date are purged, and a 5-calendar-day embargo applies, as in
+    harness.splits.expanding_purged_walk_forward.
+  scaling: >
+    Fitted inside each training fold, separately for each company, because macd_hist and
+    obv_slope are in each company's own price and volume units.
+  model: "XGBoost with the fixed config/spike.yaml settings, balanced class weights and seed 42; no tuning of any kind"
+  linear_rule: "engine.linear_baseline_predict, unchanged"
+  random_baseline: "stratified random guesser drawn from the training fold's class shares (harness.metrics.stratified_random_baseline)"
+  calibration: >
+    For each fold k from 1 to 5, one temperature fitted with
+    multiclass_calibration.fit_temperature on fold k-1's out-of-sample margins whose outcomes
+    were known before fold k's first date, with the current bounds (upper limit 1000), then
+    applied to fold k's raw margins. Fold 0 has no earlier block and is not scored for
+    calibration.
+  uncertainty: "fold bootstrap of the mean difference, 10,000 resamples, seed 42, 95% interval (harness.metrics.bootstrap_lift_ci)"
+
+pass_conditions:   # all at the 5-session horizon; every one must hold
+  B1_beats_linear: "the mean of the per-fold (XGBoost macro-F1 minus linear macro-F1) has a 95% interval above zero"
+  B2_beats_chance: "the mean of the per-fold (XGBoost macro-F1 minus stratified-random macro-F1) has a 95% interval above zero"
+  B3_better_calibrated: "the mean over folds 1-5 of (class-frequency Brier minus temperature-calibrated XGBoost Brier) has a 95% interval above zero"
+  B4_controls: "both permuted-label arms are PASS (absolute lift at most 0.03 and an interval that covers zero), and the centred-Bollinger canary is LEAK with its interval above zero"
+
+on_control_failure: >
+  If a permuted-label arm is LEAK, the run stops being evidence: Gate B is not evaluated until
+  the cause is found and written up.
+on_fail: >
+  Every number is reported, Gate B is recorded as not passed, and the confidence policy keeps
+  showing Observe when confidence is low, as in the proposal's null-result path.
+
+reported_but_not_deciding:
+  - the 1-session horizon
+  - per-company macro-F1
+  - raw and calibrated Brier scores and reliability bins
+  - predicted and true class counts
+  - every per-fold value
+  - the clean arm's verdict against chance, as in Mid-1
+
+not_allowed_after_results:
+  - changing the XGBoost settings, features, folds, embargo, label thresholds, horizons, seeds or calibration bounds
+  - dropping companies, folds or rows
+bug_rule: >
+  A bug found after a run is fixed, the run is repeated under a new identity, and both runs
+  are reported.
+outputs:
+  receipt: "the run's receipt under evidence/ records this file's SHA-256, the commit that fixed it and the code commit that ran"
+
+amendments_before_any_result:
+  # Added on 15 November 2026 while writing the panel code, before any panel headline was
+  # scored and before any model was trained on panel data. Git history holds both versions.
+  - scaling_fallback: >
+      A company with fewer than 20 training rows in a fold is scaled in that fold with the
+      scaler fitted on all companies' training rows. This affects PLTR, whose first rows with a
+      200-session average (July 2021) fall inside a test block with no PLTR training rows.
+  - calibration_function: >
+      multiclass_calibration.fit_temperature requires one row per date, which a panel cannot
+      meet. The panel uses investify.panel.calibration.fit_temperature: the same objective, the
+      same bounds (0.05 to 1000) and the same 120-step search, accepting several companies per date.
+  - permutation: >
+      The permuted-label arms shuffle all of a fold's training labels together, across
+      companies, with numpy default_rng(42) created once per arm and horizon.

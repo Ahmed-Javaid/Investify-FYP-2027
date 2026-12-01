@@ -1,0 +1,119 @@
+# Contribution C3: news against social-media divergence ablation, Iteration 2 (FYP-1 final).
+#
+# Version 2, fixed on 29 November 2026. It differs from version 1 only in its subreddits:
+# r/wallstreetbets is removed, for the reason in changes_from_version_1. The change was
+# decided before any Reddit title was scored and before any social feature, coverage figure
+# or model result existed. Version 1 stays as written; its four-subreddit design is run in
+# Iteration 3 under its own identity once the r/wallstreetbets download is complete.
+protocol: c3_divergence
+version: 2
+fixed_on: "2026-11-29"
+owner: Rafay Ul Haq (sentiment)
+reviewer: Soban Ahmad (engine)
+rule_in_the_proposal: >
+  Formal news and informal social discussion are scored separately and their disagreement
+  becomes a feature. Whether it carries predictive value is declared as an experiment before
+  the result is seen, so a null finding is reported rather than dropped.
+
+social_data:
+  source: "Reddit posts from the Arctic Shift archive API (https://arctic-shift.photon-reddit.com/api/posts/search)"
+  subreddits: [stocks, investing, StockMarket]
+  window: {start: "2018-01-01", end: "2023-12-31"}
+  text: "the post title only; Reddit titles cannot be edited after posting"
+  event_time: created_utc
+  never_used_as_features: >
+    score, ups, upvote_ratio, num_comments, awards, flair, edited, removal and author fields:
+    the archive fills these in after posting, so they would carry later information.
+  retrieval: >
+    Title keyword search for each company's search terms in each subreddit, paged forward by
+    created_utc at 100 posts per request, at least 2 seconds between requests, with backoff
+    and retries. Where title search keeps failing for stocks, investing or StockMarket, the
+    whole subreddit is listed day by day and filtered locally. Every request, status and
+    response hash is recorded, and any period that could not be fetched is reported as a gap.
+  search_terms:
+    NVDA: [NVDA, Nvidia]
+    AAPL: [AAPL, Apple]
+    TSLA: [TSLA, Tesla]
+    MSFT: [MSFT, Microsoft]
+    META: [FB, Facebook, META]
+    AMD: [AMD]
+    PLTR: [PLTR, Palantir]
+  matching_rule: >
+    A retrieved title mentions a company if it contains the ticker as a separate upper-case
+    word, optionally prefixed by "$", or a company name as a separate word in any case:
+    Nvidia, Apple, Tesla, Microsoft, Facebook or "Meta Platforms", "Advanced Micro Devices",
+    Palantir. "META" counts only in upper case; "Meta" in mixed case does not. One title can
+    count for several companies. Empty, "[deleted]" and "[removed]" titles are dropped; later
+    moderation is not otherwise used.
+  scoring: >
+    Cardiff twitter-roberta-base-sentiment-latest at revision
+    3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7 (the Mid-1 selection), 128 tokens;
+    polarity = P(positive) - P(negative).
+  sessions: "the same actual-close session rule as the news (company_audit_20261115_v1 data_rules.session_cutoff)"
+  terms_position: >
+    The archive states no licence of its own; Reddit's terms govern the posts. They are used
+    for non-commercial academic research only: raw posts stay local and Git-ignored, and only
+    per-session aggregates are published or served.
+
+features:
+  # Per company, from the prior session only (backward as-of join, 7-day look-back, no exact
+  # match), exactly as the news features are joined today.
+  social_polarity: "mean polarity of the matching titles mapped to the session"
+  social_volume_z: "count of matching titles, z-scored against the trailing 20 sessions (at least 5), as news volume_z"
+  social_mom_3d: "3-session momentum of social_polarity, as news mom_3d"
+  div_news_social: "news mean_polarity minus social_polarity; missing if either is missing"
+  div_news_tech: >
+    news mean_polarity minus tanh(r5 / (sigma20 * sqrt(5))), where r5 is the 5-session return
+    to the row's own close and sigma20 the standard deviation of the last 20 daily returns;
+    missing if the news value is missing
+  missing_values: "left missing for XGBoost's native handling; no row is dropped"
+
+arms:
+  # Identical rows, folds, per-company fold-local scaling, XGBoost settings and seed, as fixed
+  # in gate_b_20261115_v1.
+  N: "the current 11 features"
+  NS: "N plus social_polarity, social_volume_z and social_mom_3d"
+  NSD: "NS plus div_news_social"
+  NDT: "N plus div_news_tech"
+
+primary_test: >
+  NSD against N at the 5-session horizon: the mean of the per-fold macro-F1 differences over
+  the six folds, with a fold bootstrap of 10,000 resamples, seed 42, and a 95% interval.
+
+decision:
+  adds_value: "the interval's lower end is above zero, the canary is LEAK and both permuted-label controls are PASS"
+  no_measurable_value: "otherwise; reported as the C3 result, with its numbers"
+  not_testable: >
+    If fewer than 20% of the panel's test rows have a social_polarity value, C3 is reported
+    as not testable on this data, with the coverage numbers, instead of as a null result.
+
+reported_but_not_deciding:
+  - NS against N, NSD against NS, NDT against N
+  - the 1-session horizon
+  - temperature-calibrated Brier score for each arm
+  - social coverage by company and year, and the share of posts found by title search versus day listings
+
+serving_rule: "The divergence features join the served engine only if the primary test adds value."
+not_allowed_after_results:
+  - changing the subreddits, search terms, matching rule, formulas, windows, thresholds or seeds
+  - adding or removing arms
+bug_rule: >
+  A bug found after a run is fixed, the run is repeated under a new identity, and both runs
+  are reported.
+outputs:
+  raw_data: "code/data/raw/snapshots/reddit_arcticshift_<timestamp>/ in the main checkout (Git-ignored)"
+  receipt: "evidence/ receipts record this file's SHA-256, the commit that fixed it and the code commit that ran"
+
+changes_from_version_1:
+  removed_subreddit: wallstreetbets
+  reason: >
+    The archive's title search on r/wallstreetbets kept timing out. Between 15 and 16 November
+    2026 it completed 1 of the 14 company search terms (NVDA, 5,857 posts) and part of a second
+    (Nvidia, 1,112 posts, about five hours); the other 12 were not started before the download
+    stopped. At that pace the remaining searches would not finish before the FYP-1 final. The
+    rule file allows full listings only for the other three subreddits, which were listed in
+    full with no gaps: stocks 296,194 posts, investing 245,284 and StockMarket 139,876.
+  decided: >
+    29 November 2026, from the download's completion state only: no title had been scored and
+    no social feature, coverage figure or model result had been computed.
+  version_1: "code/config/protocols/c3_divergence_20261115_v1.yaml (commit e9d4a33), unchanged"

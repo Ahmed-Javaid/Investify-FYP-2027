@@ -1,17 +1,49 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\footnotesize,>=Stealth]
-\foreach \x/\name in {8/User,38/UI,73/Pipeline,108/Verifier,145/Template}{\node[draw,minimum width=23mm,minimum height=10mm] at (\x,171){\name};\draw[dashed](\x,166)--(\x,0);}
-\draw[->](8,153)--node[above]{1. Click Check explanation}(38,153);
-\draw[->](38,138)--node[above]{2. emit(record, candidate)}(73,138);
-\draw[->](73,123)--node[above]{3. verify(text and JSON)}(108,123);
-\draw[->,dashed](108,111)--node[above]{4. candidate report}(73,111);
-\draw (25,99) rectangle (157,10);\draw (25,99)--(38,99)--(38,92)--(25,92);\node at (31,95){alt};
-\node[anchor=west] at (42,95){[candidate accepted]};
-\draw[->,dashed](73,83)--node[above]{5a. accepted text/report}(38,83);
-\draw[dashed](25,74)--(157,74);\node[anchor=west] at (29,70){[candidate rejected]};
-\draw[->](73,59)--node[above]{5b. render grounded fallback}(145,59);
-\draw[->,dashed](145,48)--node[above]{6. fallback text / claims}(73,48);
-\draw[->](73,37)--node[above]{7. verify fallback}(108,37);
-\draw[->,dashed](108,26)--node[above]{8. fallback report}(73,26);
-\draw[->,dashed](73,15)--node[above]{9. checked output or error}(38,15);
-\draw[->,dashed](38,3)--node[above]{10. current result}(8,3);
+% UML sequence diagram of "Check explanation" (code/app/presenter.py explanation_view,
+% explain/pipeline.py emit and _assert_template_verifies, explain/verifier.py verify,
+% explain/template.py render). Labels sit between lifelines, never across one.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  head/.style={draw,minimum width=21mm,minimum height=10mm,align=center,font=\sffamily\footnotesize},
+  act/.style={draw,fill=white,minimum width=2.4mm,inner sep=0,anchor=north},
+  msg/.style={font=\sffamily\scriptsize,inner sep=.7mm,align=center},
+  call/.style={-{Stealth[length=2mm]}},
+  ret/.style={dashed,-{Straight Barb[length=2mm,width=2.4mm]}},
+  guard/.style={font=\sffamily\scriptsize,inner sep=.6mm,anchor=north west}]
+% participants and lifelines
+\foreach \x/\n/\s in {11/Learner/{}, 40/Presenter UI/{explanation\_view}, 79/pipeline/{emit()}, 113/verifier/{verify()}, 140/template/{render()}}{
+  \node[head] at (\x,0) {\n\\[-.6mm]{\scriptsize \s}};
+  \draw[dashed] (\x,-5) -- (\x,-141);}
+% activation bars (drawn before the arrows)
+\node[act,minimum height=122mm] at (40,-14) {};
+\node[act,minimum height=99mm] at (79,-22) {};
+\node[act,minimum height=7mm] at (113,-30) {};
+\node[act,minimum height=7mm] at (140,-67) {};
+\node[act,minimum height=7mm] at (113,-81) {};
+% 1-4: request and first check
+\draw[call] (11,-14) -- node[msg,above] {1: click Check\\explanation} (38.8,-14);
+\draw[call] (41.2,-22) -- node[msg,above] {2: emit(record, candidate)} (77.8,-22);
+\draw[call] (80.2,-30) -- node[msg,above] {3: verify(text, payload)} (111.8,-30);
+\draw[ret] (111.8,-37) -- node[msg,above,pos=.47] {4: VerificationResult} (80.2,-37);
+% outer alt: candidate accepted or rejected
+\draw (24,-43) rectangle (149,-125);
+\draw (24,-43) -- (33,-43) -- (33,-47) -- (31,-49) -- (24,-49);
+\node[font=\sffamily\scriptsize\bfseries] at (28,-46) {alt};
+\node[guard] at (43,-43.6) {[candidate passed]};
+\draw[ret] (77.8,-53) -- node[msg,above] {5: EmittedExplanation} (41.2,-53);
+\draw[dashed] (24,-57) -- (149,-57);
+\node[guard] at (43,-57.6) {[candidate rejected]};
+\draw[call] (80.2,-67) -- node[msg,above,pos=.22] {6: render(record)} (138.8,-67);
+\draw[ret] (138.8,-74) -- node[msg,above,pos=.24] {7: Explanation} (80.2,-74);
+\draw[call] (80.2,-81) -- node[msg,above] {8: verify(fallback)} (111.8,-81);
+\draw[ret] (111.8,-88) -- node[msg,above,pos=.47] {9: VerificationResult} (80.2,-88);
+% nested alt: the fallback passes, or _assert_template_verifies raises
+\draw (27,-92) rectangle (98,-122);
+\draw (27,-92) -- (36,-92) -- (36,-96) -- (34,-98) -- (27,-98);
+\node[font=\sffamily\scriptsize\bfseries] at (31,-95) {alt};
+\node[guard] at (43,-92.6) {[fallback passed]};
+\draw[ret] (77.8,-102) -- node[msg,above] {10: EmittedExplanation} (41.2,-102);
+\draw[dashed] (27,-105) -- (98,-105);
+\node[guard] at (43,-105.6) {[fallback failed]};
+\draw[ret] (77.8,-119) -- node[msg,above,pos=.47] {11: ValueError from\\\_assert\_template\_verifies} (41.2,-119);
+% 12: result back to the learner
+\draw[ret] (38.8,-134) -- node[msg,above] {12: checked output\\or error message} (11,-134);
 \end{tikzpicture}}

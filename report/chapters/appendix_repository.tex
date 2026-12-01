@@ -1,18 +1,27 @@
 \chapter{Repository and Contribution Evidence}
 \label{app:repository}
-\section{Repository, Revision and CI Evidence}
-Repository: \url{https://github.com/Ahmed-Javaid/Investify-FYP-2027}. The release preserves the existing feature branch and identifies its pull request, successful hosted checks and release source below.
+\section{Repository, Commit and CI Evidence}
+Repository: \url{https://github.com/Schwifty101/investify}, the team repository. Its automated checks run on every push to the main branch and on every pull request: since Iteration 2, three test jobs on Ubuntu and on Windows (six checks) and then the delivery job, beside the service-image workflow. Section~\ref{sec:it2-deployment} gives the hosted checks of the Iteration 2 branch.
 \input{publication_evidence}
 \section{Demo Setup}
-Use Git and Python 3.11. Create a separate recorded-viewer environment and install \nolinkurl{code/requirements-demo-runtime.txt}; do not install the scientific \nolinkurl{pyproject.toml} into it. From the repository root, restore only documented newline translations with \nolinkurl{tools/restore_ci_checkout.py}, then enter this command on one line:
+Use Git and Python 3.11. Create a separate Python environment for the viewer, which only displays saved results, and install \nolinkurl{code/requirements-demo-runtime.txt}; do not install the scientific \nolinkurl{pyproject.toml} into it. From the repository root, run \nolinkurl{tools/restore_ci_checkout.py}, which puts back line endings that Git may change on checkout so that every reviewed file matches the fingerprint (hash) recorded for it, then enter this command on one line:
 \begin{quote}\small\begin{verbatim}
 python -m streamlit run code/app/streamlit_app.py
  --server.address=127.0.0.1 --server.port=8507
  --theme.base=light --server.headless=true
 \end{verbatim}\end{quote}
-Open \url{http://127.0.0.1:8507} and keep the server terminal open. The prepared laptop can use \nolinkurl{tools/start_guided_demo.ps1}. On another machine use the documented Python path. If the port is occupied, choose another port; do not stop an unrelated process. The team guide supplies the click script and troubleshooting.
+Open \url{http://127.0.0.1:8507} and keep the server terminal open. The research service of Iteration 2 needs its own Python 3.11 environment with \nolinkurl{code/requirements-service.txt}; \nolinkurl{docs/ENGINEERING.md} gives its commands, \nolinkurl{render.yaml} records the settings of its Render deployment, and \nolinkurl{deploy/azure-vm/README.md} gives the steps for self-hosting it on a virtual machine. On the team's prepared demonstration laptop, \nolinkurl{tools/start_guided_demo.ps1} runs the same command. On another machine, run the command above, or give the script a prepared Python 3.11 with its \texttt{-PythonExe} option. If the port is occupied, choose another port; do not stop an unrelated process. The demonstration handout (\nolinkurl{docs/DEMONSTRATION.md}) lists every click, and the team guide (\nolinkurl{docs/TEAM_GUIDE.md}) covers setup.
 \section{Scientific Reproduction}
-The original Alpaca study remains in \nolinkurl{code/artifacts/scientific_runs/alpaca_revision_conservative_20261012_run01}. The temperature diagnostic is separately identified in \nolinkurl{code/artifacts/scientific_runs/temperature_calibration_20261013_run01}. Replaying saved records is distinct from reacquiring source data or rerunning original publisher inference. Social plan, reference labels, checkpoints and original outputs remain unchanged.
+The leakage and engine study of 12 October 2026 is stored in \nolinkurl{code/artifacts/scientific_runs/alpaca_revision_conservative_20261012_run01}, and the temperature-calibration experiment of 13 October in \nolinkurl{code/artifacts/scientific_runs/temperature_calibration_20261013_run01}. The viewer and the CI re-read and check these saved results; downloading the news and prices again or re-running the publishers' sentiment models needs the separate scientific environment, the raw inputs and the model weights. The social-study plan, its reference labels, the model checkpoints and their outputs are stored unchanged, and new work is saved as new, dated runs.
+
+Iteration 2 adds the seven-company Gate~B run in \nolinkurl{code/artifacts/scientific_runs/panel7_actualclose_divadj_20261115_run01} and the C3 run in \nolinkurl{code/artifacts/scientific_runs/c3_reddit3_20261129_run01}, with their receipts \nolinkurl{evidence/panel_gate_b_20261115_run01.json} and \nolinkurl{evidence/c3_divergence_20261129_run01.json}. The company download and audit receipts are \nolinkurl{evidence/company_download_20261115.json} and \nolinkurl{evidence/company_audit_20261115.json}, the Reddit download receipt is \nolinkurl{evidence/reddit_download_20261129.json}, and the rule files are in \nolinkurl{code/config/protocols/}. The raw provider pages and Reddit posts stay Git-ignored because of their terms; the download scripts acquire them again, and the receipts record each page's fingerprint, so a new download can be compared with the original.
+
+The reproduction check (Section~\ref{sec:repro-check}) re-ran the company audit, Gate~B and C3 from these saved inputs under new run names, and all 4,334 compared values matched the committed receipts and result files exactly (\nolinkurl{evidence/reproduction_iteration2_20261129.json}, commit \texttt{bda36c6}). To repeat it, run these two commands from the repository root with a tag that no earlier run has used, because the runners refuse to overwrite existing outputs:
+\begin{quote}\small\begin{verbatim}
+py -3.11 tools/reproduce_iteration2.py run --tag <new_tag>
+py -3.11 tools/reproduce_iteration2.py compare --tag <new_tag>
+\end{verbatim}\end{quote}
+The first command runs the experiment scripts in the scientific environment and needs the saved downloads and the FinBERT and Cardiff score caches on the same machine; the receipt names each of these inputs with its checksum. The second writes a new comparison receipt under \nolinkurl{evidence/}.
 \section{Local CI Commands}
 From \nolinkurl{code/}, choose new output directories:
 \begin{quote}\small\begin{verbatim}
@@ -20,22 +29,32 @@ python -B scripts/run_mid1_ci.py --job evidence
  --output ../evidence/NEW_evidence
 python -B scripts/run_mid1_ci.py --job streamlit-ui
  --output ../evidence/NEW_ui
+python -B -m pytest tests/test_ci_leak_canary.py
+ tests/test_panel_calendar.py tests/test_panel_audit.py
+ tests/test_panel_harness.py tests/test_panel_social.py
+ -v -p no:cacheprovider
+python -B -m unittest discover -s tests
+ -p "test_service_*.py" -v
 \end{verbatim}\end{quote}
-Each command is one line. Run shared local jobs sequentially because they temporarily declare source identity and restore the prior tracked bytes. Hosted Windows/Ubuntu jobs run in independent checkouts. Four passing same-commit checks gate the fifth delivery job.
+Each command is one line. Run the two local jobs one after the other, because each temporarily rewrites the shared file that records the source version (\nolinkurl{code/source_revision.json}) and then restores it. The third command runs the 34 panel and canary tests with the pinned harness runtime (\nolinkurl{code/requirements-canary.txt}); the hosted \texttt{leakage-canary} job runs its first two files. The fourth runs the 101 service tests, of which 46 skip when FastAPI is not installed. On GitHub Actions, each Windows and Ubuntu job runs in its own fresh copy of the repository, and the delivery job runs only when all six test checks have passed on the same commit.
 \clearpage
+\keepspace{.3\textheight}
 \section{Document Control and Disclosures}
 \label{app:handbook}
-\begin{longtable}{p{.28\textwidth}p{.61\textwidth}}
-\caption{Document control for the revised submission.}\label{tab:document-control}\\\toprule Field & Value\\\midrule
+\begin{longtable}{L{.28\textwidth}L{.61\textwidth}}
+\caption{Document control for this submission.}\label{tab:document-control}\\\toprule Field & Value\\\midrule
+\endfirsthead
+\toprule Field & Value\\\midrule
+\endhead
 Project & Investify, F26-003\\
-Assessment & FYP-1 Mid-Evaluation, Fall 2026\\
+Assessment & FYP-1 Final Evaluation, Fall 2026\\
 Submission date & \submissiondate\\
 Batch/session & \batchsession\\
-Version & 1.1\\
+Version & 2.0\\
 Authors & Ahmed Javaid, Rafay Ul Haq, Soban Ahmad\\
 Supervisor & Mr. Irfan Ullah; no co-supervisor\\
-Source authority & Official F26 template/rubric and approved proposal slides; concept is reference\\
+Source authority & Official F26 template and rubric, and the approved proposal slides; the project's concept document is reference material only\\
 \bottomrule\end{longtable}
-The supplied official template PDF was available; the named template ZIP is not present in the current workspace. The unchanged institutional class/logo and headings were checked against that PDF. Coding assistants and the teacher/reference construction are disclosed in Chapters 7--8. Blank date/session/signature fields and the empty meeting form are intentionally unfilled.
+The report follows the official template PDF; the institutional class, logo and headings are unchanged from it. Coding assistants are disclosed in Section~\ref{sec:tools}, the AI teacher examples in Section~\ref{sec:teacher-pilot} and the AI-made social reference labels in Chapter~\ref{chap:testing}. Further meeting records are with the supervisor (Appendix~\ref{app:meetings}).
 \section{Build and Delivery}
-Compile report and Beamer sources in fresh E: scratch directories, process citations, render every page and inspect the output before selecting new deliverables. New source/PDF receipts identify the reviewed outputs. CI source delivery checks those identities and performs isolated extraction. Earlier receipt JSON and scientific outputs remain unchanged.
+The report and slides are compiled with \nolinkurl{tools/build_mid1_pdfs.py}, every page is rendered to an image and inspected, and only then is the new PDF copied into \nolinkurl{deliverables/} together with a record of the source files it was built from. The continuous-integration delivery job checks that record and unpacks the source bundle in a clean folder to confirm it is complete.

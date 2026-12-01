@@ -1,0 +1,94 @@
+# Company audit and data rules for Iteration 2 (FYP-1 final).
+#
+# Fixed on 15 November 2026, before any news or price data for the added companies was
+# downloaded. A change after the first download needs a new version of this file that
+# states the reason; this version stays as written.
+protocol: company_audit
+version: 1
+fixed_on: "2026-11-15"
+owner: Ahmed Javaid (timing and harness)
+purpose: >
+  Decide which companies join the multi-company panel. A company joins only if its news
+  timestamps, price sessions and news coverage pass the same checks NVDA passed.
+
+reference_company:
+  ticker: NVDA
+  news_snapshot: code/data/raw/snapshots/alpaca_nvda_20261012T155013436Z/revision_conservative.csv
+  # Recounted on 15 November 2026 from that snapshot with the fixed 16:00 cutoff.
+  measured:
+    news_rows: 6768
+    midnight_only_rows: 0
+    nyse_sessions_2018_2023: 1509
+    sessions_with_at_least_one_headline: 1213   # 80.4%
+    session_coverage_by_year: {2018: 0.677, 2019: 0.583, 2020: 0.688, 2021: 0.885, 2022: 0.992, 2023: 1.0}
+    longest_run_of_sessions_without_news: 7
+    rows_updated_after_creation: 4009
+    rows_moved_to_a_later_session_by_the_later_time: 52
+    rows_moved_by_the_actual_close_cutoff: 2
+
+candidates:
+  - {ticker: AAPL}
+  - {ticker: TSLA}
+  - {ticker: MSFT}
+  - {ticker: META, news_symbols: [FB, META], note: "traded as FB until 8 June 2022 and as META from 9 June 2022"}
+  - {ticker: AMD}
+  - {ticker: PLTR, window_start: "2020-09-30", note: "first trading session after its direct listing"}
+
+window: {start: "2018-01-01", end: "2023-12-31"}
+
+sources:
+  news:
+    provider: "Alpaca news API v1beta1 (content from Benzinga)"
+    request: {include_content: false, sort: asc, page_limit: 50}
+    note: "headlines only, as for NVDA; the article body is never downloaded"
+  prices:
+    provider: "Alpaca stock bars API v2"
+    request: {feed: sip, timeframe: 1Day, adjustments: [raw, split, all]}
+
+data_rules:
+  news_event_time: "max(created_at, updated_at), as for NVDA, because the vendor's records are its current copy, not an archive"
+  session_cutoff: >
+    A headline whose event time falls on a trading day before that session's actual close
+    (the NYSE schedule: 16:00 New York, or 13:00 on early-close days) belongs to that session.
+    A headline at or after the close, or on a non-trading day, belongs to the next session.
+    This replaces the fixed 16:00 cutoff used until Mid-1.
+  price_adjustment: >
+    Labels and technical indicators use closes adjusted for splits and cash dividends
+    (adjustment=all). The split-only series is kept, and the number of labels that change
+    between the two series is reported for every company and horizon. Adjustment factors
+    are the vendor's current vintage on the download date, which is stated as a limitation.
+
+checks:
+  T1_midnight_only_times:
+    measure: "share of kept rows whose event time is exactly 00:00:00 in New York or in UTC"
+    pass_if: "below 1%"
+  T2_window_and_duplicates:
+    measure: "rows outside the window and repeated article ids, removed and counted"
+    pass_if: "reported (no threshold)"
+  T3_symbol_tags:
+    measure: "share of kept articles whose symbol list contains the company's symbol (FB or META for META)"
+    pass_if: "100%"
+  P1_price_sessions:
+    measure: "daily bars compared with the NYSE schedule between the company's first and last bar"
+    pass_if: "0 missing and 0 extra sessions"
+  P2_split_sanity:
+    measure: "close-to-close change of the split-adjusted series on each split date the vendor lists"
+    pass_if: "absolute change below 30%"
+  C1_yearly_coverage:
+    measure: "share of sessions with at least one headline, in each calendar year of the company's window"
+    pass_if: "at least 50% in every year"
+  C2_longest_gap:
+    measure: "longest run of consecutive sessions with no headline"
+    pass_if: "20 sessions or fewer"
+  R1_revisions:
+    measure: "rows updated after creation, and how many move to a later session because of the later time"
+    pass_if: "reported (no threshold)"
+
+decision: >
+  A company joins the panel only if T1, T3, P1, P2, C1 and C2 all pass. A company that fails
+  is left out and reported with the failing numbers. No threshold is changed after any
+  download.
+
+outputs:
+  receipt: "evidence/company_audit_<run date>.json with one entry per company, this file's SHA-256 and the commit that fixed it"
+  raw_data: "code/data/raw/snapshots/ in the main checkout (Git-ignored), one dated folder per download"

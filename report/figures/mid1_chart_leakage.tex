@@ -1,0 +1,31 @@
+% Lift over the stratified-random baseline for the six harness arms, both horizons,
+% with 95% bootstrap intervals. Values: evidence/report_chart_data_20261020.json
+% (leakage_arms), read from harness_alpaca/results_alpaca.json. 1 unit = 200 mm.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize]
+\newcommand{\liftbar}[5]{% x, lift, ci low, ci high, colour
+  \fill[#5] (#1-2.7,0) rectangle (#1+2.7,#2*200);
+  \draw (#1,#3*200) -- (#1,#4*200); \draw (#1-1.2,#3*200) -- (#1+1.2,#3*200); \draw (#1-1.2,#4*200) -- (#1+1.2,#4*200);}
+% axes, grid and the pass band
+\foreach \v/\t in {-0.10/--0.10,-0.05/--0.05,0.05/+0.05,0.10/+0.10,0.15/+0.15,0.20/+0.20,0.25/+0.25} {\draw[black!12] (0,\v*200) -- (130,\v*200); \node[anchor=east] at (-1,\v*200) {\t};}
+\node[anchor=east] at (-1,0) {0};
+\fill[invteal!8] (0,-6) rectangle (130,6);
+\draw[dashed,black!60] (0,6) -- (130,6); \draw[dashed,black!60] (0,-6) -- (130,-6);
+\draw (0,-24) -- (0,52); \draw (0,0) -- (130,0);
+\node[rotate=90] at (-11.5,14) {lift over the stratified-random score};
+% bars: 1-session (light) and 5-session (dark)
+\liftbar{7.5}{-0.0235}{-0.0514}{0.0003}{invteal!40}   \liftbar{14.5}{-0.0444}{-0.0855}{-0.0121}{invteal}
+\liftbar{29}{0.0130}{-0.0107}{0.0419}{invteal!40}     \liftbar{36}{0.1142}{0.0879}{0.1371}{invteal}
+\liftbar{50.5}{-0.0032}{-0.0188}{0.0113}{invteal!40}  \liftbar{57.5}{-0.0267}{-0.0547}{-0.0003}{invteal}
+\liftbar{72}{0.0700}{0.0464}{0.0951}{invteal!40}      \liftbar{79}{0.2104}{0.1698}{0.2421}{invteal}
+\liftbar{93.5}{0.0039}{-0.0145}{0.0223}{invteal!40}   \liftbar{100.5}{0.0046}{-0.0150}{0.0264}{invteal}
+\liftbar{115}{-0.0174}{-0.0469}{0.0105}{invteal!40}   \liftbar{122}{-0.0636}{-0.1083}{-0.0322}{invteal}
+% arm labels
+\foreach \x/\t in {11/Clean, 32.5/Shuffled\\folds, 54/No purge, 75.5/Centred\\Bollinger, 97/Centred\\SMA200, 118.5/Same-bar\\text}
+  \node[align=center,anchor=north] at (\x,-25) {\t};
+% legend, in the empty upper right
+\fill[invteal!40] (88,47) rectangle (92,50); \node[anchor=west] at (93,48.5) {1-session horizon};
+\fill[invteal] (88,42) rectangle (92,45); \node[anchor=west] at (93,43.5) {5-session horizon (main study)};
+\fill[invteal!8] (88,37) rectangle (92,40); \draw[dashed,black!60] (88,37) -- (92,37); \draw[dashed,black!60] (88,40) -- (92,40);
+\node[anchor=west] at (93,38.5) {pass band: lift within 0.03};
+\draw (90,32) -- (90,35); \draw (89,32) -- (91,32); \draw (89,35) -- (91,35); \node[anchor=west] at (93,33.5) {95\% bootstrap interval};
+\end{tikzpicture}}

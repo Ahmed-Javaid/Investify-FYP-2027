@@ -1,0 +1,34 @@
+# Caddy in front of the Investify research service: automatic HTTPS for the
+# VM's Azure DNS name (INVESTIFY_DOMAIN), HTTP to HTTPS redirects, HSTS and a
+# request-size backstop above the service's own 64 KiB limit.
+#
+# There is deliberately no `log` directive. Caddy's access log redacts the
+# Authorization header but would record X-API-Key in clear; the service logs
+# each request itself, without query strings, bodies or credentials.
+{
+	admin off
+	# Never try to add Caddy's local CA to trust stores in the read-only container.
+	skip_install_trust
+	servers {
+		protocols h1 h2
+		max_header_size 16KiB
+		timeouts {
+			read_header 10s
+			read_body 10s
+			write 30s
+			idle 2m
+		}
+	}
+}
+
+{$INVESTIFY_DOMAIN} {
+	request_body {
+		max_size 128KiB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+		-Via
+	}
+	reverse_proxy service:8000
+}

@@ -1,8 +1,9 @@
 {
   "schema": "investify-current-reviewed-delivery-v1",
-  "report_receipt": "evidence/handbook_report_delivery_20261014_v11_run07.json",
-  "presentation_receipt": "evidence/handbook_presentation_delivery_20261014_v11_run07.json",
-  "repository": "Ahmed-Javaid/Investify-FYP-2027",
+  "report_receipt": "evidence/handbook_report_delivery_20261022v13c.json",
+  "presentation_receipt": "evidence/handbook_presentation_delivery_20261022v13c.json",
+  "report_docx_receipt": "evidence/handbook_report_docx_20261022v13c.json",
+  "repository": "Schwifty101/investify",
   "technical_completion_scope": [
     "working Mid-1 code",
     "complete authored report",
@@ -15,5 +16,5 @@
     "member walkthrough",
     "rehearsal and physical projector check"
   ],
-  "revision": "mid1-v1.1"
+  "revision": "mid1-v1.3"
 }

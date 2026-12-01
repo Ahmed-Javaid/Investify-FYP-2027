@@ -1,10 +1,18 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rectangle,text width=59mm,minimum height=23mm,align=center,font=\sffamily\footnotesize},>=Stealth]
-\node[b] (ui) at (75,133){\textless\textless component\textgreater\textgreater\\Presenter / widget state};
-\node[b] (data) at (32,91){Case loader + evidence context\\\texttt{load\_cases / build\_context}};\node[b] (risk) at (118,91){Capacity / tolerance / policy\\\texttt{score\_profile / apply\_risk\_policy}};
-\node[b] (check) at (32,48){Candidate emission + verifier\\\texttt{emit / verify}};\node[b] (study) at (118,48){Recorded studies / diagnosis\\Receipts, paired coverage and metrics};
-\node[b,text width=128mm] (artifact) at (75,7){Registered artifact store: cases, scientific traces, study outputs and byte identities};
-\draw[->](ui.south)-|node[pos=.25,above,font=\scriptsize]{selected case}(data.north);\draw[->](ui.south)-|node[pos=.25,above,font=\scriptsize]{answers + record}(risk.north);
-\draw[->](data.south)--node[left,font=\scriptsize]{record + candidate}(check.north);\draw[->](ui.east)--(160,133)--(160,48)--node[above,font=\scriptsize]{study selection}(study.east);
-\draw[->](artifact.north)-|(data.west);\draw[->](artifact.north)-|(study.south);
-\draw[->,dashed](check.west)--(0,48)--(0,133)--node[above,font=\scriptsize]{verification / recovery}(ui.west);
+% UML component diagram of the live viewer. Each component names its code module;
+% dashed arrows are "uses" dependencies.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  comp/.style={draw,fill=white,align=left,text width=40mm,minimum height=24mm,inner sep=1.6mm,font=\sffamily\scriptsize,anchor=north},
+  lbl/.style={font=\sffamily\scriptsize,inner sep=.6mm,align=center},
+  dep/.style={dashed,-{Straight Barb[length=2mm,width=2.4mm]}},
+  icon/.pic={\draw[fill=white] (0,0) rectangle (4,-5); \draw[fill=white] (-1,-1) rectangle (1,-2); \draw[fill=white] (-1,-3) rectangle (1,-4);}]
+\newcommand{\stereo}[1]{\guillemotleft#1\guillemotright}
+\node[comp,text width=136mm,minimum height=15mm] (ui) at (75,0) {\stereo{component}\\\textbf{Presenter UI}: code/app/presenter.py\\Overview, the five walkthrough steps, the Experiments page and the Design page;\\keeps the current case, profile, candidate text and verdict in session state};
+\node[comp] (data) at (22.5,-27) {\stereo{component}\\\textbf{Case data}\\code/app/presenter\_data.py\\load\_cases, CaseCollection, temperature diagnosis, leakage and social study readers};
+\node[comp] (risk) at (75,-27) {\stereo{component}\\\textbf{Risk profile and policy}\\code/src/investify/\\risk\_profile\_gl.py\\score\_profile, apply\_risk\_policy};
+\node[comp] (exp) at (127.5,-27) {\stereo{component}\\\textbf{Explanation checking}\\code/src/investify/explain/\\build\_context, render, verify, emit};
+\node[comp,text width=96mm,minimum height=13mm] (art) at (52,-66) {\stereo{artifact} \textbf{Recorded experiments and receipts}\\code/artifacts/scientific\_runs/ (decision records, traces, harness results) and\\evidence/ (temperature bindings, social and teacher studies), all read-only};
+\foreach \n in {ui,data,risk,exp} \pic at ($(\n.north east)+(-6.5,-1.8)$) {icon};
+\foreach \n in {data,risk,exp} \draw[dep] (\n |- ui.south) -- node[lbl,right] {\stereo{use}} (\n.north);
+\draw[dep] (data.south) -- node[lbl,left] {reads} (data.south |- art.north);
+\draw[dep] (36,0 |- data.south) -- (36,-58) -- node[lbl,above,pos=.5] {\stereo{use}: load\_cases checks each record with build\_context} (120,-58) -- (120,0 |- exp.south);
 \end{tikzpicture}}

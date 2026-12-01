@@ -1,77 +1,105 @@
 \chapter{Iteration 1: Design and Implementation}
 \section{Iteration Objectives}
-Deliver a reproducible historical research slice with causal features, a baseline and leakage controls, inspectable attributions, a complete profile and an explanation-checking demonstration. Identify unmet proposal gates before extending the product.
+Deliver a reproducible study of past NVDA data with features that use only earlier information, a baseline and leakage controls, inspectable SHAP attributions, a complete risk profile and a demonstration of explanation checking. Identify unmet proposal gates before extending the product.
 \section{Selected Use Cases / Features}
-UC-01--UC-07 cover case selection, evidence, capacity/tolerance scoring, confidence policy, checking/recovery, recorded studies and installation. The main demonstration selects the frozen multiclass NVDA case for 21 December 2023.
+UC-01--UC-07 cover case selection, evidence, capacity/tolerance scoring, confidence policy, checking/recovery, recorded studies and installation. The main demonstration uses the NVDA case of 21 December 2023 from the frozen classifier. That classifier is trained once and then kept unchanged for calibration and evaluation, and its Buy, Hold and Sell probabilities are temperature-calibrated.
 \section{Design}
-The offline path produces saved decision records. The live viewer uses the same record for evidence, profile policy and explanation checks. Date, profile and candidate identities prevent a result for an earlier state from appearing as current. Chapter 5 shows the planned LLM branch separately.
+The offline path produces saved decision records. The live viewer uses the same record for evidence, profile policy and explanation checks. Every stored result is tagged with the case's source and date, the profile answers and the exact explanation text, so a result computed for an earlier choice is cleared instead of being shown as current. Chapter 5 shows the planned LLM branch separately.
+\keepspace{.35\textheight}
 \section{Implementation}
 \subsection{Data Interval and Source Decision}
 
-\begin{longtable}{p{0.25\textwidth}p{0.35\textwidth}p{0.29\textwidth}}
+\begin{longtable}{L{0.25\textwidth}L{0.35\textwidth}L{0.29\textwidth}}
 \caption{Consumed historical data and final evaluation interval.}\label{tab:data-interval}\\\toprule Input & Interval/count & Policy\\\midrule
-NVDA daily prices & 2 Jan 2018--29 Dec 2023; 1,509 sessions & SIP split-adjusted snapshot; cash dividends not adjusted\\
-Alpaca/Benzinga news & 2018--2023; 6,768 retained rows, 5,748 distinct headlines & Availability is later creation/update time\\
-Model evaluation & 29 Mar--21 Dec 2023; 186 decisions per mode & Five observed-session outcomes\\
+\endfirsthead
+\toprule Input & Interval/count & Policy\\\midrule
+\endhead
+NVDA daily prices & 2 Jan 2018--29 Dec 2023; 1,509 sessions & SIP split-adjusted snapshot at Mid-1; Iteration 2 settled the cash-dividend adjustment (Section~\ref{sec:it2-data-rules})\\
+Alpaca/Benzinga news & 2018--2023; 6,768 news rows, 5,748 distinct headlines & A headline counts from the later of its creation and update times\\
+Model evaluation & 29 Mar--21 Dec 2023; 186 decisions for each of the two classifier versions (frozen and refit) & Each label covers the next five trading sessions\\
 Calibration & 181 available earlier outcomes & Five outcomes crossing evaluation start excluded\\
 \bottomrule\end{longtable}
-FNSPID remains a preserved historical comparator. Its original audit found that 99.78\% of the selected NVDA rows carried midnight-only timestamps, with only 26 genuinely intraday-timed rows; AAPL/TSLA also had material year gaps. Those limitations cannot support a broad precise-publication alignment claim. Alpaca/Benzinga was used for the new timestamped study, consistent with the original repository's documented recovery. The scope remains NVDA until multi-company coverage is audited. Current-vintage data is not claimed as a byte-identical September reproduction.
+The September 2026 proof of concept first tested the FNSPID news dataset. Its audit found that 99.78\% of the selected NVDA rows had midnight-only timestamps, with only 26 rows timed within the day, and that Apple (AAPL) and Tesla (TSLA) had whole years missing. A midnight-only time cannot show whether a headline appeared before or after a trading session, so the proof of concept added Alpaca/Benzinga news, whose rows carry real creation and update times, and adopted it for later work. This study uses Alpaca/Benzinga; the FNSPID results stay in the repository only as a comparison. The Mid-1 scope was NVDA only; Iteration 2 added six companies whose timestamps passed the same audit (Section~\ref{sec:it2-audit}). The prices and news were downloaded again on 12 October 2026 (\nolinkurl{evidence/market_reacquisition_20261012/}). Every result in this chapter comes from that download, so the study is a new run, not a byte-for-byte repeat of the September proof of concept's inputs. An audit of that download found no midnight-only times among its 6,768 news rows.
 
 \subsection{Temporal Controls}
+\label{sec:temporal-controls}
+The target spans five observed trading sessions. Purging removes a training row whose label ends on or after the start of the test block. The configured five-day embargo is a separate rule: it also removes training rows dated within five calendar days before the test block. A test on prepared boundary data shows why actual end dates matter: a purge that subtracts calendar days instead would keep 18 training rows whose labels reach the test block, while the purge based on actual label end dates keeps none.
 
-The target spans five observed trading sessions. Purging excludes a training label whose actual endpoint reaches the evaluation start. The configured five-day embargo is an additional calendar-day gap: these are different rules. Replacing endpoint logic with calendar subtraction retained 18 invalid endpoints on the boundary fixture, while the corrected purge retained zero. The explanation of this distinction resolves the proposal/report terminology difference rather than treating the two terms as synonyms.
+Figure~\ref{fig:walkforward} draws both rules. Part (a) shows the expanding walk-forward evaluation: the 1,305 five-session rows are cut into seven equal blocks, and fold $k$ trains on every block before block $k$ and tests on block $k$, so the model never trains on the future. Part (b) zooms into one boundary. The five rows whose labels reach into the test block are purged; the embargo covers the rows dated within five calendar days of the test start, which with five-session labels already lie inside the purged zone.
+\begin{figure}[htbp]\centering\input{figures/mid1_walkforward}\caption{Expanding walk-forward evaluation (a) and the purge and embargo at one test boundary (b).}\label{fig:walkforward}\end{figure}
 
-The no-purge arm retains an additional gap and may show no detectable performance inflation when only a few boundary outcomes are affected. The same-bar branch remains a lag ablation under the strict-prior join, not a guaranteed future leak. A centred window explicitly consumes future observations and is the permanent canary. The shuffled split breaks chronological evaluation. Each arm has a different fault geometry; not every deliberate variation must inflate the measured score.
+The harness runs the same model in six variants, called arms: the clean setup and five deliberately altered versions (Table~\ref{tab:leakage-results}). An arm passes the leakage check only when two conditions hold together: its lift over the stratified-random baseline is within $\pm0.03$ (\nolinkurl{code/config/spike.yaml}, \texttt{pass\_threshold\_abs\_lift}), and its 95\% bootstrap interval contains zero. A positive failure is reported as a leak and a negative one as below chance.
+
+The no-purge arm removes the purge and the embargo but keeps the time order. Only the five rows just before each test block then carry outcomes from inside it, and such a small overlap may not raise the score. The same-bar arm assigns a headline to the session of its publication date instead of the next session. News is still joined only from before the decision time, so this arm compares two lag rules; it is not a certain leak of future news. The centred arms compute an indicator over a window centred on each day. That window includes later prices, so these arms use future data by design. The centred Bollinger arm is the canary: a leak that the harness must always catch. The shuffled arm mixes past and future rows across folds. Each altered arm leaks in a different way and by a different amount, so not every deliberate change has to raise the score.
 
 \section{Completed Features / Module}
-The delivered module loads and validates cases, shows eleven inputs and SHAP, scores all profile answers, applies a separate confidence threshold and verifies supported explanations with checked fallback. A deterministic template is implemented; a working LLM explainer is not claimed.
+The delivered module loads and validates cases, shows eleven inputs and SHAP, scores all profile answers, applies a separate confidence threshold and verifies supported explanations with checked fallback. Explanations come from a deterministic template; the prompted Phi-3-mini explainer is scheduled for Mid-2 (Iteration 3, Chapter~\ref{chap:remaining}).
 \subsection{Teacher Construction Pilot}
 \label{sec:teacher-pilot}
-The frozen packet plan names OpenAI GPT-6 assistant as teacher. Six recorded controlled-prose examples are retained: four training and two validation. Factual JSON is assembled from the record rather than generated by the teacher. Grouped dates exclude final test sessions. This is example construction, not prompted-student inference or QLoRA.
+The pilot plan, fixed before the teacher session, names the OpenAI GPT-6 assistant as the teacher. The teacher wrote six example explanations in the controlled sentence patterns that the checker can parse: four for training and two for validation. Code builds the factual JSON of each example from the decision record; the teacher does not write it. Examples are split by trading date, and none uses a date from the final held-out test block. The pilot only builds examples: the prompted Phi-3-mini student follows at Mid-2 (Iteration 3) and QLoRA adaptation in Iteration 4 (Chapter~\ref{chap:remaining}).
+\keepspace{.3\textheight}
 \section{Technical Implementation Details}
 \begingroup\small
-\begin{longtable}{p{.34\textwidth}p{.55\textwidth}}
+\begin{longtable}{L{.34\textwidth}L{.55\textwidth}}
 \caption{Key files, classes/functions and their behavior.}\label{tab:implementation-files}\\\toprule File & Implementation detail\\\midrule
-\nolinkurl{decision_record.py} & DecisionRecord validates probabilities, class, feature maps and ranked contributions; from\_dict is the read boundary\\
-\nolinkurl{explain/context.py} & FEATURES supplies eleven maintained definitions; build\_context retains missing values and raw-score scope\\
+\endfirsthead
+\toprule File & Implementation detail\\\midrule
+\endhead
+\nolinkurl{decision_record.py} & DecisionRecord validates probabilities, class, feature maps and ranked contributions; every saved record is read and checked through from\_dict\\
+\nolinkurl{explain/context.py} & FEATURES supplies the eleven maintained definitions; build\_context keeps missing values marked as missing and states that SHAP explains the raw model score, not a probability\\
 \nolinkurl{explain/template.py} & render/render\_guided produce supported text and structured claims, including the trusted policy outcome\\
 \nolinkurl{explain/verifier.py} & verify checks displayed claims and payload independently; strict mode rejects unparsed lines\\
 \nolinkurl{explain/pipeline.py} & emit retains rejected candidate/report and verifies the deterministic fallback separately\\
 \nolinkurl{risk_profile_gl.py} & score\_profile validates eighteen answers, applies caps and restrictive allowance; apply\_risk\_policy preserves class/probabilities\\
-\nolinkurl{multiclass_calibration.py} & fit\_temperature uses earlier available outcomes; softmax\_temperature preserves argmax for positive temperature\\
+\nolinkurl{multiclass_calibration.py} & fit\_temperature uses earlier available outcomes; softmax\_temperature keeps the top class for any positive temperature\\
 \nolinkurl{harness/splits.py} & Expanding walk-forward split uses actual label endpoints and a separate calendar-day gap\\
 \nolinkurl{harness/arms.py} & Defines clean, shuffled, no-purge, centred and lag variants on shared rows/settings\\
 \nolinkurl{features/causality_audit.py} & Perturbs future observations to check that earlier clean features are invariant\\
 \nolinkurl{calendars.py} & Maps session-bound and continuous time windows; the executed equity study uses NYSE sessions\\
 \bottomrule\end{longtable}\endgroup
-The frozen context and scientific sources retain their recorded identities. Policy-aware explanations use a new verifier version; original teacher source snapshots are retained and packet replay is tested.
+Explanations that state the policy outcome use version 5 of the claim grammar, the fixed sentence patterns that the checker accepts. The template without a policy outcome is unchanged, so rebuilding the teacher's input packets (the facts and sentence patterns sent to the teacher) from the pilot plan still gives exactly the saved packets.
+\keepspace{.35\textheight}
 \section{Algorithms and Technical Decisions}
 \subsection{Baseline and Leakage Results}
 
-\begin{longtable}{p{0.29\textwidth}p{0.18\textwidth}p{0.19\textwidth}p{0.23\textwidth}}
+\begin{longtable}{L{0.29\textwidth}L{0.18\textwidth}L{0.19\textwidth}L{0.23\textwidth}}
 \caption{Actual five-session walk-forward/control results.}\label{tab:leakage-results}\\\toprule Arm & Macro-F1 & Lift over random & Interpretation\\\midrule
+\endfirsthead
+\toprule Arm & Macro-F1 & Lift over random & Interpretation\\\midrule
+\endhead
 Clean & 0.2843 & -0.0444 & Below random comparator\\
-Shuffled folds & 0.4457 & +0.1142 & Chronological fault shows signal\\
-No purge & 0.3022 & -0.0267 & No measured inflation under this geometry\\
+Shuffled folds & 0.4457 & +0.1142 & Mixing time order inflates the score\\
+No purge & 0.3022 & -0.0267 & No inflation; only five rows per fold overlap\\
 Centred Bollinger & 0.5390 & +0.2104 & Explicit future-information canary\\
 Centred SMA200 & 0.3333 & +0.0046 & No detectable uplift for this variation\\
-Same-bar text & 0.2651 & -0.0636 & Lag ablation, not evidence of future access\\
+Same-bar text & 0.2651 & -0.0636 & Compares two lag rules; uses no future news\\
 \bottomrule\end{longtable}
-The centred-Bollinger lift interval is [+0.1698,+0.2421]. Results use fixed settings, shared row masks and six folds. Weak clean performance is retained; the experiment does not establish a useful forecasting strategy.
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../code/artifacts/scientific_runs/alpaca_revision_conservative_20261012_run01/recovery01/harness_alpaca/arms_lift_alpaca.png}\caption{Retained leakage-arm lift and intervals; centred and shuffled faults fire, while other variations do not produce guaranteed uplift.}\label{fig:leakage-arms}\end{figure}
+The centred-Bollinger lift interval is [+0.1698,+0.2421]. All arms use the same settings, the same rows and the same six folds. The weak clean result is reported as measured: it gives no useful forecasting strategy, so the project follows the null-result path of Section~\ref{sec:gates}; Iteration 2 re-evaluated Gate B on seven companies, where it is again not passed (Section~\ref{sec:gate-b-panel}).
 
-\begin{longtable}{p{.25\textwidth}p{.27\textwidth}p{.27\textwidth}}
-\caption{Linear comparison read from the retained decision-record metrics.}\label{tab:linear-baseline}\\\toprule Scope & XGBoost macro-F1 & Linear macro-F1\\\midrule
+Figure~\ref{fig:leakage-arms} plots the same results for both horizons. An arm passes only when its bar stays inside the shaded $\pm0.03$ band and its interval crosses zero. The centred Bollinger canary fails upwards at both horizons and the shuffled split fails upwards at five sessions, which is what deliberate leaks should do. At five sessions the clean, no-purge and same-bar arms fail downwards: they score below chance, which is not leakage. The figure is redrawn from the recorded harness results (\nolinkurl{harness_alpaca/results_alpaca.json}) and matches the chart saved with that run (\nolinkurl{arms_lift_alpaca.png}).
+\begin{figure}[htbp]\centering\input{figures/mid1_chart_leakage}\caption{Lift over the stratified-random baseline for each harness arm at both horizons, with 95\% bootstrap intervals and the $\pm0.03$ pass band.}\label{fig:leakage-arms}\end{figure}
+\begin{figure}[htbp]\centering\input{figures/mid1_chart_folds}\caption{Macro-F1 in each of the six walk-forward folds for XGBoost, the linear baseline and the stratified-random guesser, with the means and fold standard deviations.}\label{fig:folds}\end{figure}
+
+\begin{longtable}{L{.25\textwidth}L{.27\textwidth}L{.27\textwidth}}
+\caption{Linear comparison read from the metrics saved with the decision records.}\label{tab:linear-baseline}\\\toprule Scope & XGBoost macro-F1 & Linear macro-F1\\\midrule
+\endfirsthead
+\toprule Scope & XGBoost macro-F1 & Linear macro-F1\\\midrule
+\endhead
 Six-fold walk-forward CV & $0.2843\pm0.0537$ & $0.2796\pm0.0559$\\
 Final 186 cases, frozen isotonic & 0.2238 & 0.1800\\
 Final 186 cases, refit isotonic & 0.2238 & 0.1896\\
 \bottomrule\end{longtable}
-The reported standard deviations are fold standard deviations, not confidence intervals. Both frozen and refit files carry the same training CV summaries; they are not two independent CV studies. The 0.2843 result is the six-fold walk-forward mean, whereas 0.3182 is the raw frozen model's macro-F1 on the separate final 186 evaluation cases.
+The frozen classifier is trained on the rows before the calibration block and then kept unchanged for calibration and evaluation. The refit classifier is retrained on all training rows before the evaluation block and reuses the calibration fitted for the frozen one. The reported standard deviations are fold standard deviations, not confidence intervals. Both frozen and refit files carry the same training cross-validation (CV) summaries; they are not two independent CV studies. The 0.2843 result is the six-fold walk-forward mean, whereas 0.3182 is the raw frozen model's macro-F1 on the separate final 186 evaluation cases.
+
+Figure~\ref{fig:folds} shows the six folds behind those means. The stratified-random guesser stays near 0.33 in every fold, while XGBoost and the linear model swing between about 0.19 and 0.34. XGBoost beats the random guesser in only one fold (fold 2) and is level with the linear model on average (0.2843 against 0.2796), which is why Gate B is not passed.
 \subsection{Calibration Diagnosis and Abstention}
 
-Independent isotonic maps force Buy because its pre-normalization minimum 0.5344828 exceeds Hold maximum 0.2500000 and Sell maximum 0.3139535. Normalizing by a common positive sum preserves that ordering. We retain those records as the diagnosed failure and construct a new global-temperature experiment from the same immutable model bytes, scaler, margins and input rows.
-\begin{longtable}{p{0.29\textwidth}p{0.23\textwidth}p{0.18\textwidth}p{0.19\textwidth}}
+Isotonic calibration fits a separate map for each class. The lowest calibrated Buy value before normalization, 0.5344828, is higher than the highest Hold value, 0.2500000, and the highest Sell value, 0.3139535, so Buy always wins. Dividing all three by the same positive sum keeps that order. The isotonic records are kept as evidence of this failure. A new experiment then fits one temperature for all classes, using the same saved model file, scaler, raw scores (margins) and input rows.
+\begin{longtable}{L{0.29\textwidth}L{0.23\textwidth}L{0.18\textwidth}L{0.19\textwidth}}
 \caption{Held-out calibration behavior on the same 186 evaluation cases.}\label{tab:calibration-results}\\\toprule Method & Buy/Hold/Sell & Macro-F1 & Brier\\\midrule
+\endfirsthead
+\toprule Method & Buy/Hold/Sell & Macro-F1 & Brier\\\midrule
+\endhead
 Frozen raw & 40 / 51 / 95 & 0.3182 & 0.7929\\
 Frozen isotonic & 186 / 0 / 0 & 0.2238 & 0.6105\\
 Frozen temperature & 40 / 51 / 95 & 0.3182 & 0.6667\\
@@ -79,30 +107,61 @@ Refit raw & 37 / 50 / 99 & 0.3116 & 0.7760\\
 Refit isotonic & 186 / 0 / 0 & 0.2238 & 0.6078\\
 Refit temperature & 37 / 50 / 99 & 0.3116 & 0.6667\\
 \bottomrule\end{longtable}
-The single temperature is selected by negative log likelihood on the 181 earlier calibration outcomes; evaluation labels do not fit it. Its optimum reaches the configured upper bound of 1,000, making probabilities nearly uniform. Class order is preserved, but probabilities approach a constant one-third forecast. Its multiclass Brier score is about 0.6667, the constant $1/3$ forecast value $\sum_{k=1}^{3}(1/3-y_k)^2=2/3$. The observed value is slightly higher before rounding. There is no usable confidence signal, so the policy abstains. The interface therefore exposes the diagnostic class and withholds a directional recommendation at insufficient confidence. Brier and classification metrics are reported together; this is a no-signal diagnosis, not a usable forecast.
+The single temperature is selected by negative log likelihood on the 181 earlier calibration outcomes; evaluation labels do not fit it. Its optimum reaches the configured upper bound of 1,000, making probabilities nearly uniform. Dividing by the temperature keeps the model's ranking of the three classes, so its top class is unchanged, but the probabilities approach a constant one-third forecast. Its multiclass Brier score is about 0.6667, the constant $1/3$ forecast value $\sum_{k=1}^{3}(1/3-y_k)^2=2/3$. The observed value is slightly higher before rounding. There is no usable confidence signal, so the policy abstains. The interface therefore shows the model's class only as a diagnostic and gives Observe instead of a Buy or Sell recommendation. Brier and classification metrics are reported together; this is a no-signal diagnosis, not a usable forecast.
 
-Native XGBoost replay reproduces the retained margins. TreeSHAP is recalculated for each newly selected raw class and checked for additivity. Both numeric and complete-guided explanations are checked on all newly generated records. The new experiment identity keeps the original classifier and calibration findings traceable.
+Running the saved XGBoost model again on the saved inputs reproduces the saved raw scores (margins). Under temperature calibration each case's class is the raw model's top class; TreeSHAP values are recomputed for that class and checked to add up to the model's raw score. Both explanation formats, the numeric one and the complete guided one, pass the checker on every new temperature record. The temperature experiment of 13 October 2026 is saved separately from the engine run of 12 October 2026 (Appendix~\ref{app:repository}), so the engine run's raw and isotonic records stay available for comparison.
+
+Figure~\ref{fig:classes-chart} compares the classes each calibration chose with what actually happened on the same 186 sessions. In reality Buy was the most common outcome (94 sessions), followed by Sell (62) and Hold (30). The raw model and its temperature version predict mostly Sell, and isotonic calibration predicts Buy for every session, so none of them reproduces the real mix.
+\begin{figure}[htbp]\centering\input{figures/mid1_chart_classes}\caption{Buy, Hold and Sell counts on the 186 final evaluation sessions: what actually happened and what each recorded calibration chose.}\label{fig:classes-chart}\end{figure}
+
+Figure~\ref{fig:reliability} is the reliability curve on the same sessions. A well-calibrated model would follow the dashed diagonal: when it says 40\%, the class should happen about 40\% of the time. For the raw probabilities, the share that came true stays between about 0.25 and 0.40 whatever the model predicted, so its confidence carries little information. Isotonic calibration moves closer to the diagonal but only by naming Buy every time, and temperature calibration collapses all 558 class probabilities into one point at one-third. The raw and isotonic points match the chart saved with the engine run (\nolinkurl{engine_frozen_alpaca/reliability_curve.png}).
+\begin{figure}[htbp]\centering\input{figures/mid1_chart_reliability}\caption{Reliability curve for the frozen classifier on the 186 evaluation sessions: raw, isotonic and temperature probabilities against how often each class happened.}\label{fig:reliability}\end{figure}
+
+\subsection{Sensitivity of Two Design Choices}
+\label{sec:sensitivity}
+Two fixed choices shape the outcome above: the temperature search stops at $T=1000$, and the required confidence follows the line $\tau(R)=0.80-0.30R$. A separate check (\nolinkurl{tools/audit_policy_temperature_sensitivity.py}, result file \nolinkurl{evidence/policy_temperature_sensitivity_20261020.json}) varies both without training any classifier and without using evaluation outcomes to choose anything. It first refits the temperature with the experiment's own search settings and reproduces the recorded value exactly.
+
+Table~\ref{tab:sensitivity} shows the result for the frozen classifier; the refit classifier behaves the same way. Every upper limit from 10 to 1,000,000 is reached, the calibration loss keeps falling towards the value of a uniform guess ($\ln 3\approx1.0986$), and the largest probability on any evaluation session falls from 0.407 to 0.333. No limit produces a confidence near the 50\% minimum, so no limit changes a single case from Observe.
+\begin{longtable}{L{.15\textwidth}L{.17\textwidth}L{.19\textwidth}L{.19\textwidth}L{.21\textwidth}}
+\caption{Temperature search limit against the outcome (frozen classifier, 186 evaluation sessions).}\label{tab:sensitivity}\\\toprule Upper limit & Fitted $T$ & Calibration loss & Largest probability & Buy or Sell shown at $R=1$\\\midrule
+\endfirsthead
+\toprule Upper limit & Fitted $T$ & Calibration loss & Largest probability & Buy or Sell shown at $R=1$\\\midrule
+\endhead
+10 & 10 & 1.1038 & 0.407 & 0 of 186\\
+100 & 100 & 1.0989 & 0.340 & 0 of 186\\
+1,000 (used) & 1,000 & 1.0986 & 0.334 & 0 of 186\\
+10,000 & 10,000 & 1.0986 & 0.333 & 0 of 186\\
+1,000,000 & 1,000,000 & 1.0986 & 0.333 & 0 of 186\\
+\bottomrule\end{longtable}
+The same check re-applies the policy to all 372 recorded temperature decisions (frozen and refit) under 20 threshold lines $\tau(R)=a-bR$, including the one used, with $a$ from 0.6 to 0.9 and $b$ from 0.1 to 0.5. The largest recorded probability is 0.3340. Every line that stays above that value for all allowances shows no Buy or Sell on any real case; only lines that fall to 0.30 or lower at high allowance would show the 271 non-Hold cases. Both constants are therefore design choices, stated with their rationale in Table~\ref{tab:constraints}, and the current conclusions do not depend on their exact values.
 
 \subsection{Complete Risk Profiling and Policy}
 
-Financial ability and willingness to bear loss are different\cite{finra_risk_tolerance}; our policy keeps both scores. The tolerance instrument originates in Grable and Lytton\cite{grable_lytton_1999}, with the scoring reviewed through the later retrospective\cite{grable_retrospective_2015}. Five capacity factors use retained weights: horizon/buffer 0.30 each, income stability 0.20, dependants/age 0.10 each. Protective caps handle no buffer, short horizon and unstable income with thin reserves. Thirteen Grable--Lytton item scores produce $G\in[13,47]$ and normalized tolerance $T_r=(G-13)/34$. The risk allowance is $R=\min(C,T_r)$; the more restrictive capacity/tolerance tier is displayed.
+Financial ability and willingness to bear loss are different\cite{finra_risk_tolerance}; our policy keeps both scores. The tolerance instrument originates in Grable and Lytton\cite{grable_lytton_1999}, with the scoring reviewed through the later retrospective\cite{grable_retrospective_2015}. Five capacity factors carry fixed weights: horizon and savings buffer 0.30 each, income stability 0.20, dependants and age 0.10 each. These weights are a design choice; the September 2026 proof of concept perturbed every weight 1,000 times for all 1,200 possible personas and found that 65.8\% of personas never change tier (Table~\ref{tab:constraints}). Protective caps keep the capacity score below 0.40 when there is no savings buffer, the money is needed within a year, or income is irregular and the buffer thin. The thirteen Grable--Lytton items give a total $G$ from 13 to 47, and the tolerance score is $(G-13)/34$. The risk allowance is $R=\min(\text{capacity score},\ \text{tolerance score})$, and the more restrictive of the two tiers is displayed.
 
-The primary policy requires confidence $\tau(R)=0.80-0.30R$ for a directional suggestion. A higher allowance lowers that threshold but cannot change Buy into Sell or Sell into Buy. Weak evidence remains Observe; an existing Hold class remains non-directional. The old $C=wS+(1-w)T$ blend remains a historical baseline with explicit weighting, not the meaning of the current risk score. The published scoring is implemented; local paraphrases and the confidence policy require further suitability evaluation.
-\begin{figure}[htbp]\centering\input{figures/mid1_risk_flow}\caption{Risk capacity/tolerance calculation and direction-preserving confidence policy.}\label{fig:risk-flow}\end{figure}
+The policy requires the confidence $\tau(R)=0.80-0.30R$ before it shows a direction. A higher allowance lowers that threshold but cannot change Buy into Sell or Sell into Buy. Weak evidence remains Observe, and a Hold class remains non-directional. The allowance never weights the inputs. A separate linear comparator in the code (\nolinkurl{risk_comparator.py}) blends a news z-score and a technical z-score with the allowance as the weight; it serves only as a comparison, and the policy above does not use it. The published scoring is implemented and tested (TC-11 to TC-14). The local question wording and the confidence line are a teaching rule for an educational tool, not advice on what suits a real investor. Iteration 2 rewrote the thirteen questions in plain words without changing their scoring (Section~\ref{sec:it2-risk-wording}), and the first sessions with real users are the acceptance sessions with 6--8 participants in Iteration 4.
 
-On real temperature records, even maximum allowance gives a 50\% threshold against confidence near 33\%; the profile never changes their Observe outcome. Controlled 0.70-confidence Buy/Sell fixtures show the intended policy behavior separately: higher allowance can clear the threshold without reversing direction or changing probabilities.
+Figure~\ref{fig:risk-flow} follows \texttt{score\_profile} and \texttt{apply\_risk\_policy} step by step. After the allowance and the required confidence are computed, three separate decisions are taken in the code's order: a record from the failed isotonic calibration always gives Observe; a Hold class always stays Hold; and a Buy or Sell is shown only when $R>0$ and the confidence reaches the requirement. Every path ends without changing the model's probabilities or SHAP values.
+\begin{figure}[htbp]\centering\input{figures/mid1_risk_flow}\caption{UML activity diagram of the risk profile and the direction-preserving confidence policy.}\label{fig:risk-flow}\end{figure}
+
+On real temperature records, even maximum allowance gives a 50\% threshold against confidence near 33\%; the profile never changes their Observe outcome. Prepared test records with a 0.70-confidence Buy or Sell (TC-15) show the intended policy behavior separately: higher allowance can clear the threshold without reversing direction or changing probabilities.
 \subsection{Proposal Gate Outcomes}
 \label{sec:gates}
-\textbf{Gate A: partial, not fully closed.} The reference gate requires timing/session checks, fold-local scaling, both negative controls at chance and a firing mutation test. The saved one-session clean arm is PASS (0.3079 versus random 0.3314); the centred canary fires at both horizons. The five-session clean arm is BELOW\_CHANCE (0.2843 versus 0.3287), so it is not a literal chance-level pass for the whole gate. Original historical vendor availability is also unproven. Structural timing checks and a firing canary are supported; unconditional leakage-free closure is not.
+\textbf{Gate A: partly met.} The proposal's gate requires timing and session checks, scaling fitted on each fold's training rows only, both negative controls at chance and a deliberate leak that the harness catches. At one session the clean arm passes (0.3079 against 0.3314 for random), and the centred Bollinger canary is caught at both horizons. At five sessions the clean arm scores below chance (0.2843 against 0.3287), so the chance-level condition is not met at that horizon. Most of the shortfall comes from the first fold, which trains on the fewest rows (0.186 against 0.326 for random); the other five folds lie between 0.269 and 0.336 (Figure~\ref{fig:folds}). A score below chance is not a leak: leaked future information raises the score, as the canary shows. The vendor's records hold its current copy of each headline rather than an archive of what was visible at the time, so the study counts each headline from the later of its creation and update times, the cautious choice, and uses only news from before each decision. The timing checks and the canary are in place. Iteration 2 repeated them on the seven-company panel, where the permuted-label controls fixed in the Gate~B rule sit at chance at both horizons and the canary fires; the clean arm's five-session shortfall there ($-0.0156$) is judged as part of Gate~B (Section~\ref{sec:gate-b-panel}).
 
-\textbf{Gate B: not passed.} It requires macro-F1 and calibration improvement over the linear baseline under purged out-of-sample evaluation, with controls still at chance. The CV macro-F1 difference is only 0.0047 and clean prediction is below stratified random. The final isotonic classification lifts do not establish the joint CV calibration criterion; temperature reduces confidence to approximately one-third. The proposal's null-result path applies: retain the harness/verifier contribution and continue analysis without claiming useful prediction.
+\textbf{Gate B: not passed.} It requires macro-F1 and calibration improvement over the linear baseline under purged out-of-sample evaluation, with controls still at chance. The CV macro-F1 difference is only 0.0047 and clean prediction is below stratified random. On the final 186 cases, isotonic XGBoost scores 0.2238 against 0.1800 and 0.1896 for the linear model, but it names Buy for every case. A score on one final block also does not meet the gate's joint walk-forward test of prediction and calibration. Temperature calibration reduces confidence to about one-third. The proposal's null-result path applies: the project reports the leakage harness and the claim checker (C1 and C2) as its contributions, makes no claim of useful prediction, and Iteration 2's re-evaluation on seven companies keeps Gate B not passed (Section~\ref{sec:gate-b-panel}).
+
+\textbf{Gate C: not yet due.} It needs prompted explanations that meet the claim-checking thresholds and a deployed, reachable system. The first deployment belongs to Iteration 2 (Section~\ref{sec:it2-deployment}) and the prompted explainer to Iteration 3, so Gate C is assessed at Mid-2 (Chapter~\ref{chap:remaining}).
 \section{Tools, Frameworks and Technologies}
-Python, pandas/NumPy, XGBoost, native TreeSHAP, exchange calendars, original sentiment classifiers, Streamlit, unittest, Ruff, Git and GitHub Actions support the implementation. LaTeX/Beamer and the unchanged institutional class/logo produce the documents. The prepared compiler uses XeTeX with bibliography processing through Tectonic; xelatex/bibtex command-line executables are not installed on this workstation.
+Python, pandas/NumPy, XGBoost, native TreeSHAP, exchange calendars, the publishers' original sentiment classifiers (FinBERT, CryptoBERT and Cardiff), Streamlit, unittest, Ruff, Git and GitHub Actions support the implementation. LaTeX/Beamer and the unchanged institutional class/logo produce the documents, compiled with Tectonic, a self-contained XeTeX distribution.
 \section{Demonstration Evidence}
 \label{chap:manual}
-The route is Overview, Onboarding, Decision, Evidence, Risk profile and Explanation check. Onboarding explains purpose, loss risk and the absence of trades. An abstaining Decision headlines ``No recommendation (Observe)'' and shows Buy/Hold/Sell only as diagnostic evidence. Setup is moved to Appendix D.
-\begin{longtable}{p{.26\textwidth}p{.35\textwidth}p{.28\textwidth}}
+The presenter opens on an Overview page, and its walkthrough has five steps: Onboarding, Decision, Evidence, Risk profile and Explanation check. Onboarding explains purpose, loss risk and the absence of trades. An abstaining Decision headlines ``No recommendation (Observe)'' and shows Buy/Hold/Sell only as diagnostic evidence. Setup instructions are in Appendix~\ref{app:repository}.
+\begin{longtable}{L{.26\textwidth}L{.35\textwidth}L{.28\textwidth}}
 \caption{Supported deliberate corruption and expected recovery.}\label{tab:corruption-demo}\\\toprule Corruption & What is changed & Expected result\\\midrule
+\endfirsthead
+\toprule Corruption & What is changed & Expected result\\\midrule
+\endhead
 Wrong value & Recorded feature value in text/payload & Reject contradictory value\\
 Wrong sign & SHAP support/opposition or contribution sign & Reject wrong selected-class direction\\
 Wrong rank & Position in top-k attribution order & Reject inconsistent rank\\
@@ -110,7 +169,7 @@ Unknown feature & Feature/entity absent from record & Reject unsupported feature
 Displayed probability & Text says 1.00\% beside correct JSON & Reject prose independently; checked fallback restores record\\
 Wrong policy & Observe changed to Buy in prose or JSON & Reject against trusted policy; fallback stays Observe\\
 \bottomrule\end{longtable}
-These supported fixtures are generated by \nolinkurl{explain/fixtures.py} and exercised in the portable/policy tests. The visible 1.00\% button is one example of that wider test scope. Edits and case/profile changes remove stale verification.
+The automated tests build these corrupted explanations (\nolinkurl{explain/fixtures.py} and the policy tests) and check that each one is rejected. The demonstration's ``Inject wrong probability'' button shows one of them, the 1.00\% case, live. Editing the text or changing the case or profile clears the old verdict.
 \input{chapters/chapter7_ui_manual}
 \section{Iteration Outcome}
-The live explanation/profile module is implemented and locally tested. The scientific result is weak prediction and a failed useful-confidence criterion. The remaining LLM, divergence, service, NFR and participant work follows the staged plan in Chapter 9.
+The live explanation and profile module is implemented and passes its tests locally and in the hosted workflow (Appendix~\ref{app:repository}). The scientific result is weak prediction and a failed useful-confidence criterion. Iteration 2 then added six audited companies, the divergence study and the signed-in service (Chapter~\ref{chap:iteration2}). Chapter~\ref{chap:remaining} schedules the rest: the language-model explainer and NFR measurement in Iteration 3, and participant sessions in Iteration 4.

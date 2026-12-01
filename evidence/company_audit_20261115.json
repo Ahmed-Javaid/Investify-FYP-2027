@@ -1,0 +1,774 @@
+{
+ "schema": "investify-company-audit-v1",
+ "created_utc": "2026-11-15T12:19:13.008635+00:00",
+ "rule_file": {
+  "path": "code/config/protocols/company_audit_20261115_v1.yaml",
+  "sha256": "ce06cf6af0e41c89aedb9c6ac23757b34de8bd7ef8af2da328336eceed699c8f",
+  "commit": "e9d4a3335d46924644323ac3cec7737adb176eda",
+  "committed_at": "2026-11-15T16:39:38+05:00"
+ },
+ "cutoff_rule": "nyse-actual-close-v1",
+ "snapshot": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z",
+ "download_receipt": {
+  "path": "evidence\\company_download_20261115.json",
+  "sha256": "afdecc67746cb8cf5ad355aad3d872576fca38435e89dc9acf4b4c232344027b"
+ },
+ "thresholds": {
+  "T1_midnight_share_below": 0.01,
+  "T3_tagged_share": 1.0,
+  "P2_split_move_below": 0.3,
+  "C1_yearly_coverage_at_least": 0.5,
+  "C2_longest_gap_at_most": 20
+ },
+ "companies": {
+  "NVDA": {
+   "ticker": "NVDA",
+   "window": {
+    "start": "2018-01-02",
+    "end": "2023-12-29",
+    "sessions": 1509
+   },
+   "news_counts": {
+    "received_rows": 6769,
+    "identical_duplicates": 0,
+    "conflicting_duplicates": 0,
+    "untagged": 0,
+    "blank_headlines": 0,
+    "outside_window": 1,
+    "updated_after_window": 0,
+    "unique_articles": 6769,
+    "kept_rows": 6768
+   },
+   "sessions_with_news": 1213,
+   "headlines_per_covered_session_median": 4.0,
+   "checks": {
+    "T1_midnight_only_times": {
+     "value": 0.0,
+     "rows": 0,
+     "passed": true
+    },
+    "T2_window_and_duplicates": {
+     "value": {
+      "identical_duplicates": 0,
+      "conflicting_duplicates": 0,
+      "outside_window": 1,
+      "updated_after_window": 0,
+      "blank_headlines": 0
+     },
+     "passed": null
+    },
+    "T3_symbol_tags": {
+     "value": 1.0,
+     "untagged": 0,
+     "passed": true
+    },
+    "P1_price_sessions": {
+     "value": {
+      "missing": 0,
+      "extra": 0,
+      "first_bar": "2018-01-02",
+      "last_bar": "2023-12-29",
+      "same_dates_in_all_adjustments": true
+     },
+     "missing_dates": [],
+     "extra_dates": [],
+     "passed": true
+    },
+    "P2_split_sanity": {
+     "value": [
+      {
+       "date": "2021-07-20",
+       "split_adjusted_change": -0.009052183173589023
+      }
+     ],
+     "passed": true
+    },
+    "C1_yearly_coverage": {
+     "value": {
+      "2018": 0.6773,
+      "2019": 0.5833,
+      "2020": 0.6877,
+      "2021": 0.8849,
+      "2022": 0.992,
+      "2023": 1.0
+     },
+     "passed": true
+    },
+    "C2_longest_gap": {
+     "value": 7,
+     "passed": true
+    },
+    "R1_revisions": {
+     "value": {
+      "updated_after_creation": 4009,
+      "moved_to_a_later_session_by_the_later_time": 51
+     },
+     "passed": null
+    }
+   },
+   "admitted": true,
+   "failed_checks": [],
+   "data_rule_effects": {
+    "rows_moved_by_the_actual_close_cutoff": 2,
+    "early_close_sessions_in_window": 12,
+    "labels_changed_by_the_dividend_adjustment": {
+     "1_session": {
+      "labelled_rows": 1488,
+      "changed": 7
+     },
+     "5_session": {
+      "labelled_rows": 1484,
+      "changed": 2
+     }
+    },
+    "dividend_adjustment_factor_range": [
+     1.002745,
+     1.013701
+    ]
+   },
+   "reference": true,
+   "news_source": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\alpaca_nvda_20261012T155013436Z"
+  },
+  "AAPL": {
+   "ticker": "AAPL",
+   "window": {
+    "start": "2018-01-02",
+    "end": "2023-12-29",
+    "sessions": 1509
+   },
+   "news_counts": {
+    "received_rows": 17629,
+    "identical_duplicates": 0,
+    "conflicting_duplicates": 0,
+    "untagged": 0,
+    "blank_headlines": 0,
+    "outside_window": 1,
+    "updated_after_window": 0,
+    "unique_articles": 17629,
+    "kept_rows": 17628
+   },
+   "sessions_with_news": 1493,
+   "headlines_per_covered_session_median": 10.0,
+   "checks": {
+    "T1_midnight_only_times": {
+     "value": 0.0,
+     "rows": 0,
+     "passed": true
+    },
+    "T2_window_and_duplicates": {
+     "value": {
+      "identical_duplicates": 0,
+      "conflicting_duplicates": 0,
+      "outside_window": 1,
+      "updated_after_window": 0,
+      "blank_headlines": 0
+     },
+     "passed": null
+    },
+    "T3_symbol_tags": {
+     "value": 1.0,
+     "untagged": 0,
+     "passed": true
+    },
+    "P1_price_sessions": {
+     "value": {
+      "missing": 0,
+      "extra": 0,
+      "first_bar": "2018-01-02",
+      "last_bar": "2023-12-29",
+      "same_dates_in_all_adjustments": true
+     },
+     "missing_dates": [],
+     "extra_dates": [],
+     "passed": true
+    },
+    "P2_split_sanity": {
+     "value": [
+      {
+       "date": "2020-08-31",
+       "split_adjusted_change": 0.033891515102956404
+      }
+     ],
+     "passed": true
+    },
+    "C1_yearly_coverage": {
+     "value": {
+      "2018": 0.9681,
+      "2019": 0.9841,
+      "2020": 0.9842,
+      "2021": 1.0,
+      "2022": 1.0,
+      "2023": 1.0
+     },
+     "passed": true
+    },
+    "C2_longest_gap": {
+     "value": 2,
+     "passed": true
+    },
+    "R1_revisions": {
+     "value": {
+      "updated_after_creation": 9552,
+      "moved_to_a_later_session_by_the_later_time": 142
+     },
+     "passed": null
+    }
+   },
+   "admitted": true,
+   "failed_checks": [],
+   "data_rule_effects": {
+    "rows_moved_by_the_actual_close_cutoff": 5,
+    "early_close_sessions_in_window": 12,
+    "labels_changed_by_the_dividend_adjustment": {
+     "1_session": {
+      "labelled_rows": 1488,
+      "changed": 10
+     },
+     "5_session": {
+      "labelled_rows": 1484,
+      "changed": 6
+     }
+    },
+    "dividend_adjustment_factor_range": [
+     1.012933,
+     1.071448
+    ]
+   },
+   "reference": false,
+   "news_source": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AAPL\\news"
+  },
+  "TSLA": {
+   "ticker": "TSLA",
+   "window": {
+    "start": "2018-01-02",
+    "end": "2023-12-29",
+    "sessions": 1509
+   },
+   "news_counts": {
+    "received_rows": 23411,
+    "identical_duplicates": 0,
+    "conflicting_duplicates": 0,
+    "untagged": 0,
+    "blank_headlines": 0,
+    "outside_window": 2,
+    "updated_after_window": 0,
+    "unique_articles": 23411,
+    "kept_rows": 23409
+   },
+   "sessions_with_news": 1487,
+   "headlines_per_covered_session_median": 15.0,
+   "checks": {
+    "T1_midnight_only_times": {
+     "value": 0.0,
+     "rows": 0,
+     "passed": true
+    },
+    "T2_window_and_duplicates": {
+     "value": {
+      "identical_duplicates": 0,
+      "conflicting_duplicates": 0,
+      "outside_window": 2,
+      "updated_after_window": 0,
+      "blank_headlines": 0
+     },
+     "passed": null
+    },
+    "T3_symbol_tags": {
+     "value": 1.0,
+     "untagged": 0,
+     "passed": true
+    },
+    "P1_price_sessions": {
+     "value": {
+      "missing": 0,
+      "extra": 0,
+      "first_bar": "2018-01-02",
+      "last_bar": "2023-12-29",
+      "same_dates_in_all_adjustments": true
+     },
+     "missing_dates": [],
+     "extra_dates": [],
+     "passed": true
+    },
+    "P2_split_sanity": {
+     "value": [
+      {
+       "date": "2020-08-31",
+       "split_adjusted_change": 0.1257115749525617
+      },
+      {
+       "date": "2022-08-25",
+       "split_adjusted_change": -0.0034668461797375816
+      }
+     ],
+     "passed": true
+    },
+    "C1_yearly_coverage": {
+     "value": {
+      "2018": 0.9522,
+      "2019": 0.9643,
+      "2020": 0.996,
+      "2021": 1.0,
+      "2022": 1.0,
+      "2023": 1.0
+     },
+     "passed": true
+    },
+    "C2_longest_gap": {
+     "value": 2,
+     "passed": true
+    },
+    "R1_revisions": {
+     "value": {
+      "updated_after_creation": 13271,
+      "moved_to_a_later_session_by_the_later_time": 264
+     },
+     "passed": null
+    }
+   },
+   "admitted": true,
+   "failed_checks": [],
+   "data_rule_effects": {
+    "rows_moved_by_the_actual_close_cutoff": 12,
+    "early_close_sessions_in_window": 12,
+    "labels_changed_by_the_dividend_adjustment": {
+     "1_session": {
+      "labelled_rows": 1488,
+      "changed": 0
+     },
+     "5_session": {
+      "labelled_rows": 1484,
+      "changed": 0
+     }
+    },
+    "dividend_adjustment_factor_range": [
+     1.0,
+     1.0
+    ]
+   },
+   "reference": false,
+   "news_source": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\TSLA\\news"
+  },
+  "MSFT": {
+   "ticker": "MSFT",
+   "window": {
+    "start": "2018-01-02",
+    "end": "2023-12-29",
+    "sessions": 1509
+   },
+   "news_counts": {
+    "received_rows": 9255,
+    "identical_duplicates": 0,
+    "conflicting_duplicates": 0,
+    "untagged": 0,
+    "blank_headlines": 1,
+    "outside_window": 0,
+    "updated_after_window": 0,
+    "unique_articles": 9255,
+    "kept_rows": 9254
+   },
+   "sessions_with_news": 1375,
+   "headlines_per_covered_session_median": 5.0,
+   "checks": {
+    "T1_midnight_only_times": {
+     "value": 0.0,
+     "rows": 0,
+     "passed": true
+    },
+    "T2_window_and_duplicates": {
+     "value": {
+      "identical_duplicates": 0,
+      "conflicting_duplicates": 0,
+      "outside_window": 0,
+      "updated_after_window": 0,
+      "blank_headlines": 1
+     },
+     "passed": null
+    },
+    "T3_symbol_tags": {
+     "value": 1.0,
+     "untagged": 0,
+     "passed": true
+    },
+    "P1_price_sessions": {
+     "value": {
+      "missing": 0,
+      "extra": 0,
+      "first_bar": "2018-01-02",
+      "last_bar": "2023-12-29",
+      "same_dates_in_all_adjustments": true
+     },
+     "missing_dates": [],
+     "extra_dates": [],
+     "passed": true
+    },
+    "P2_split_sanity": {
+     "value": [],
+     "passed": true
+    },
+    "C1_yearly_coverage": {
+     "value": {
+      "2018": 0.749,
+      "2019": 0.7778,
+      "2020": 0.9526,
+      "2021": 0.9921,
+      "2022": 0.996,
+      "2023": 1.0
+     },
+     "passed": true
+    },
+    "C2_longest_gap": {
+     "value": 4,
+     "passed": true
+    },
+    "R1_revisions": {
+     "value": {
+      "updated_after_creation": 5462,
+      "moved_to_a_later_session_by_the_later_time": 87
+     },
+     "passed": null
+    }
+   },
+   "admitted": true,
+   "failed_checks": [],
+   "data_rule_effects": {
+    "rows_moved_by_the_actual_close_cutoff": 5,
+    "early_close_sessions_in_window": 12,
+    "labels_changed_by_the_dividend_adjustment": {
+     "1_session": {
+      "labelled_rows": 1488,
+      "changed": 3
+     },
+     "5_session": {
+      "labelled_rows": 1484,
+      "changed": 8
+     }
+    },
+    "dividend_adjustment_factor_range": [
+     1.021337,
+     1.094243
+    ]
+   },
+   "reference": false,
+   "news_source": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\MSFT\\news"
+  },
+  "META": {
+   "ticker": "META",
+   "window": {
+    "start": "2018-01-02",
+    "end": "2023-12-29",
+    "sessions": 1509
+   },
+   "news_counts": {
+    "received_rows": 11342,
+    "identical_duplicates": 0,
+    "conflicting_duplicates": 0,
+    "untagged": 0,
+    "blank_headlines": 0,
+    "outside_window": 1,
+    "updated_after_window": 0,
+    "unique_articles": 11342,
+    "kept_rows": 11341
+   },
+   "sessions_with_news": 1470,
+   "headlines_per_covered_session_median": 6.0,
+   "checks": {
+    "T1_midnight_only_times": {
+     "value": 0.0,
+     "rows": 0,
+     "passed": true
+    },
+    "T2_window_and_duplicates": {
+     "value": {
+      "identical_duplicates": 0,
+      "conflicting_duplicates": 0,
+      "outside_window": 1,
+      "updated_after_window": 0,
+      "blank_headlines": 0
+     },
+     "passed": null
+    },
+    "T3_symbol_tags": {
+     "value": 1.0,
+     "untagged": 0,
+     "passed": true
+    },
+    "P1_price_sessions": {
+     "value": {
+      "missing": 0,
+      "extra": 0,
+      "first_bar": "2018-01-02",
+      "last_bar": "2023-12-29",
+      "same_dates_in_all_adjustments": true
+     },
+     "missing_dates": [],
+     "extra_dates": [],
+     "passed": true
+    },
+    "P2_split_sanity": {
+     "value": [],
+     "passed": true
+    },
+    "C1_yearly_coverage": {
+     "value": {
+      "2018": 0.9363,
+      "2019": 0.9365,
+      "2020": 0.9763,
+      "2021": 0.996,
+      "2022": 1.0,
+      "2023": 1.0
+     },
+     "passed": true
+    },
+    "C2_longest_gap": {
+     "value": 2,
+     "passed": true
+    },
+    "R1_revisions": {
+     "value": {
+      "updated_after_creation": 6569,
+      "moved_to_a_later_session_by_the_later_time": 111
+     },
+     "passed": null
+    }
+   },
+   "admitted": true,
+   "failed_checks": [],
+   "data_rule_effects": {
+    "rows_moved_by_the_actual_close_cutoff": 5,
+    "early_close_sessions_in_window": 12,
+    "labels_changed_by_the_dividend_adjustment": {
+     "1_session": {
+      "labelled_rows": 1488,
+      "changed": 0
+     },
+     "5_session": {
+      "labelled_rows": 1484,
+      "changed": 0
+     }
+    },
+    "dividend_adjustment_factor_range": [
+     1.009534,
+     1.009628
+    ]
+   },
+   "reference": false,
+   "news_source": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\META\\news"
+  },
+  "AMD": {
+   "ticker": "AMD",
+   "window": {
+    "start": "2018-01-02",
+    "end": "2023-12-29",
+    "sessions": 1509
+   },
+   "news_counts": {
+    "received_rows": 4751,
+    "identical_duplicates": 0,
+    "conflicting_duplicates": 0,
+    "untagged": 0,
+    "blank_headlines": 0,
+    "outside_window": 0,
+    "updated_after_window": 0,
+    "unique_articles": 4751,
+    "kept_rows": 4751
+   },
+   "sessions_with_news": 1244,
+   "headlines_per_covered_session_median": 3.0,
+   "checks": {
+    "T1_midnight_only_times": {
+     "value": 0.0,
+     "rows": 0,
+     "passed": true
+    },
+    "T2_window_and_duplicates": {
+     "value": {
+      "identical_duplicates": 0,
+      "conflicting_duplicates": 0,
+      "outside_window": 0,
+      "updated_after_window": 0,
+      "blank_headlines": 0
+     },
+     "passed": null
+    },
+    "T3_symbol_tags": {
+     "value": 1.0,
+     "untagged": 0,
+     "passed": true
+    },
+    "P1_price_sessions": {
+     "value": {
+      "missing": 0,
+      "extra": 0,
+      "first_bar": "2018-01-02",
+      "last_bar": "2023-12-29",
+      "same_dates_in_all_adjustments": true
+     },
+     "missing_dates": [],
+     "extra_dates": [],
+     "passed": true
+    },
+    "P2_split_sanity": {
+     "value": [],
+     "passed": true
+    },
+    "C1_yearly_coverage": {
+     "value": {
+      "2018": 0.7012,
+      "2019": 0.6548,
+      "2020": 0.6759,
+      "2021": 0.9683,
+      "2022": 0.992,
+      "2023": 0.956
+     },
+     "passed": true
+    },
+    "C2_longest_gap": {
+     "value": 10,
+     "passed": true
+    },
+    "R1_revisions": {
+     "value": {
+      "updated_after_creation": 2582,
+      "moved_to_a_later_session_by_the_later_time": 25
+     },
+     "passed": null
+    }
+   },
+   "admitted": true,
+   "failed_checks": [],
+   "data_rule_effects": {
+    "rows_moved_by_the_actual_close_cutoff": 2,
+    "early_close_sessions_in_window": 12,
+    "labels_changed_by_the_dividend_adjustment": {
+     "1_session": {
+      "labelled_rows": 1488,
+      "changed": 0
+     },
+     "5_session": {
+      "labelled_rows": 1484,
+      "changed": 0
+     }
+    },
+    "dividend_adjustment_factor_range": [
+     1.0,
+     1.0
+    ]
+   },
+   "reference": false,
+   "news_source": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AMD\\news"
+  },
+  "PLTR": {
+   "ticker": "PLTR",
+   "window": {
+    "start": "2020-09-30",
+    "end": "2023-12-29",
+    "sessions": 818
+   },
+   "news_counts": {
+    "received_rows": 1885,
+    "identical_duplicates": 0,
+    "conflicting_duplicates": 0,
+    "untagged": 0,
+    "blank_headlines": 0,
+    "outside_window": 0,
+    "updated_after_window": 0,
+    "unique_articles": 1885,
+    "kept_rows": 1885
+   },
+   "sessions_with_news": 609,
+   "headlines_per_covered_session_median": 2.0,
+   "checks": {
+    "T1_midnight_only_times": {
+     "value": 0.0,
+     "rows": 0,
+     "passed": true
+    },
+    "T2_window_and_duplicates": {
+     "value": {
+      "identical_duplicates": 0,
+      "conflicting_duplicates": 0,
+      "outside_window": 0,
+      "updated_after_window": 0,
+      "blank_headlines": 0
+     },
+     "passed": null
+    },
+    "T3_symbol_tags": {
+     "value": 1.0,
+     "untagged": 0,
+     "passed": true
+    },
+    "P1_price_sessions": {
+     "value": {
+      "missing": 0,
+      "extra": 0,
+      "first_bar": "2020-09-30",
+      "last_bar": "2023-12-29",
+      "same_dates_in_all_adjustments": true
+     },
+     "missing_dates": [],
+     "extra_dates": [],
+     "passed": true
+    },
+    "P2_split_sanity": {
+     "value": [],
+     "passed": true
+    },
+    "C1_yearly_coverage": {
+     "value": {
+      "2020": 0.6308,
+      "2021": 0.8889,
+      "2022": 0.6135,
+      "2023": 0.76
+     },
+     "passed": true
+    },
+    "C2_longest_gap": {
+     "value": 8,
+     "passed": true
+    },
+    "R1_revisions": {
+     "value": {
+      "updated_after_creation": 1047,
+      "moved_to_a_later_session_by_the_later_time": 14
+     },
+     "passed": null
+    }
+   },
+   "admitted": true,
+   "failed_checks": [],
+   "data_rule_effects": {
+    "rows_moved_by_the_actual_close_cutoff": 3,
+    "early_close_sessions_in_window": 6,
+    "labels_changed_by_the_dividend_adjustment": {
+     "1_session": {
+      "labelled_rows": 797,
+      "changed": 0
+     },
+     "5_session": {
+      "labelled_rows": 793,
+      "changed": 0
+     }
+    },
+    "dividend_adjustment_factor_range": [
+     1.0,
+     1.0
+    ]
+   },
+   "reference": false,
+   "news_source": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\PLTR\\news"
+  }
+ },
+ "admitted": [
+  "NVDA",
+  "AAPL",
+  "TSLA",
+  "MSFT",
+  "META",
+  "AMD",
+  "PLTR"
+ ],
+ "excluded": {},
+ "scope": "Timestamp, session and coverage audit of downloaded provider data. No scoring, training or result."
+}

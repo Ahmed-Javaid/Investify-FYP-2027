@@ -1,0 +1,19 @@
+% The learner's path through the current prototype, with what is recorded (computed
+% offline before the demonstration) and what is computed live in the viewer.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  stage/.style={draw,rounded corners=2mm,align=left,text width=24mm,minimum height=36mm,inner sep=1.6mm,font=\sffamily\scriptsize,anchor=north},
+  tag/.style={rounded corners=1mm,font=\sffamily\scriptsize,inner sep=1mm,minimum width=26mm},
+  flow/.style={-{Stealth[length=2mm]}}]
+\node[stage] (s1) at (14,0) {{\footnotesize\bfseries 1. Pick a case}\\[1mm]one of 6 recorded experiments and one of 186 NVDA sessions (29 Mar to 21 Dec 2023)};
+\node[stage] (s2) at (44.5,0) {{\footnotesize\bfseries 2. Read the decision}\\[1mm]the headline (usually ``No recommendation (Observe)'') and the Buy, Hold and Sell probabilities};
+\node[stage] (s3) at (75,0) {{\footnotesize\bfseries 3. Inspect evidence}\\[1mm]the 11 inputs, what each one means and how much it pushed the model (SHAP)};
+\node[stage] (s4) at (105.5,0) {{\footnotesize\bfseries 4. Risk profile}\\[1mm]5 capacity and 13 tolerance questions give the allowance R and the confidence a suggestion needs};
+\node[stage] (s5) at (136,0) {{\footnotesize\bfseries 5. Check a text}\\[1mm]the checker accepts the explanation, or rejects it and shows a checked replacement};
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5} \draw[flow] (\a) -- (\b);
+\node[tag,fill=black!12] at (14,-42) {recorded};
+\node[tag,fill=black!12] at (44.5,-42) {recorded, plus live policy};
+\node[tag,fill=black!12] at (75,-42) {recorded};
+\node[tag,fill=invteal!25] at (105.5,-42) {live};
+\node[tag,fill=invteal!25] at (136,-42) {live};
+\node[font=\sffamily\scriptsize,align=center,text width=140mm] at (75,-50) {``Recorded'' values were computed by the offline experiments before the demonstration; ``live'' values are computed by the viewer while you use it. No step fetches new market data or places a trade.};
+\end{tikzpicture}}

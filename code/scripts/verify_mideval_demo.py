@@ -34,9 +34,11 @@ def run_checks(base_url: str) -> dict:
                                ROOT / 'src/investify/explain/pipeline.py',
                                ROOT / 'app/mideval_demo.html',
                                ROOT / 'src/investify/explain/local_llm.py',
+                               ROOT / 'src/investify/explain/gemini.py',
                                ROOT / 'src/investify/explain/template.py',
                                ROOT / 'src/investify/explain/context.py',
                                ROOT / 'src/investify/risk_profile.py',
+                               ROOT / 'src/investify/risk_profile_gl.py',
                                ROOT / 'src/investify/risk_comparator.py',
                                ROOT / 'src/investify/decision_record.py', ROOT / 'app/demo_state.js']}
     if runtime.get('source_sha256') != source_hashes:
@@ -131,9 +133,11 @@ def run_checks(base_url: str) -> dict:
             else:
                 raise AssertionError('Unavailable/incomplete comparator request must be refused')
             checks.append({'corpus': corpus, 'session': body['session'], 'case': name, 'check_passed': True})
-    expected_count = 56 if generator['configured'] else 62
-    if len(catalog['corpora']) != 2 or len(checks) != expected_count:
-        raise AssertionError('Expected both corpora, three sessions each and all declared cases')
+    # Four corpora (Mid-1 temperature frozen and refit, archived Alpaca and FNSPID),
+    # each with 28 declared checks when a generator is configured and 31 when not.
+    expected_count = (28 if generator['configured'] else 31) * 4
+    if len(catalog['corpora']) != 4 or len(checks) != expected_count:
+        raise AssertionError('Expected all four corpora, three sessions each and all declared cases')
     return {'checked_utc': datetime.now(timezone.utc).isoformat(),
             'python': platform.python_version(), 'base_url': base_url,
             **source_revision(ROOT),

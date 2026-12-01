@@ -1,0 +1,46 @@
+# Build context for the research-service image (code/Dockerfile).
+# Deny everything, then allow only the files the image copies. The last
+# matching rule wins, so the defence-in-depth rules at the end override any
+# allow rule that is widened later.
+*
+
+!requirements-service.txt
+!src/investify/__init__.py
+!src/investify/decision_record.py
+!src/investify/demo_server.py
+!src/investify/risk_comparator.py
+!src/investify/risk_profile.py
+!src/investify/risk_profile_gl.py
+!src/investify/explain/__init__.py
+!src/investify/explain/context.py
+!src/investify/explain/gemini.py
+!src/investify/explain/local_llm.py
+!src/investify/explain/pipeline.py
+!src/investify/explain/template.py
+!src/investify/explain/verifier.py
+!src/investify/service/*.py
+!app/mideval_demo.html
+!app/demo_state.js
+!artifacts/decision_records.json
+!artifacts/decision_records_alpaca.json
+!artifacts/decision_records_temperature_frozen.json
+!artifacts/decision_records_temperature_refit.json
+
+# Never send these: local credentials, raw and stored data, caches, virtual
+# environments, model weights and CI evidence.
+**/.env
+**/.env.*
+data/
+**/__pycache__/
+**/*.pyc
+**/.cache/
+huggingface_cache/
+**/.venv/
+**/*.safetensors
+**/*.bin
+**/*.gguf
+**/*.pt
+**/*.onnx
+**/*.ckpt
+artifacts/ci_evidence/
+artifacts/scientific_runs/

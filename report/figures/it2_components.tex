@@ -1,0 +1,32 @@
+% UML component diagram of the runtime (Iteration 2): the Streamlit presenter and the FastAPI
+% research service, the shared components they use and the read-only artifacts. Each
+% component names its code module; dashed arrows are "use" dependencies.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  comp/.style={draw,fill=white,align=flush left,text width=38.8mm,minimum height=26mm,inner sep=1.6mm,font=\sffamily\scriptsize,anchor=north},
+  lbl/.style={font=\sffamily\scriptsize,inner sep=.6mm,align=center},
+  dep/.style={dashed,-{Straight Barb[length=2mm,width=2.4mm]}},
+  icon/.pic={\draw[fill=white] (0,0) rectangle (4,-5); \draw[fill=white] (-1,-1) rectangle (1,-2); \draw[fill=white] (-1,-3) rectangle (1,-4);}]
+\newcommand{\stereo}[1]{\guillemotleft#1\guillemotright}
+% top row: the two user-facing components and the shared explanation checking
+\node[comp] (ui) at (23,0) {\stereo{component}\\\textbf{Presenter UI}\\code/app/presenter.py, presenter\_charts.py\\Streamlit app: Overview, Walkthrough (five steps), Research findings, Mid-1 studies, Design; Altair charts; case, profile, text and verdict in session state};
+\node[comp] (exp) at (75,0) {\stereo{component}\\\textbf{Explanation checking}\\code/src/investify/explain/\\build\_context, render, verify, emit};
+\node[comp] (svc) at (127,0) {\stereo{component}\\\textbf{Research service}\\code/src/investify/service/\\FastAPI app: create\_app; ServiceGuard: limits, sign-in, headers, logs; serves the demonstration page};
+% middle row
+\node[comp] (data) at (23,-42) {\stereo{component}\\\textbf{Case data}\\code/app/presenter\_data.py\\load\_cases, CaseCollection, study readers; price\_window; helper\_answer; receipt readers company\_audit, gate\_b, c3\_divergence; checks each record with build\_context};
+\node[comp] (risk) at (75,-42) {\stereo{component}\\\textbf{Risk profile and policy}\\risk\_profile\_gl.py: score\_profile, apply\_risk\_policy; risk\_profile.py and risk\_comparator.py for the page};
+\node[comp] (views) at (127,-42) {\stereo{component}\\\textbf{Demonstration views}\\code/src/investify/\\demo\_server.py: DemoCatalog, record\_view, verify\_view, explain\_view, risk\_view};
+% artifacts
+\node[comp,text width=142.8mm,minimum height=13mm] (art) at (75,-82) {\stereo{artifact} \textbf{Recorded experiments, receipts and the demonstration page}, all read-only\\code/artifacts/ (decision records, traces, harness results, the Gate~B and C3 run files, the NVDA daily-price Parquet store), evidence/ (temperature bindings, social and teacher studies, the company-audit, Gate~B and C3 receipts) and code/app/mideval\_demo.html};
+\foreach \n in {ui,exp,svc,data,risk,views} \pic at ($(\n.north east)+(-6.5,-1.8)$) {icon};
+% dependencies of the presenter
+\draw[dep] (ui.south) -- node[lbl,left] {\stereo{use}} (data.north);
+\draw[dep] (ui.east |- 0,-11) -- (exp.west |- 0,-11);
+\draw[dep] (ui.east |- 0,-21) -- (49,-21) |- (risk.west |- 0,-52);
+% dependencies of the research service
+\draw[dep] (svc.south) -- node[lbl,right] {\stereo{use}} (views.north);
+\draw[dep] (views.west |- 0,-50) -- (101,-50) |- (exp.east |- 0,-11);
+\draw[dep] (views.west |- 0,-60) -- (risk.east |- 0,-60);
+% reads
+\draw[dep] (data.south) -- node[lbl,left] {reads} (data.south |- art.north);
+\draw[dep] (views.south) -- node[lbl,right] {reads} (views.south |- art.north);
+\end{tikzpicture}}

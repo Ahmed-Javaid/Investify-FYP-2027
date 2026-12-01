@@ -1,17 +1,121 @@
 \chapter{Remaining FYP Plan}
+\label{chap:remaining}
 \section{Remaining Scope}
-Complete the broader stock research workflow, evaluate its contributions and document its operational boundaries. Brokerage execution remains excluded.
+FYP-2 completes the stock research workflow around the evaluated core, measures it on the deployed service and with users, and documents its operational boundaries. Iteration 2 delivered the core this plan builds on: the seven-company panel with its data rules, the leakage harness with its canary in continuous integration (CI), the claim checker, and the research service with its sign-in page and access control, deployed on Render. Gate~B is not passed and the divergence features of contribution C3 add no measurable value, so those features stay out of the served engine, and the engine is not presented as predictive unless a later evaluation passes its gate. Brokerage execution remains excluded.
 \section{Remaining Modules and Features}
-Add audited company coverage, paired news/social features and divergence, a service layer, prompted explanations with constrained claims and optional verified student adaptation. Review the profile wording and the actual-close timing policy.
+Iteration 3 adds the prompted language-model explainer, which checks its claims in free prose and answers follow-up questions. It also adds the staleness gate, a serving-time check that withholds a decision when the price has moved sharply since the last complete session; the live price only decides whether a decision is shown and never becomes a model input, so the check cannot leak future information into a prediction. Degraded operation gives a labelled state when a source is missing. Iteration 4 adds the student adapted with Quantized Low-Rank Adaptation (QLoRA). Brokerage connections and trade execution stay out of scope.
 \section{Remaining Iterations}
-Iteration 2 completes engine/service and the preregistered divergence comparison. Iteration 3 (Mid-2) adds the prompted explainer, free-prose claim binding, NFR/parity/degraded-operation measurement and acceptance preparation. Iteration 4 compares original and QLoRA-adapted Phi-3-mini with the template and performs broader evaluation and handover.
+\textbf{Iteration 2, FYP-1 final (handbook week 15): delivered.} Chapter~\ref{chap:iteration2} reports the six approved items: seven audited companies, Gate~B re-evaluated and not passed, the C3 ablation with no measurable value, the service with its sign-in page, access control and container, the canary job in CI, and the data rules. The first deployment runs on Render (Section~\ref{sec:it2-deployment}).
+
+\textbf{Iteration 3, FYP-2 mid (spring week 8).}
+\begin{itemize}
+\item The prompted Phi-3-mini explainer with free-prose claim checking, which also answers follow-up questions; Mistral-7B-Instruct-v0.3 replaces Phi-3-mini only if Phi-3-mini cannot meet the explanation targets (Gate~C).
+\item The eight non-functional requirements (NFRs) measured on the Render instance and the stated hardware; live-versus-backtest parity; fault injection and degraded operation.
+\item Human labels and Cohen's kappa for the social benchmark and for Reddit titles.
+\item The r/wallstreetbets download completed and C3 rerun under rule version 1, with four subreddits, as its own run.
+\item The staleness gate.
+\item The prepared and approved acceptance study.
+\end{itemize}
+
+\textbf{Iteration 4, FYP-2 final (spring week 15).}
+\begin{itemize}
+\item The QLoRA-adapted student compared with the template and the prompted model.
+\item The full evaluation and horizon sweep, with quiet and volatile market periods reported separately.
+\item The harness test on five continuously traded crypto assets, prices only: Bitcoin (BTC), Ether (ETH), Solana (SOL), Dogecoin (DOGE) and Cardano (ADA).
+\item Acceptance sessions with six to eight participants and one finance-faculty reviewer.
+\item An installation by someone outside the team.
+\end{itemize}
 \section{Implementation Plan}
-First audit additional source coverage and available-label boundaries. Freeze the divergence protocol before evaluating variants. Load a verified original student checkpoint, score its raw prompted baseline, expand filtered examples and preserve the held-out set before adaptation. Integrate the tested service and interface incrementally.
-\section{Testing and Validation Plan}
-Repeat the timing/canary controls for each scientific identity. Compare macro-F1, baseline lift, Brier/reliability and class distributions under shared splits. Measure raw and gated explanation quality. Inject missing feeds/thin history and pin a historical clock for serving parity. The automated workflow is \textbf{2 jobs $\times$ 2 OS = 4 checks, then 1 gated delivery job}; local counts remain distinct from classifier or participant evidence.
-\section{Deployment Plan}
-Prepare a container and an explicit target VM, measure the required environments and deploy the research service. Test installation from the documented package on a separate machine. Current CI delivers downloadable source/PDF artifacts; it does not deploy a production service.
-\section{Tentative Timeline}
-Use the proposal's relative checkpoints in Table~\ref{tab:engineering-dates}. Formal assessment appointments have not been supplied. Engine/divergence/service work precedes the Mid-2 prompted explainer, and QLoRA follows a working prompted baseline.
+Every new experiment starts with a rule file committed before its data or results, as in Iteration 2, and records its data, code and rule identities in a dated receipt. Load the publisher's original Phi-3-mini checkpoint with its exact revision recorded, score its prompted output before any filtering, add teacher examples that pass the checker, and keep the held-out test cases out of all training and tuning. Integrate the prompted explainer into the research service behind the same access control, so the deployed service and the backtest share one code path, and release each version by pushing its tagged commit to the deployed branch, which Render builds and deploys.
+\section{FYP-2 Evaluation Plan}
+\label{sec:fyp2-evaluation}
+FYP-2 has to show whether the system does what it claims, not only that it runs. Table~\ref{tab:fyp2-evaluation} gives each question with its baseline or comparison, its benchmark data or user scenario, its metric and the rule that decides it. Every rule that decides a scientific result is committed before its data or results, as in Iteration 2. Testing, evaluation and acceptance answer different questions, so each row names its own evidence.
+\begingroup\small
+\begin{longtable}{L{.15\textwidth}L{.20\textwidth}L{.25\textwidth}L{.32\textwidth}}
+\caption{FYP-2 evaluation plan: baselines, benchmarks, user scenarios, metrics and pass rules.}\label{tab:fyp2-evaluation}\\\toprule Question and iteration & Baseline or comparison & Benchmark, data or scenario & Metric and pass rule\\\midrule
+\endfirsthead
+\toprule Question and iteration & Baseline or comparison & Benchmark, data or scenario & Metric and pass rule\\\midrule
+\endhead
+Prediction (Gate~B), Iteration 4 & The linear rule (Table~\ref{tab:linear-baseline}); the stratified-random guesser; the class-frequency forecast for calibration & The seven-company panel, 2018--2023, in purged walk-forward test blocks; the horizon sweep, with quiet and volatile periods reported separately & Macro-F1, lift with its 95\% interval, Brier score and reliability. Pass: all four Gate~B conditions (each difference's interval above zero, the permuted controls at chance and the canary caught), under a new rule file\\
+Leakage control (C1), every experiment & The planted-leak canary and two permuted-label arms beside the clean arm & Each experiment's own data; the CI synthetic market on every change; the 24-hour calendar on five crypto assets in Iteration 4 & Lift with its 95\% interval. Pass: canary LEAK (lift above $+0.03$, interval above zero) and permuted arms at chance ($|\text{lift}|\leq0.03$, interval containing zero)\\
+Divergence (C3), Iteration 3 & Arm N, the current 11 features & The seven-company panel with r/stocks, r/investing, r/StockMarket and r/wallstreetbets, under rule version 1 as its own run & NSD minus N at five sessions. Pass: interval above zero, with the canary LEAK and both permuted controls PASS; ``not testable'' below 20\% social coverage. Rule version 2 found no measurable value (Table~\ref{tab:c3-results})\\
+Explanation quality (Gate~C), Iteration 3; student in Iteration 4 & The deterministic template; the prompted Phi-3-mini; Mistral-7B only if Phi-3-mini misses; the QLoRA student against both in Iteration 4 & 200 generated explanations of held-out sessions, never used in training or tuning; two members label a sample by hand, independently & Numeric fidelity $\geq0.98$, directional consistency $\geq0.95$, claim recall $\geq0.80$, unverifiable rate $\leq0.15$ and no contradictory claim shown. Raw and shown output are scored separately; the members' agreement is reported as Cohen's kappa\\
+Social labels, Iteration 3 & Cardiff against CryptoBERT; the single artificial-intelligence (AI) labelling pass & The 24 held-out benchmark posts and a sample of C3 Reddit titles, each labelled by two people independently & Cohen's kappa between the two labellers, and each model's macro-F1 against the human labels. Cardiff stays the social model only if it still scores higher\\
+Performance (NFR-1 to NFR-8), Iteration 3; NFR-5 in Iteration 4 & The targets of Table~\ref{tab:nfr-targets} & The service on its Render instance and the stated hardware & 95th-percentile response time, throughput and peak memory. Pass: each bound of Table~\ref{tab:nfr-targets}; a bound contradicted by measurement is revised through a recorded change, never lowered quietly\\
+Live-versus-backtest parity (proposal functional requirement FR-11), Iteration 3 & The recorded backtest path & The live service with its clock set to past dates & Feature vectors and decisions. Pass: features equal within floating-point tolerance and identical decisions\\
+Degraded operation and staleness (FR-12), Iteration 3 & Normal operation & Fault injection: a news feed switched off, too little scored history, and a large price move since the last complete session & Pass: a labelled degraded or withheld response every time, never a silently stale recommendation, with the non-advice notice and horizon in every response path\\
+User acceptance, Iteration 4 & The template explanation, as the comparison for the prose & Supervised sessions on the deployed service with 6--8 people who invest or are considering it, and one finance-faculty reviewer, using supplied scenario values and written consent. Scenarios: read a decision with its evidence and checker report, and say what it says, why and how confident it is; read a low-confidence Observe case; name the strongest input; tell confidence apart from expected return & Completion, time, help needed, interpretation errors and naming the strongest input. The pass marks are fixed in the acceptance-study rule file in Iteration 3, before the first session; every issue raised is recorded with its resolution\\
+Installation (FR-15), Iteration 4 & The documented steps & A person outside the team on a clean machine & Pass: the system installs and starts from the documents alone; the time taken and every failed step are recorded, and each failed step is fixed in the documents\\
+\bottomrule\end{longtable}\endgroup
+\section{Test, Deployment, Rollback and Handover Plan}
+\label{sec:release-plan}
+This section gives the plan for testing, deploying, rolling back and handing over the research service and the experiments, with the defect severity definitions and the release criteria. A release is one tagged commit of the team repository; pushing it to the deployed branch makes Render build the service's container image from it and deploy it.
+\subsection{Test Plan}
+\begin{itemize}
+\item \textbf{Every change.} The main workflow runs three test jobs on Ubuntu and on Windows (six checks) and then the delivery job; the service-image workflow runs the service tests and builds and starts the image on every pull request (Chapter~\ref{chap:testing}).
+\item \textbf{Unit and module tests.} Each new module comes with tests of its normal path and its failure cases, and each fixed defect gets a test that fails without the fix, as TC-36 did for defect D4.
+\item \textbf{Scientific controls.} Every experiment repeats the canary and the permuted-label arms and records their verdicts in its receipt; the CI canary runs on every change.
+\item \textbf{System tests, Iteration 3.} The NFRs are measured on the Render instance, parity is checked with the clock set to past dates, and faults are injected (Table~\ref{tab:fyp2-evaluation}).
+\item \textbf{Acceptance tests, Iteration 4.} The user scenarios and the outside installation of Table~\ref{tab:fyp2-evaluation}.
+\item \textbf{Defect log.} Every defect is recorded with how it was found, its fix and its severity (Table~\ref{tab:defect-severity}); Table~\ref{tab:defect-log} is the Iteration 2 log.
+\end{itemize}
+\subsection{Deployment Plan}
+The research service runs at \url{https://investify-mim7.onrender.com}, a free web service on Render, a hosting platform. \nolinkurl{render.yaml} at the repository root records its settings: Render builds the image from \nolinkurl{code/Dockerfile} on the branch \texttt{iteration2}, with \nolinkurl{code} as the root directory, checks \nolinkurl{/health}, sends traffic to port 8000 and runs the service in production mode. The image installs hash-pinned dependencies, and the service runs in it as the non-root user 10001. Render ends Hypertext Transfer Protocol Secure (HTTPS) at its edge with a certificate it manages and redirects plain HTTP, and the service tells browsers to use HTTPS for a year (HTTP Strict Transport Security, HSTS). The credential is a salted hash set only in Render's dashboard and never committed.
+\begin{enumerate}
+\item The release commit meets the release criteria below and is tagged.
+\item A member pushes the commit to \texttt{iteration2}. Render builds the image from it and starts it; a build that fails is cancelled, and the running deploy keeps serving.
+\item \nolinkurl{tools/check_deployment.py} then checks the deployed service from outside, without credentials, and writes a dated receipt: the certificate, the refusals, the redirect and the fingerprints of the served files against the commit.
+\item Credentials go privately to the team, the supervisor and the evaluators.
+\end{enumerate}
+The Compose and Caddy files in \nolinkurl{deploy/azure-vm/} are the tested self-hosting option. They run the same image on an Ubuntu 24.04 virtual machine (VM) behind Caddy, a web server that obtains its certificate itself, with a read-only file system, all capabilities dropped, no internet access and memory caps of 384 mebibytes (MiB) for the service and 256 MiB for Caddy; \nolinkurl{deploy.sh} builds a release on the VM from one commit. The image workflow runs that stack on every pull request. Section~\ref{sec:it2-deployment} records the first deployment, and Iteration 3 measures the NFRs on the Render instance. A language model needs far more memory than the free instance's 512 MB, so Iteration 3 chooses the host and size for the prompted explainer before NFR-4 and NFR-6 are measured.
+\subsection{Rollback Plan}
+\begin{itemize}
+\item \textbf{Failed build.} Render cancels a deploy whose build fails, and the running deploy keeps serving.
+\item \textbf{Faulty release.} Render's rollback returns the service to a previous deploy from the dashboard; the free plan keeps the two most recent previous deploys. A rollback from the dashboard switches off automatic deploys; the team switches them on again in the service's settings once the fix is ready, before pushing it. An older state is restored by pushing a commit that reverts the faulty one, which Render builds and deploys like any release.
+\item \textbf{Triggers.} A failed health check; a Critical defect in the running release; or an exposed secret, which is replaced in Render's dashboard before the same commit is deployed again. After a licensing or data-exposure problem the team suspends the service in Render's dashboard until it is fixed.
+\item \textbf{Record.} Render's deploy history lists every deploy and rollback with its time and commit, and every outside check writes a dated receipt under \nolinkurl{evidence/}.
+\item \textbf{Self-hosting option.} On a VM, \nolinkurl{deploy.sh} returns the stack to the previous tag when a new release does not become healthy, and \nolinkurl{rollback.sh} returns to the tag that ran before; both are recorded in the VM's history file.
+\item \textbf{Experiments and documents.} Results are never rolled back by overwriting. A bug found after a run is fixed, and the run is repeated under a new identity with both runs reported, as the Gate~B rule requires. Each delivered PDF keeps its build receipt, so an earlier version can be restored from Git.
+\end{itemize}
+\subsection{Handover Plan}
+The handover package lets someone outside the team continue, evaluate or operate the project:
+\begin{itemize}
+\item \textbf{Source:} the team repository with its release tags.
+\item \textbf{Build and run instructions:} \nolinkurl{README.md}; \nolinkurl{docs/ENGINEERING.md} for setup, tests and the service; \nolinkurl{deploy/azure-vm/README.md} for the self-hosting option on a VM; \nolinkurl{docs/DEMONSTRATION.md} and \nolinkurl{docs/TEAM_GUIDE.md} for the demonstration.
+\item \textbf{Deployment:} \nolinkurl{render.yaml}, which records every setting of the Render service, and the dashboard credential: a salted hash that the new operator makes with the credential helper and enters in Render's dashboard.
+\item \textbf{Dependencies:} the service's requirement file, with a hash for every package file (\nolinkurl{code/requirements-service.txt}); the pinned harness runtime (\nolinkurl{code/requirements-canary.txt}); and \nolinkurl{code/uv.lock} for the scientific environment.
+\item \textbf{Licences and terms:} the terms table in \nolinkurl{docs/ENGINEERING.md} and the model inventory (Table~\ref{tab:model-inventory}). Licensed data is not shipped; the download scripts, rule files and receipts with every page's fingerprint are, so the data can be acquired again.
+\item \textbf{Credentials:} none in the repository. The credential helper prints each new password or key once; Render's dashboard, and the VM's \nolinkurl{.env} when self-hosting, hold only salted hashes. A new operator receives new credentials, never shared old ones.
+\item \textbf{Known limitations and future work:} Table~\ref{tab:limitations} and this chapter.
+\end{itemize}
+Each member hands over the modules of Table~\ref{tab:member-delivery} and answers for them. In Iteration 4 someone outside the team installs the system from these documents on a clean machine and records the time taken and every failed step.
+\subsection{Defect Severity and Release Criteria}
+Table~\ref{tab:defect-severity} defines the four severities used in the defect log, each with an example from this project and its release rule.
+\begingroup\small
+\begin{longtable}{L{.10\textwidth}L{.27\textwidth}L{.33\textwidth}L{.21\textwidth}}
+\caption{Defect severity definitions, with examples from this project and the release rule for each.}\label{tab:defect-severity}\\\toprule Severity & Definition & Example from this project & Release rule\\\midrule
+\endfirsthead
+\toprule Severity & Definition & Example from this project & Release rule\\\midrule
+\endhead
+Critical & A wrong, leaked or unchecked result can reach a user or a recorded result; credentials or licensed content can be exposed; or the service runs without access control & A canary that stops firing, so a leaky experiment would pass unnoticed (the CI canary job fails the build instead); production starting without credentials (refused, TC-50) & Blocks every release; fixed before any deployment\\
+High & A main function, experiment or data collection cannot work correctly, and the rules offer no workaround & D1: the downloader read a refusal as ``title search unavailable''; D4: the splitter returned empty test blocks; D6: the content-security hash blocked the page's own script & Blocks every release; none may be open\\
+Medium & A function fails safely, with an error or a refusal instead of a wrong result, or a slower workaround exists within the rules & D7: an absurd percentage got an error answer instead of a verdict (fixed in Iteration 2, commit \texttt{239fade}); D2: title searches timed out and the rule's listing switch took over; D3: the input check stopped the Gate~B run over 1 missing headline & May stay open with a test that records its behaviour and a planned iteration\\
+Low & No effect on results, users or security: tooling, naming, layout or wording & D5: the privacy guard refused a names-only template because of its file name & May stay open; fixed when the file next changes\\
+\bottomrule\end{longtable}\endgroup
+A commit is released, as a tag pushed to the deployed branch, only when all of these hold:
+\begin{enumerate}
+\item All six test checks and the delivery job of the main workflow pass on that commit, and the service-image workflow passes on it.
+\item The canary fires: the CI canary job passes, and every experiment the release reports recorded its canary as LEAK and its permuted-label controls as PASS.
+\item No Critical or High defect is open, and every open Medium defect has a test that records its behaviour and a planned iteration.
+\item The rule-file receipts are present: every reported result names its rule file, committed before the result, and its receipt records the data, code and rule identities.
+\item The service is safe to expose: production refuses to start without credentials, every route except \nolinkurl{/health} and the sign-in page needs a sign-in, and no response contains a price, volume, headline, post or tweet.
+\item The report, slides and documents state the same results and statuses, and the rendered pages of each PDF have been inspected.
+\end{enumerate}
+At the FYP-1 final no defect is open: all seven in Table~\ref{tab:defect-log} are fixed, and Section~\ref{sec:it2-deployment} records the hosted checks of the release.
+\section{Timeline Revised Against Actual Progress}
+Figure~\ref{fig:timeline} places the iterations on the week numbers of the BS FYP Handbook (draft 2026): Mid-1 in FYP-1 week 8, the poster in week 13 and the FYP-1 final in week 15; the FYP-2 mid (pre-job-fair) evaluation in week 8, the job fair in weeks 12 to 14, the FYP-2 final in week 15 and the report hand-in before week 18. Dark bars are delivered and light bars are planned. This report is the FYP-1 final. The FYP committee sets the exact assessment dates, and Table~\ref{tab:engineering-dates} keeps the proposal's own relative week numbers.
+
+Iteration 2 delivered its six items by the FYP-1 final, as planned: its rules, code, data and Gate~B run were committed on 15 November 2026, and the second C3 rule, the C3 result, the fix of defect D7 and the reproduction check on 29 November. One piece of work moves to Iteration 3 and is drawn as a separate brick-coloured bar: the r/wallstreetbets download with the four-subreddit C3 rerun, because the archive's title search kept timing out. One Iteration 3 item was started early: on 29 November the speed targets were previewed on the development laptop (Table~\ref{tab:nfr-targets}), and their formal measurement on the Render instance stays in Iteration 3. Iteration 3 also takes the staleness gate and the human labels for Reddit titles. The Iteration 3 and 4 bars keep their handbook weeks. The prompted explainer, the NFR, parity and fault-injection tests and the carried-over work come first, and QLoRA follows a working prompted baseline.
+\begin{figure}[htbp]\centering\input{figures/mid1_timeline}\caption{Gantt timeline of the iterations against the handbook's FYP-1 and FYP-2 week numbers, revised against actual progress at the FYP-1 final.}\label{fig:timeline}\end{figure}
 \section{Expected Final Deliverables}
-Deliver integrated source/service, source-bound experiments and ablations, timing/calibration and explanation evaluations, measured performance/degraded-operation evidence, external installation instructions, participant records where completed, and final report/presentation. Retain a defensible null-result report if the learned engine has no useful advantage.
+Deliver the integrated source code and the deployed service; the experiments and ablations, each tied to the exact data, code and rule file it used; the timing, calibration and explanation evaluations; measured performance and missing-input results; the handover package, with installation instructions tested by someone outside the team; the records of the acceptance sessions; and the final report and presentation. If the learned engine still shows no useful advantage, the final report states that null result with its evidence, as this report does for Gate~B and C3.

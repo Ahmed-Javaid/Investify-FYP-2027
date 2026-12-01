@@ -1,0 +1,39 @@
+% What a decision for session t may use, and how its training label is made
+% (code/src/investify/calendars.py, features/assembly.py, labels.py;
+% code/config/spike.yaml: horizon 5, volatility window 20, thresholds -0.5 and +0.5).
+% Sessions are 13 mm apart; session t is centred at x = 78.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize,
+  note/.style={anchor=west,align=left,inner sep=0},
+  flow/.style={-{Stealth[length=2mm]}}]
+\newcommand{\sx}[1]{(78+#1*13)}
+% sessions
+\foreach \k/\t in {-3/t-3,-2/t-2,-1/t-1,0/t,1/t+1,2/t+2,3/t+3,4/t+4,5/t+5} {
+  \draw[fill=black!6] ({\sx{\k}-5.5},0) rectangle ({\sx{\k}+5.5},6);
+  \node at ({\sx{\k}},3) {\t};}
+\draw[fill=invteal!25] ({\sx{0}-5.5},0) rectangle ({\sx{0}+5.5},6); \node at ({\sx{0}},3) {\textbf{t}};
+\node[anchor=east,align=right] at (32,3) {trading sessions\\(NYSE calendar)};
+\node[align=center] at ({\sx{0}},10.5) {decision session};
+\draw[dashed,black!40] ({\sx{0}+5.5},8) -- ({\sx{0}+5.5},-36);
+\node[anchor=north,text=black!70] at ({\sx{0}+5.5},-36) {close of t};
+% price features: windows end at the close of t
+\draw[invteal,line width=2.2pt] (36,-9) -- ({\sx{0}+5.5},-9);
+\node[anchor=east,align=right] at (32,-9) {price features};
+\node[note] at (86,-9) {the five price indicators defined below:\\every window ends at the close of t};
+% news features: strictly earlier sessions
+\draw[invteal,line width=2.2pt] (36,-20) -- ({\sx{-1}+5.5},-20);
+\node[anchor=east,align=right] at (32,-20) {news features};
+\node[note] at (86,-20) {only sessions before t; a headline at or after\\16:00 New York counts toward the next session};
+% label window
+\draw[invbrick,line width=2.2pt] ({\sx{0}+5.5},-31) -- ({\sx{5}+5.5},-31);
+\node[anchor=east,align=right] at (32,-31) {label (target)};
+\node[note] at (36,-31) {return from the close of t\\to the close of t+5};
+% the labelling rule on a number line
+\node[anchor=east,align=right] at (32,-52) {label rule};
+\draw[flow] (36,-52) -- (148,-52);
+\fill[invbrick!30] (36,-50) rectangle (73,-54); \fill[black!10] (73,-50) rectangle (110,-54); \fill[invteal!30] (110,-50) rectangle (146,-54);
+\node at (54.5,-46.5) {Sell};  \node at (91.5,-46.5) {Hold};  \node at (128,-46.5) {Buy};
+\draw (73,-49) -- (73,-55) node[anchor=north] {--0.5}; \draw (110,-49) -- (110,-55) node[anchor=north] {+0.5};
+\draw (91.5,-51) -- (91.5,-53) node[anchor=north] {0};
+\draw[invteal,thick] (121.1,-49.2) -- (121.1,-54.8); \fill[invteal] (121.1,-52) circle (1);
+\node[anchor=north,align=center,text width=112mm] at (92,-59) {score = (5-session return) / (standard deviation of the 20 daily returns ending at t)\\Example: the close moves from 100.00 to 101.60 (+1.6\%) and the daily volatility is 2.0\%,\\so the score is 0.8 and the label is Buy (the dot).};
+\end{tikzpicture}}

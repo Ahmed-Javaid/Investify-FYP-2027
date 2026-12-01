@@ -159,7 +159,7 @@ def main():
             checker = ([str(args.ruff_executable.resolve())] if args.ruff_executable else python + ['-m', 'ruff'])
             run('ui-source-check', checker + ['check', '--no-cache', '--select', 'E4,E9,F',
                 'app/streamlit_app.py', 'app/presenter.py', 'app/presenter_data.py', 'app/presenter_style.py',
-                'tests/test_presenter_ui.py', 'scripts/run_mid1_ci.py'])
+                'app/presenter_charts.py', 'tests/test_presenter_ui.py', 'scripts/run_mid1_ci.py'])
             for name, pattern in (('legacy-ui', 'test_streamlit_mideval.py'),
                                   ('primary-ui', 'test_presenter_ui.py'),
                                   ('recorded-study-selectors', 'test_recorded_social_study.py')):

@@ -1,0 +1,243 @@
+{
+ "status": "not_passed",
+ "conditions": {
+  "B1_beats_linear": true,
+  "B2_beats_chance": false,
+  "B3_better_calibrated": false,
+  "B4_controls": true
+ },
+ "controls": {
+  "permuted_1_session": {
+   "verdict": "PASS",
+   "lift": -0.007933272511151612,
+   "ci_lo": -0.017832754347047657,
+   "ci_hi": 0.0013484172376976762
+  },
+  "permuted_5_session": {
+   "verdict": "PASS",
+   "lift": -0.0038332961577922653,
+   "ci_lo": -0.01901208663499468,
+   "ci_hi": 0.01260880055505953
+  },
+  "canary_5_session": {
+   "verdict": "LEAK",
+   "lift": 0.2548353453827225,
+   "ci_lo": 0.23983341705634273,
+   "ci_hi": 0.2698107606800145
+  }
+ },
+ "primary_5_session": {
+  "horizon_days": 5,
+  "xgboost_macro_f1": 0.31518766212955396,
+  "linear_macro_f1": 0.28829310819729675,
+  "random_macro_f1": 0.33078570755891906,
+  "per_fold": {
+   "xgboost": [
+    0.311340684639605,
+    0.3193014776340233,
+    0.31729530597395456,
+    0.33423511630379527,
+    0.32148667031287254,
+    0.28746671791307327
+   ],
+   "linear": [
+    0.31928728206100465,
+    0.29367428164434345,
+    0.2540375635812478,
+    0.30714541631563325,
+    0.31113199263718666,
+    0.2444821129443647
+   ],
+   "random": [
+    0.32979799022313977,
+    0.3318891226081656,
+    0.3321874676954659,
+    0.326450055184269,
+    0.33235092911567427,
+    0.3320386805267996
+   ]
+  },
+  "xgboost_minus_linear": {
+   "mean_difference": 0.026894553932257235,
+   "ci_lo": 0.009345092081322023,
+   "ci_hi": 0.04478995096869909,
+   "above_zero": true
+  },
+  "xgboost_minus_random": {
+   "mean_difference": -0.01559804542936504,
+   "ci_lo": -0.02898361850505286,
+   "ci_hi": -0.003553550300992553,
+   "above_zero": false
+  },
+  "calibration": [
+   {
+    "fold": 1,
+    "temperature": 10.702827723049795,
+    "at_upper_bound": false,
+    "fit_rows": 1092,
+    "excluded_unavailable_outcomes": 30,
+    "raw_brier": 0.7401748063201029,
+    "calibrated_brier": 0.6653756947954323,
+    "class_frequency_brier": 0.6271387975341816,
+    "mean_top_probability": 0.352360515394233
+   },
+   {
+    "fold": 2,
+    "temperature": 7.6345801415534655,
+    "at_upper_bound": false,
+    "fit_rows": 1092,
+    "excluded_unavailable_outcomes": 30,
+    "raw_brier": 0.692494089415356,
+    "calibrated_brier": 0.6642893841866558,
+    "class_frequency_brier": 0.6324092093967911,
+    "mean_top_probability": 0.35049143470241084
+   },
+   {
+    "fold": 3,
+    "temperature": 3.8727817268378995,
+    "at_upper_bound": false,
+    "fit_rows": 1137,
+    "excluded_unavailable_outcomes": 35,
+    "raw_brier": 0.7347256593264263,
+    "calibrated_brier": 0.6693084106233768,
+    "class_frequency_brier": 0.6582007649205751,
+    "mean_top_probability": 0.3873448388985936
+   },
+   {
+    "fold": 4,
+    "temperature": 15.377813758666624,
+    "at_upper_bound": false,
+    "fit_rows": 1267,
+    "excluded_unavailable_outcomes": 35,
+    "raw_brier": 0.7093990102578611,
+    "calibrated_brier": 0.6670397450187603,
+    "class_frequency_brier": 0.6257308705996072,
+    "mean_top_probability": 0.3414274226829869
+   },
+   {
+    "fold": 5,
+    "temperature": 999.9999999999998,
+    "at_upper_bound": true,
+    "fit_rows": 1267,
+    "excluded_unavailable_outcomes": 35,
+    "raw_brier": 0.7424693917512043,
+    "calibrated_brier": 0.6666651232793129,
+    "class_frequency_brier": 0.6182481827370466,
+    "mean_top_probability": 0.33349510549742795
+   }
+  ],
+  "class_frequency_minus_calibrated_brier": {
+   "mean_difference": -0.03419010654306731,
+   "ci_lo": -0.04368797416716334,
+   "ci_hi": -0.022573741757761768,
+   "above_zero": false
+  }
+ },
+ "reported_1_session": {
+  "horizon_days": 1,
+  "xgboost_macro_f1": 0.3428282827244475,
+  "linear_macro_f1": 0.3176366144424156,
+  "random_macro_f1": 0.33210668034727947,
+  "per_fold": {
+   "xgboost": [
+    0.3469184427957006,
+    0.3266891633009676,
+    0.36394359821420624,
+    0.35025197850388373,
+    0.3439432023350453,
+    0.32522331119688097
+   ],
+   "linear": [
+    0.3232516969620632,
+    0.3086729211606526,
+    0.3082867728709773,
+    0.31053069378872894,
+    0.33525031076173084,
+    0.31982729111034053
+   ],
+   "random": [
+    0.3303245694350813,
+    0.3326722182200534,
+    0.3322292271221025,
+    0.3310339158265716,
+    0.3335689121332924,
+    0.33281123934657564
+   ]
+  },
+  "xgboost_minus_linear": {
+   "mean_difference": 0.025191668282031843,
+   "ci_lo": 0.012035740583368435,
+   "ci_hi": 0.03970145167291426,
+   "above_zero": true
+  },
+  "xgboost_minus_random": {
+   "mean_difference": 0.010721602377167933,
+   "ci_lo": -0.0002964459676329338,
+   "ci_hi": 0.02160730773674553,
+   "above_zero": false
+  },
+  "calibration": [
+   {
+    "fold": 1,
+    "temperature": 7.871434285769349,
+    "at_upper_bound": false,
+    "fit_rows": 1116,
+    "excluded_unavailable_outcomes": 6,
+    "raw_brier": 0.7165908510258124,
+    "calibrated_brier": 0.6662773604355323,
+    "class_frequency_brier": 0.6345128958169416,
+    "mean_top_probability": 0.35384434845729096
+   },
+   {
+    "fold": 2,
+    "temperature": 11.656242482824794,
+    "at_upper_bound": false,
+    "fit_rows": 1116,
+    "excluded_unavailable_outcomes": 6,
+    "raw_brier": 0.6694414282308832,
+    "calibrated_brier": 0.6640012471546567,
+    "class_frequency_brier": 0.6558934996563855,
+    "mean_top_probability": 0.3437001624736291
+   },
+   {
+    "fold": 3,
+    "temperature": 2.3688654233876063,
+    "at_upper_bound": false,
+    "fit_rows": 1172,
+    "excluded_unavailable_outcomes": 7,
+    "raw_brier": 0.696698929094457,
+    "calibrated_brier": 0.6698158624801533,
+    "class_frequency_brier": 0.6708834990875308,
+    "mean_top_probability": 0.38850378695167764
+   },
+   {
+    "fold": 4,
+    "temperature": 7.79019905085732,
+    "at_upper_bound": false,
+    "fit_rows": 1302,
+    "excluded_unavailable_outcomes": 7,
+    "raw_brier": 0.6853234940855898,
+    "calibrated_brier": 0.6663669536497616,
+    "class_frequency_brier": 0.6531127919665746,
+    "mean_top_probability": 0.3454104228304332
+   },
+   {
+    "fold": 5,
+    "temperature": 8.824070679033353,
+    "at_upper_bound": false,
+    "fit_rows": 1302,
+    "excluded_unavailable_outcomes": 7,
+    "raw_brier": 0.7028096479835608,
+    "calibrated_brier": 0.6674085083342575,
+    "class_frequency_brier": 0.6483327946488359,
+    "mean_top_probability": 0.34511086020393167
+   }
+  ],
+  "class_frequency_minus_calibrated_brier": {
+   "mean_difference": -0.014226890175618623,
+   "ci_lo": -0.024151214058689252,
+   "ci_hi": -0.004796110272312104,
+   "above_zero": false
+  }
+ }
+}

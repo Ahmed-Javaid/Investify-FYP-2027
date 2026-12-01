@@ -1,0 +1,25 @@
+% Likelihood-impact matrix of the ten risks in Table tab:risk-register. Numbers follow
+% the order of the table rows. Planning judgements, not measured frequencies.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize,
+  dot/.style={circle,draw,fill=white,inner sep=0,minimum size=5mm,font=\sffamily\scriptsize\bfseries}]
+% cells: x = likelihood (low, medium, high), y = impact (low, medium, high); 22 x 18 mm cells
+\foreach \i in {0,1,2} \foreach \j in {0,1,2} {
+  \pgfmathsetmacro{\shade}{int(8+(\i+\j)*9)}
+  \fill[invbrick!\shade] (\i*22,\j*18) rectangle ++(22,18);
+  \draw[white,line width=1pt] (\i*22,\j*18) rectangle ++(22,18);}
+\foreach \t [count=\i from 0] in {Low,Medium,High} {
+  \node[anchor=north] at (\i*22+11,-1) {\t};
+  \node[anchor=east] at (-1,\i*18+9) {\t};}
+\node[anchor=north] at (33,-6) {likelihood};
+\node[rotate=90] at (-17,27) {impact};
+% medium likelihood, high impact: 1 leakage, 3 control signal, 7 deployment, 8 integration
+\node[dot] at (26.5,45) {1}; \node[dot] at (33,45) {3}; \node[dot] at (39.5,45) {7}; \node[dot] at (33,38.5) {8};
+% high likelihood, high impact: 2 engine fails baselines
+\node[dot] at (55,45) {2};
+% high likelihood, medium impact: 4 data year, 9 local GPU, 10 archive API too slow
+\node[dot] at (51.5,30.5) {4}; \node[dot] at (58.5,30.5) {9}; \node[dot] at (55,23.5) {10};
+% medium likelihood, medium impact: 5 social transfer, 6 comparison saturates
+\node[dot] at (29.5,27) {5}; \node[dot] at (36.5,27) {6};
+% legend
+\node[anchor=north west,align=left,text width=52mm] at (72,54) {1 silent temporal leakage\\2 engine fails its baselines\\3 a control shows apparent signal\\4 history differs from the deployment year\\5 social model fails on stock-market posts\\6 checker hides a weak explainer\\7 deployment delayed\\8 members' parts fail to fit together\\9 local GPU below the training budget\\10 free archive API too slow};
+\end{tikzpicture}}

@@ -1,0 +1,26 @@
+% Buy/Hold/Sell counts on the same 186 final evaluation sessions (29 Mar to 21 Dec 2023):
+% what actually happened and what each recorded calibration chose.
+% Values: evidence/report_chart_data_20261020.json (class_distributions_186_cases).
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize]
+\newcommand{\classrow}[5]{% y, label, buy, hold, sell (0.6 mm per session)
+  \node[anchor=east,align=right] at (36,#1) {#2};
+  \fill[invteal] (38,#1-2.6) rectangle ++(#3*0.6,5.2);
+  \fill[invgrey] (38+#3*0.6,#1-2.6) rectangle ++(#4*0.6,5.2);
+  \fill[invbrick] (38+#3*0.6+#4*0.6,#1-2.6) rectangle ++(#5*0.6,5.2);
+  \ifnum#3>7 \node[text=white] at (38+#3*0.3,#1) {#3};\fi
+  \ifnum#4>7 \node at (38+#3*0.6+#4*0.3,#1) {#4};\fi
+  \ifnum#5>7 \node[text=white] at (38+#3*0.6+#4*0.6+#5*0.3,#1) {#5};\fi}
+\classrow{0}{\textbf{Actual outcomes}}{94}{30}{62}
+\classrow{-10}{Raw model, frozen}{40}{51}{95}
+\classrow{-17}{Temperature, frozen}{40}{51}{95}
+\classrow{-24}{Isotonic, frozen}{186}{0}{0}
+\classrow{-34}{Raw model, refit}{37}{50}{99}
+\classrow{-41}{Temperature, refit}{37}{50}{99}
+\classrow{-48}{Isotonic, refit}{186}{0}{0}
+\draw[black!40] (38,-54) -- (38,6);
+\foreach \n in {0,50,100,150,186} \node[anchor=north,text=black!70] at (38+\n*0.6,-53) {\n};
+\node[anchor=north] at (93.8,-57.5) {number of the 186 evaluation sessions};
+\fill[invteal] (40,9) rectangle ++(4,3); \node[anchor=west] at (45,10.5) {Buy};
+\fill[invgrey] (58,9) rectangle ++(4,3); \node[anchor=west] at (63,10.5) {Hold};
+\fill[invbrick] (77,9) rectangle ++(4,3); \node[anchor=west] at (82,10.5) {Sell};
+\end{tikzpicture}}

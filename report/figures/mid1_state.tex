@@ -1,24 +1,36 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,b/.style={draw,rounded corners,text width=38mm,minimum height=16mm,align=center,font=\sffamily\footnotesize},>=Stealth]
-\node[circle,fill,minimum size=3mm,inner sep=0] (start) at (90,204){};
-\node[b] (selected) at (90,180){Case loaded; candidate initialized};
-\node[b] (edited) at (90,140){Candidate edited; previous verdict stale};
-\node[b] (checking) at (90,100){Checking current identity};
-\node[b] (accepted) at (30,55){Candidate accepted};
-\node[b] (error) at (150,55){Input, check or fallback failed};
-\node[b] (fallback) at (90,20){Fallback checked};
-\node[circle,draw,double,fill=black,minimum size=4mm,inner sep=0] (end) at (90,-25){};
-\draw[->](start)--(selected);
-\draw[->](selected.east)--(125,180)--node[right,font=\scriptsize]{Check}(125,100)--(checking.east);
-\draw[->](selected)--node[right,font=\scriptsize]{edit}(edited);
-\draw[->](edited)--node[right,font=\scriptsize]{click Check}(checking);
-\draw[->](checking.south west)--node[above left,font=\scriptsize]{pass}(30,83)--(accepted.north);
-\draw[->](checking.south)--node[right,align=left,font=\scriptsize]{rejected;\\fallback passes}(fallback.north);
-\draw[->](checking.south east)--node[above right,font=\scriptsize]{error}(150,83)--(error.north);
-\draw[->](accepted.west)--(0,55)--(0,140)--node[above,font=\scriptsize]{edit}(edited.west);
-\draw[->](fallback.west)--(0,20)--(0,140);
-
-\draw[->](error.east)--(180,55)--node[right,font=\scriptsize]{retry / new case}(180,180)--(selected.east);
-\draw[->](accepted.south)--(30,-25)--node[above,font=\scriptsize]{close}(end.west);
-\draw[->](fallback)--node[right,font=\scriptsize]{close}(end);
-\draw[->](error.south)--(150,-25)--node[above,font=\scriptsize]{close}(end.east);
+% UML state machine of the Explanation-check step (code/app/presenter.py,
+% explanation_view, set_candidate and candidate_identity). Composite states carry
+% the transitions that apply to every state inside them.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  st/.style={draw,rounded corners=2.5mm,align=center,inner sep=1.4mm,font=\sffamily\fontsize{9}{10.5}\selectfont},
+  lbl/.style={font=\sffamily\scriptsize,inner sep=.6mm,align=center},
+  flow/.style={-{Stealth[length=2mm]}}]
+% outer composite: the step itself
+\draw[rounded corners=3mm] (0,0) rectangle (150,-106);
+\node[font=\sffamily\footnotesize\bfseries,anchor=north west] at (1.5,-1) {Explanation-check step};
+% unchecked state, its entry and its self-transition
+\node[circle,fill,minimum size=3.4mm,inner sep=0] (init) at (8,-29) {};
+\node[st,text width=36mm] (s1) at (48,-29) {\textbf{Unchecked}\\no verdict for the current text};
+\draw[flow] (init) -- (s1);
+\draw[flow] ($(s1.north west)+(4,0)$) .. controls +(-3,9) and +(3,9) .. ($(s1.north west)+(13,0)$);
+\node[lbl,anchor=east] at ($(s1.north west)+(2.5,6)$) {edit text, inject wrong\\probability or restore\\record facts};
+% case or profile change reloads the template text for the new record
+\draw[flow] (150,-22) -- node[lbl,above] {case or profile changed / reload the record's template text} (s1.east |- 0,-22);
+% leaving the checked composite makes the old verdict stale
+\draw[flow] (144,-66) -- (147,-66) -- node[lbl,left,pos=.62] {edit, inject\\or restore /\\old verdict\\is stale} (147,-33) -- (s1.east |- 0,-33);
+% check and its choice pseudostate
+\node[draw,diamond,minimum size=6mm,inner sep=0] (ch) at (48,-47) {};
+\draw[flow] (s1) -- node[lbl,right] {click Check explanation} (ch);
+% inner composite: a verdict is shown for this exact text
+\draw[rounded corners=3mm] (6,-58) rectangle (144,-98);
+\node[font=\sffamily\scriptsize\bfseries,anchor=north west] at (27,-58.6) {Checked: verdict for this exact text};
+\node[st,text width=30mm] (acc) at (24,-83) {\textbf{Accepted}\\candidate shown};
+\node[st,text width=36mm] (fb) at (75,-83) {\textbf{Rejected}\\checked fallback shown beside the rejection report};
+\node[st,text width=30mm] (err) at (124,-83) {\textbf{Error}\\``Checking failed''; no verified output};
+\draw[flow] (ch.west) -| node[lbl,above,pos=.42] {[candidate passes]} (acc.north);
+\draw[flow] (ch.east) -| node[lbl,above,pos=.41] {[rejected, fallback passes]} (fb.north);
+\draw[flow] (ch.south) |- (100,-53) -| node[lbl,above,pos=.3] {[check or fallback fails]} (err.north);
+% the browser session ends
+\node[circle,draw,minimum size=4.6mm,inner sep=0,path picture={\fill (path picture bounding box.center) circle (1.4mm);}] (end) at (75,-116) {};
+\draw[flow] (75,-106) -- node[lbl,right] {browser session ends} (end);
 \end{tikzpicture}}

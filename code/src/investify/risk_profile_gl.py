@@ -1,7 +1,8 @@
 """Thirteen-item Grable-Lytton scoring, capacity constraints and risk allowance.
 
-UI wording is concise paraphrase; published item weights/range are retained.
-Local wording and the confidence policy have not undergone population validation.
+UI wording was reviewed on 15 November 2026 against the published items (SOURCE). It is a plain-language
+paraphrase in the project's own words and keeps the published choices and weights. Local wording and the
+confidence policy have not undergone population validation. Review: evidence/risk_wording_review_20261115.json.
 """
 from dataclasses import asdict, dataclass
 from math import fsum, nextafter
@@ -9,21 +10,20 @@ from investify.risk_profile import CAPACITY_OPTIONS, CAPACITY_WEIGHTS, tier_for_
 
 VERSION = 'grable-lytton-capacity-policy-v2'
 SOURCE = 'https://static.arnaudsylvain.fr/2017/03/The-Grable-and-Lytton-risk-tolerance-scale-15-year-retrospective.pdf'
-# Concise paraphrases retain choices, payoff geometry and published weights.
 GL_ITEMS = (
-    ("Friend's risk description?", ('Speculator', 'Researcher', 'Cautious', 'Avoider'), (4, 3, 2, 1)),
-    ('Game-show choice?', ('$1000 certain', '50%: $5000', '25%: $10000', '5%: $100000'), (1, 2, 3, 4)),
-    ('Job lost before holiday?', ('Cancel', 'Downgrade', 'Continue', 'Extend'), (1, 2, 3, 4)),
-    ('$20000 unexpected: invest where?', ('Deposits', 'Quality bonds', 'Equities'), (1, 2, 3)),
-    ('Equity-investing comfort?', ('No comfort', 'Some comfort', 'High comfort'), (1, 2, 3)),
-    ('Risk evokes?', ('Downside', 'Ambiguity', 'Potential', 'Excitement'), (1, 2, 3, 4)),
-    ('Experts favour hard assets over bonds:', ('Keep bonds', 'Half cash/half assets', 'All assets', 'Borrow for assets'), (1, 2, 3, 4)),
-    ('Choose best/worst payoff:', ('+200/0', '+800/-200', '+2600/-800', '+4800/-2400'), (1, 2, 3, 4)),
-    ('Extra $1000: gain choice?', ('500 guaranteed', '50% 1000, otherwise 0'), (1, 3)),
-    ('Extra $2000: loss choice?', ('500 guaranteed loss', '50% lose 1000, otherwise 0'), (1, 3)),
-    ('$100000 inheritance; one allocation?', ('Cash', 'Mixed fund', '15 equities', 'Commodities'), (1, 2, 3, 4)),
-    ('$20000: low/medium/high risk mix?', ('60/30/10', '30/40/30', '10/40/50'), (1, 2, 3)),
-    ('Trusted geologist; 20% success, payoff 50-100x or 0; stake?', ('No stake', '1 monthly salary', '3 monthly salaries', '6 monthly salaries'), (1, 2, 3, 4)),
+    ('How would your closest friend describe you when it comes to taking risks?', ('Takes big gambles', 'Takes risks only after enough research', 'Generally cautious', 'Avoids risk whenever possible'), (4, 3, 2, 1)),
+    ('On a TV game show, you can pick one of these options. Which do you take?', ('$1,000 cash, guaranteed', 'A 50% chance to win $5,000', 'A 25% chance to win $10,000', 'A 5% chance to win $100,000'), (1, 2, 3, 4)),
+    ('Three weeks before a once-in-a-lifetime holiday you saved for, you lose your job. What do you do?', ('Cancel the holiday', 'Take a much cheaper holiday instead', 'Go as planned to prepare for job-hunting', 'Extend it: maybe your last luxury trip'), (1, 2, 3, 4)),
+    ('You are suddenly given $20,000 to invest. Where would you put it?', ('Bank savings or insured deposits', 'Safe, top-rated bonds or bond funds', 'Company shares or stock funds'), (1, 2, 3)),
+    ('Based on your experience so far, how comfortable are you putting money into stocks or stock funds?', ('Not comfortable at all', 'Fairly comfortable', 'Very comfortable'), (1, 2, 3)),
+    ("What do you think of first when you hear the word 'risk'?", ('Losing something', 'Not knowing what will happen', 'A chance to gain', 'A thrill or excitement'), (1, 2, 3, 4)),
+    ('Your savings are mostly in safe government bonds. Experts expect gold and property to do better. What do you do?', ('Keep the bonds', 'Half to cash, half to gold or property', 'Put it all in gold or property', 'All in gold or property, plus a loan'), (1, 2, 3, 4)),
+    ("Each choice shows an investment's best-case gain and worst-case loss. Which investment would you pick?", ('Best: gain $200; worst: lose nothing', 'Best: gain $800; worst: lose $200', 'Best: gain $2,600; worst: lose $800', 'Best: gain $4,800; worst: lose $2,400'), (1, 2, 3, 4)),
+    ('You are given $1,000 on top of what you already own. Which of these do you choose?', ('Gain $500 for sure', '50% chance: gain $1,000 or nothing'), (1, 3)),
+    ('You are given $2,000 on top of what you already own. Which of these do you choose?', ('Lose $500 for sure', '50% chance: lose $1,000 or nothing'), (1, 3)),
+    ('You inherit $100,000, but must put all of it into one investment. Which do you choose?', ('Bank savings or a money-market fund', 'A fund mixing stocks and bonds', 'Shares in 15 different companies', 'Gold, silver, oil or other commodities'), (1, 2, 3, 4)),
+    ('You must invest $20,000. Which mix of low-, medium- and high-risk investments appeals to you most?', ('60% low, 30% medium, 10% high risk', '30% low, 40% medium, 30% high risk', '10% low, 40% medium, 50% high risk'), (1, 2, 3)),
+    ("How much would you put into a trusted geologist friend's gold mine: 20% chance of 50-100 times your money, otherwise nothing?", ('Nothing at all', "1 month's pay", "3 months' pay", "6 months' pay"), (1, 2, 3, 4)),
 )
 
 

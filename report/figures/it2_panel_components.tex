@@ -1,0 +1,42 @@
+% UML package diagram of the Iteration 2 research code. The runners load the committed rule
+% files, use the modules of investify.panel and write receipts; the package imports the
+% Mid-1 modules without changing them, so the recorded Mid-1 experiment keeps its source
+% identity. Each module box gives its job and the Mid-1 modules it uses.
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  mod/.style={draw,fill=white,align=left,text width=24.6mm,minimum height=22mm,inner sep=1.2mm,font=\sffamily\scriptsize,anchor=north},
+  box/.style={draw,fill=white,align=left,inner sep=1.4mm,font=\sffamily\scriptsize,anchor=north},
+  tab/.style={draw,fill=white,font=\sffamily\scriptsize,anchor=south west,inner sep=.8mm},
+  lbl/.style={font=\sffamily\scriptsize,inner sep=.6mm,align=center},
+  flow/.style={-{Stealth[length=2mm]}},
+  dep/.style={dashed,-{Straight Barb[length=2mm,width=2.4mm]}}]
+\newcommand{\stereo}[1]{\guillemotleft#1\guillemotright}
+% runners, rule files and receipts
+\node[box,text width=33mm,minimum height=15mm] (rules) at (19,0) {\stereo{artifact} \textbf{Rule files}\\code/config/protocols/, committed before any data};
+\node[box,text width=44mm,minimum height=15mm] (run) at (75,0) {\stereo{script} \textbf{Runners}\\audit\_panel\_companies.py, run\_panel\_experiment.py, run\_c3\_ablation.py};
+\node[box,text width=33mm,minimum height=15mm] (rec) at (131,0) {\stereo{artifact} \textbf{Receipts}\\evidence/ and code/artifacts/ scientific\_runs/};
+\draw[dep] (rules.east |- 0,-7.5) -- node[lbl,above] {loads} (run.west |- 0,-7.5);
+\draw[flow] (run.east |- 0,-7.5) -- node[lbl,above] {writes} (rec.west |- 0,-7.5);
+% the package
+\node[tab] at (1.5,-27) {package investify.panel};
+\draw (1.5,-27) rectangle (148.5,-88);
+\draw[dep] (run.south) -- node[lbl,right] {\stereo{use}} (75,-27);
+\foreach \x/\name/\job/\uses [count=\i] in {
+  15.5/protocols/{loads a rule file only if it matches its commit}/{Git history},
+  45.25/calendar/{news cut off at each session's actual close}/{calendars, as a subclass},
+  75/data/{reads saved provider pages after a checksum test}/{calendars},
+  104.75/audit/{the six admission checks; split and dividend effects}/{labels},
+  134.5/inputs/{audited prices and news; FinBERT scores}/{features}}
+  \node[mod,minimum height=24mm] (m\i) at (\x,-30) {\textbf{\name}\\\job\\[.6mm]uses: \uses};
+\foreach \x/\name/\job/\uses [count=\i] in {
+  15.5/splits/{date-block purged walk-forward folds}/{harness.splits},
+  45.25/harness/{seven arms; scaling per company, pooled fallback}/{harness.arms, harness.metrics, scaling},
+  75/calibration/{panel temperature fit: same objective, bounds and search}/{multiclass\_\\calibration},
+  104.75/gate\_b/{conditions B1 to B4 and calibration by fold}/{harness.metrics},
+  134.5/social/{Reddit title matching and the social features}/{features, sentiment\_\\inference}}
+  \node[mod,minimum height=28mm] (n\i) at (\x,-57) {\textbf{\name}\\\job\\[.6mm]uses: \uses};
+% the unchanged Mid-1 modules
+\node[tab] at (1.5,-97) {package investify: Mid-1 modules, unchanged};
+\draw (1.5,-97) rectangle (148.5,-114);
+\node[font=\sffamily\scriptsize,align=left,anchor=north west,text width=143mm,inner sep=0] at (4,-99.5) {calendars (NYSECalendar), labels (compute\_labels), harness.arms (build\_arm\_matrix), harness.splits (Fold, shuffled K-fold), harness.metrics (macro-F1, bootstrap interval, verdict, Brier score), scaling (fit\_scaler), multiclass\_calibration (negative log likelihood), features (session sentiment, as-of join, FinBERT scorer), sentiment\_inference and engine (linear rule, passed in by the runner)};
+\draw[dep] (75,-88) -- node[lbl,right] {\stereo{import}} (75,-97);
+\end{tikzpicture}}

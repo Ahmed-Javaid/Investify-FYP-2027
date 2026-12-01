@@ -1,0 +1,127 @@
+{
+ "schema": "investify-deployment-check-v1",
+ "checked_utc": "2026-11-29T17:27:15.701528+00:00",
+ "url": "https://investify-mim7.onrender.com",
+ "credentials_used": false,
+ "checks": {
+  "certificate": {
+   "verified_by_system_trust_store": true,
+   "tls_version": "TLSv1.3",
+   "issuer": "Google Trust Services",
+   "subject_alt_names": [
+    "onrender.com",
+    "*.onrender.com"
+   ],
+   "not_after": "Feb 17 22:53:10 2027 GMT"
+  },
+  "health_first_request": {
+   "status": 200,
+   "seconds": 0.207,
+   "ready": true,
+   "body_sha256": "cc9b01ad981f8027433353bf3cd7f25cf733c2990e150be3cb2db0ba67d68217"
+  },
+  "health_latency_seconds": {
+   "samples": 30,
+   "p50": 0.2033,
+   "p95": 0.2236,
+   "max": 0.2336,
+   "last_status": 200
+  },
+  "health_body": {
+   "ready": true,
+   "records": 744,
+   "source_sha256": {
+    "src/investify/demo_server.py": "b84840662344ebebdea577733edb9fc081c49ea6e167cb0d85f48248693e5a36",
+    "src/investify/explain/verifier.py": "2bfeb02dcb72c7d8ce68c8fcb24b44f314cd9cc8d1ae351d0596f4864d869e86",
+    "src/investify/explain/pipeline.py": "15947a6e9feedd8fb7989d330250c118869942d4353aa97ad3e9d5d6920f352b",
+    "app/mideval_demo.html": "a09682fbf7c6fc7ede39af9c70855aeed9ab2df86300f5ee2497467f255f295e",
+    "src/investify/explain/local_llm.py": "3210151d508213b7873b432076cda9d76d8ab0c2684133eeb644fe9052018f9d",
+    "src/investify/explain/template.py": "e0586098d98865736e357105dd5056960c034f8ac1f53ca8608669bb53a7f917",
+    "src/investify/explain/context.py": "1fc67362b8664e9a29cabfca78bc581d0d58b36f6a9bede882c51d8c17c58ada",
+    "src/investify/risk_profile.py": "444f470835330d861603685921aec5f464e03c430369a56a6d29db8afd5d50d8",
+    "src/investify/risk_comparator.py": "de43fc9dcbaf31f563a1fcfb89b0c5b0abe7216f27a68b04d5703b276cdacbd3",
+    "src/investify/decision_record.py": "4c558f9765f7162f9a9f90d20711cad6fd2ef0b11d8ab7c8c9892def7bde8e5c",
+    "app/demo_state.js": "82d17d26fc8b9a2bb2b9f33e73488a26e7086cf9afc555cd9475543e4dffa150"
+   },
+   "verifier_contract": "mideval-policy-evidence-v5"
+  },
+  "served_sources": {
+   "commit": "39e63ae780a3cafbd80a2f1686249f34a445cd26",
+   "files": 11,
+   "matched": 11,
+   "mismatched": []
+  },
+  "protected_routes": [
+   {
+    "path": "/",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   },
+   {
+    "path": "/api/catalog",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   },
+   {
+    "path": "/api/profile-contract",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   },
+   {
+    "path": "/api/explainer-status",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   },
+   {
+    "path": "/api/record?corpus=alpaca&session=2023-12-21",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   },
+   {
+    "path": "/docs",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   },
+   {
+    "path": "/openapi.json",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   },
+   {
+    "path": "/api/catalog (wrong password)",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   },
+   {
+    "path": "/api/catalog (wrong API key)",
+    "status": 401,
+    "challenge": "Basic realm=\"Investify research service\", charset=\"UTF-8\""
+   }
+  ],
+  "all_protected_routes_refused": true,
+  "security_headers": {
+   "cache-control": "no-store",
+   "x-content-type-options": "nosniff",
+   "x-frame-options": "DENY",
+   "referrer-policy": "no-referrer",
+   "content-security-policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+   "strict-transport-security": "max-age=31536000"
+  },
+  "browser_redirect": {
+   "status": 303,
+   "location": "/login"
+  },
+  "sign_in_page": {
+   "status": 200,
+   "has_form": true,
+   "has_script": false,
+   "content_security_policy": "default-src 'none'; style-src 'sha256-K2XbbOfetJI38VJYKlCLiR1eCMIBi6LWj4wZnA7Fl+8='; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+   "strict_transport_security": "max-age=31536000"
+  },
+  "plain_http": {
+   "status": 301,
+   "location": "https://investify-mim7.onrender.com/health"
+  }
+ },
+ "passed": true
+}

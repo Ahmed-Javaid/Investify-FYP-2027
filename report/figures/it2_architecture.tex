@@ -1,0 +1,60 @@
+% Architecture in two lanes (Iteration 2). Upper lane: the offline scientific environment,
+% with the Iteration 2 research package investify.panel above the Mid-1 NVDA study whose
+% code it reuses. Lower lane: what runs for a user, the Streamlit viewer on the laptop and
+% the FastAPI research service on Render behind Render's HTTPS edge, both over the same core
+% modules. The dashed box is the planned LLM explanation layer (Iteration 3).
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,
+  box/.style={draw,fill=white,align=center,text width=24mm,minimum height=12mm,inner sep=1mm,font=\sffamily\scriptsize},
+  side/.style={box,text width=20mm},
+  plan/.style={box,dashed},
+  lane/.style={font=\sffamily\scriptsize\bfseries,anchor=north west,inner sep=1mm},
+  tab/.style={draw,fill=white,font=\sffamily\scriptsize,anchor=south west,inner sep=.8mm},
+  lbl/.style={font=\sffamily\scriptsize,inner sep=.6mm,align=center},
+  flow/.style={-{Stealth[length=2mm]}},
+  pflow/.style={flow,dashed},
+  dep/.style={dashed,-{Straight Barb[length=2mm,width=2.4mm]}}]
+% lanes
+\draw[fill=black!4,draw=black!50] (0,0) rectangle (150,-63);
+\node[lane] at (0,0) {Offline scientific environment (runs before any demonstration)};
+\draw[draw=black!50] (0,-68) rectangle (150,-141);
+\node[lane] at (0,-68) {Runtime: the Streamlit viewer on the laptop and the research service on Render};
+% Iteration 2 research package
+\node[tab] at (.8,-10) {package investify.panel (Iteration 2)};
+\draw (.8,-10) rectangle (149.2,-32);
+\node[box] (p1) at (14.5,-21) {Rule files committed before any data};
+\node[box] (p2) at (44,-21) {Company audit and actual-close calendar};
+\node[box] (p3) at (74,-21) {Panel harness: seven arms on seven companies};
+\node[box] (p4) at (104,-21) {Gate B and C3 decisions};
+\node[box] (p5) at (135.5,-21) {Receipts with rule checksums (JSON)};
+\foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5} \draw[flow] (\a) -- (\b);
+% Mid-1 NVDA study
+\node[tab] at (.8,-40) {Mid-1 NVDA study};
+\draw (.8,-40) rectangle (149.2,-61);
+\node[box] (b1) at (14.5,-50.5) {Prices and news: NVDA, 2018 to 2023};
+\node[box] (b2) at (44,-50.5) {Timing rules and the 11 input features};
+\node[box] (b3) at (74,-50.5) {XGBoost classifier and calibration};
+\node[box] (b4) at (104,-50.5) {TreeSHAP effects for the chosen class};
+\node[box] (b5) at (135.5,-50.5) {Saved decision records (JSON)};
+\foreach \a/\b in {b1/b2,b2/b3,b3/b4,b4/b5} \draw[flow] (\a) -- (\b);
+\draw[dep] (p3.south) -- (b3.north);
+\node[lbl,anchor=west] at (75.5,-36.4) {\guillemotleft use\guillemotright: reuses the Mid-1 code unchanged};
+% runtime lane
+\node[plan] (llm) at (74,-81) {Explanation layer (LLM), planned for Iteration 3};
+\node[box] (load) at (135.5,-101) {Case loader and record checks};
+\node[box] (ctx) at (104,-101) {Evidence context: values, meanings, SHAP};
+\node[box] (tpl) at (74,-101) {Current explanation: deterministic template};
+\node[box] (ver) at (44,-101) {Verifier and checked fallback};
+\node[side] (ui) at (12,-85) {Streamlit viewer on the laptop (127.0.0.1)};
+\node[side] (svc) at (12,-110) {FastAPI research service: sign-in page, limits, security headers};
+\node[side] (cad) at (12,-132) {Render's edge: HTTPS for the user's browser};
+\node[box] (pol) at (74,-126) {The viewer's risk profile and confidence policy};
+\draw[flow] (b5) -- node[lbl,right] {read-only} (load);
+\draw[flow] (load) -- (ctx); \draw[flow] (ctx) -- (tpl); \draw[flow] (tpl) -- (ver);
+\draw[flow] (ver.west) -- (27,-101) |- (ui.east);
+\draw[flow] (27,-101) |- (svc.east);
+\draw[flow] (cad) -- (svc);
+\draw[pflow] (ctx.north) |- (llm.east);
+\draw[pflow] (llm.west) -| (ver.north);
+\draw[flow] (pol) -- node[lbl,right] {trusted policy outcome} (tpl);
+\draw[flow] (pol.west) -| (ver.south);
+\end{tikzpicture}}

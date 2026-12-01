@@ -1,15 +1,35 @@
-\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\footnotesize,uc/.style={draw,ellipse,text width=31mm,align=center,minimum height=20mm,inner sep=1mm},>=Stealth]
-\draw[rounded corners] (37,3) rectangle (157,145);\node at (97,140){\textbf{Investify historical workflow}};
-\draw (10,117) circle (2);\draw (10,115)--(10,106) (5,112)--(15,112) (10,106)--(5,100) (10,106)--(15,100);\node[align=center] at (10,95){Learner};
-\draw (177,37) circle (2);\draw (177,35)--(177,26) (172,32)--(182,32) (177,26)--(172,20) (177,26)--(182,20);\node at (177,15){Operator};
-\node[uc] (load) at (70,121){Load a historical case};\node[uc] (evidence) at (125,121){Inspect feature evidence};
-\node[uc] (profile) at (70,87){Complete risk profile};\node[uc] (policy) at (125,87){Assess confidence};
-\node[uc] (check) at (70,53){Check explanation};\node[uc] (fallback) at (125,53){Recover verified fallback};
-\node[uc] (study) at (70,19){Inspect recorded study};\node[uc] (install) at (125,19){Install / run viewer};
-\draw (18,110)--(load.west);\draw (18,108)--(profile.west);\draw (18,106)--(check.west);
-\draw (18,110)--(27,110)--(27,132)--(125,132)--(evidence.north);
-\draw (169,29)--(install.east);\draw (169,33)--(163,33)--(163,4)--(70,4)--(study.south);
-\draw[->,dashed] (profile.north)--(70,105)--node[above,font=\scriptsize,fill=white,inner sep=.5mm]{\textless\textless include\textgreater\textgreater}(125,105)--(policy.north);
-\draw[->,dashed] (fallback.north)--(125,70)--node[above,font=\scriptsize,fill=white,inner sep=.5mm]{\textless\textless extend\textgreater\textgreater}(70,70)--(check.north);
-\node[font=\scriptsize] at (125,39){[candidate rejected]};
+% UML use-case diagram. Oval titles match Section 4.3 (UC-01 to UC-07).
+\fitfigure{\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,
+  uc/.style={draw,ellipse,align=center,inner sep=.3mm,minimum height=13mm,text width=31mm,font=\sffamily\fontsize{9}{10.5}\selectfont},
+  lbl/.style={font=\sffamily\scriptsize},
+  who/.style={font=\sffamily\footnotesize,align=center},
+  actor/.pic={\draw (0,5.8) circle (1.9); \draw (0,3.9)--(0,-1.6) (-4,1.9)--(4,1.9) (0,-1.6)--(-3.4,-6.8) (0,-1.6)--(3.4,-6.8);}]
+% system boundary
+\draw[rounded corners=2mm] (21,6) rectangle (134,135);
+\node[font=\sffamily\footnotesize\bfseries] at (77.5,130) {Investify prototype (historical NVDA viewer)};
+% learner use cases, left column
+\node[uc] (u1) at (50,116) {\textbf{UC-01}\\Select a historical decision};
+\node[uc] (u2) at (50,98) {\textbf{UC-02}\\Inspect technical and news evidence};
+\node[uc] (u3) at (50,80) {\textbf{UC-03}\\Complete the risk profile};
+\node[uc] (u5) at (50,62) {\textbf{UC-05}\\Check an explanation};
+\node[uc] (u6) at (50,40) {\textbf{UC-06}\\Inspect a recorded study};
+% included, extending and operator use cases, right column
+\node[uc] (u4) at (110,80) {\textbf{UC-04}\\Apply the confidence policy};
+\node[uc] (ux) at (110,62) {\textbf{Extension of UC-05}\\Recover with a checked fallback};
+\node[uc] (u7) at (110,20) {\textbf{UC-07}\\Install and run the demo};
+% actors outside the boundary
+\pic at (8,86) {actor}; \node[who] at (8,97.5) {Learner};
+\pic at (8,30) {actor}; \node[who] at (8,19.5) {Supervisor};
+\pic at (143,26) {actor}; \node[who,font=\sffamily\scriptsize] at (143,13.5) {Operator or\\group member};
+% associations: straight lines, each crossing the boundary once
+\foreach \u in {u1,u2,u3,u5,u6} \draw (12,86) -- (\u.west);
+\draw (12,30) -- (u6.west);
+\draw (139,24) -- (u7.east);
+% include and extend
+\draw[->,dashed] (u3.east) -- node[above,lbl] {\guillemotleft include\guillemotright} (u4.west);
+\draw[->,dashed] (ux.west) -- node[above,lbl] {\guillemotleft extend\guillemotright} (u5.east);
+\node[lbl,align=left,inner sep=1.5mm,inner xsep=2.8mm] (cond) at (110,45) {Condition: candidate rejected\\Extension point: verdict};
+\draw (cond.south west) -- (cond.north west) -- ($(cond.north east)+(-2,0)$) -- ($(cond.north east)+(0,-2)$) -- (cond.south east) -- cycle;
+\draw ($(cond.north east)+(-2,0)$) |- ($(cond.north east)+(0,-2)$);
+\draw[dashed] (cond.west) -| ($(ux.west)!.5!(u5.east)$);
 \end{tikzpicture}}

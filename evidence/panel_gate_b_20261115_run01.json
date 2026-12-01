@@ -1,0 +1,153 @@
+{
+ "schema": "investify-panel-gate-b-v1",
+ "run_directory": "code\\artifacts\\scientific_runs\\panel7_actualclose_divadj_20261115_run01",
+ "results_sha256": "3da6ba6ec06db5f1cf5cdeb2e14c5ede93f011bb866e20691667ad9f51f3473f",
+ "gate_b_sha256": "7be44404419d0f16197ca82217c51cd7b0a0cfc746f723782f1d58c9b5ab2b25",
+ "provenance": {
+  "run_id": "panel7_actualclose_divadj_20261115_run01",
+  "started_utc": "2026-11-15T12:21:17.265990+00:00",
+  "completed_utc": "2026-11-15T13:12:08.650397+00:00",
+  "code_commit": "0a16d28002c93956c18064823eb3e5b1db4bdc62",
+  "untracked_paths_not_used_by_this_run": [
+   "?? code/src/investify/service/"
+  ],
+  "rule_files": {
+   "gate_b": {
+    "path": "code/config/protocols/gate_b_20261115_v1.yaml",
+    "sha256": "a1a353b6f807efd6419dfb6fc79eaf04c1d5b8b58111ba52f73c0008c30737b8",
+    "commit": "a3221b4d0fc21adb294dd110407baa116cd99937",
+    "committed_at": "2026-11-15T16:58:46+05:00"
+   },
+   "company_audit": {
+    "path": "code/config/protocols/company_audit_20261115_v1.yaml",
+    "sha256": "ce06cf6af0e41c89aedb9c6ac23757b34de8bd7ef8af2da328336eceed699c8f",
+    "commit": "e9d4a3335d46924644323ac3cec7737adb176eda",
+    "committed_at": "2026-11-15T16:39:38+05:00"
+   }
+  },
+  "audit_receipt": {
+   "path": "evidence\\company_audit_20261115.json",
+   "sha256": "eacb8d6461a424f52d4379934aacf3b7244497d77ab6cb32f3a2375f861c1513"
+  },
+  "companies": [
+   "NVDA",
+   "AAPL",
+   "TSLA",
+   "MSFT",
+   "META",
+   "AMD",
+   "PLTR"
+  ],
+  "inputs": {
+   "NVDA": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\alpaca_nvda_20261012T155013436Z",
+    "news_rows": 6768,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\NVDA\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "AAPL": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AAPL\\news",
+    "news_rows": 17628,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AAPL\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "TSLA": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\TSLA\\news",
+    "news_rows": 23409,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\TSLA\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "MSFT": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\MSFT\\news",
+    "news_rows": 9254,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\MSFT\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "META": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\META\\news",
+    "news_rows": 11341,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\META\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "AMD": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AMD\\news",
+    "news_rows": 4751,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\AMD\\prices\\all",
+    "price_rows": 1509,
+    "price_adjustment": "all (split and cash dividend)"
+   },
+   "PLTR": {
+    "news_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\PLTR\\news",
+    "news_rows": 1885,
+    "price_pages": "E:\\Uni_Stuff\\FYP\\Investify\\code\\data\\raw\\snapshots\\companies_20261115T114237Z\\PLTR\\prices\\all",
+    "price_rows": 818,
+    "price_adjustment": "all (split and cash dividend)"
+   }
+  },
+  "scoring": {
+   "cache": "E:\\AI-Tools\\Cache\\finbert_scores\\panel7_20261115_run01\\finbert_scores.parquet",
+   "cache_sha256": "2a293eded954988501d67b9dfb4b64d57d6e009532058bc5a3a53284336af7bf",
+   "seeded_from_october_cache": true,
+   "model_path": "E:\\AI-Tools\\Cache\\models\\ProsusAI_finbert_0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+   "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+   "unique_headlines": 55218,
+   "threads": 10
+  },
+  "cutoff_rule": "nyse-actual-close-v1",
+  "split_contract": "panel-date-block-purge-v1",
+  "config_sha256": "8cbc3cd9940e9e59bdac6be5ea566d709cc6054c9e02692ecaba6adf5f202392",
+  "packages": {
+   "numpy": "1.26.4",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "scipy": "1.17.1",
+   "xgboost": "3.2.0",
+   "pandas_market_calendars": "5.4.0",
+   "torch": "2.14.0",
+   "transformers": "5.17.0"
+  },
+  "python": "3.11.9",
+  "rows": {
+   "1": 8472,
+   "5": 8444
+  },
+  "scope": "Historical walk-forward study on 2018-2023 data; no market-performance or advice claim."
+ },
+ "gate_b_status": "not_passed",
+ "conditions": {
+  "B1_beats_linear": true,
+  "B2_beats_chance": false,
+  "B3_better_calibrated": false,
+  "B4_controls": true
+ },
+ "controls": {
+  "permuted_1_session": {
+   "verdict": "PASS",
+   "lift": -0.007933272511151612,
+   "ci_lo": -0.017832754347047657,
+   "ci_hi": 0.0013484172376976762
+  },
+  "permuted_5_session": {
+   "verdict": "PASS",
+   "lift": -0.0038332961577922653,
+   "ci_lo": -0.01901208663499468,
+   "ci_hi": 0.01260880055505953
+  },
+  "canary_5_session": {
+   "verdict": "LEAK",
+   "lift": 0.2548353453827225,
+   "ci_lo": 0.23983341705634273,
+   "ci_hi": 0.2698107606800145
+  }
+ },
+ "headline": {
+  "xgboost_macro_f1": 0.31518766212955396,
+  "linear_macro_f1": 0.28829310819729675,
+  "random_macro_f1": 0.33078570755891906
+ }
+}

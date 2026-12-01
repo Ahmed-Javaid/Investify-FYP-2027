@@ -1,0 +1,211 @@
+name: Service image
+
+# Builds the research-service image and checks it, then runs the deployment
+# stack (service + Caddy) on the runner. Nothing is pushed: there is no registry
+# login and no packages permission, and the images stay on the runner.
+
+concurrency:
+  group: service-image-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  service-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: code
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.11'
+      - name: Confirm the service tests skip cleanly without FastAPI
+        run: |
+          python -m venv "$RUNNER_TEMP/stdlib-only"
+          "$RUNNER_TEMP/stdlib-only/bin/python" -B -m unittest discover -s tests -p "test_service_*.py"
+      - name: Install the hash-pinned service environment
+        run: python -m pip install --require-hashes -r requirements-service.txt
+      - name: Run the service tests
+        run: python -B -m unittest discover -s tests -p "test_service_*.py" -v
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      IMAGE: investify-service:ci
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the deployment scripts
+        run: |
+          for script in deploy/azure-vm/deploy.sh deploy/azure-vm/rollback.sh; do bash -n "$script"; done
+          shellcheck deploy/azure-vm/deploy.sh deploy/azure-vm/rollback.sh
+
+      - name: Check the build context excludes secrets, raw data and weights
+        run: |
+          # Decoys in the places that must never reach the image build.
+          printf 'INVESTIFY_API_KEYS=decoy\n' > code/.env
+          mkdir -p code/data/raw code/.cache/huggingface code/models
+          printf 'decoy\n' > code/data/raw/decoy.csv
+          printf 'decoy\n' > code/.cache/huggingface/decoy.bin
+          printf 'decoy\n' > code/models/decoy.safetensors
+          docker build --quiet --tag investify-context-check --file - code <<'EOF'
+          FROM python:3.11-slim
+          COPY . /context
+          EOF
+          docker run --rm investify-context-check find /context -type f | sort > "$RUNNER_TEMP/context.txt"
+          cat "$RUNNER_TEMP/context.txt"
+          if grep -Ev '^/context/(requirements-service\.txt|src/investify/[a-z_/]+\.py|app/(mideval_demo\.html|demo_state\.js)|artifacts/decision_records(_alpaca)?\.json)$' "$RUNNER_TEMP/context.txt"; then
+            echo "The build context holds files outside the service allow-list" >&2
+            exit 1
+          fi
+          test "$(wc -l < "$RUNNER_TEMP/context.txt")" -ge 20
+          rm -rf code/.env code/data code/.cache code/models
+          docker image rm investify-context-check
+
+      - name: Build the image
+        run: docker build --pull --build-arg "INVESTIFY_REVISION=$GITHUB_SHA" --tag "$IMAGE" code
+
+      - name: Check the image user and contents
+        run: |
+          test "$(docker image inspect --format '{{.Config.User}}' "$IMAGE")" = "10001:10001"
+          docker run --rm --entrypoint find "$IMAGE" /app/code -type f -not -name '*.pyc' | sort | tee "$RUNNER_TEMP/image.txt"
+          if grep -Ev '^/app/code/(src/investify/[a-z_/]+\.py|app/(mideval_demo\.html|demo_state\.js)|artifacts/decision_records(_alpaca)?\.json)$' "$RUNNER_TEMP/image.txt"; then
+            echo "The image holds files outside the service allow-list" >&2
+            exit 1
+          fi
+          test "$(docker run --rm --entrypoint id "$IMAGE" -u)" = "10001"
+
+      - name: Refuse to start in production without credentials
+        run: |
+          set +e
+          timeout 60 docker run --rm "$IMAGE" > "$RUNNER_TEMP/no-credentials.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/no-credentials.log"
+          test "$status" -eq 2
+          grep -q 'Refusing to start: production needs' "$RUNNER_TEMP/no-credentials.log"
+
+      - name: Create throwaway credentials
+        run: |
+          password="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          api_key="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          echo "::add-mask::$password"
+          echo "::add-mask::$api_key"
+          user_entry="$(printf '%s' "$password" | docker run --rm -i --entrypoint python "$IMAGE" -m investify.service.credentials hash-password ci)"
+          key_entry="$(printf '%s' "$api_key" | docker run --rm -i --entrypoint python "$IMAGE" -m investify.service.credentials hash-api-key ci-smoke)"
+          umask 077
+          {
+            echo "CI_PASSWORD=$password"
+            echo "CI_API_KEY=$api_key"
+            echo "CI_USER_ENTRY=$user_entry"
+            echo "CI_KEY_ENTRY=$key_entry"
+          } > "$RUNNER_TEMP/ci-credentials.env"
+
+      - name: Smoke-test the image
+        run: |
+          set -a; . "$RUNNER_TEMP/ci-credentials.env"; set +a
+          docker run --detach --name investify-ci --publish 127.0.0.1:8000:8000 \
+            --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
+            --env INVESTIFY_BASIC_AUTH_USERS="$CI_USER_ENTRY" --env INVESTIFY_API_KEYS="$CI_KEY_ENTRY" \
+            "$IMAGE"
+          health=starting
+          for _ in $(seq 1 60); do
+            health="$(docker inspect --format '{{.State.Health.Status}}' investify-ci)"
+            if [ "$health" = healthy ] || [ "$health" = unhealthy ]; then break; fi
+            sleep 2
+          done
+          test "$health" = healthy
+          base=http://127.0.0.1:8000
+          code() { curl --silent --output /dev/null --write-out '%{http_code}' "$@"; }
+          test "$(code "$base/health")" = 200
+          curl --silent --fail "$base/health" | python3 -c 'import json, sys; d = json.load(sys.stdin); assert d["ready"] is True and d["records"] == 372, d'
+          test "$(code "$base/api/catalog")" = 401
+          test "$(code "$base/")" = 401
+          test "$(code --user "ci:wrong-password-1234" "$base/api/catalog")" = 401
+          test "$(code --user "ci:$CI_PASSWORD" "$base/api/catalog")" = 200
+          test "$(code --user "ci:$CI_PASSWORD" "$base/")" = 200
+          test "$(code --header "X-API-Key: $CI_API_KEY" "$base/api/catalog")" = 200
+          test "$(code --header "X-API-Key: $CI_API_KEY" "$base/docs")" = 404
+          test "$(code --header "X-API-Key: $CI_API_KEY" --header 'Content-Type: application/json' \
+            --data '{"corpus": "alpaca", "session": "2023-12-21"}' "$base/api/explain")" = 200
+          test "$(code --header "X-API-Key: $CI_API_KEY" --header 'Content-Type: text/plain' \
+            --data '{}' "$base/api/explain")" = 415
+          headers="$(curl --silent --dump-header - --output /dev/null --header "X-API-Key: $CI_API_KEY" "$base/api/catalog")"
+          grep -qi '^cache-control: no-store' <<< "$headers"
+          grep -qi '^x-content-type-options: nosniff' <<< "$headers"
+          grep -qi "^content-security-policy: .*frame-ancestors 'none'" <<< "$headers"
+          if grep -qi '^server:' <<< "$headers"; then echo "Server header present" >&2; exit 1; fi
+          logs="$(docker logs investify-ci 2>&1)"
+          grep -q 'GET /api/catalog 200' <<< "$logs"
+          if grep -qF -e "$CI_PASSWORD" -e "$CI_API_KEY" <<< "$logs"; then
+            echo "A credential reached the service log" >&2
+            exit 1
+          fi
+          docker rm --force investify-ci
+
+      - name: Run the deployment stack behind Caddy on localhost
+        working-directory: deploy/azure-vm
+        run: |
+          set -a; . "$RUNNER_TEMP/ci-credentials.env"; set +a
+          # localhost makes Caddy use its internal certificate authority instead of ACME.
+          umask 077
+          printf 'INVESTIFY_DOMAIN=localhost\nINVESTIFY_BASIC_AUTH_USERS=%s\nINVESTIFY_API_KEYS=%s\n' \
+            "$CI_USER_ENTRY" "$CI_KEY_ENTRY" > .env
+          export INVESTIFY_IMAGE_TAG=ci
+          docker compose --env-file .env config --quiet
+          docker run --rm --env INVESTIFY_DOMAIN=localhost --volume "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2.11.9-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+          docker compose --env-file .env up --detach --wait --wait-timeout 180
+          code() { curl --silent --insecure --output /dev/null --write-out '%{http_code}' "$@"; }
+          for _ in $(seq 1 30); do
+            if [ "$(code https://localhost/health)" = 200 ]; then break; fi
+            sleep 2
+          done
+          test "$(code https://localhost/health)" = 200
+          test "$(code https://localhost/api/catalog)" = 401
+          test "$(code --header "X-API-Key: $CI_API_KEY" https://localhost/api/catalog)" = 200
+          test "$(code --user "ci:$CI_PASSWORD" https://localhost/)" = 200
+          test "$(code http://localhost/health)" = 308
+          headers="$(curl --silent --insecure --dump-header - --output /dev/null https://localhost/health)"
+          grep -qi '^strict-transport-security: max-age=31536000' <<< "$headers"
+          if grep -qiE '^(server|via):' <<< "$headers"; then echo "Proxy identification headers present" >&2; exit 1; fi
+          test "$(docker compose exec -T service id -u)" = 10001
+          if docker compose exec -T service python -c "import urllib.request; urllib.request.urlopen('https://pypi.org', timeout=5)"; then
+            echo "The service container can reach the internet" >&2
+            exit 1
+          fi
+          if docker compose exec -T service sh -c 'echo x > /app/code/written'; then
+            echo "The service file system is writable" >&2
+            exit 1
+          fi
+          if docker compose logs 2>&1 | grep -qF -e "$CI_PASSWORD" -e "$CI_API_KEY"; then
+            echo "A credential reached a container log" >&2
+            exit 1
+          fi
+
+      - name: Show container logs and clean up
+        if: always()
+        run: |
+          docker logs investify-ci 2>&1 | tail -n 50 || true
+          docker rm --force investify-ci 2>/dev/null || true
+          if [ -f deploy/azure-vm/.env ]; then
+            (cd deploy/azure-vm && INVESTIFY_IMAGE_TAG=ci docker compose --env-file .env logs --tail 50 || true)
+            (cd deploy/azure-vm && INVESTIFY_IMAGE_TAG=ci docker compose --env-file .env down --volumes || true)
+          fi
+          rm -f deploy/azure-vm/.env "$RUNNER_TEMP/ci-credentials.env"
